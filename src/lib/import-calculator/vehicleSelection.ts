@@ -1,4 +1,4 @@
-import type { VehicleReferenceModel, VehicleReferenceTrim } from "./types";
+import type { VehicleReferenceModel, VehicleReferenceModification } from "./types";
 
 type ProductionPeriod = {
   productionYearFrom: number | null;
@@ -53,12 +53,12 @@ export function resolveModelSelection(
   };
 }
 
-export function findTrimCandidates(
-  trims: VehicleReferenceTrim[],
+export function findModificationCandidates(
+  trims: VehicleReferenceModification[],
   year: number,
   month: number | null,
   modelId: number | null,
-): VehicleReferenceTrim[] {
+): VehicleReferenceModification[] {
   return trims.filter((item) =>
     matchesProductionPeriod(item, year, month) &&
     (modelId === null || item.modelId === modelId),
