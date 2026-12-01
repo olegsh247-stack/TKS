@@ -9,7 +9,7 @@ const observations = [
 ];
 
 test("Che168 average uses exact model year and engine modification and stays editable", () => {
-  const result = resolveVehiclePrice({ modelYear: 2022, modificationKey: "sDrive20Li", observations });
+  const result = resolveVehiclePrice({ modelYear: 2022, modificationKey: "sDrive20Li", observations, asOfDate: "2026-12-01T23:59:59.000Z" });
   assert.equal(result.status, "estimated");
   if (result.status === "estimated") {
     assert.equal(result.amountCny, 145200);
@@ -20,14 +20,14 @@ test("Che168 average uses exact model year and engine modification and stays edi
 });
 
 test("insufficient comparable listings require manual CNY input", () => {
-  const result = resolveVehiclePrice({ modelYear: 2022, modificationKey: "sDrive20Li", observations: observations.slice(0, 2) });
+  const result = resolveVehiclePrice({ modelYear: 2022, modificationKey: "sDrive20Li", observations: observations.slice(0, 2), asOfDate: "2026-12-01T23:59:59.000Z" });
   assert.equal(result.status, "manual_required");
   assert.equal(result.amountCny, null);
   assert.equal(result.editable, true);
 });
 
 test("manual price overrides market estimate and remains editable", () => {
-  const result = resolveVehiclePrice({ modelYear: 2022, modificationKey: "sDrive20Li", observations, manualPriceCny: 104800 });
+  const result = resolveVehiclePrice({ modelYear: 2022, modificationKey: "sDrive20Li", observations, manualPriceCny: 104800, asOfDate: "2026-12-01T23:59:59.000Z" });
   assert.equal(result.status, "manual");
   if (result.status === "manual") assert.equal(result.amountCny, 104800);
 });
