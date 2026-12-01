@@ -25,7 +25,21 @@ export type CustomsPaymentResult =
     }
   | { status: "blocked"; reason: string };
 
+export type CustomsDutyRules = {
+  customsFee: Array<{ maxRub: number; amountRub: number }>;
+  under3Rates: Array<{ maxEur: number; percentage: number; minimumEurPerCc: number }>;
+  displacementRates: {
+    over_3_to_5_years: Array<{ maxCc: number; eurPerCc: number }>;
+    over_5_years: Array<{ maxCc: number; eurPerCc: number }>;
+  };
+  exciseRates: Record<number, Array<{ maxKw: number; rubPerHp: number }>>;
+  electricDutyRate: number;
+  electricVatRate: number;
+  legalBasis: string[];
+};
+
 type CustomsPaymentInput = {
+  rules: CustomsDutyRules;
   powertrain: ReferencePowertrain;
   ageCategory: CustomsAgeCategory;
   customsValueRub: number;
@@ -37,88 +51,21 @@ type CustomsPaymentInput = {
   declarationDate: string;
 };
 
-const CUSTOMS_FEE_2026 = [
-  { max: 200_000, amount: 1_231 },
-  { max: 450_000, amount: 2_462 },
-  { max: 1_200_000, amount: 4_924 },
-  { max: 2_700_000, amount: 13_541 },
-  { max: 4_200_000, amount: 18_465 },
-  { max: 5_500_000, amount: 21_344 },
-  { max: 10_000_000, amount: 49_240 },
-  { max: Number.POSITIVE_INFINITY, amount: 73_860 },
-] as const;
-
-const UNDER_3_RATES = [
-  { maxEur: 8_500, percentage: 0.54, minimumEurPerCc: 2.5 },
-  { maxEur: 16_700, percentage: 0.48, minimumEurPerCc: 3.5 },
-  { maxEur: 42_300, percentage: 0.48, minimumEurPerCc: 5.5 },
-  { maxEur: 84_500, percentage: 0.48, minimumEurPerCc: 7.5 },
-  { maxEur: 169_000, percentage: 0.48, minimumEurPerCc: 15 },
-  { maxEur: Number.POSITIVE_INFINITY, percentage: 0.48, minimumEurPerCc: 20 },
-] as const;
-
-const DISPLACEMENT_RATES = {
-  over_3_to_5_years: [
-    { maxCc: 1_000, eurPerCc: 1.5 },
-    { maxCc: 1_500, eurPerCc: 1.7 },
-    { maxCc: 1_800, eurPerCc: 2.5 },
-    { maxCc: 2_300, eurPerCc: 2.7 },
-    { maxCc: 3_000, eurPerCc: 3 },
-    { maxCc: Number.POSITIVE_INFINITY, eurPerCc: 3.6 },
-  ],
-  over_5_years: [
-    { maxCc: 1_000, eurPerCc: 3 },
-    { maxCc: 1_500, eurPerCc: 3.2 },
-    { maxCc: 1_800, eurPerCc: 3.5 },
-    { maxCc: 2_300, eurPerCc: 4.8 },
-    { maxCc: 3_000, eurPerCc: 5 },
-    { maxCc: Number.POSITIVE_INFINITY, eurPerCc: 5.7 },
-  ],
-} as const;
-
-const EXCISE_RATES: Record<number, Array<{ maxKw: number; rubPerHp: number }>> = {
-  2026: [
-    { maxKw: 67.5, rubPerHp: 0 },
-    { maxKw: 112.5, rubPerHp: 64 },
-    { maxKw: 150, rubPerHp: 613 },
-    { maxKw: 225, rubPerHp: 1_004 },
-    { maxKw: 300, rubPerHp: 1_711 },
-    { maxKw: 375, rubPerHp: 1_771 },
-    { maxKw: Number.POSITIVE_INFINITY, rubPerHp: 1_829 },
-  ],
-  2027: [
-    { maxKw: 67.5, rubPerHp: 0 },
-    { maxKw: 112.5, rubPerHp: 67 },
-    { maxKw: 150, rubPerHp: 638 },
-    { maxKw: 225, rubPerHp: 1_044 },
-    { maxKw: 300, rubPerHp: 1_779 },
-    { maxKw: 375, rubPerHp: 1_842 },
-    { maxKw: Number.POSITIVE_INFINITY, rubPerHp: 1_902 },
-  ],
-  2028: [
-    { maxKw: 67.5, rubPerHp: 0 },
-    { maxKw: 112.5, rubPerHp: 70 },
-    { maxKw: 150, rubPerHp: 664 },
-    { maxKw: 225, rubPerHp: 1_086 },
-    { maxKw: 300, rubPerHp: 1_850 },
-    { maxKw: 375, rubPerHp: 1_916 },
-    { maxKw: Number.POSITIVE_INFINITY, rubPerHp: 1_978 },
-  ],
-};
 
 function roundMoney(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function getCustomsFee(customsValueRub: number): number {
-  return CUSTOMS_FEE_2026.find((bracket) => customsValueRub <= bracket.max)?.amount ?? 0;
+function getCustomsFee(customsValueRub: number, brackets: CustomsDutyRules["customsFee"]): number {
+  return brackets.find((bracket) => customsValueRub <= bracket.maxRub)?.amountRub ?? 0;
 }
 
 function getExcise(
   powerKw: number,
   year: number,
+  ratesByYear: CustomsDutyRules["exciseRates"],
 ): { amountRub: number; rateRubPerHp: number } | null {
-  const brackets = EXCISE_RATES[year];
+  const brackets = ratesByYear[year];
   if (!brackets) return null;
   const bracket = brackets.find((item) => powerKw <= item.maxKw);
   if (!bracket) return null;
@@ -132,16 +79,18 @@ function getUnifiedPaymentEur(
   ageCategory: CustomsAgeCategory,
   customsValueEur: number,
   displacementCc: number,
+  rules: CustomsDutyRules,
 ): number {
   if (ageCategory === "up_to_3_years") {
-    const bracket = UNDER_3_RATES.find((item) => customsValueEur <= item.maxEur)!;
+    const bracket = rules.under3Rates.find((item) => customsValueEur <= item.maxEur);
+    if (!bracket) throw new Error("No verified under-three-year customs value bracket applies.");
     return Math.max(
       customsValueEur * bracket.percentage,
       displacementCc * bracket.minimumEurPerCc,
     );
   }
 
-  const ageRates = DISPLACEMENT_RATES[ageCategory];
+  const ageRates = rules.displacementRates[ageCategory];
   const bracket = ageRates.find((item) => displacementCc <= item.maxCc)!;
   return displacementCc * bracket.eurPerCc;
 }
@@ -171,11 +120,8 @@ export function calculatePersonalImportCustoms(
   }
 
   const customsValueEur = input.customsValueRub / input.eurRubRate;
-  const customsFeeRub = getCustomsFee(input.customsValueRub);
+  const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
   const warnings: string[] = [];
-  if (declarationYear > 2026) {
-    warnings.push("Сбор за таможенные операции рассчитан по последней опубликованной шкале 2026 года; перед оформлением проверь её актуальность.");
-  }
 
   if (input.powertrain === "BEV" || input.powertrain === "EREV") {
     if (input.powertrain === "EREV" && !input.erevSerialConfirmed) {
@@ -197,7 +143,7 @@ export function calculatePersonalImportCustoms(
       };
     }
 
-    const excise = getExcise(input.p30PowerKw as number, declarationYear);
+    const excise = getExcise(input.p30PowerKw as number, declarationYear, input.rules.exciseRates);
     if (!excise) {
       return {
         status: "blocked",
@@ -205,8 +151,8 @@ export function calculatePersonalImportCustoms(
       };
     }
 
-    const customsDutyRub = roundMoney(input.customsValueRub * 0.15);
-    const vatRate = 0.22;
+    const customsDutyRub = roundMoney(input.customsValueRub * input.rules.electricDutyRate);
+    const vatRate = input.rules.electricVatRate;
     const vatRub = Math.round((input.customsValueRub + customsDutyRub + excise.amountRub) * vatRate);
     const totalCustomsRub = roundMoney(customsDutyRub + excise.amountRub + vatRub + customsFeeRub);
 
@@ -227,13 +173,7 @@ export function calculatePersonalImportCustoms(
       excisePowerKw: input.p30PowerKw,
       exciseRateRubPerHp: excise.rateRubPerHp,
       warnings,
-      legalBasis: [
-        "Решение Совета ЕЭК № 107, приложение № 2, таблица 2, пункт 4.",
-        "ЕТТ ЕАЭС: код 8703 80 000 3/4/5/8 — ставка ввозной пошлины 15%.",
-        "НК РФ, статьи 160, 164 и 193; ставки 2026–2028 годов.",
-        "Постановление Правительства РФ № 1637, пункт 6 и пункт 1 (шкала 2026 года).",
-        "ТК ЕАЭС, статьи 38 (пункт 8), 52 (пункт 6) и 53 (пункт 1): курс и ставки на дату регистрации декларации.",
-      ],
+      legalBasis: input.rules.legalBasis,
     };
   }
 
@@ -252,6 +192,7 @@ export function calculatePersonalImportCustoms(
     input.ageCategory,
     customsValueEur,
     input.engineDisplacementCc,
+    input.rules,
   );
   const unifiedPaymentRub = roundMoney(unifiedPaymentEur * input.eurRubRate);
   const totalCustomsRub = roundMoney(unifiedPaymentRub + customsFeeRub);
@@ -273,11 +214,6 @@ export function calculatePersonalImportCustoms(
     excisePowerKw: null,
     exciseRateRubPerHp: null,
     warnings,
-    legalBasis: [
-      "Решение Совета ЕЭК № 107, приложение № 2, таблица 2, пункт 3.",
-      "Постановление Правительства РФ № 1637, пункт 6 и пункт 1 (шкала 2026 года).",
-      "ТК ЕАЭС, статья 267: перевозка и страхование не включаются в стоимость товаров для личного пользования.",
-      "ТК ЕАЭС, статьи 38 (пункт 8), 52 (пункт 6) и 53 (пункт 1): курс и ставки на дату регистрации декларации.",
-    ],
+    legalBasis: input.rules.legalBasis,
   };
 }
