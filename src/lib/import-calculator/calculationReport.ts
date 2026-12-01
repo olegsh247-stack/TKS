@@ -9,7 +9,7 @@ export type ImportCostReport = {
   vehiclePriceObservationsCount: number | null; vehiclePriceSourceUrls: string[]; vehiclePriceEditable: true;
   chinaLogisticsCny: number; chinaLogisticsRub: number | null;
   customsPaymentsRub: number | null; customsBreakdown: CustomsPaymentResult | null;
-  recyclingFeeRub: number | null; totalEstimatedCostRub: number | null;
+  recyclingFeeRub: number | null; recyclingFeeBreakdown: RecyclingFeeResult | null; totalEstimatedCostRub: number | null;
   status: "calculated" | "incomplete"; missing: string[];
 };
 
@@ -40,7 +40,7 @@ export function buildImportCostReport(input: {
     vehiclePriceSourceUrls: priceResolution?.status === "estimated" ? priceResolution.sourceUrls : [],
     vehiclePriceEditable: true,
     chinaLogisticsCny: CHINA_LOGISTICS_CNY, chinaLogisticsRub, customsPaymentsRub,
-    customsBreakdown: input.customs, recyclingFeeRub,
+    customsBreakdown: input.customs, recyclingFeeRub, recyclingFeeBreakdown: input.recyclingFee,
     totalEstimatedCostRub: complete ? (vehiclePriceRub as number) + (chinaLogisticsRub as number) + (customsPaymentsRub as number) + (recyclingFeeRub as number) : null,
     status: complete ? "calculated" : "incomplete", missing };
 }
