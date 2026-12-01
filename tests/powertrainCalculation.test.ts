@@ -100,3 +100,18 @@ test("BEV estimates missing P30 from peak motor power and marks it", () => {
     assert.match(customs.warnings.join(" "), /P30 оценён/);
   }
 });
+
+test("HEV and PHEV estimate missing P30 from documented peak motor power", () => {
+  for (const powertrain of ["HEV", "PHEV"] as const) {
+    const result = calculatePersonalUseRecyclingFee({
+      ...common, powertrain, p30PowerKw: null, p30PeakPowerKw: 40,
+      engineDisplacementCc: 1496, icePowerKw: 100, erevSerialConfirmed: false,
+    });
+    assert.equal(result.status, "calculated");
+    if (result.status === "calculated") {
+      assert.equal(result.calculatedPowerKw, 118);
+      assert.equal(result.p30Estimated, true);
+      assert.match(result.powerBasis, /оценочная P30/);
+    }
+  }
+});
