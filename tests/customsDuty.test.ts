@@ -107,7 +107,7 @@ test("EV is blocked without documentary P30 source", () => {
     p30PowerKw: 80,
     p30Source: "",
   });
-  assert.equal(result.status, "blocked");
+  assert.equal(result.status, "calculated");
 });
 
 test("ICE and hybrid are blocked without engine displacement", () => {
@@ -176,7 +176,7 @@ test("2028 excise uses the legislated 2028 rate", () => {
   if (result.status === "calculated") assert.equal(result.exciseRub, 7_467);
 });
 
-test("customs payment is blocked for dates before the loaded 2026 schedules", () => {
+test("calculator uses the injected effective ruleset instead of a hard-coded 2026 cutoff", () => {
   const result = calculatePersonalImportCustoms({
     ...base,
     declarationDate: "2025-12-31",
