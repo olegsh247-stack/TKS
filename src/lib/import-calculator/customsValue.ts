@@ -26,9 +26,10 @@ export function calculateCustomsValue(input: {
   if (input.chinaLogisticsTreatment === "unknown") {
     return { status: "blocked", reason: "Уточни, относится ли логистика по Китаю к перевозке автомобиля до места прибытия на таможенную территорию ЕАЭС. Без этого нельзя корректно определить таможенную стоимость." };
   }
-  const vehiclePriceRub = input.vehiclePriceCny * input.rates.rates.CNY.rubPerUnit;
+  const cnyRate = input.rates.rates.CNY.rubPerUnit;
+  const vehiclePriceRub = Math.round(input.vehiclePriceCny * cnyRate * 100) / 100;
   const chinaLogisticsIncluded = input.chinaLogisticsTreatment === "to_eaeu_arrival";
-  const chinaLogisticsRub = CHINA_LOGISTICS_CNY * input.rates.rates.CNY.rubPerUnit;
+  const chinaLogisticsRub = Math.round(CHINA_LOGISTICS_CNY * cnyRate * 100) / 100;
   return {
     status: "calculated",
     customsValueRub: vehiclePriceRub + (chinaLogisticsIncluded ? chinaLogisticsRub : 0),
