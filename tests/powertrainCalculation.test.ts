@@ -97,6 +97,7 @@ test("BEV estimates missing P30 from peak motor power and marks it", () => {
   assert.equal(customs.status, "calculated");
   if (customs.status === "calculated") {
     assert.equal(customs.excisePowerKw, 54);
+    assert.equal(customs.p30Estimated, true);
     assert.match(customs.warnings.join(" "), /P30 оценён/);
   }
 });
