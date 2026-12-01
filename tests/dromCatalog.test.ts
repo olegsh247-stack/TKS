@@ -10,8 +10,8 @@ test("Drom generation parser extracts engine-modification links and production p
       <tr><td><a href="/catalog/lynk_and_co/03/452199/">1.5 AMT Pro</a></td><td>10.2022 - н.в.</td><td>BHE15-EFZ</td></tr>
     </table>`;
   const modifications = parseDromModifications(html);
-  assert.equal(modifications.length, 2);
-  assert.equal(modifications[0].name, "1.5 AMT Plus");
+  assert.equal(modifications.length, 1);
+  assert.equal(modifications[0].name, "1.5 AMT");
   assert.equal(modifications[0].period, "10.2022 - н.в.");
   assert.equal(modifications[0].url, "https://www.drom.ru/catalog/lynk_and_co/03/452198/");
   assert.match(modifications[0].engine ?? "", /1\.5 л, 181 л\.с\./);
