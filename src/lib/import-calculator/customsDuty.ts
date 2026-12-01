@@ -56,8 +56,8 @@ function roundMoney(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function getCustomsFee(customsValueRub: number, brackets: CustomsDutyRules["customsFee"]): number {
-  return brackets.find((bracket) => customsValueRub <= bracket.maxRub)?.amountRub ?? 0;
+function getCustomsFee(customsValueRub: number, brackets: CustomsDutyRules["customsFee"]): number | null {
+  return brackets.find((bracket) => customsValueRub <= bracket.maxRub)?.amountRub ?? null;
 }
 
 function getExcise(
@@ -80,7 +80,7 @@ function getUnifiedPaymentEur(
   customsValueEur: number,
   displacementCc: number,
   rules: CustomsDutyRules,
-): number {
+): number | null {
   if (ageCategory === "up_to_3_years") {
     const bracket = rules.under3Rates.find((item) => customsValueEur <= item.maxEur);
     if (!bracket) throw new Error("No verified under-three-year customs value bracket applies.");
@@ -91,8 +91,8 @@ function getUnifiedPaymentEur(
   }
 
   const ageRates = rules.displacementRates[ageCategory];
-  const bracket = ageRates.find((item) => displacementCc <= item.maxCc)!;
-  return displacementCc * bracket.eurPerCc;
+  const bracket = ageRates.find((item) => displacementCc <= item.maxCc);
+  return bracket ? displacementCc * bracket.eurPerCc : null;
 }
 
 export function calculatePersonalImportCustoms(
@@ -106,12 +106,6 @@ export function calculatePersonalImportCustoms(
   }
 
   const declarationYear = date.getFullYear();
-  if (declarationYear < 2026) {
-    return {
-      status: "blocked",
-      reason: "Исторические ставки таможенного сбора и акциза до 2026 года в этой версии не загружены.",
-    };
-  }
   if (!Number.isFinite(input.customsValueRub) || input.customsValueRub <= 0) {
     return { status: "blocked", reason: "Укажи положительную цену автомобиля по договору или инвойсу." };
   }
@@ -121,6 +115,10 @@ export function calculatePersonalImportCustoms(
 
   const customsValueEur = input.customsValueRub / input.eurRubRate;
   const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
+  if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
+  if (!input.rules.legalBasis.length || !Number.isFinite(input.rules.electricDutyRate) || !Number.isFinite(input.rules.electricVatRate)) {
+    return { status: "blocked", reason: "Набор таможенных правил неполный или не прошёл проверку." };
+  }
   const warnings: string[] = [];
 
   if (input.powertrain === "BEV" || input.powertrain === "EREV") {
@@ -194,6 +192,7 @@ export function calculatePersonalImportCustoms(
     input.engineDisplacementCc,
     input.rules,
   );
+  if (unifiedPaymentEur === null) return { status: "blocked", reason: "В проверенном наборе правил нет подходящего диапазона стоимости или объёма двигателя." };
   const unifiedPaymentRub = roundMoney(unifiedPaymentEur * input.eurRubRate);
   const totalCustomsRub = roundMoney(unifiedPaymentRub + customsFeeRub);
 
