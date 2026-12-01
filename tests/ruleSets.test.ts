@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { configureTksDatabase, resetTksDatabase, type TksQueryExecutor } from "../src/lib/import-calculator/database.ts";
 import { getVerifiedImportRuleSet } from "../src/lib/import-calculator/ruleSets.ts";
-import { customsRules } from "./fixtures/calculatorRules.ts";
+import { customsRules, recyclingRules } from "./fixtures/calculatorRules.ts";
 import type { CustomsDutyRules } from "../src/lib/import-calculator/customsDuty.ts";
 
 test("loads a date-effective verified rule set and preserves its legal provenance", async () => {
@@ -41,6 +41,18 @@ test("verified customs rules with malformed brackets are rejected", async () => 
   configureTksDatabase(async <Row>() => ({ rows: [row as Row] }));
   try {
     await assert.rejects(() => getVerifiedImportRuleSet({ ruleCode: "CUSTOMS_PERSONAL_IMPORT",
+      powertrain: "ICE", calculationDate: "2026-11-30" }), /structural validation/i);
+  } finally { resetTksDatabase(); }
+});
+
+test("verified recycling rules with out-of-order displacement intervals are rejected", async () => {
+  const row = { id: 9, jurisdiction: "RU", rule_code: "RECYCLING_FEE_PERSONAL", powertrain_type: "ICE",
+    effective_from: "2026-01-01", effective_to: null, legal_source_name: "Official act",
+    legal_source_url: "https://example.test/law", source_checked_at: "2026-11-30",
+    rules: { ...recyclingRules, iceHybridBrackets: [...recyclingRules.iceHybridBrackets].reverse() } };
+  configureTksDatabase(async <Row>() => ({ rows: [row as Row] }));
+  try {
+    await assert.rejects(() => getVerifiedImportRuleSet({ ruleCode: "RECYCLING_FEE_PERSONAL",
       powertrain: "ICE", calculationDate: "2026-11-30" }), /structural validation/i);
   } finally { resetTksDatabase(); }
 });
