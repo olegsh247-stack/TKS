@@ -149,7 +149,7 @@ export async function getVerifiedImportRuleSet<T>(input: {
     powertrainType: row.powertrain_type,
     effectiveFrom: row.effective_from,
     effectiveTo: row.effective_to,
-      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
+    legalSourceName: row.legal_source_name,
     legalSourceUrl: row.legal_source_url,
     sourceCheckedAt: row.source_checked_at,
     rules: parseRules<T>(row.rules, row.rule_code),
