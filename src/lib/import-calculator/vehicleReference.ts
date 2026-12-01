@@ -1,10 +1,10 @@
-import { query } from "@/lib/pg";
+import { query } from "./database";
 import type {
   ReferenceDataStatus,
   ReferencePowertrain,
   VehicleReferenceBrand,
   VehicleReferenceModel,
-  VehicleReferenceTrim,
+  VehicleReferenceModification,
 } from "./types";
 
 type BrandRow = {
@@ -31,7 +31,7 @@ type ModelRow = {
   catalog_url: string | null;
 };
 
-type TrimRow = {
+type ModificationRow = {
   id: string;
   model_id: string;
   brand_name: string;
@@ -90,7 +90,7 @@ function mapModel(row: ModelRow): VehicleReferenceModel {
   };
 }
 
-function mapTrim(row: TrimRow): VehicleReferenceTrim {
+function mapModification(row: ModificationRow): VehicleReferenceModification {
   return {
     id: Number(row.id),
     modelId: Number(row.model_id),
@@ -157,20 +157,20 @@ export async function searchReferenceModels(
   return result.rows.map(mapModel);
 }
 
-export async function searchReferenceTrims(
+export async function searchReferenceModifications(
   search = "",
   modelId?: number,
   limit = 30,
-): Promise<VehicleReferenceTrim[]> {
+): Promise<VehicleReferenceModification[]> {
   const safeLimit = Math.min(Math.max(Math.trunc(limit), 1), 50);
-  const result = await query<TrimRow>(
+  const result = await query<ModificationRow>(
     `SELECT t.id, t.model_id, b.name AS brand_name, m.name AS model_name,
             m.generation, t.name, t.production_year_from, t.production_month_from,
             t.production_year_to, t.production_month_to, t.powertrain_type,
             t.engine_displacement_cc, t.ice_power_kw, t.ice_power_hp,
             t.motor_power_kw, t.motor_power_hp, t.motor_power_p30_kw,
             t.battery_kwh, t.drivetrain, t.data_status, t.confidence, t.verified_at
-     FROM vehicle_reference_trims t
+     FROM vehicle_reference_modifications t
      JOIN vehicle_reference_models m ON m.id = t.model_id
      JOIN vehicle_reference_brands b ON b.id = m.brand_id
      WHERE ($1 = '' OR t.name ILIKE '%' || $1 || '%'
@@ -184,5 +184,5 @@ export async function searchReferenceTrims(
      LIMIT $3`,
     [search.trim(), modelId ?? null, safeLimit],
   );
-  return result.rows.map(mapTrim);
+  return result.rows.map(mapModification);
 }
