@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculatePersonalImportCustoms } from "../src/lib/import-calculator/customsDuty.ts";
+import { customsRules } from "./fixtures/calculatorRules.ts";
 
 const base = {
+  rules: customsRules,
   powertrain: "ICE" as const,
   ageCategory: "over_3_to_5_years" as const,
   customsValueRub: 1_500_000,
