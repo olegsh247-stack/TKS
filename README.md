@@ -15,3 +15,13 @@
 `npm test` — запуск модульных тестов.
 
 GitHub Actions выполняет обе проверки при push в `main` и рабочие ветки `feature/**`.
+
+
+## Production calculation gate
+
+Production customs and recycling calculations require a unique, date-effective, structurally
+validated `verified` ruleset loaded from the database. `tests/fixtures/calculatorRules.ts`
+contains arithmetic fixtures only, not legal rates, and must never be seeded into production.
+No production calculation is available until legal sources, effective dates, complete brackets
+and coefficients have been reviewed and entered as verified rulesets. Missing, overlapping,
+unsupported or malformed rulesets block calculation.
