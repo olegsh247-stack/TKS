@@ -26,7 +26,7 @@ test("restores saved vehicle, purchase, logistics, dates and calculation rates",
       batteryKwh: 42, p30Source: "ЭПТС", p30SourceUrl: "https://example.test/epassport",
     },
     purchase: { amount: 220000, currency: "CNY" },
-    logistics: { amount: 13000, currency: "CNY" },
+    logistics: { amount: 999, currency: "USD" },
     dates: { customsDeclarationDate: "2026-11-30", recyclingFeePaymentDate: "2026-11-30" },
   }, { current: rates, customs: rates });
 
