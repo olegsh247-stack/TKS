@@ -24,7 +24,7 @@ async function withMockedFetch(run: (requestedUrl: string) => Promise<void>) {
 }
 
 test("historical customs date requests the official CBR rate for that date", async () => {
-  const pastDate = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const pastDate = "2026-11-30";
   await withMockedFetch(async () => {
     const rates = await getImportCurrencyRates(pastDate);
     assert.equal(rates.requestedDate, pastDate);
