@@ -88,7 +88,7 @@ function normalizeModificationName(value: string): string {
     const candidate = normalized.replace(FACTORY_TRIM_SUFFIX, "").trim();
     // Keep ambiguous short labels such as "Pro" or "Sport".
     // Remove a trim suffix only when the remaining text still identifies a modification.
-    if (!candidate || !/\\d(?:[.,]\\d)?|\\b(?:amt|at|dct|cvt|mt|awd|4wd|turbo|tdi|tsi|phev|hev|bev)\\b/i.test(candidate)) break;
+    if (!candidate || !/\d(?:[.,]\d)?|\b(?:amt|at|dct|cvt|mt|awd|4wd|turbo|tdi|tsi|phev|hev|bev)\b/i.test(candidate)) break;
     normalized = candidate;
   }
   return normalized;
