@@ -1,10 +1,12 @@
 import type { CurrencyRates } from "./types";
 import type { CustomsPaymentResult } from "./customsDuty";
 import type { RecyclingFeeResult } from "./recyclingFee";
-import { CHINA_LOGISTICS_CNY } from "./vehiclePricing";
+import { CHINA_LOGISTICS_CNY, type VehiclePriceResolution } from "./vehiclePricing";
 
 export type ImportCostReport = {
   currency: "RUB"; vehiclePriceRub: number | null; vehiclePriceCny: number | null;
+  vehiclePriceMethod: "che168_mean" | "manual" | null; vehiclePriceSource: "che168.com" | null;
+  vehiclePriceObservationsCount: number | null; vehiclePriceSourceUrls: string[]; vehiclePriceEditable: true;
   chinaLogisticsCny: number; chinaLogisticsRub: number | null;
   customsPaymentsRub: number | null; customsBreakdown: CustomsPaymentResult | null;
   recyclingFeeRub: number | null; totalEstimatedCostRub: number | null;
@@ -13,7 +15,7 @@ export type ImportCostReport = {
 
 /** China logistics is a separate fixed line; it is not silently folded into the car price or customs value. */
 export function buildImportCostReport(input: {
-  vehiclePriceCny: number | null; rates: CurrencyRates | null;
+  vehiclePriceCny: number | null; priceResolution?: VehiclePriceResolution | null; rates: CurrencyRates | null;
   customs: CustomsPaymentResult | null; recyclingFee: RecyclingFeeResult | null;
 }): ImportCostReport {
   const missing: string[] = [];
@@ -29,7 +31,13 @@ export function buildImportCostReport(input: {
   const customsPaymentsRub = input.customs?.status === "calculated" ? input.customs.totalCustomsRub : null;
   const recyclingFeeRub = input.recyclingFee?.status === "calculated" ? input.recyclingFee.amountRub : null;
   const complete = missing.length === 0;
+  const priceResolution = input.priceResolution ?? null;
   return { currency: "RUB", vehiclePriceRub, vehiclePriceCny: input.vehiclePriceCny,
+    vehiclePriceMethod: priceResolution?.status === "estimated" ? "che168_mean" : priceResolution?.status === "manual" ? "manual" : null,
+    vehiclePriceSource: priceResolution?.status === "estimated" ? "che168.com" : null,
+    vehiclePriceObservationsCount: priceResolution?.status === "estimated" ? priceResolution.observationsCount : null,
+    vehiclePriceSourceUrls: priceResolution?.status === "estimated" ? priceResolution.sourceUrls : [],
+    vehiclePriceEditable: true,
     chinaLogisticsCny: CHINA_LOGISTICS_CNY, chinaLogisticsRub, customsPaymentsRub,
     customsBreakdown: input.customs, recyclingFeeRub,
     totalEstimatedCostRub: complete ? (vehiclePriceRub as number) + (chinaLogisticsRub as number) + (customsPaymentsRub as number) + (recyclingFeeRub as number) : null,
