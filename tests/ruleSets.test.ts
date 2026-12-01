@@ -2,21 +2,22 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { configureTksDatabase, resetTksDatabase, type TksQueryExecutor } from "../src/lib/import-calculator/database.ts";
 import { getVerifiedImportRuleSet } from "../src/lib/import-calculator/ruleSets.ts";
+import { customsRules } from "./fixtures/calculatorRules.ts";
 
 test("loads a date-effective verified rule set and preserves its legal provenance", async () => {
   const row = {
     id: 7, jurisdiction: "RU", rule_code: "CUSTOMS_PERSONAL_IMPORT", powertrain_type: "ICE",
     effective_from: "2026-01-01", effective_to: null, legal_source_name: "Official act",
-    legal_source_url: "https://example.test/law", source_checked_at: "2026-11-30", rules: { marker: "verified" },
+    legal_source_url: "https://example.test/law", source_checked_at: "2026-11-30", rules: customsRules,
   };
   const executor: TksQueryExecutor = async <Row>() => ({ rows: [row as Row] });
   configureTksDatabase(executor);
   try {
-    const result = await getVerifiedImportRuleSet<{ marker: string }>({
+    const result = await getVerifiedImportRuleSet({
       ruleCode: "CUSTOMS_PERSONAL_IMPORT", powertrain: "ICE", calculationDate: "2026-11-30",
     });
     assert.equal(result.id, 7);
-    assert.equal(result.rules.marker, "verified");
+    assert.equal(result.rules.customsFee.length > 0, true);
     assert.equal(result.legalSourceUrl, "https://example.test/law");
     assert.equal(result.effectiveFrom, "2026-01-01");
   } finally {
@@ -29,4 +30,16 @@ test("missing database adapter fails closed instead of using code constants", as
   await assert.rejects(() => getVerifiedImportRuleSet({
     ruleCode: "CUSTOMS_PERSONAL_IMPORT", powertrain: "ICE", calculationDate: "2026-11-30",
   }), /database adapter is not configured/i);
+});
+
+test("verified customs rules with malformed brackets are rejected", async () => {
+  const row = { id: 8, jurisdiction: "RU", rule_code: "CUSTOMS_PERSONAL_IMPORT", powertrain_type: "ICE",
+    effective_from: "2026-01-01", effective_to: null, legal_source_name: "Official act",
+    legal_source_url: "https://example.test/law", source_checked_at: "2026-11-30",
+    rules: { customsFee: [{ maxRub: 100, amountRub: -1 }] } };
+  configureTksDatabase(async <Row>() => ({ rows: [row as Row] }));
+  try {
+    await assert.rejects(() => getVerifiedImportRuleSet({ ruleCode: "CUSTOMS_PERSONAL_IMPORT",
+      powertrain: "ICE", calculationDate: "2026-11-30" }), /structural validation/i);
+  } finally { resetTksDatabase(); }
 });
