@@ -80,3 +80,23 @@ for (const powertrain of ["PHEV", "HEV"] as const) {
     if (customs.status === "calculated") assert.equal(customs.method, "unified_rate");
   });
 }
+
+test("BEV estimates missing P30 from peak motor power and marks it", () => {
+  const fee = calculatePersonalUseRecyclingFee({ ...common, powertrain: "BEV", p30PowerKw: null,
+    p30PeakPowerKw: 120, engineDisplacementCc: null, icePowerKw: null, erevSerialConfirmed: false });
+  assert.equal(fee.status, "calculated");
+  if (fee.status === "calculated") {
+    assert.equal(fee.calculatedPowerKw, 54);
+    assert.equal(fee.p30Estimated, true);
+    assert.match(fee.powerBasis, /Оценочная P30/);
+  }
+  const customs = calculatePersonalImportCustoms({ rules: customsRules, powertrain: "BEV",
+    ageCategory: "up_to_3_years", customsValueRub: 2_000_000, eurRubRate: 90,
+    engineDisplacementCc: null, p30PowerKw: null, p30PeakPowerKw: 120,
+    p30Source: "Каталог производителя", erevSerialConfirmed: false, declarationDate: "2026-11-30" });
+  assert.equal(customs.status, "calculated");
+  if (customs.status === "calculated") {
+    assert.equal(customs.excisePowerKw, 54);
+    assert.match(customs.warnings.join(" "), /P30 оценён/);
+  }
+});
