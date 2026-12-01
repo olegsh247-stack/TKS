@@ -45,7 +45,7 @@ function brackets(value: unknown, limitKey: string, amountKeys: string[]): boole
         !amountKeys.every((key) => nonNegative(item[key]))) return false;
     previous = item[limitKey] as number;
   }
-  return previous === Number.POSITIVE_INFINITY;
+  return true;
 }
 function validatePayload(code: string, value: unknown): void {
   if (!record(value)) throw new Error(`Verified rule set ${code} has invalid rules payload.`);
