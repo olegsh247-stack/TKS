@@ -117,7 +117,8 @@ export function calculatePersonalImportCustoms(
   const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
   if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
   if (!input.rules || !Array.isArray(input.rules.legalBasis) || !input.rules.legalBasis.length ||
-      !Number.isFinite(input.rules.electricDutyRate) || !Number.isFinite(input.rules.electricVatRate) ||
+      !Number.isFinite(input.rules.electricDutyRate) || input.rules.electricDutyRate < 0 || input.rules.electricDutyRate > 1 ||
+      !Number.isFinite(input.rules.electricVatRate) || input.rules.electricVatRate < 0 || input.rules.electricVatRate > 1 ||
       !input.rules.customsFee.length || !input.rules.under3Rates.length) {
     return { status: "blocked", reason: "Набор таможенных правил неполный или не прошёл проверку." };
   }
