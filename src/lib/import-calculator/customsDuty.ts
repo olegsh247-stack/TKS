@@ -19,6 +19,7 @@ export type CustomsPaymentResult =
       customsFeeRub: number;
       totalCustomsRub: number;
       excisePowerKw: number | null;
+      p30Estimated: boolean;
       exciseRateRubPerHp: number | null;
       warnings: string[];
       legalBasis: string[];
@@ -178,6 +179,7 @@ export function calculatePersonalImportCustoms(
       customsFeeRub,
       totalCustomsRub,
       excisePowerKw: resolvedP30PowerKw,
+      p30Estimated,
       exciseRateRubPerHp: excise.rateRubPerHp,
       warnings,
       legalBasis: input.rules.legalBasis,
@@ -220,6 +222,7 @@ export function calculatePersonalImportCustoms(
     customsFeeRub,
     totalCustomsRub,
     excisePowerKw: null,
+    p30Estimated: false,
     exciseRateRubPerHp: null,
     warnings,
     legalBasis: input.rules.legalBasis,
