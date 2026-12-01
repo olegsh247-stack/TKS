@@ -35,16 +35,9 @@ test("historical customs date requests the official CBR rate for that date", asy
   });
 });
 
-test("future customs date uses the latest published CBR rate and marks it as an estimate", async () => {
+test("future customs date is rejected instead of using an estimated CBR rate", async () => {
   const futureDate = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  await withMockedFetch(async () => {
-    const rates = await getImportCurrencyRates(futureDate);
-    assert.equal(rates.requestedDate, futureDate);
-    assert.equal(rates.isEstimate, true);
-    assert.equal(rates.rateDate, "2026-11-30");
-    assert.equal(rates.rates.USD.rubPerUnit, 80);
-    assert.equal(rates.source, "https://www.cbr.ru/scripts/XML_daily.asp");
-  });
+  await assert.rejects(() => getImportCurrencyRates(futureDate), /future date/i);
 });
 
 test("invalid customs date is rejected before requesting CBR", async () => {
