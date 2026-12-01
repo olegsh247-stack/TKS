@@ -177,12 +177,6 @@ export async function searchDromCatalog(
       }))
     : [{ generation: { url: sourceUrl, label: title || `${cleanBrand} ${cleanModel} ${year}` }, photoUrl: extractDromPhoto(yearHtml), modifications: parseDromModifications(yearHtml) }];
 
-  const matchedVariants = modifications.filter((variant) => {
-    if (!variant.period) return true;
-    const years = [...variant.period.matchAll(/\d{4}/g)].map((item) => Number(item[0]));
-    return years.length === 0 || (years[0] <= year && (years.length < 2 || years[1] >= year));
-  });
-
   const generations = generationPages.map(({ generation, photoUrl, modifications: generationVariants }, index) => ({
     id: `drom-generation-${index + 1}`,
     label: generation.label,
@@ -196,7 +190,7 @@ export async function searchDromCatalog(
   }));
 
   if (generations.length === 0 || generations.every((generation) => generation.modifications.length === 0)) {
-    throw new Error("На странице Drom не удалось извлечь комплектации. Проверь модель на Drom или используй ручной ввод.");
+    throw new Error("На странице Drom не удалось достоверно извлечь модификации двигателя. Проверь модель на Drom или используй ручной ввод.");
   }
 
   return {
