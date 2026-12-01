@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
 import { calculatePersonalImportCustoms } from "../src/lib/import-calculator/customsDuty.ts";
+import { customsRules, recyclingRules } from "./fixtures/calculatorRules.ts";
 
 const common = {
+  rules: recyclingRules,
   manufactureYear: 2024,
   manufactureMonth: 1,
   manufactureDay: 10,
@@ -23,7 +25,7 @@ test("BEV uses documented P30 for recycling fee and aggregate customs", () => {
     assert.equal(fee.amountRub, 3_400);
   }
   const customs = calculatePersonalImportCustoms({
-    powertrain: "BEV", ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
+    rules: customsRules, powertrain: "BEV", ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
     eurRubRate: 90, engineDisplacementCc: null, p30PowerKw: 50,
     p30Source: "ЭПТС", erevSerialConfirmed: false, declarationDate: "2026-11-30",
   });
@@ -38,7 +40,7 @@ test("EREV requires serial-hybrid confirmation for both customs and recycling fe
   });
   assert.equal(blockedFee.status, "blocked");
   const blockedCustoms = calculatePersonalImportCustoms({
-    powertrain: "EREV", ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
+    rules: customsRules, powertrain: "EREV", ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
     eurRubRate: 90, engineDisplacementCc: 1496, p30PowerKw: 50,
     p30Source: "ЭПТС", erevSerialConfirmed: false, declarationDate: "2026-11-30",
   });
@@ -51,7 +53,7 @@ test("EREV requires serial-hybrid confirmation for both customs and recycling fe
   assert.equal(fee.status, "calculated");
   if (fee.status === "calculated") assert.equal(fee.amountRub, 3_400);
   const customs = calculatePersonalImportCustoms({
-    powertrain: "EREV", ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
+    rules: customsRules, powertrain: "EREV", ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
     eurRubRate: 90, engineDisplacementCc: 1496, p30PowerKw: 50,
     p30Source: "ЭПТС", erevSerialConfirmed: true, declarationDate: "2026-11-30",
   });
@@ -71,7 +73,7 @@ for (const powertrain of ["PHEV", "HEV"] as const) {
       assert.equal(fee.powerBasis.includes("30-минутная мощность"), true);
     }
     const customs = calculatePersonalImportCustoms({
-      powertrain, ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
+      rules: customsRules, powertrain, ageCategory: "up_to_3_years", customsValueRub: 2_000_000,
       eurRubRate: 90, engineDisplacementCc: 1496, p30PowerKw: 10,
       p30Source: "ЭПТС", erevSerialConfirmed: false, declarationDate: "2026-11-30",
     });
