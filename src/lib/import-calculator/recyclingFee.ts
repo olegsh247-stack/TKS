@@ -49,6 +49,7 @@ export type RecyclingFeeRules = {
   personalEvMaxPowerKw: number;
   personalIceHybridMaxPowerKw: number;
   personalMaxDisplacementCc: number;
+  personalReducedCoefficients: { upTo3Years: number; over3Years: number };
   evErevBrackets: CoefficientBracket[];
   iceHybridBrackets: Array<{ maxCc: number; powerBrackets: CoefficientBracket[] }>;
   legalBasis: string;
@@ -114,6 +115,12 @@ export function calculatePersonalUseRecyclingFee(
     return { status: "blocked", reason: ageClassification.blocked };
   }
   const ageBand = ageClassification;
+
+  if (!input.rules || input.rules.baseRateRub <= 0 || !input.rules.legalBasis.trim() ||
+      input.rules.personalEvMaxPowerKw <= 0 || input.rules.personalIceHybridMaxPowerKw <= 0 ||
+      input.rules.personalMaxDisplacementCc <= 0 || !input.rules.evErevBrackets.length || !input.rules.iceHybridBrackets.length) {
+    return { status: "blocked", reason: "Нет полного проверенного набора правил утилизационного сбора на выбранную дату." };
+  }
 
   const isElectric = input.powertrain === "BEV" || input.powertrain === "EREV";
   let calculatedPowerKw: number;
@@ -187,8 +194,7 @@ export function calculatePersonalUseRecyclingFee(
   if (eligibleForReducedPersonalFee) {
     coefficientBracket = {
       maxPowerKw: personalPowerLimit,
-      upTo3Years: 0.17,
-      over3Years: 0.26,
+      ...input.rules.personalReducedCoefficients,
     };
     calculationType = "personal_reduced";
   } else if (isElectric) {
