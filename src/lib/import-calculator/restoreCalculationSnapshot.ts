@@ -29,7 +29,7 @@ function asPowertrain(value: unknown): ReferencePowertrain | "" {
 export type RestoredCalculation = {
   brandName: string;
   modelName: string;
-  trimName: string;
+  modificationName: string;
   selectedModelId: number | null;
   year: string;
   month: string;
@@ -65,7 +65,7 @@ export function restoreCalculationSnapshot(
   return {
     brandName: asText(vehicle.brand),
     modelName: asText(vehicle.model),
-    trimName: asText(vehicle.trim),
+    modificationName: asText(vehicle.modification),
     selectedModelId: typeof modelId === "number" && Number.isInteger(modelId) ? modelId : null,
     year: asText(vehicle.productionYear),
     month: asText(vehicle.productionMonth),
