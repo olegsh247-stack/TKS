@@ -107,7 +107,7 @@ test("EV is blocked without documentary P30 source", () => {
     p30PowerKw: 80,
     p30Source: "",
   });
-  assert.equal(result.status, "calculated");
+  assert.equal(result.status, "blocked");
 });
 
 test("ICE and hybrid are blocked without engine displacement", () => {
@@ -181,6 +181,6 @@ test("calculator uses the injected effective ruleset instead of a hard-coded 202
     ...base,
     declarationDate: "2025-12-31",
   });
-  assert.equal(result.status, "blocked");
+  assert.equal(result.status, "calculated");
 });
 
