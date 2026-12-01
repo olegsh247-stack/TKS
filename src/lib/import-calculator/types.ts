@@ -30,7 +30,7 @@ export type VehicleReferenceModel = {
   catalogUrl: string | null;
 };
 
-export type VehicleReferenceTrim = {
+export type VehicleReferenceModification = {
   id: number;
   modelId: number;
   brandName: string;
