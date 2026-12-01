@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { extractDromPhoto, parseDromVariants } from "../src/lib/import-calculator/dromCatalog.ts";
+import { extractDromPhoto, parseDromModifications } from "../src/lib/import-calculator/dromCatalog.ts";
 
 test("Drom generation parser extracts engine-modification links and production periods", () => {
   const html = `
@@ -9,12 +9,12 @@ test("Drom generation parser extracts engine-modification links and production p
       <tr><td><a href="/catalog/lynk_and_co/03/452198/">1.5 AMT Plus</a></td><td>10.2022 - н.в.</td><td>BHE15-EFZ</td></tr>
       <tr><td><a href="/catalog/lynk_and_co/03/452199/">1.5 AMT Pro</a></td><td>10.2022 - н.в.</td><td>BHE15-EFZ</td></tr>
     </table>`;
-  const variants = parseDromVariants(html);
-  assert.equal(variants.length, 2);
-  assert.equal(variants[0].name, "1.5 AMT Plus");
-  assert.equal(variants[0].period, "10.2022 - н.в.");
-  assert.equal(variants[0].url, "https://www.drom.ru/catalog/lynk_and_co/03/452198/");
-  assert.match(variants[0].engine ?? "", /1\.5 л, 181 л\.с\./);
+  const modifications = parseDromModifications(html);
+  assert.equal(modifications.length, 2);
+  assert.equal(modifications[0].name, "1.5 AMT Plus");
+  assert.equal(modifications[0].period, "10.2022 - н.в.");
+  assert.equal(modifications[0].url, "https://www.drom.ru/catalog/lynk_and_co/03/452198/");
+  assert.match(modifications[0].engine ?? "", /1\.5 л, 181 л\.с\./);
 });
 
 test("Drom parser ignores links outside the catalog and duplicate modification URLs", () => {
@@ -23,8 +23,8 @@ test("Drom parser ignores links outside the catalog and duplicate modification U
     <a href="/catalog/lynk_and_co/03/452198/">1.5 AMT Plus</a>
     <a href="/catalog/lynk_and_co/03/452198/">1.5 AMT Plus duplicate</a>
     <a href="/catalog/lynk_and_co/03/g_2022_17088/">Generation</a>`;
-  const variants = parseDromVariants(html);
-  assert.equal(variants.length, 1);
+  const modifications = parseDromModifications(html);
+  assert.equal(modifications.length, 1);
 });
 
 test("Drom photo extraction accepts HTTPS Drom-hosted images only", () => {
