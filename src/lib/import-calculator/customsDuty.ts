@@ -22,6 +22,7 @@ export type CustomsPaymentResult =
       exciseRateRubPerHp: number | null;
       warnings: string[];
       legalBasis: string[];
+      appliedRuleSet?: import("./ruleSets").AppliedRuleSetMetadata;
     }
   | { status: "blocked"; reason: string };
 
