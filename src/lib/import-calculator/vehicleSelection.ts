@@ -54,12 +54,12 @@ export function resolveModelSelection(
 }
 
 export function findModificationCandidates(
-  trims: VehicleReferenceModification[],
+  modifications: VehicleReferenceModification[],
   year: number,
   month: number | null,
   modelId: number | null,
 ): VehicleReferenceModification[] {
-  return trims.filter((item) =>
+  return modifications.filter((item) =>
     matchesProductionPeriod(item, year, month) &&
     (modelId === null || item.modelId === modelId),
   );
