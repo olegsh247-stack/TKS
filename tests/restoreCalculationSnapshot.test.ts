@@ -19,7 +19,7 @@ const rates: CurrencyRates = {
 test("restores saved vehicle, purchase, logistics, dates and calculation rates", () => {
   const restored = restoreCalculationSnapshot({
     vehicle: {
-      brand: "Li Auto", model: "L7", trim: "Pro", referenceModelId: 42,
+      brand: "Li Auto", model: "L7", modification: "sDrive20Li", referenceModelId: 42,
       productionYear: 2025, productionMonth: 3, productionDay: 12,
       powertrain: "EREV", erevSerialConfirmed: true, p30PowerKw: 55,
       engineDisplacementCc: 1496, icePowerKw: 113, motorPeakPowerKw: 330,
@@ -32,7 +32,7 @@ test("restores saved vehicle, purchase, logistics, dates and calculation rates",
 
   assert.equal(restored.brandName, "Li Auto");
   assert.equal(restored.modelName, "L7");
-  assert.equal(restored.trimName, "Pro");
+  assert.equal(restored.modificationName, "sDrive20Li");
   assert.equal(restored.selectedModelId, 42);
   assert.equal(restored.manualPowertrain, "EREV");
   assert.equal(restored.erevSerialConfirmed, true);
