@@ -80,13 +80,25 @@ export function extractDromPhoto(html: string): string | null {
   return null;
 }
 
-export function parseDromModifications(html: string): DromCatalogModification[] {
+export const FACTORY_TRIM_SUFFIX = /\\s+(?:fashion|exclusive|luxury|sport|m sport|x design|x-design|plus|pro|ultimate|premium|comfort|flagship|elite|deluxe|tech|standard|max|尊享型|时尚型|领先型|运动型|运动套装|x设计套装|豪华型|旗舰型|臻享型|豪华套装|曜夜版|m运动版|m运动曜夜版|m运动套装|旗舰版|尊贵型)$/i;
+
+function normalizeModificationName(value: string): string {
+  let normalized = value.trim();
+  while (FACTORY_TRIM_SUFFIX.test(normalized)) {
+    normalized = normalized.replace(FACTORY_TRIM_SUFFIX, "").trim();
+  }
+  return normalized;
+}
+
+function parseDromModifications(html: string): DromCatalogModification[] {
   const modifications: DromCatalogModification[] = [];
   const seen = new Set<string>();
+  const seenModifications = new Set<string>();
   const anchorPattern = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   for (const match of html.matchAll(anchorPattern)) {
     const url = absoluteDromUrl(match[1]);
-    const name = cleanText(match[2]);
+    const rawName = cleanText(match[2]);
+    const name = normalizeModificationName(rawName);
     if (!url || !name || name.length > 90) continue;
     const pathname = new URL(url).pathname;
     if (!/\/catalog\/.+\/\d+\/?$/.test(pathname)) continue;
@@ -108,7 +120,7 @@ export function parseDromModifications(html: string): DromCatalogModification[] 
       name,
       url,
       period: periodMatch?.[1] ?? null,
-      engine: engineGroup || engineMatch?.[1] || null,
+      engine,
     });
   }
   return modifications;
