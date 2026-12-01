@@ -1,4 +1,5 @@
 import type { ReferencePowertrain } from "./types";
+import { classifyCustomsAge } from "./customsAge";
 
 export type VehicleAgeBand = "up_to_3_years" | "over_3_years";
 export type RecyclingFeeCalculationType = "personal_reduced" | "standard";
@@ -10,7 +11,7 @@ export type RecyclingFeeInput = {
   engineDisplacementCc: number | null;
   icePowerKw: number | null;
   manufactureYear: number;
-  manufactureMonth: number;
+  manufactureMonth: number | null;
   manufactureDay?: number | null;
   paymentDate: string;
   erevSerialConfirmed: boolean;
@@ -154,53 +155,18 @@ const ICE_HYBRID_2026_BRACKETS: readonly DisplacementBracket[] = [
 
 function getAgeBand(
   manufactureYear: number,
-  manufactureMonth: number,
+  manufactureMonth: number | null,
   manufactureDay: number | null | undefined,
-  paymentDate: Date,
-): VehicleAgeBand | "ambiguous" | "invalid" {
-  if (
-    !Number.isInteger(manufactureYear) ||
-    !Number.isInteger(manufactureMonth) ||
-    manufactureMonth < 1 ||
-    manufactureMonth > 12
-  ) return "invalid";
-
-  const manufactureMonthIndex = manufactureYear * 12 + manufactureMonth - 1;
-  const paymentMonthIndex = paymentDate.getFullYear() * 12 + paymentDate.getMonth();
-  const monthDifference = paymentMonthIndex - manufactureMonthIndex;
-  if (monthDifference < 0) return "invalid";
-
-  if (manufactureDay != null) {
-    if (!Number.isInteger(manufactureDay) || manufactureDay < 1 || manufactureDay > 31) return "invalid";
-    const manufactureDate = new Date(
-      manufactureYear,
-      manufactureMonth - 1,
-      manufactureDay,
-      12,
-    );
-    if (
-      manufactureDate.getFullYear() !== manufactureYear ||
-      manufactureDate.getMonth() !== manufactureMonth - 1 ||
-      manufactureDate.getDate() !== manufactureDay ||
-      manufactureDate.getTime() > paymentDate.getTime()
-    ) return "invalid";
-
-    if (monthDifference < 36) return "up_to_3_years";
-    if (monthDifference > 36) return "over_3_years";
-
-    const threeYearAnniversary = new Date(
-      manufactureDate.getFullYear() + 3,
-      manufactureDate.getMonth(),
-      manufactureDate.getDate(),
-      12,
-    );
-    return paymentDate.getTime() > threeYearAnniversary.getTime()
-      ? "over_3_years"
-      : "up_to_3_years";
-  }
-
-  if (monthDifference === 0 || monthDifference === 36) return "ambiguous";
-  return monthDifference < 36 ? "up_to_3_years" : "over_3_years";
+  paymentDate: string,
+): VehicleAgeBand | { blocked: string } {
+  const classification = classifyCustomsAge(
+    manufactureYear,
+    manufactureMonth,
+    paymentDate,
+    manufactureDay,
+  );
+  if (classification.status === "blocked") return { blocked: classification.reason };
+  return classification.category === "up_to_3_years" ? "up_to_3_years" : "over_3_years";
 }
 
 function normalizePowerKw(value: number): number {
@@ -245,25 +211,16 @@ export function calculatePersonalUseRecyclingFee(
     };
   }
 
-  const ageBand = getAgeBand(
+  const ageClassification = getAgeBand(
     input.manufactureYear,
     input.manufactureMonth,
     input.manufactureDay,
-    paymentDate,
+    input.paymentDate,
   );
-  if (ageBand === "ambiguous") {
-    return {
-      status: "blocked",
-      reason:
-        "Без точного дня нельзя определить возраст автомобиля в расчётном месяце или на трёхлетней границе. Укажи документально подтверждённую дату изготовления.",
-    };
+  if (typeof ageClassification === "object") {
+    return { status: "blocked", reason: ageClassification.blocked };
   }
-  if (ageBand === "invalid") {
-    return {
-      status: "blocked",
-      reason: "Дата изготовления не может быть позже даты расчёта утильсбора или содержит ошибку.",
-    };
-  }
+  const ageBand = ageClassification;
 
   const isElectric = input.powertrain === "BEV" || input.powertrain === "EREV";
   let calculatedPowerKw: number;
