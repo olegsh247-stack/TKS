@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
+import { recyclingRules } from "./fixtures/calculatorRules.ts";
 
 const base = {
+  rules: recyclingRules,
   powertrain: "ICE" as const,
   p30PowerKw: null,
   p30Source: "ЭПТС",
@@ -200,12 +202,12 @@ test("one day after the third anniversary uses the over-three-year band", () => 
   }
 });
 
-test("the 2026 schedule does not silently calculate another payment year", () => {
+test("the calculation can use the ruleset selected for its payment date", () => {
   const result = calculatePersonalUseRecyclingFee({
     ...base,
     paymentDate: "2027-01-01",
   });
-  assert.equal(result.status, "blocked");
+  assert.equal(result.status, "calculated");
 });
 
 test("future manufacture day in the payment month is rejected", () => {
@@ -219,7 +221,7 @@ test("future manufacture day in the payment month is rejected", () => {
   assert.equal(result.status, "blocked");
 });
 
-test("missing manufacture day is ambiguous in the payment month", () => {
+test("missing manufacture day uses the shared 15th-of-month fallback", () => {
   const result = calculatePersonalUseRecyclingFee({
     ...base,
     manufactureYear: 2026,
@@ -227,8 +229,8 @@ test("missing manufacture day is ambiguous in the payment month", () => {
     manufactureDay: null,
     paymentDate: "2026-11-30",
   });
-  assert.equal(result.status, "blocked");
-  if (result.status === "blocked") assert.match(result.reason, /изготовления/i);
+  assert.equal(result.status, "calculated");
+  if (result.status === "calculated") assert.equal(result.ageBand, "up_to_3_years");
 });
 
 test("HEV at the 160 hp combined-power limit receives the reduced fee", () => {
