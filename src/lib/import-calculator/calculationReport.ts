@@ -19,12 +19,13 @@ export function buildImportCostReport(input: {
   customs: CustomsPaymentResult | null; recyclingFee: RecyclingFeeResult | null;
 }): ImportCostReport {
   const missing: string[] = [];
-  const ratesUsable = input.rates !== null && input.rates.isEstimate === false;
+  const ratesUsable = input.rates !== null && input.rates.isEstimate === false &&
+    Number.isFinite(input.rates.rates.CNY.rubPerUnit) && input.rates.rates.CNY.rubPerUnit > 0;
   const vehiclePriceRub = input.vehiclePriceCny !== null && ratesUsable
     ? Math.round(input.vehiclePriceCny * (input.rates as CurrencyRates).rates.CNY.rubPerUnit * 100) / 100 : null;
   const chinaLogisticsRub = ratesUsable
     ? Math.round(CHINA_LOGISTICS_CNY * (input.rates as CurrencyRates).rates.CNY.rubPerUnit * 100) / 100 : null;
-  if (input.vehiclePriceCny === null) missing.push("Стоимость автомобиля");
+  if (input.vehiclePriceCny === null || !Number.isFinite(input.vehiclePriceCny) || input.vehiclePriceCny <= 0) missing.push("Стоимость автомобиля");
   if (!ratesUsable) missing.push("Официальный курс ЦБ РФ на дату расчёта");
   if (input.customs?.status !== "calculated") missing.push("Таможенные платежи");
   if (input.recyclingFee?.status !== "calculated") missing.push("Утилизационный сбор");
