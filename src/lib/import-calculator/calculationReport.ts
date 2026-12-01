@@ -21,7 +21,7 @@ export function buildImportCostReport(input: {
   const missing: string[] = [];
   const ratesUsable = input.rates !== null && input.rates.isEstimate === false &&
     Number.isFinite(input.rates.rates.CNY.rubPerUnit) && input.rates.rates.CNY.rubPerUnit > 0;
-  const vehiclePriceRub = input.vehiclePriceCny !== null && ratesUsable
+  const vehiclePriceRub = input.vehiclePriceCny !== null && Number.isFinite(input.vehiclePriceCny) && input.vehiclePriceCny > 0 && ratesUsable
     ? Math.round(input.vehiclePriceCny * (input.rates as CurrencyRates).rates.CNY.rubPerUnit * 100) / 100 : null;
   const chinaLogisticsRub = ratesUsable
     ? Math.round(CHINA_LOGISTICS_CNY * (input.rates as CurrencyRates).rates.CNY.rubPerUnit * 100) / 100 : null;
