@@ -63,7 +63,10 @@ function toCbrDateRequest(isoDate: string): string {
 
 export async function getImportCurrencyRates(requestedDate?: string): Promise<CurrencyRates> {
   const cbrDateRequest = requestedDate ? toCbrDateRequest(requestedDate) : null;
-  const isEstimate = Boolean(requestedDate && requestedDate > getMoscowDate());
+  const isEstimate = false;
+  if (requestedDate && requestedDate > getMoscowDate()) {
+    throw new Error("Нельзя использовать текущий курс ЦБ для будущей даты таможенного оформления. Дождись даты оформления и запроси официальный курс на эту дату.");
+  }
   const requestUrl = requestedDate && !isEstimate
     ? `${CBR_DAILY_URL}?date_req=${encodeURIComponent(cbrDateRequest as string)}`
     : CBR_DAILY_URL;
@@ -104,6 +107,9 @@ export function convertImportPriceToRub(
   currency: ImportCurrency,
   rates: CurrencyRates,
 ): number {
+  if (rates.isEstimate) {
+    throw new Error("Оценочный курс нельзя использовать для расчёта таможенных платежей.");
+  }
   if (!Number.isFinite(amount) || amount <= 0) {
     throw new Error("Vehicle price must be a positive finite number");
   }
