@@ -26,7 +26,7 @@ type RuleSetRow = {
   powertrain_type: ReferencePowertrain | "ALL";
   effective_from: string;
   effective_to: string | null;
-  legal_source_name: string;
+      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
   legal_source_url: string;
   source_checked_at: string;
   rules: unknown;
@@ -99,7 +99,7 @@ export async function getVerifiedImportRuleSet<T>(input: {
 }): Promise<VerifiedImportRuleSet<T>> {
   const result = await query<RuleSetRow>(
     `SELECT id, jurisdiction, rule_code, powertrain_type, effective_from,
-            effective_to, legal_source_name, legal_source_url, source_checked_at, rules
+      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
      FROM import_rule_sets
      WHERE jurisdiction = $1
        AND rule_code = $2
@@ -137,7 +137,7 @@ export async function getVerifiedImportRuleSet<T>(input: {
       row.rule_code !== input.ruleCode || (row.powertrain_type !== input.powertrain && row.powertrain_type !== "ALL") ||
       !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_from) ||
       (row.effective_to !== null && !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_to)) ||
-      !row.legal_source_name?.trim() || !/^https:\\/\\//i.test(row.legal_source_url ?? "") ||
+      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
       !/^\d{4}-\d{2}-\d{2}/.test(row.source_checked_at ?? "") ||
       (row.effective_to !== null && row.effective_to < row.effective_from)) {
     throw new Error(`Verified rule set ${input.ruleCode} has invalid legal metadata or effective dates.`);
@@ -149,7 +149,7 @@ export async function getVerifiedImportRuleSet<T>(input: {
     powertrainType: row.powertrain_type,
     effectiveFrom: row.effective_from,
     effectiveTo: row.effective_to,
-    legalSourceName: row.legal_source_name,
+      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
     legalSourceUrl: row.legal_source_url,
     sourceCheckedAt: row.source_checked_at,
     rules: parseRules<T>(row.rules, row.rule_code),
