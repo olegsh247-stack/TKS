@@ -13,23 +13,19 @@ const rates: CurrencyRates = {
   },
 };
 
-test("China transport to EAEU arrival is added to customs value but remains a separate report line", () => {
-  const result = calculateCustomsValue({ vehiclePriceCny: 100_000, chinaLogisticsTreatment: "to_eaeu_arrival", rates });
+test("China logistics is excluded from customs value and remains a separate report item", () => {
+  const result = calculateCustomsValue({ vehiclePriceCny: 100_000, rates });
   assert.equal(result.status, "calculated");
   if (result.status === "calculated") {
-    assert.equal(result.customsValueRub, 1_299_500);
+    assert.equal(result.customsValueRub, 1_150_000);
     assert.equal(result.vehiclePriceRub, 1_150_000);
-    assert.equal(result.chinaLogisticsIncluded, true);
+    assert.equal(result.chinaLogisticsIncluded, false);
+    assert.equal(result.chinaLogisticsRub, 149_500);
+    assert.deepEqual(result.componentsCny, { vehicle: 100_000, chinaLogistics: 0 });
   }
 });
 
-test("China logistics after EAEU arrival is excluded from customs value", () => {
-  const result = calculateCustomsValue({ vehiclePriceCny: 100_000, chinaLogisticsTreatment: "after_eaeu_arrival", rates });
-  assert.equal(result.status, "calculated");
-  if (result.status === "calculated") assert.equal(result.customsValueRub, 1_150_000);
-});
-
-test("unknown China logistics route blocks customs valuation instead of guessing", () => {
-  const result = calculateCustomsValue({ vehiclePriceCny: 100_000, chinaLogisticsTreatment: "unknown", rates });
+test("invalid vehicle price blocks customs valuation", () => {
+  const result = calculateCustomsValue({ vehiclePriceCny: 0, rates });
   assert.equal(result.status, "blocked");
 });
