@@ -81,6 +81,9 @@ export async function getImportCurrencyRates(requestedDate?: string): Promise<Cu
 
   const xml = await response.text();
   const data = parseCbrDailyXml(xml);
+  if (requestedDate && data.rateDate > requestedDate) {
+    throw new Error("CBR returned a rate dated after the requested customs declaration date.");
+  }
   const rates = {} as CurrencyRates["rates"];
 
   for (const currency of ["CNY", "USD", "EUR"] as const) {
