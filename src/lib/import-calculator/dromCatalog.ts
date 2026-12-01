@@ -115,6 +115,10 @@ function parseDromModifications(html: string): DromCatalogModification[] {
     const previousRows = [...html.slice(0, anchorIndex).matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].slice(-8).reverse();
     const engineGroup = previousRows.map((row) => cleanText(row[0])).find((text) => /\d(?:[.,]\d)?\s*л/i.test(text) && /\d{2,3}\s*л\.?\s*с/i.test(text));
     const engineMatch = rowText.match(/\b([A-Z][A-Z0-9-]{4,})\b/);
+    const engine = engineGroup || engineMatch?.[1] || null;
+    const modificationKey = `${name.toLowerCase()}|${periodMatch?.[1] ?? ""}|${engine ?? ""}`;
+    if (seenModifications.has(modificationKey)) continue;
+    seenModifications.add(modificationKey);
     modifications.push({
       id: pathname.split("/").filter(Boolean).at(-1) ?? url,
       name,
