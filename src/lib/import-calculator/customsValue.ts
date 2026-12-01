@@ -8,7 +8,7 @@ export type CustomsValueResult =
   | { status: "blocked"; reason: string };
 
 /**
- * Article 40(1)(4) EAEU Customs Code: transport costs up to the place of arrival
+ * EAEU Customs Code Article 40(1)(4): transport costs up to the place of arrival
  * on the EAEU customs territory are added to transaction value when not already included.
  * The fixed China logistics line is never included without an explicit route classification.
  */
