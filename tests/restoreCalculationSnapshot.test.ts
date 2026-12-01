@@ -52,7 +52,8 @@ test("invalid or absent snapshot values restore safely without inventing a power
   assert.equal(restored.manualPowertrain, "");
   assert.equal(restored.selectedModelId, null);
   assert.equal(restored.erevSerialConfirmed, false);
-  assert.equal(restored.currency, "CNY");
+  assert.equal(restored.currency, "");
+  assert.equal(restored.p30Estimated, false);
   assert.equal(restored.logisticsCurrency, "CNY");
 });
 
@@ -68,6 +69,7 @@ test("restores estimated P30 as an estimate rather than converting it into a man
   }, { current: rates, customs: rates });
 
   assert.equal(restored.manualP30, "");
+  assert.equal(restored.p30Estimated, true);
   assert.equal(restored.motorPowerKw, "120");
   assert.equal(restored.sourceName, "Каталог производителя");
 });
