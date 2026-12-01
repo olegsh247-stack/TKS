@@ -47,6 +47,16 @@ function brackets(value: unknown, limitKey: string, amountKeys: string[]): boole
   }
   return true;
 }
+function orderedLimitObjects(value: unknown, key: string): boolean {
+  if (!Array.isArray(value) || value.length === 0) return false;
+  let previous = 0;
+  for (const item of value) {
+    if (!record(item) || !limit(item[key]) || (item[key] as number) <= previous) return false;
+    previous = item[key] as number;
+  }
+  return true;
+}
+
 function validatePayload(code: string, value: unknown): void {
   if (!record(value)) throw new Error(`Verified rule set ${code} has invalid rules payload.`);
   if (code === "CUSTOMS_PERSONAL_IMPORT") {
@@ -66,8 +76,8 @@ function validatePayload(code: string, value: unknown): void {
     }
   } else if (code === "RECYCLING_FEE_PERSONAL") {
     const power = (x: unknown) => brackets(x, "maxPowerKw", ["upTo3Years", "over3Years"]);
-    const ice = Array.isArray(value.iceHybridBrackets) && value.iceHybridBrackets.length > 0 &&
-      value.iceHybridBrackets.every(x => record(x) && limit(x.maxCc) && power(x.powerBrackets));
+    const ice = orderedLimitObjects(value.iceHybridBrackets, "maxCc") &&
+      (value.iceHybridBrackets as Record<string, unknown>[]).every(x => power(x.powerBrackets));
     if (!positive(value.baseRateRub) || !positive(value.personalEvMaxPowerKw) ||
         !positive(value.personalIceHybridMaxPowerKw) || !positive(value.personalMaxDisplacementCc) ||
         !record(value.personalReducedCoefficients) || !nonNegative(value.personalReducedCoefficients.upTo3Years) ||
