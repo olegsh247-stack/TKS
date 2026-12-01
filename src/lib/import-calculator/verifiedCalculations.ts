@@ -2,14 +2,10 @@ import { calculatePersonalImportCustoms, type CustomsPaymentResult } from "./cus
 import { calculatePersonalUseRecyclingFee, type RecyclingFeeResult } from "./recyclingFee";
 import { loadCustomsDutyRules, loadRecyclingFeeRules } from "./calculatorRules";
 import type { ReferencePowertrain } from "./types";
-
-export type AppliedRuleSet = {
-  id: number; ruleCode: string; effectiveFrom: string; effectiveTo: string | null;
-  legalSourceName: string; legalSourceUrl: string; sourceCheckedAt: string;
-};
+import type { AppliedRuleSetMetadata } from "./ruleSets";
 
 export type AuditedCalculation<T> = T extends { status: "calculated" }
-  ? T & { appliedRuleSet: AppliedRuleSet } : T;
+  ? T & { appliedRuleSet: AppliedRuleSetMetadata } : T;
 
 export async function calculateCustomsWithVerifiedRules(input: {
   powertrain: ReferencePowertrain; declarationDate: string;
