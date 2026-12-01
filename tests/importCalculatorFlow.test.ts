@@ -4,6 +4,9 @@ import { classifyCustomsAge } from "../src/lib/import-calculator/customsAge.ts";
 import { calculatePersonalImportCustoms } from "../src/lib/import-calculator/customsDuty.ts";
 import { getImportCurrencyRates } from "../src/lib/import-calculator/exchangeRates.ts";
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
+import { buildImportCostReport } from "../src/lib/import-calculator/calculationReport.ts";
+import { CHINA_LOGISTICS_CNY } from "../src/lib/import-calculator/vehiclePricing.ts";
+import { customsRules, recyclingRules } from "./fixtures/calculatorRules.ts";
 
 const cbrXml = `<?xml version="1.0" encoding="windows-1251"?>
 <ValCurs Date="30.11.2026" name="Foreign Currency Market">
@@ -35,8 +38,9 @@ test("complete personal ICE import flow calculates CBR conversion, customs and r
 
     const purchasePriceCny = 100_000;
     const vehiclePriceRub = purchasePriceCny * rates.rates.CNY.rubPerUnit;
-    const logisticsRub = 13_000;
+    assert.equal(CHINA_LOGISTICS_CNY, 13_000);
     const customs = calculatePersonalImportCustoms({
+      rules: customsRules,
       powertrain: "ICE",
       ageCategory: customsAge.category,
       customsValueRub: vehiclePriceRub,
@@ -51,6 +55,7 @@ test("complete personal ICE import flow calculates CBR conversion, customs and r
     if (customs.status !== "calculated") return;
 
     const recycling = calculatePersonalUseRecyclingFee({
+      rules: recyclingRules,
       powertrain: "ICE",
       p30PowerKw: null,
       p30Source: "ПТС",
@@ -65,11 +70,14 @@ test("complete personal ICE import flow calculates CBR conversion, customs and r
     assert.equal(recycling.status, "calculated");
     if (recycling.status !== "calculated") return;
 
-    const total = vehiclePriceRub + logisticsRub + customs.totalCustomsRub + recycling.amountRub;
+    const report = buildImportCostReport({ vehiclePriceCny: purchasePriceCny, rates, customs, recyclingFee: recycling });
     assert.equal(rates.rates.CNY.rubPerUnit, 11.5);
     assert.equal(customs.totalCustomsRub, 364_924);
     assert.equal(recycling.amountRub, 5_200);
-    assert.equal(total, 1_533_124);
+    assert.equal(report.vehiclePriceRub, 1_150_000);
+    assert.equal(report.chinaLogisticsCny, 13_000);
+    assert.equal(report.chinaLogisticsRub, 149_500);
+    assert.equal(report.totalEstimatedCostRub, 1_669_624);
   });
 });
 
@@ -80,6 +88,7 @@ test("incomplete recycling-fee evidence prevents a complete import total", async
     assert.equal(customsAge.status, "calculated");
     if (customsAge.status !== "calculated") return;
     const customs = calculatePersonalImportCustoms({
+      rules: customsRules,
       powertrain: "ICE",
       ageCategory: customsAge.category,
       customsValueRub: 1_150_000,
@@ -92,6 +101,7 @@ test("incomplete recycling-fee evidence prevents a complete import total", async
     });
     assert.equal(customs.status, "calculated");
     const recycling = calculatePersonalUseRecyclingFee({
+      rules: recyclingRules,
       powertrain: "ICE",
       p30PowerKw: null,
       p30Source: "ПТС",
@@ -103,11 +113,9 @@ test("incomplete recycling-fee evidence prevents a complete import total", async
       paymentDate: "2026-11-30",
       erevSerialConfirmed: false,
     });
-    const recyclingAmount = recycling.status === "calculated" ? recycling.amountRub : null;
-    const completeTotal = customs.status === "calculated" && recyclingAmount !== null
-      ? 1_150_000 + 13_000 + customs.totalCustomsRub + recyclingAmount
-      : null;
+    const report = buildImportCostReport({ vehiclePriceCny: 100_000, rates, customs, recyclingFee: recycling });
     assert.equal(recycling.status, "blocked");
-    assert.equal(completeTotal, null);
+    assert.equal(report.status, "incomplete");
+    assert.equal(report.totalEstimatedCostRub, null);
   });
 });
