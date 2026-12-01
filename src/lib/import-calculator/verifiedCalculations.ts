@@ -11,7 +11,7 @@ export async function calculateCustomsWithVerifiedRules(input: {
   powertrain: ReferencePowertrain; declarationDate: string;
   ageCategory: Parameters<typeof calculatePersonalImportCustoms>[0]["ageCategory"];
   customsValueRub: number; eurRubRate: number; engineDisplacementCc: number | null;
-  p30PowerKw: number | null; p30Source: string; erevSerialConfirmed: boolean;
+  p30PowerKw: number | null; p30PeakPowerKw?: number | null; p30Source: string; erevSerialConfirmed: boolean;
 }): Promise<AuditedCalculation<CustomsPaymentResult>> {
   try {
     const set = await loadCustomsDutyRules({ powertrain: input.powertrain, calculationDate: input.declarationDate });
@@ -26,7 +26,7 @@ export async function calculateCustomsWithVerifiedRules(input: {
 
 export async function calculateRecyclingFeeWithVerifiedRules(input: {
   powertrain: ReferencePowertrain; paymentDate: string; manufactureYear: number; manufactureMonth: number | null;
-  manufactureDay?: number | null; p30PowerKw: number | null; p30Source: string;
+  manufactureDay?: number | null; p30PowerKw: number | null; p30PeakPowerKw?: number | null; p30Source: string;
   engineDisplacementCc: number | null; icePowerKw: number | null; erevSerialConfirmed: boolean;
 }): Promise<AuditedCalculation<RecyclingFeeResult>> {
   try {
