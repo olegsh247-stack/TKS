@@ -57,7 +57,7 @@ function validatePayload(code: string, value: unknown): void {
       brackets(value.displacementRates.over_3_to_5_years, "maxCc", ["eurPerCc"]) &&
       brackets(value.displacementRates.over_5_years, "maxCc", ["eurPerCc"]);
     const excise = record(value.exciseRates) && Object.entries(value.exciseRates).length > 0 &&
-      Object.entries(value.exciseRates).every(([year, rows]) => /^20\\d{2}$/.test(year) && brackets(rows, "maxKw", ["rubPerHp"]));
+      Object.entries(value.exciseRates).every(([year, rows]) => /^20\d{2}$/.test(year) && brackets(rows, "maxKw", ["rubPerHp"]));
     if (!fee || !under3 || !displacement || !excise || !nonNegative(value.electricDutyRate) ||
         (value.electricDutyRate as number) > 1 || !nonNegative(value.electricVatRate) ||
         (value.electricVatRate as number) > 1 || !Array.isArray(value.legalBasis) ||
@@ -133,10 +133,10 @@ export async function getVerifiedImportRuleSet<T>(input: {
   const row = result.rows[0];
   if (!Number.isInteger(Number(row.id)) || Number(row.id) <= 0 || row.jurisdiction !== (input.jurisdiction ?? "RU") ||
       row.rule_code !== input.ruleCode || (row.powertrain_type !== input.powertrain && row.powertrain_type !== "ALL") ||
-      !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.effective_from) ||
-      (row.effective_to !== null && !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.effective_to)) ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_from) ||
+      (row.effective_to !== null && !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_to)) ||
       !row.legal_source_name?.trim() || !/^https:\\/\\//i.test(row.legal_source_url ?? "") ||
-      !/^\\d{4}-\\d{2}-\\d{2}/.test(row.source_checked_at ?? "") ||
+      !/^\d{4}-\d{2}-\d{2}/.test(row.source_checked_at ?? "") ||
       (row.effective_to !== null && row.effective_to < row.effective_from)) {
     throw new Error(`Verified rule set ${input.ruleCode} has invalid legal metadata or effective dates.`);
   }
