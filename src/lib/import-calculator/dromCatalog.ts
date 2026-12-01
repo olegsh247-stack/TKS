@@ -85,7 +85,11 @@ export const FACTORY_TRIM_SUFFIX = /\s+(?:m sport|x design|x-design|m运动曜�
 function normalizeModificationName(value: string): string {
   let normalized = value.trim();
   while (FACTORY_TRIM_SUFFIX.test(normalized)) {
-    normalized = normalized.replace(FACTORY_TRIM_SUFFIX, "").trim();
+    const candidate = normalized.replace(FACTORY_TRIM_SUFFIX, "").trim();
+    // Keep ambiguous short labels such as "Pro" or "Sport".
+    // Remove a trim suffix only when the remaining text still identifies a modification.
+    if (!candidate || !/\\d(?:[.,]\\d)?|\\b(?:amt|at|dct|cvt|mt|awd|4wd|turbo|tdi|tsi|phev|hev|bev)\\b/i.test(candidate)) break;
+    normalized = candidate;
   }
   return normalized;
 }
