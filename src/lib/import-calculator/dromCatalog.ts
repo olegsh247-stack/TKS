@@ -165,7 +165,6 @@ export async function searchDromCatalog(
   if (!title) throw new Error("Drom.ru не вернул заголовок страницы каталога.");
 
   const generationLinks = parseGenerationLinks(yearHtml);
-  const modifications = parseDromModifications(yearHtml);
   const generationPages = generationLinks.length
     ? await Promise.all(generationLinks.map(async (generation) => {
         try {
@@ -177,12 +176,12 @@ export async function searchDromCatalog(
       }))
     : [{ generation: { url: sourceUrl, label: title || `${cleanBrand} ${cleanModel} ${year}` }, photoUrl: extractDromPhoto(yearHtml), modifications: parseDromModifications(yearHtml) }];
 
-  const generations = generationPages.map(({ generation, photoUrl, modifications: generationVariants }, index) => ({
+  const generations = generationPages.map(({ generation, photoUrl, modifications: generationModifications }, index) => ({
     id: `drom-generation-${index + 1}`,
     label: generation.label,
     url: generation.url,
     photoUrl,
-    modifications: generationVariants.filter((variant) => {
+    modifications: generationModifications.filter((variant) => {
       if (!variant.period) return true;
       const years = [...variant.period.matchAll(/\d{4}/g)].map((item) => Number(item[0]));
       return years.length === 0 || (years[0] <= year && (years.length < 2 || years[1] >= year));
