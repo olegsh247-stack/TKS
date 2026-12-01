@@ -180,14 +180,18 @@ export function calculatePersonalUseRecyclingFee(
       calculatedPowerKw = icePower;
       powerBasis = "Мощность двигателя внутреннего сгорания";
     } else {
-      if (!Number.isFinite(input.p30PowerKw) || (input.p30PowerKw ?? 0) <= 0) {
+      p30Estimated = input.p30PowerKw == null && Number.isFinite(input.p30PeakPowerKw) && (input.p30PeakPowerKw ?? 0) > 0;
+      const hybridP30 = p30Estimated ? Math.round((input.p30PeakPowerKw as number) * 0.45 * 100) / 100 : input.p30PowerKw;
+      if (!Number.isFinite(hybridP30) || (hybridP30 ?? 0) <= 0) {
         return {
           status: "blocked",
-          reason: "Для HEV/PHEV нужна документально подтверждённая суммарная P30 тяговых электродвигателей.",
+          reason: "Для HEV/PHEV укажи документальную P30 либо пиковую мощность электродвигателя для оценки P30 по коэффициенту 0,45.",
         };
       }
-      calculatedPowerKw = normalizePowerKw(icePower + normalizePowerKw(input.p30PowerKw as number));
-      powerBasis = "Мощность ДВС + суммарная максимальная 30-минутная мощность тяговых электродвигателей";
+      calculatedPowerKw = normalizePowerKw(icePower + normalizePowerKw(hybridP30 as number));
+      powerBasis = p30Estimated
+        ? "Мощность ДВС + оценочная P30 (пиковая мощность тягового электродвигателя × 0,45)"
+        : "Мощность ДВС + суммарная максимальная 30-минутная мощность тяговых электродвигателей";
     }
   }
 
