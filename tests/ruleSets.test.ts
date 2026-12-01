@@ -56,3 +56,12 @@ test("verified recycling rules with out-of-order displacement intervals are reje
       powertrain: "ICE", calculationDate: "2026-11-30" }), /structural validation/i);
   } finally { resetTksDatabase(); }
 });
+
+test("absence of production legal rulesets blocks calculation instead of using test fixtures", async () => {
+  configureTksDatabase(async <Row>() => ({ rows: [] as Row[] }));
+  try {
+    await assert.rejects(() => getVerifiedImportRuleSet({
+      ruleCode: "CUSTOMS_PERSONAL_IMPORT", powertrain: "ICE", calculationDate: "2026-11-30",
+    }), /No verified CUSTOMS_PERSONAL_IMPORT ruleset/i);
+  } finally { resetTksDatabase(); }
+});
