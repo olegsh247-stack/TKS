@@ -57,6 +57,12 @@ function orderedLimitObjects(value: unknown, key: string): boolean {
   return true;
 }
 
+function validDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T12:00:00Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 function validatePayload(code: string, value: unknown): void {
   if (!record(value)) throw new Error(`Verified rule set ${code} has invalid rules payload.`);
   if (code === "CUSTOMS_PERSONAL_IMPORT") {
@@ -145,8 +151,8 @@ export async function getVerifiedImportRuleSet<T>(input: {
   try { legalUrlIsHttps = new URL(row.legal_source_url).protocol === "https:"; } catch { /* invalid legal URL */ }
   if (!Number.isInteger(Number(row.id)) || Number(row.id) <= 0 || row.jurisdiction !== (input.jurisdiction ?? "RU") ||
       row.rule_code !== input.ruleCode || (row.powertrain_type !== input.powertrain && row.powertrain_type !== "ALL") ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_from) ||
-      (row.effective_to !== null && !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_to)) ||
+      !validDate(row.effective_from) ||
+      (row.effective_to !== null && !validDate(row.effective_to)) ||
       !row.legal_source_name?.trim() || !legalUrlIsHttps ||
       !/^\d{4}-\d{2}-\d{2}/.test(row.source_checked_at ?? "") ||
       (row.effective_to !== null && row.effective_to < row.effective_from)) {
