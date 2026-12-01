@@ -16,10 +16,6 @@ function asCurrency(value: unknown): ImportCurrency {
   return value === "USD" || value === "EUR" ? value : "CNY";
 }
 
-function asLogisticsCurrency(value: unknown): ImportCurrency | "RUB" {
-  return value === "RUB" || value === "USD" || value === "EUR" ? value : "CNY";
-}
-
 function asPowertrain(value: unknown): ReferencePowertrain | "" {
   return value === "BEV" || value === "EREV" || value === "PHEV" || value === "HEV" || value === "ICE"
     ? value
@@ -59,7 +55,6 @@ export function restoreCalculationSnapshot(
 ): RestoredCalculation {
   const vehicle = asObject(inputSnapshot.vehicle);
   const purchase = asObject(inputSnapshot.purchase);
-  const logistics = asObject(inputSnapshot.logistics);
   const dates = asObject(inputSnapshot.dates);
   const modelId = vehicle.referenceModelId;
   return {
@@ -74,8 +69,8 @@ export function restoreCalculationSnapshot(
     erevSerialConfirmed: vehicle.erevSerialConfirmed === true,
     amount: asText(purchase.amount),
     currency: asCurrency(purchase.currency),
-    logisticsAmount: asText(logistics.amount),
-    logisticsCurrency: asLogisticsCurrency(logistics.currency),
+    logisticsAmount: "13000",
+    logisticsCurrency: "CNY",
     manualP30: vehicle.p30Estimated === true ? "" : asText(vehicle.p30PowerKw),
     engineDisplacementCc: asText(vehicle.engineDisplacementCc),
     icePowerKw: asText(vehicle.icePowerKw),
