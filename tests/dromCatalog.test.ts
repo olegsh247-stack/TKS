@@ -44,3 +44,17 @@ test("Drom normalization keeps ambiguous short labels such as Pro", () => {
     <a href="/catalog/lynk_and_co/03/452199/">Pro</a>`);
   assert.deepEqual(parsed.map((x) => x.name), ["1.5 AMT", "Pro"]);
 });
+
+test("Drom F49 China catalog table groups Fashion and Exclusive under one engine modification", () => {
+  const html = `
+    <table>
+      <tr><td>1.5 л, 140 л.с., бензин, робот, передний привод</td></tr>
+      <tr><td><a href="/catalog/bmw/x1/41001/">sDrive 20Li SAT Fashion</a></td><td>08.2019 - 03.2023</td><td>B38A15M0</td></tr>
+      <tr><td><a href="/catalog/bmw/x1/41002/">sDrive 20Li SAT Exclusive</a></td><td>08.2019 - 03.2023</td><td>B38A15M0</td></tr>
+    </table>`;
+  const parsed = parseDromModifications(html);
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].name, "sDrive 20Li SAT");
+  assert.equal(parsed[0].period, "08.2019 - 03.2023");
+  assert.match(parsed[0].engine ?? "", /1\.5 л, 140 л\.с/);
+});
