@@ -1,3 +1,5 @@
+import { query } from "./database";
+
 export const CHINA_LOGISTICS_CNY = 13_000;
 export const VEHICLE_PRICE_SOURCE = "che168.com" as const;
 
@@ -9,6 +11,31 @@ export type Che168PriceObservation = {
   priceCny: number;
   mileageKm: number | null;
 };
+
+type VehiclePriceObservationRow = {
+  source_url: string; observed_at: Date | string; model_year: number;
+  modification_key: string; price_cny: number | string; mileage_km: number | null;
+};
+
+export async function loadChe168PriceObservations(modelYear: number, modificationKey: string): Promise<Che168PriceObservation[]> {
+  const result = await query<VehiclePriceObservationRow>(
+    `SELECT source_url, observed_at, model_year, modification_key, price_cny, mileage_km
+     FROM vehicle_price_observations
+     WHERE source_name = 'che168.com' AND model_year = $1
+       AND lower(modification_key) = lower($2)
+       AND observed_at >= now() - interval '14 days'
+     ORDER BY observed_at DESC`,
+    [modelYear, modificationKey.trim()],
+  );
+  return result.rows.map((row) => ({
+    sourceUrl: row.source_url,
+    observedAt: row.observed_at instanceof Date ? row.observed_at.toISOString() : row.observed_at,
+    modelYear: row.model_year,
+    modificationKey: row.modification_key,
+    priceCny: Number(row.price_cny),
+    mileageKm: row.mileage_km,
+  }));
+}
 
 export type VehiclePriceResolution =
   | { status: "estimated"; amountCny: number; method: "che168_mean"; observationsCount: number; source: typeof VEHICLE_PRICE_SOURCE; sourceUrls: string[]; observedAt: string; editable: true }
