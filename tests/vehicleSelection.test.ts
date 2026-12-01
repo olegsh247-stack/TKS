@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   findModelCandidates,
-  findTrimCandidates,
+  findModificationCandidates,
   matchesProductionPeriod,
   resolveModelSelection,
 } from "../src/lib/import-calculator/vehicleSelection.ts";
-import type { VehicleReferenceModel, VehicleReferenceTrim } from "../src/lib/import-calculator/types.ts";
+import type { VehicleReferenceModel, VehicleReferenceModification } from "../src/lib/import-calculator/types.ts";
 
 const model = (overrides: Partial<VehicleReferenceModel> = {}): VehicleReferenceModel => ({
   id: 1, brandId: 1, brandName: "BMW", name: "X3", generation: "G01 LCI",
@@ -16,7 +16,7 @@ const model = (overrides: Partial<VehicleReferenceModel> = {}): VehicleReference
   photoUrl: null, catalogUrl: null, ...overrides,
 });
 
-const trim = (overrides: Partial<VehicleReferenceTrim> = {}): VehicleReferenceTrim => ({
+const modification = (overrides: Partial<VehicleReferenceModification> = {}): VehicleReferenceModification => ({
   id: 1, modelId: 1, brandName: "BMW", modelName: "X3", generation: "G01 LCI",
   name: "xDrive20i", productionYearFrom: 2022, productionMonthFrom: 1,
   productionYearTo: 2024, productionMonthTo: 7, powertrainType: "ICE",
@@ -54,14 +54,14 @@ test("a stale or foreign selected model id never resolves", () => {
   assert.equal(resolveModelSelection(candidates, 99).selectedModel, null);
 });
 
-test("trim candidates are constrained to the selected generation and production interval", () => {
-  const trims = [
-    trim(),
-    trim({ id: 2, modelId: 2, generation: "G45", productionYearFrom: 2024,
+test("modification candidates are constrained to the selected generation and production interval", () => {
+  const modifications = [
+    modification(),
+    modification({ id: 2, modelId: 2, generation: "G45", productionYearFrom: 2024,
       productionMonthFrom: 8, productionYearTo: null, productionMonthTo: null }),
   ];
-  assert.deepEqual(findTrimCandidates(trims, 2024, 8, 2).map((item) => item.id), [2]);
-  assert.deepEqual(findTrimCandidates(trims, 2024, 8, 1), []);
+  assert.deepEqual(findModificationCandidates(modifications, 2024, 8, 2).map((item) => item.id), [2]);
+  assert.deepEqual(findModificationCandidates(modifications, 2024, 8, 1), []);
 });
 
 test("open production bounds and invalid years are handled safely", () => {
