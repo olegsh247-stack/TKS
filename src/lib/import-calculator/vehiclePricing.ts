@@ -22,18 +22,28 @@ export function resolveVehiclePrice(input: {
   observations: Che168PriceObservation[];
   manualPriceCny?: number | null;
   minimumObservations?: number;
+  asOfDate?: string;
+  maxObservationAgeDays?: number;
 }): VehiclePriceResolution {
   if (input.manualPriceCny != null) {
     if (!Number.isFinite(input.manualPriceCny) || input.manualPriceCny <= 0) throw new Error("Manual vehicle price must be a positive CNY amount.");
     return { status: "manual", amountCny: input.manualPriceCny, method: "manual", editable: true };
   }
   const min = input.minimumObservations ?? 3;
-  const exact = input.observations.filter((item) =>
-    item.modelYear === input.modelYear &&
-    item.modificationKey.trim().toLowerCase() === input.modificationKey.trim().toLowerCase() &&
-    Number.isFinite(item.priceCny) && item.priceCny > 0 &&
-    /^https?:\\/\\//i.test(item.sourceUrl) && !Number.isNaN(Date.parse(item.observedAt)),
-  );
+  const asOf = Date.parse(input.asOfDate ?? new Date().toISOString());
+  const maxAgeMs = (input.maxObservationAgeDays ?? 14) * 24 * 60 * 60 * 1000;
+  const seen = new Set<string>();
+  const exact = input.observations.filter((item) => {
+    const observedAt = Date.parse(item.observedAt);
+    let isChe168 = false;
+    try { isChe168 = new URL(item.sourceUrl).hostname === "che168.com" || new URL(item.sourceUrl).hostname.endsWith(".che168.com"); } catch { /* invalid source URL */ }
+    if (!isChe168 || seen.has(item.sourceUrl)) return false;
+    seen.add(item.sourceUrl);
+    return item.modelYear === input.modelYear &&
+      item.modificationKey.trim().toLowerCase() === input.modificationKey.trim().toLowerCase() &&
+      Number.isFinite(item.priceCny) && item.priceCny > 0 &&
+      Number.isFinite(observedAt) && observedAt <= asOf && asOf - observedAt <= maxAgeMs;
+  });
   if (exact.length < min) {
     return { status: "manual_required", amountCny: null, method: "manual",
       reason: "Для средней цены нужно не менее " + min + " актуальных объявлений Che168 по точной модификации; найдено " + exact.length + ".", editable: true };
