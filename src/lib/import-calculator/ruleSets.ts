@@ -51,7 +51,21 @@ export async function getVerifiedImportRuleSet<T>(input: {
      FROM import_rule_sets
      WHERE jurisdiction = $1
        AND rule_code = $2
-       AND powertrain_type IN ($3, 'ALL')
+       AND (
+         powertrain_type = $3
+         OR (
+           powertrain_type = 'ALL'
+           AND NOT EXISTS (
+             SELECT 1 FROM import_rule_sets specific
+             WHERE specific.jurisdiction = $1
+               AND specific.rule_code = $2
+               AND specific.powertrain_type = $3
+               AND specific.status = 'verified'
+               AND specific.effective_from <= $4::date
+               AND (specific.effective_to IS NULL OR specific.effective_to >= $4::date)
+           )
+         )
+       )
        AND status = 'verified'
        AND effective_from <= $4::date
        AND (effective_to IS NULL OR effective_to >= $4::date)
