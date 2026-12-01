@@ -118,7 +118,10 @@ export function calculatePersonalUseRecyclingFee(
 
   if (!input.rules || input.rules.baseRateRub <= 0 || !input.rules.legalBasis.trim() ||
       input.rules.personalEvMaxPowerKw <= 0 || input.rules.personalIceHybridMaxPowerKw <= 0 ||
-      input.rules.personalMaxDisplacementCc <= 0 || !input.rules.evErevBrackets.length || !input.rules.iceHybridBrackets.length) {
+      input.rules.personalMaxDisplacementCc <= 0 || !input.rules.personalReducedCoefficients ||
+      !Number.isFinite(input.rules.personalReducedCoefficients.upTo3Years) ||
+      !Number.isFinite(input.rules.personalReducedCoefficients.over3Years) ||
+      !input.rules.evErevBrackets.length || !input.rules.iceHybridBrackets.length) {
     return { status: "blocked", reason: "Нет полного проверенного набора правил утилизационного сбора на выбранную дату." };
   }
 
