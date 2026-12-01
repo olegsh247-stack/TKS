@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { extractDromPhoto, parseDromVariants } from "../src/lib/import-calculator/dromCatalog.ts";
 
-test("Drom generation parser extracts trim links and production periods", () => {
+test("Drom generation parser extracts engine-modification links and production periods", () => {
   const html = `
     <table>
       <tr><td>1.5 л, 181 л.с., Бензин, Робот, Передний (FF)</td></tr>
