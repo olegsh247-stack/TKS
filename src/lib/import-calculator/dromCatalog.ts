@@ -80,7 +80,7 @@ export function extractDromPhoto(html: string): string | null {
   return null;
 }
 
-export const FACTORY_TRIM_SUFFIX = /\\s+(?:fashion|exclusive|luxury|sport|m sport|x design|x-design|plus|pro|ultimate|premium|comfort|flagship|elite|deluxe|tech|standard|max|尊享型|时尚型|领先型|运动型|运动套装|x设计套装|豪华型|旗舰型|臻享型|豪华套装|曜夜版|m运动版|m运动曜夜版|m运动套装|旗舰版|尊贵型)$/i;
+export const FACTORY_TRIM_SUFFIX = /\s+(?:m sport|x design|x-design|m运动曜夜版|m运动版|m运动套装|fashion|exclusive|luxury|sport|plus|pro|ultimate|premium|comfort|flagship|elite|deluxe|tech|standard|max|尊享型|时尚型|领先型|运动型|运动套装|x设计套装|豪华型|旗舰型|臻享型|豪华套装|曜夜版|旗舰版|尊贵型)$/i;
 
 function normalizeModificationName(value: string): string {
   let normalized = value.trim();
