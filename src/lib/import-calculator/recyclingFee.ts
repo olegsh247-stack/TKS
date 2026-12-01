@@ -117,9 +117,11 @@ export function calculatePersonalUseRecyclingFee(
   }
   const ageBand = ageClassification;
 
-  if (!input.rules || input.rules.baseRateRub <= 0 || !input.rules.legalBasis.trim() ||
-      input.rules.personalEvMaxPowerKw <= 0 || input.rules.personalIceHybridMaxPowerKw <= 0 ||
-      input.rules.personalMaxDisplacementCc <= 0 || !input.rules.personalReducedCoefficients ||
+  if (!input.rules || !Number.isFinite(input.rules.baseRateRub) || input.rules.baseRateRub <= 0 ||
+      !input.rules.legalBasis.trim() ||
+      !Number.isFinite(input.rules.personalEvMaxPowerKw) || input.rules.personalEvMaxPowerKw <= 0 ||
+      !Number.isFinite(input.rules.personalIceHybridMaxPowerKw) || input.rules.personalIceHybridMaxPowerKw <= 0 ||
+      !Number.isFinite(input.rules.personalMaxDisplacementCc) || input.rules.personalMaxDisplacementCc <= 0 || !input.rules.personalReducedCoefficients ||
       !Number.isFinite(input.rules.personalReducedCoefficients.upTo3Years) ||
       !Number.isFinite(input.rules.personalReducedCoefficients.over3Years) ||
       !input.rules.evErevBrackets.length || !input.rules.iceHybridBrackets.length) {
