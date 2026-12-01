@@ -32,11 +32,58 @@ type RuleSetRow = {
   rules: unknown;
 };
 
+
+function record(value: unknown): value is Record<string, unknown> { return value !== null && typeof value === "object" && !Array.isArray(value); }
+function positive(value: unknown): boolean { return typeof value === "number" && Number.isFinite(value) && value > 0; }
+function nonNegative(value: unknown): boolean { return typeof value === "number" && Number.isFinite(value) && value >= 0; }
+function limit(value: unknown): boolean { return value === Number.POSITIVE_INFINITY || positive(value); }
+function brackets(value: unknown, limitKey: string, amountKeys: string[]): boolean {
+  if (!Array.isArray(value) || value.length === 0) return false;
+  let previous = 0;
+  for (const item of value) {
+    if (!record(item) || !limit(item[limitKey]) || (item[limitKey] as number) <= previous ||
+        !amountKeys.every((key) => nonNegative(item[key]))) return false;
+    previous = item[limitKey] as number;
+  }
+  return previous === Number.POSITIVE_INFINITY;
+}
+function validatePayload(code: string, value: unknown): void {
+  if (!record(value)) throw new Error(`Verified rule set ${code} has invalid rules payload.`);
+  if (code === "CUSTOMS_PERSONAL_IMPORT") {
+    const fee = brackets(value.customsFee, "maxRub", ["amountRub"]);
+    const under3 = brackets(value.under3Rates, "maxEur", ["percentage", "minimumEurPerCc"]) &&
+      (value.under3Rates as Record<string, unknown>[]).every(x => (x.percentage as number) <= 1);
+    const displacement = record(value.displacementRates) &&
+      brackets(value.displacementRates.over_3_to_5_years, "maxCc", ["eurPerCc"]) &&
+      brackets(value.displacementRates.over_5_years, "maxCc", ["eurPerCc"]);
+    const excise = record(value.exciseRates) && Object.entries(value.exciseRates).length > 0 &&
+      Object.entries(value.exciseRates).every(([year, rows]) => /^20\\d{2}$/.test(year) && brackets(rows, "maxKw", ["rubPerHp"]));
+    if (!fee || !under3 || !displacement || !excise || !nonNegative(value.electricDutyRate) ||
+        (value.electricDutyRate as number) > 1 || !nonNegative(value.electricVatRate) ||
+        (value.electricVatRate as number) > 1 || !Array.isArray(value.legalBasis) ||
+        !value.legalBasis.length || !value.legalBasis.every(x => typeof x === "string" && x.trim())) {
+      throw new Error("Verified customs ruleset failed structural validation.");
+    }
+  } else if (code === "RECYCLING_FEE_PERSONAL") {
+    const power = (x: unknown) => brackets(x, "maxPowerKw", ["upTo3Years", "over3Years"]);
+    const ice = Array.isArray(value.iceHybridBrackets) && value.iceHybridBrackets.length > 0 &&
+      value.iceHybridBrackets.every(x => record(x) && limit(x.maxCc) && power(x.powerBrackets));
+    if (!positive(value.baseRateRub) || !positive(value.personalEvMaxPowerKw) ||
+        !positive(value.personalIceHybridMaxPowerKw) || !positive(value.personalMaxDisplacementCc) ||
+        !record(value.personalReducedCoefficients) || !nonNegative(value.personalReducedCoefficients.upTo3Years) ||
+        !nonNegative(value.personalReducedCoefficients.over3Years) || !power(value.evErevBrackets) || !ice ||
+        typeof value.legalBasis !== "string" || !value.legalBasis.trim()) {
+      throw new Error("Verified recycling-fee ruleset failed structural validation.");
+    }
+  } else throw new Error(`No validator registered for ruleset ${code}; calculation blocked.`);
+}
+
 function parseRules<T>(value: unknown, ruleCode: string): T {
   const parsed = typeof value === "string" ? JSON.parse(value) as unknown : value;
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error(`Verified rule set ${ruleCode} has an invalid rules payload.`);
   }
+  validatePayload(ruleCode, parsed);
   return parsed as T;
 }
 
@@ -84,6 +131,15 @@ export async function getVerifiedImportRuleSet<T>(input: {
       : `Overlapping verified ${input.ruleCode} rulesets apply on ${input.calculationDate} for ${input.powertrain}.`);
   }
   const row = result.rows[0];
+  if (!Number.isInteger(Number(row.id)) || Number(row.id) <= 0 || row.jurisdiction !== (input.jurisdiction ?? "RU") ||
+      row.rule_code !== input.ruleCode || (row.powertrain_type !== input.powertrain && row.powertrain_type !== "ALL") ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.effective_from) ||
+      (row.effective_to !== null && !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.effective_to)) ||
+      !row.legal_source_name?.trim() || !/^https:\\/\\//i.test(row.legal_source_url ?? "") ||
+      !/^\\d{4}-\\d{2}-\\d{2}/.test(row.source_checked_at ?? "") ||
+      (row.effective_to !== null && row.effective_to < row.effective_from)) {
+    throw new Error(`Verified rule set ${input.ruleCode} has invalid legal metadata or effective dates.`);
+  }
   return {
     id: Number(row.id),
     jurisdiction: row.jurisdiction,
