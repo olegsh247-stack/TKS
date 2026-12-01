@@ -56,9 +56,13 @@ export function resolveVehiclePrice(input: {
     if (!Number.isFinite(input.manualPriceCny) || input.manualPriceCny <= 0) throw new Error("Manual vehicle price must be a positive CNY amount.");
     return { status: "manual", amountCny: input.manualPriceCny, method: "manual", editable: true };
   }
-  const min = input.minimumObservations ?? 3;
+  const min = Math.max(3, Math.trunc(input.minimumObservations ?? 3));
   const asOf = Date.parse(input.asOfDate ?? new Date().toISOString());
-  const maxAgeMs = (input.maxObservationAgeDays ?? 14) * 24 * 60 * 60 * 1000;
+  const maxAgeDays = input.maxObservationAgeDays ?? 14;
+  if (!Number.isFinite(asOf) || !Number.isFinite(maxAgeDays) || maxAgeDays <= 0) {
+    return { status: "manual_required", amountCny: null, method: "manual", reason: "Не задан корректный период актуальности ценовых объявлений.", editable: true };
+  }
+  const maxAgeMs = maxAgeDays * 24 * 60 * 60 * 1000;
   const seen = new Set<string>();
   const exact = input.observations.filter((item) => {
     const observedAt = Date.parse(item.observedAt);
