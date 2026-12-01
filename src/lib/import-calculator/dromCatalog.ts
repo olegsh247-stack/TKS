@@ -1,4 +1,4 @@
-export type DromCatalogVariant = {
+export type DromCatalogModification = {
   id: string;
   name: string;
   url: string;
@@ -11,7 +11,7 @@ export type DromCatalogGeneration = {
   label: string;
   url: string;
   photoUrl: string | null;
-  variants: DromCatalogVariant[];
+  modifications: DromCatalogModification[];
 };
 
 export type DromCatalogResult = {
@@ -80,8 +80,8 @@ export function extractDromPhoto(html: string): string | null {
   return null;
 }
 
-export function parseDromVariants(html: string): DromCatalogVariant[] {
-  const variants: DromCatalogVariant[] = [];
+export function parseDromModifications(html: string): DromCatalogModification[] {
+  const modifications: DromCatalogModification[] = [];
   const seen = new Set<string>();
   const anchorPattern = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   for (const match of html.matchAll(anchorPattern)) {
@@ -103,7 +103,7 @@ export function parseDromVariants(html: string): DromCatalogVariant[] {
     const previousRows = [...html.slice(0, anchorIndex).matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].slice(-8).reverse();
     const engineGroup = previousRows.map((row) => cleanText(row[0])).find((text) => /\d(?:[.,]\d)?\s*л/i.test(text) && /\d{2,3}\s*л\.?\s*с/i.test(text));
     const engineMatch = rowText.match(/\b([A-Z][A-Z0-9-]{4,})\b/);
-    variants.push({
+    modifications.push({
       id: pathname.split("/").filter(Boolean).at(-1) ?? url,
       name,
       url,
@@ -111,7 +111,7 @@ export function parseDromVariants(html: string): DromCatalogVariant[] {
       engine: engineGroup || engineMatch?.[1] || null,
     });
   }
-  return variants;
+  return modifications;
 }
 
 function parseGenerationLinks(html: string): Array<{ url: string; label: string }> {
@@ -133,7 +133,7 @@ function parseGenerationLinks(html: string): Array<{ url: string; label: string 
 async function fetchDromPage(url: string): Promise<string> {
   const response = await fetch(url, {
     headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; EV-GARAGE vehicle catalog research)",
+      "User-Agent": "Mozilla/5.0 (compatible; TKS vehicle catalog research)",
       Accept: "text/html,application/xhtml+xml",
       "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8",
     },
@@ -165,37 +165,37 @@ export async function searchDromCatalog(
   if (!title) throw new Error("Drom.ru не вернул заголовок страницы каталога.");
 
   const generationLinks = parseGenerationLinks(yearHtml);
-  const variants = parseDromVariants(yearHtml);
+  const modifications = parseDromModifications(yearHtml);
   const generationPages = generationLinks.length
     ? await Promise.all(generationLinks.map(async (generation) => {
         try {
           const html = await fetchDromPage(generation.url);
-          return { generation, photoUrl: extractDromPhoto(html), variants: parseDromVariants(html) };
+          return { generation, photoUrl: extractDromPhoto(html), modifications: parseDromModifications(html) };
         } catch {
-          return { generation, photoUrl: null, variants: [] as DromCatalogVariant[] };
+          return { generation, photoUrl: null, modifications: [] as DromCatalogModification[] };
         }
       }))
-    : [{ generation: { url: sourceUrl, label: title || `${cleanBrand} ${cleanModel} ${year}` }, photoUrl: extractDromPhoto(yearHtml), variants: parseDromVariants(yearHtml) }];
+    : [{ generation: { url: sourceUrl, label: title || `${cleanBrand} ${cleanModel} ${year}` }, photoUrl: extractDromPhoto(yearHtml), modifications: parseDromModifications(yearHtml) }];
 
-  const matchedVariants = variants.filter((variant) => {
+  const matchedVariants = modifications.filter((variant) => {
     if (!variant.period) return true;
     const years = [...variant.period.matchAll(/\d{4}/g)].map((item) => Number(item[0]));
     return years.length === 0 || (years[0] <= year && (years.length < 2 || years[1] >= year));
   });
 
-  const generations = generationPages.map(({ generation, photoUrl, variants: generationVariants }, index) => ({
+  const generations = generationPages.map(({ generation, photoUrl, modifications: generationVariants }, index) => ({
     id: `drom-generation-${index + 1}`,
     label: generation.label,
     url: generation.url,
     photoUrl,
-    variants: (generationVariants.length ? generationVariants : matchedVariants).filter((variant) => {
+    modifications: generationVariants.filter((variant) => {
       if (!variant.period) return true;
       const years = [...variant.period.matchAll(/\d{4}/g)].map((item) => Number(item[0]));
       return years.length === 0 || (years[0] <= year && (years.length < 2 || years[1] >= year));
     }),
   }));
 
-  if (generations.length === 0 || generations.every((generation) => generation.variants.length === 0)) {
+  if (generations.length === 0 || generations.every((generation) => generation.modifications.length === 0)) {
     throw new Error("На странице Drom не удалось извлечь комплектации. Проверь модель на Drom или используй ручной ввод.");
   }
 
