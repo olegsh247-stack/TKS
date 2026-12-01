@@ -90,7 +90,7 @@ function normalizeModificationName(value: string): string {
   return normalized;
 }
 
-function parseDromModifications(html: string): DromCatalogModification[] {
+export function parseDromModifications(html: string): DromCatalogModification[] {
   const modifications: DromCatalogModification[] = [];
   const seen = new Set<string>();
   const seenModifications = new Set<string>();
