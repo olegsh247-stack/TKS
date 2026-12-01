@@ -12,8 +12,8 @@ function asText(value: unknown): string {
   return value === null || value === undefined ? "" : String(value);
 }
 
-function asCurrency(value: unknown): ImportCurrency {
-  return value === "USD" || value === "EUR" ? value : "CNY";
+function asCurrency(value: unknown): ImportCurrency | "" {
+  return value === "CNY" || value === "USD" || value === "EUR" ? value : "";
 }
 
 function asPowertrain(value: unknown): ReferencePowertrain | "" {
@@ -33,7 +33,8 @@ export type RestoredCalculation = {
   manualPowertrain: ReferencePowertrain | "";
   erevSerialConfirmed: boolean;
   amount: string;
-  currency: ImportCurrency;
+  currency: ImportCurrency | "";
+  p30Estimated: boolean;
   logisticsAmount: string;
   logisticsCurrency: ImportCurrency | "RUB";
   manualP30: string;
@@ -72,6 +73,7 @@ export function restoreCalculationSnapshot(
     logisticsAmount: "13000",
     logisticsCurrency: "CNY",
     manualP30: vehicle.p30Estimated === true ? "" : asText(vehicle.p30PowerKw),
+    p30Estimated: vehicle.p30Estimated === true,
     engineDisplacementCc: asText(vehicle.engineDisplacementCc),
     icePowerKw: asText(vehicle.icePowerKw),
     motorPowerKw: asText(vehicle.p30PeakPowerKw ?? vehicle.motorPeakPowerKw),
