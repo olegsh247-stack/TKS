@@ -1,6 +1,11 @@
 import { query } from "./database";
 import type { ReferencePowertrain } from "./types";
 
+export type AppliedRuleSetMetadata = {
+  id: number; ruleCode: string; effectiveFrom: string; effectiveTo: string | null;
+  legalSourceName: string; legalSourceUrl: string; sourceCheckedAt: string;
+};
+
 export type VerifiedImportRuleSet<T> = {
   id: number;
   jurisdiction: string;
