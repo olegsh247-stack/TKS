@@ -32,6 +32,7 @@ export type RecyclingFeeResult =
       baseRateRub: number;
       legalBasis: string;
       note: string;
+      appliedRuleSet?: import("./ruleSets").AppliedRuleSetMetadata;
     }
   | {
       status: "blocked";
