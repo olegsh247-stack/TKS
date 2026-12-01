@@ -131,6 +131,8 @@ export async function getVerifiedImportRuleSet<T>(input: {
       : `Overlapping verified ${input.ruleCode} rulesets apply on ${input.calculationDate} for ${input.powertrain}.`);
   }
   const row = result.rows[0];
+  let legalUrlIsHttps = false;
+  try { legalUrlIsHttps = new URL(row.legal_source_url).protocol === "https:"; } catch { /* invalid legal URL */ }
   if (!Number.isInteger(Number(row.id)) || Number(row.id) <= 0 || row.jurisdiction !== (input.jurisdiction ?? "RU") ||
       row.rule_code !== input.ruleCode || (row.powertrain_type !== input.powertrain && row.powertrain_type !== "ALL") ||
       !/^\d{4}-\d{2}-\d{2}$/.test(row.effective_from) ||
