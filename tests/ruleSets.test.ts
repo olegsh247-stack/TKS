@@ -3,6 +3,7 @@ import test from "node:test";
 import { configureTksDatabase, resetTksDatabase, type TksQueryExecutor } from "../src/lib/import-calculator/database.ts";
 import { getVerifiedImportRuleSet } from "../src/lib/import-calculator/ruleSets.ts";
 import { customsRules } from "./fixtures/calculatorRules.ts";
+import type { CustomsDutyRules } from "../src/lib/import-calculator/customsDuty.ts";
 
 test("loads a date-effective verified rule set and preserves its legal provenance", async () => {
   const row = {
@@ -13,7 +14,7 @@ test("loads a date-effective verified rule set and preserves its legal provenanc
   const executor: TksQueryExecutor = async <Row>() => ({ rows: [row as Row] });
   configureTksDatabase(executor);
   try {
-    const result = await getVerifiedImportRuleSet({
+    const result = await getVerifiedImportRuleSet<CustomsDutyRules>({
       ruleCode: "CUSTOMS_PERSONAL_IMPORT", powertrain: "ICE", calculationDate: "2026-11-30",
     });
     assert.equal(result.id, 7);
