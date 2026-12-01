@@ -54,6 +54,22 @@ export type RecyclingFeeRules = {
   legalBasis: string;
 };
 
+function getAgeBand(
+  manufactureYear: number,
+  manufactureMonth: number | null,
+  manufactureDay: number | null | undefined,
+  paymentDate: string,
+): VehicleAgeBand | { blocked: string } {
+  const classification = classifyCustomsAge(
+    manufactureYear,
+    manufactureMonth,
+    paymentDate,
+    manufactureDay,
+  );
+  if (classification.status === "blocked") return { blocked: classification.reason };
+  return classification.category === "up_to_3_years" ? "up_to_3_years" : "over_3_years";
+}
+
 function normalizePowerKw(value: number): number {
   return Math.round(value * 100) / 100;
 }
