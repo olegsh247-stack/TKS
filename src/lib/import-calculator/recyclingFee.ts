@@ -8,6 +8,7 @@ export type RecyclingFeeInput = {
   rules: RecyclingFeeRules;
   powertrain: ReferencePowertrain;
   p30PowerKw: number | null;
+  p30PeakPowerKw?: number | null;
   p30Source: string;
   engineDisplacementCc: number | null;
   icePowerKw: number | null;
@@ -28,6 +29,8 @@ export type RecyclingFeeResult =
       powertrain: ReferencePowertrain;
       powerBasis: string;
       calculatedPowerKw: number;
+      p30Estimated: boolean;
+      p30Source: string;
       engineDisplacementCc: number | null;
       baseRateRub: number;
       legalBasis: string;
@@ -131,23 +134,26 @@ export function calculatePersonalUseRecyclingFee(
   const isElectric = input.powertrain === "BEV" || input.powertrain === "EREV";
   let calculatedPowerKw: number;
   let powerBasis: string;
+  let p30Estimated = false;
   let engineDisplacementCc: number | null = null;
 
   if (isElectric) {
+    p30Estimated = input.p30PowerKw == null && Number.isFinite(input.p30PeakPowerKw) && (input.p30PeakPowerKw ?? 0) > 0;
+    const resolvedP30PowerKw = p30Estimated ? Math.round((input.p30PeakPowerKw as number) * 0.45 * 100) / 100 : input.p30PowerKw;
     if (!input.p30Source.trim()) {
       return {
         status: "blocked",
         reason: "Укажи документальный источник максимальной 30-минутной мощности (ОТТС, СБКТС, ЭПТС или иной допустимый документ).",
       };
     }
-    if (!Number.isFinite(input.p30PowerKw) || (input.p30PowerKw ?? 0) <= 0) {
+    if (!Number.isFinite(resolvedP30PowerKw) || (resolvedP30PowerKw ?? 0) <= 0) {
       return {
         status: "blocked",
         reason: "Нужна подтверждённая максимальная 30-минутная мощность тяговых электродвигателей. Пиковая мощность не подходит.",
       };
     }
-    calculatedPowerKw = normalizePowerKw(input.p30PowerKw as number);
-    powerBasis = "Суммарная максимальная 30-минутная мощность тяговых электродвигателей (P30)";
+    calculatedPowerKw = normalizePowerKw(resolvedP30PowerKw as number);
+    powerBasis = p30Estimated ? "Оценочная P30: пиковая мощность тягового электродвигателя × 0,45" : "Суммарная максимальная 30-минутная мощность тяговых электродвигателей (P30)";
   } else {
     if (!Number.isFinite(input.engineDisplacementCc) || (input.engineDisplacementCc ?? 0) <= 0) {
       return {
@@ -237,6 +243,8 @@ export function calculatePersonalUseRecyclingFee(
     powertrain: input.powertrain,
     powerBasis,
     calculatedPowerKw,
+    p30Estimated,
+    p30Source: input.p30Source,
     engineDisplacementCc,
     baseRateRub: input.rules.baseRateRub,
     legalBasis: input.rules.legalBasis,
