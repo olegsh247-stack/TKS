@@ -26,7 +26,7 @@ type RuleSetRow = {
   powertrain_type: ReferencePowertrain | "ALL";
   effective_from: string;
   effective_to: string | null;
-      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
+  legal_source_name: string;
   legal_source_url: string;
   source_checked_at: string;
   rules: unknown;
