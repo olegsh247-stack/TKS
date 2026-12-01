@@ -45,7 +45,7 @@ export const recyclingRules: RecyclingFeeRules = {
       { maxPowerKw: Number.POSITIVE_INFINITY, upTo3Years: 45, over3Years: 45 },
     ] },
     { maxCc: 3_500, powerBrackets: [
-      { maxPowerKw: 117.68, upTo3Years: 112.52, over3Years: 170.36 },
+      { maxPowerKw: 117.68, upTo3Years: 129.2, over3Years: 197.81 },
       { maxPowerKw: Number.POSITIVE_INFINITY, upTo3Years: 129.2, over3Years: 197.81 },
     ] },
     { maxCc: Number.POSITIVE_INFINITY, powerBrackets: [
