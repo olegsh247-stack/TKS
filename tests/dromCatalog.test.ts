@@ -37,3 +37,10 @@ test("Drom photo extraction accepts HTTPS Drom-hosted images only", () => {
     null,
   );
 });
+
+test("Drom normalization keeps ambiguous short labels such as Pro", () => {
+  const parsed = parseDromModifications(`
+    <a href="/catalog/lynk_and_co/03/452198/">1.5 AMT Pro</a>
+    <a href="/catalog/lynk_and_co/03/452199/">Pro</a>`);
+  assert.deepEqual(parsed.map((x) => x.name), ["1.5 AMT", "Pro"]);
+});
