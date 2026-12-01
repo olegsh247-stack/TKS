@@ -20,7 +20,9 @@ export function calculateCustomsValue(input: {
   if (!Number.isFinite(input.vehiclePriceCny) || input.vehiclePriceCny <= 0) {
     return { status: "blocked", reason: "Нужна положительная цена автомобиля в CNY." };
   }
-  if (input.rates.isEstimate) return { status: "blocked", reason: "Для таможенной стоимости нужен официальный курс ЦБ РФ, не оценочный." };
+  if (input.rates.isEstimate || !Number.isFinite(input.rates.rates.CNY.rubPerUnit) || input.rates.rates.CNY.rubPerUnit <= 0) {
+    return { status: "blocked", reason: "Для таможенной стоимости нужен действующий официальный курс ЦБ РФ." };
+  }
   if (input.chinaLogisticsTreatment === "unknown") {
     return { status: "blocked", reason: "Уточни, относится ли логистика по Китаю к перевозке автомобиля до места прибытия на таможенную территорию ЕАЭС. Без этого нельзя корректно определить таможенную стоимость." };
   }
