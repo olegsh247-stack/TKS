@@ -114,15 +114,16 @@ export function calculatePersonalImportCustoms(
     return { status: "blocked", reason: "Не удалось получить официальный курс евро ЦБ для даты оформления." };
   }
 
-  const customsValueEur = input.customsValueRub / input.eurRubRate;
-  const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
-  if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
   if (!input.rules || !Array.isArray(input.rules.legalBasis) || !input.rules.legalBasis.length ||
       !Number.isFinite(input.rules.electricDutyRate) || input.rules.electricDutyRate < 0 || input.rules.electricDutyRate > 1 ||
       !Number.isFinite(input.rules.electricVatRate) || input.rules.electricVatRate < 0 || input.rules.electricVatRate > 1 ||
-      !input.rules.customsFee.length || !input.rules.under3Rates.length) {
+      !Array.isArray(input.rules.customsFee) || !input.rules.customsFee.length ||
+      !Array.isArray(input.rules.under3Rates) || !input.rules.under3Rates.length) {
     return { status: "blocked", reason: "Набор таможенных правил неполный или не прошёл проверку." };
   }
+  const customsValueEur = input.customsValueRub / input.eurRubRate;
+  const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
+  if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
   const warnings: string[] = [];
 
   if (input.powertrain === "BEV" || input.powertrain === "EREV") {
