@@ -83,7 +83,7 @@ function getUnifiedPaymentEur(
 ): number | null {
   if (ageCategory === "up_to_3_years") {
     const bracket = rules.under3Rates.find((item) => customsValueEur <= item.maxEur);
-    if (!bracket) throw new Error("No verified under-three-year customs value bracket applies.");
+    if (!bracket) return null;
     return Math.max(
       customsValueEur * bracket.percentage,
       displacementCc * bracket.minimumEurPerCc,
@@ -116,7 +116,9 @@ export function calculatePersonalImportCustoms(
   const customsValueEur = input.customsValueRub / input.eurRubRate;
   const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
   if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
-  if (!input.rules.legalBasis.length || !Number.isFinite(input.rules.electricDutyRate) || !Number.isFinite(input.rules.electricVatRate)) {
+  if (!input.rules || !Array.isArray(input.rules.legalBasis) || !input.rules.legalBasis.length ||
+      !Number.isFinite(input.rules.electricDutyRate) || !Number.isFinite(input.rules.electricVatRate) ||
+      !input.rules.customsFee.length || !input.rules.under3Rates.length) {
     return { status: "blocked", reason: "Набор таможенных правил неполный или не прошёл проверку." };
   }
   const warnings: string[] = [];
