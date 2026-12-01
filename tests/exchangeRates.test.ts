@@ -37,7 +37,7 @@ test("historical customs date requests the official CBR rate for that date", asy
 
 test("future customs date is rejected instead of using an estimated CBR rate", async () => {
   const futureDate = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  await assert.rejects(() => getImportCurrencyRates(futureDate), /future date/i);
+  await assert.rejects(() => getImportCurrencyRates(futureDate), /будущей дате/i);
 });
 
 test("invalid customs date is rejected before requesting CBR", async () => {
