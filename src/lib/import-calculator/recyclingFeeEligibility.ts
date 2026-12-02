@@ -125,7 +125,11 @@ function evaluateAlternative(
     if (previousDates.some((date) => date === null)) {
       return { status: "unknown", reason: "В истории предыдущих автомобилей отсутствует корректная дата ТПО." };
     }
-    const latestPreviousTpo = previousDates.reduce((latest, date) => date! > latest ? date! : latest, previousDates[0]!);
+    const validPreviousDates = previousDates.filter((date): date is Date => date !== null);
+    const latestPreviousTpo = validPreviousDates.reduce(
+      (latest, date) => date > latest ? date : latest,
+      validPreviousDates[0],
+    );
     const acquisitionDate = parseDate(input.acquisitionDate);
     if (!acquisitionDate) return { status: "unknown", reason: "Не указана корректная дата текущей покупки на торгах." };
     if (acquisitionDate < addMonthsClamped(latestPreviousTpo, 12)) {
