@@ -80,7 +80,7 @@ function addMonthsClamped(date: Date, months: number): Date {
   return new Date(Date.UTC(targetFirst.getUTCFullYear(), targetFirst.getUTCMonth(), Math.min(day, lastDay)));
 }
 
-function iso(date: Date): string {
+function hasEvidence(items: readonly EligibilityEvidenceReference[]): boolean {\n  return items.length > 0 && items.every((item) => item.documentType.trim().length > 0 && item.reference.trim().length > 0);\n}\n\nfunction iso(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
@@ -188,7 +188,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.payerEvidence.length) {
+  if (!hasEvidence(input.payerEvidence)) {
     return { status: "unverified", reason: "Не приложено подтверждение личности плательщика как импортёра или покупателя на торгах.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
   }
 
@@ -202,7 +202,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.personalUseDeclarationEvidence.length) {
+  if (!hasEvidence(input.personalUseDeclarationEvidence)) {
     return { status: "unverified", reason: "Не приложено подтверждение заявления о личном использовании в расчёте утильсбора.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
   }
 
@@ -217,7 +217,7 @@ export function evaluatePersonalUseEligibility(
   }
 
   const registrationDate = input.registrationDate ? parseDate(input.registrationDate) : null;
-  if (!registrationDate || !input.registrationEvidence.length) {
+  if (!registrationDate || !hasEvidence(input.registrationEvidence)) {
     return {
       status: "unverified",
       reason: "Не подтверждена регистрация автомобиля на плательщика в течение 12 месяцев с даты ТПО.",
@@ -226,7 +226,7 @@ export function evaluatePersonalUseEligibility(
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
-  if (registrationDate < tpoDate || registrationDate > addMonthsClamped(tpoDate, 12)) {
+  if (registrationDate > calculationDate) {\n    return { status: "unverified", reason: "Указана будущая дата регистрации; факт регистрации ещё не подтверждён.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n  if (registrationDate < tpoDate || registrationDate > addMonthsClamped(tpoDate, 12)) {
     return {
       status: "ineligible",
       reason: "Автомобиль зарегистрирован на плательщика вне срока: в течение 12 месяцев с даты ТПО.",
@@ -236,7 +236,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.alternativeEvidence.length) {
+  if (!hasEvidence(input.alternativeEvidence)) {
     return { status: "unverified", reason: "Не приложено подтверждение выбранного альтернативного основания сноски 7.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
   }
 
@@ -251,7 +251,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.history.complete || !input.history.evidence.length) {
+  if (!input.history.complete || !hasEvidence(input.history.evidence)) {
     return {
       status: "unverified",
       reason: "История предыдущих автомобилей плательщика неполная; невозможно исключить применение общих коэффициентов по сноске 6.",
