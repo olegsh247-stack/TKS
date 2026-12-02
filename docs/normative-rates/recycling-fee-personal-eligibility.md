@@ -38,36 +38,54 @@ Note 6 contains two additional rules which must be evaluated separately from the
 
 The early-alienation rule is a post-payment obligation. It is not proof of eligibility at calculation time and should be recorded as a separate acknowledgement/monitoring item. The repeat-vehicle rule is a calculation-time override and must be checked against the payer's prior vehicle history.
 
-## Required structured input contract
+## Implemented structured input contract
 
-The existing booleans `personalUseConditionsConfirmed` and `personalUseConditionsMet` do not identify which statutory fact was checked or what evidence supports it. They must not be treated as a durable eligibility record.
+The two legacy booleans `personalUseConditionsConfirmed` and `personalUseConditionsMet` have been replaced in the calculation layer by `personalUseEligibility`.
 
-Each factual item should carry a three-state answer: `confirmed`, `not_confirmed`, or `unknown`. Unknown must never be coerced to true.
+### Facts and evidence
 
-| Field | Required data | Purpose |
-|---|---|---|
-| `payerIsImporterOrAuctionBuyer` | state + evidence reference | Confirms the payer is the importer or qualifying auction buyer |
-| `personalUseDeclared` | state + calculation declaration reference/date | Confirms the declaration required by note 7 |
-| `registeredToPayerWithin12Months` | state + TPO date and registration date/document, or explicit pending state | Confirms the registration deadline; pending is not confirmed |
-| `alternativeGround` | one of the five identifiers above | Makes the statutory alternative explicit |
-| `alternativeGroundEvidence` | evidence reference(s) for selected ground | Supports the selected alternative |
-| `foreignRelease12MonthPeriodElapsed` | state + release date and calculation submission date, conditional | Required only for the unified/aggregate-payment branch where release was decided outside Russia |
-| `repeatVehicleWithin12Months` | state + prior TPO reference/date and prior vehicle acquisition/import type | Applies the note 6 general-coefficient override |
-| `earlyAlienationAcknowledgement` | acknowledgement + TPO date + imported-vehicle applicability | Records the separate note 6 post-payment obligation where applicable |
+Each factual status is one of:
+- `confirmed` — the condition is established;
+- `not_confirmed` — the condition is affirmatively not met;
+- `unknown` — evidence is missing or inconclusive.
 
-Evidence reference means a document type and identifier or a controlled file reference; do not collect passport numbers or other unnecessary personal data in the calculation record. Retain the evidence category, verification state, and reference only.
+A confirmed fact must have a traceable evidence reference. An evidence reference contains only a document type and a controlled reference; do not store passport numbers or unnecessary personal data.
+
+| Field | Meaning |
+|---|---|
+| `acquisitionType` | `import` or `auction` |
+| `acquisitionDate` | Date the payer imported or acquired the current vehicle |
+| `tpoDate` | Date of the customs receipt order relating to the current vehicle |
+| `registrationDate` | Actual registration date to the payer; missing/pending registration does not establish eligibility |
+| `payerIsAcquirer` + `payerEvidence` | Confirms that the payer is the importer or qualifying auction buyer |
+| `personalUseDeclared` + `personalUseDeclarationEvidence` | Confirms the declaration of intended personal use in the recycling-fee calculation |
+| `registrationEvidence` | Evidence that the vehicle was registered to the payer within 12 months from the TPO |
+| `alternativeGround` + `alternativeEvidence` | Explicitly selects and evidences one of the five statutory alternatives |
+| `history.complete` + `history.evidence` | Confirms that the payer's prior personal-use vehicle history is complete |
+| `history.previousVehicles[]` | Prior personal-use vehicles with acquisition type, TPO date, and TPO reference |
+
+### Alternative-ground contract
+
+- `unified_customs_payment`: `customsPaymentMethod` is `unified_rates` or `aggregate_payment`; `releaseAuthority` is `russian_customs`, `foreign_customs`, or `unknown`; a foreign release requires `releaseDate`.
+- `first_auction_purchase`: current acquisition must be an eligible federal auction purchase and the complete prior-vehicle history must contain no previous personal-use import or auction purchase.
+- `repeat_auction_purchase`: current acquisition must be an eligible federal auction purchase and the purchase date must be at least 12 months after the latest prior personal-use vehicle's TPO.
+- `permanent_resettlement_exemption`: current acquisition must be an import and the exemption under paragraph 6 of Annex 3 to EEC Council Decision No. 107 must be confirmed.
+- `state_program_family_member`: current acquisition must be an import and the family-member status must be confirmed.
+
+The date used for the foreign-release waiting period is the **calculation submission date**, not the recycling-fee payment date. These dates are separate inputs.
 
 ## Decision logic
 
-- Any required note 7 item marked `unknown` or `not_confirmed` blocks use of the reduced coefficient. This means eligibility is not established; it does not necessarily prove substantive ineligibility.
-- A confirmed negative cumulative condition or confirmed failure of all applicable alternatives selects the general coefficient table.
-- Evaluate the note 6 repeat-vehicle rule independently. If it applies, use the general coefficients even if the note 7 fields otherwise appear satisfied.
-- Evaluate early alienation separately as a post-payment obligation, and apply it only within the wording and scope of note 6.
-- The foreign-release 12-month period is conditional only on the unified/aggregate-payment branch where release was decided outside Russia.
-- Future registration deadlines and post-payment obligations must be distinguished from already verified historical facts.
-- Reduced coefficients still require the separate technical thresholds in the active ruleset (power and, where applicable, displacement).
-- Keep the existing fail-closed behavior until structured eligibility, payer vehicle history, persistence, and evidence review are implemented end-to-end.
+- Any required fact or evidence reference that is `unknown` or missing blocks the reduced coefficient. This means eligibility is not established; it does not necessarily prove substantive ineligibility.
+- A confirmed negative cumulative condition or a confirmed failure of the selected alternative makes the payer ineligible for the reduced coefficient; the general coefficient table is used.
+- The complete prior-vehicle history is required independently of the selected alternative. If history is incomplete, the calculation cannot rule out the note 6 override.
+- The note 6 repeat-vehicle restriction is evaluated independently. If a current import or auction purchase occurs before 12 months have elapsed from the TPO of another personal-use vehicle, the general coefficients override the reduced treatment.
+- The early-alienation rule is separate. The result flags it as applicable only when the reduced coefficient is actually used for an imported vehicle; the legal top-up rule is not extended to auction-acquired vehicles.
+- A missing registration date is not treated as proof of compliance. The current implementation fails closed until registration within the 12-month period is evidenced.
+- The technical power/displacement thresholds are checked only after the legal eligibility result. Meeting the legal conditions alone does not qualify a vehicle outside the reduced technical bands.
 
+The calculation layer is now structured and fail-closed. Evidence storage, completeness of the payer's history, and end-to-end evidence verification are not yet backed by persistence or an interface; those remain outside this code-only stage.
+  
 ## Legal sources
 
 - Government Resolution No. 1291 of 26.12.2013, section I, notes 6 and 7, as amended by Government Resolution No. 1713 of 01.11.2025; official publication of the amendment:  
