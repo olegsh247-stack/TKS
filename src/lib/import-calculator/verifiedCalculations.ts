@@ -25,7 +25,7 @@ export async function calculateCustomsWithVerifiedRules(input: {
 }
 
 export async function calculateRecyclingFeeWithVerifiedRules(input: {
-  powertrain: ReferencePowertrain; paymentDate: string; manufactureYear: number; manufactureMonth: number | null;
+  powertrain: ReferencePowertrain; paymentDate: string; calculationSubmissionDate: string; manufactureYear: number; manufactureMonth: number | null;
   manufactureDay?: number | null; p30PowerKw: number | null; p30PeakPowerKw?: number | null; p30Source: string;
   engineDisplacementCc: number | null; icePowerKw: number | null; erevSerialConfirmed: boolean;
   personalUseEligibility: import("./recyclingFeeEligibility").PersonalUseEligibilityInput;
