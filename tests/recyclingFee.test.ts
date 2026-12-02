@@ -16,8 +16,7 @@ const base = {
   manufactureDay: 10,
   paymentDate: "2026-11-30",
   erevSerialConfirmed: false,
-  personalUseConditionsConfirmed: true,
-  personalUseConditionsMet: true,
+  personalUseEligibility: eligiblePersonalUse,
 };
 
 test("ICE within 160 hp and 3.0 L receives the reduced personal-use fee", () => {
@@ -303,13 +302,13 @@ test("ICE at 3,001 cc does not qualify for the reduced fee", () => {
 });
 
 test("unconfirmed personal-use conditions block recycling-fee calculation", () => {
-  const result = calculatePersonalUseRecyclingFee({ ...base, personalUseConditionsConfirmed: false });
+  const result = calculatePersonalUseRecyclingFee({ ...base, personalUseEligibility: { ...eligiblePersonalUse, payerIsAcquirer: "unknown" } });
   assert.equal(result.status, "blocked");
   if (result.status === "blocked") assert.match(result.reason, /условий личного ввоза/i);
 });
 
 test("confirmed failure of personal-use conditions selects the general coefficient table", () => {
-  const result = calculatePersonalUseRecyclingFee({ ...base, personalUseConditionsMet: false });
+  const result = calculatePersonalUseRecyclingFee({ ...base, personalUseEligibility: { ...eligiblePersonalUse, personalUseDeclared: "not_confirmed" } });
   assert.equal(result.status, "calculated");
   if (result.status === "calculated") {
     assert.equal(result.calculationType, "standard");
