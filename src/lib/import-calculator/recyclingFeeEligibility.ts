@@ -27,7 +27,9 @@ export type PersonalUseAlternativeGround =
 export type PersonalUseEligibilityInput = {
   acquisitionType: VehicleAcquisitionType;
   acquisitionDate: string;
+  acquisitionEvidence: EligibilityEvidenceReference[];
   tpoDate: string;
+  currentTpoReference: string;
   registrationDate: string | null;
   payerIsAcquirer: EligibilityFact;
   payerEvidence: EligibilityEvidenceReference[];
@@ -190,6 +192,10 @@ export function evaluatePersonalUseEligibility(
       postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
+  }
+
+  if (!hasEvidence(input.acquisitionEvidence) || !input.currentTpoReference.trim()) {
+    return { status: "unverified", reason: "Не приложено подтверждение даты ввоза/покупки или текущего ТПО.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
   }
 
   if (!hasEvidence(input.payerEvidence)) {
