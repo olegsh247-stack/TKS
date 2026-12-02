@@ -243,21 +243,6 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!hasEvidence(input.alternativeEvidence)) {
-    return { status: "unverified", reason: "Не приложено подтверждение выбранного альтернативного основания сноски 7.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
-  }
-
-  const alternative = evaluateAlternative(input, calculationDate);
-  if (alternative.status !== "ok") {
-    return {
-      status: alternative.status === "no" ? "ineligible" : "unverified",
-      reason: alternative.reason,
-      repeatVehicleOverride: false,
-      postPaymentAlienationRuleInScope,
-      postPaymentAlienationDeadline: alienationDeadline,
-    };
-  }
-
   if (!input.history.complete || !hasEvidence(input.history.evidence)) {
     return {
       status: "unverified",
@@ -299,6 +284,23 @@ export function evaluatePersonalUseEligibility(
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
+
+  if (!hasEvidence(input.alternativeEvidence)) {
+    return { status: "unverified", reason: "Не приложено подтверждение выбранного альтернативного основания сноски 7.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
+  }
+
+  const alternative = evaluateAlternative(input, calculationDate);
+  if (alternative.status !== "ok") {
+    return {
+      status: alternative.status === "no" ? "ineligible" : "unverified",
+      reason: alternative.reason,
+      repeatVehicleOverride: false,
+      postPaymentAlienationRuleInScope,
+      postPaymentAlienationDeadline: alienationDeadline,
+    };
+  }
+
+
 
   return {
     status: "eligible",
