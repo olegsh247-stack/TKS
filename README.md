@@ -17,6 +17,23 @@
 GitHub Actions выполняет обе проверки при push в `main` и рабочие ветки `feature/**`.
 
 
+## Assistant workflow and power evidence
+
+Every `asd` request must begin by reopening the current-branch versions of
+`skills/tks-calculator/SKILL.md`, `docs/vehicle-identification.md` and
+`prompts/calculator-system-prompt.md`, then checking the applicable normative
+rules. The assistant must reconcile already-known dialogue inputs before any
+vehicle search. The regression suite checks that these preflight requirements
+and the critical identification rules remain present in all instruction sources.
+
+For electric power, use Drom's aggregate field `Электродвигатель — Мощность, кВт`
+as the total traction-motor peak power. Never add front and rear motor ratings
+again when Drom already reports the aggregate. Documented P30 takes priority;
+when absent, the agreed estimate is aggregate peak traction-motor power × 0.45.
+Every estimate must retain its source and be explicitly labelled as estimated.
+The calculation code and tests implement this fallback for recycling-fee power
+and BEV/EREV customs excise power.
+
 ## Production calculation gate
 
 Production customs and recycling calculations require a unique, date-effective, structurally
