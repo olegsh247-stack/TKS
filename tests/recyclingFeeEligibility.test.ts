@@ -145,7 +145,7 @@ test("incomplete previous-vehicle history blocks reduced eligibility", () => {
 
 test("early-alienation obligation is reported only for an imported vehicle", () => {
   const imported = evaluatePersonalUseEligibility(base, "2026-11-30");
-  assert.equal(imported.postPaymentAlienationRuleApplies, true);
+  assert.equal(imported.postPaymentAlienationRuleInScope, true);
   const auction = evaluatePersonalUseEligibility({
     ...base,
     acquisitionType: "auction",
