@@ -43,7 +43,7 @@ export type RecyclingFeeResult =
     };
 
 export type CoefficientBracket = {
-  maxPowerKw: number;
+  maxPowerKw: number | null;
   upTo3Years: number;
   over3Years: number;
 };
@@ -55,7 +55,7 @@ export type RecyclingFeeRules = {
   personalMaxDisplacementCc: number;
   personalReducedCoefficients: { upTo3Years: number; over3Years: number };
   evErevBrackets: CoefficientBracket[];
-  iceHybridBrackets: Array<{ maxCc: number; powerBrackets: CoefficientBracket[] }>;
+  iceHybridBrackets: Array<{ maxCc: number | null; powerBrackets: CoefficientBracket[] }>;
   legalBasis: string;
 };
 
@@ -83,7 +83,7 @@ function getPowerBracket(
   brackets: readonly CoefficientBracket[],
   powerKw: number,
 ): CoefficientBracket | undefined {
-  return brackets.find((bracket) => powerKw <= bracket.maxPowerKw);
+  return brackets.find((bracket) => bracket.maxPowerKw === null || powerKw <= bracket.maxPowerKw);
 }
 
 export function calculatePersonalUseRecyclingFee(
@@ -218,7 +218,7 @@ export function calculatePersonalUseRecyclingFee(
     calculationType = "standard";
   } else {
     const displacementBracket = input.rules.iceHybridBrackets.find(
-      (bracket) => (engineDisplacementCc as number) <= bracket.maxCc,
+      (bracket) => (bracket.maxCc === null || (engineDisplacementCc as number) <= bracket.maxCc),
     );
     coefficientBracket = displacementBracket
       ? getPowerBracket(displacementBracket.powerBrackets, calculatedPowerKw)
