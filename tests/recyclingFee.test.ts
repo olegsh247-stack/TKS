@@ -27,6 +27,7 @@ test("ICE within 160 hp and 3.0 L receives the reduced personal-use fee", () => 
   assert.equal(result.calculationType, "personal_reduced");
   assert.equal(result.coefficient, 0.26);
   assert.equal(result.amountRub, 5_200);
+  assert.equal(result.postPaymentAlienationRuleApplies, true);
   assert.equal(result.calculatedPowerKw, 110);
 });
 
@@ -305,7 +306,23 @@ test("ICE at 3,001 cc does not qualify for the reduced fee", () => {
 test("unconfirmed personal-use conditions block recycling-fee calculation", () => {
   const result = calculatePersonalUseRecyclingFee({ ...base, personalUseEligibility: { ...eligiblePersonalUse, payerIsAcquirer: "unknown" } });
   assert.equal(result.status, "blocked");
-  if (result.status === "blocked") assert.match(result.reason, /условий личного ввоза/i);
+  if (result.status === "blocked") assert.match(result.reason, /плательщик утильсбора/i);
+});
+
+test("auction purchase does not trigger the imported-vehicle alienation top-up rule", () => {
+  const result = calculatePersonalUseRecyclingFee({
+    ...base,
+    personalUseEligibility: {
+      ...eligiblePersonalUse,
+      acquisitionType: "auction",
+      alternativeGround: { type: "first_auction_purchase" },
+    },
+  });
+  assert.equal(result.status, "calculated");
+  if (result.status === "calculated") {
+    assert.equal(result.calculationType, "personal_reduced");
+    assert.equal(result.postPaymentAlienationRuleApplies, false);
+  }
 });
 
 test("confirmed failure of personal-use conditions selects the general coefficient table", () => {
