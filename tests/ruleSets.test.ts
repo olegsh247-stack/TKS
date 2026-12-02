@@ -72,3 +72,22 @@ test("absence of production legal rulesets blocks calculation instead of using t
     }), /No verified CUSTOMS_PERSONAL_IMPORT ruleset/i);
   } finally { resetTksDatabase(); }
 });
+
+test("verified customs rules reject a final finite bracket that leaves values uncovered", async () => {
+  const incompleteRules = {
+    ...customsRules,
+    customsFee: customsRules.customsFee.map((item, index, all) =>
+      index === all.length - 1 ? { ...item, maxRub: 10_000_000 } : item),
+  };
+  const row = { id: 10, jurisdiction: "RU", rule_code: "CUSTOMS_PERSONAL_IMPORT", powertrain_type: "ICE",
+    effective_from: "2026-01-01", effective_to: "2026-12-31", legal_source_name: "Official act",
+    legal_source_url: "https://example.test/law", source_checked_at: "2026-12-02", rules: incompleteRules };
+  configureTksDatabase(async <Row>() => ({ rows: [row as Row] }));
+  try {
+    await assert.rejects(() => getVerifiedImportRuleSet({
+      ruleCode: "CUSTOMS_PERSONAL_IMPORT", powertrain: "ICE", calculationDate: "2026-12-01",
+    }), /structural validation/i);
+  } finally {
+    resetTksDatabase();
+  }
+});
