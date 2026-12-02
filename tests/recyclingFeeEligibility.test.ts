@@ -163,6 +163,21 @@ test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions"
   if (result.status === "standard_override") assert.equal(result.repeatVehicleOverride, true);
 });
 
+test("note 6 does not override when the current vehicle is acquired on the 12-month anniversary", () => {
+  const result = evaluatePersonalUseEligibility({
+    ...base,
+    acquisitionDate: "2026-06-01",
+    tpoDate: "2026-11-30",
+    registrationDate: "2026-12-01",
+    history: {
+      complete: true,
+      evidence: [{ documentType: "history_check", reference: "test-history" }],
+      previousVehicles: [{ acquisitionType: "import", tpoDate: "2025-06-01", tpoReference: "test-prior-tpo" }],
+    },
+  }, "2026-11-30");
+  assert.equal(result.status, "eligible");
+});
+
 test("incomplete previous-vehicle history blocks reduced eligibility", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
