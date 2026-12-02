@@ -3,6 +3,7 @@ import test from "node:test";
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
 import { calculatePersonalImportCustoms } from "../src/lib/import-calculator/customsDuty.ts";
 import { customsRules, recyclingRules } from "./fixtures/calculatorRules.ts";
+import { eligiblePersonalUse } from "./fixtures/personalUseEligibility.ts";
 
 const common = {
   rules: recyclingRules,
