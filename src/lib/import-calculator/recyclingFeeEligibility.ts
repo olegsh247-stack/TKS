@@ -16,6 +16,7 @@ export type PersonalUseAlternativeGround =
   | {
       type: "unified_customs_payment";
       customsPaymentMethod: "unified_rates" | "aggregate_payment";
+      paymentConfirmed: EligibilityFact;
       releaseAuthority: "russian_customs" | "foreign_customs" | "unknown";
       releaseDate: string | null;
     }
@@ -105,6 +106,10 @@ function evaluateAlternative(
   if (ground.type === "unified_customs_payment") {
     if (input.acquisitionType !== "import") {
       return { status: "no", reason: "Единые ставки или совокупный таможенный платёж применимы к ввезённому автомобилю, а не к покупке на аукционе." };
+    }
+    const paymentStatus = factResult(ground.paymentConfirmed);
+    if (paymentStatus !== "ok") {
+      return { status: paymentStatus, reason: "Не подтверждена уплата таможенных пошлин и налогов по единым ставкам или в виде совокупного таможенного платежа." };
     }
     if (ground.releaseAuthority === "unknown") {
       return { status: "unknown", reason: "Не подтверждено, каким таможенным органом принято решение о выпуске автомобиля." };
