@@ -84,23 +84,53 @@ for (const powertrain of ["PHEV", "HEV"] as const) {
   });
 }
 
-test("BEV blocks calculation when documented P30 is missing even if peak power is known", () => {
+test("BEV uses agreed estimated P30 from aggregate peak motor power when documented P30 is absent", () => {
   const fee = calculatePersonalUseRecyclingFee({ ...common, powertrain: "BEV", p30PowerKw: null,
-    p30PeakPowerKw: 120, engineDisplacementCc: null, icePowerKw: null, erevSerialConfirmed: false });
-  assert.equal(fee.status, "blocked");
+    p30PeakPowerKw: 174, engineDisplacementCc: null, icePowerKw: null,
+    p30Source: "Drom: Электродвигатель — мощность 174 кВт", erevSerialConfirmed: false });
+  assert.equal(fee.status, "calculated");
+  if (fee.status === "calculated") {
+    assert.equal(fee.calculatedPowerKw, 78.3);
+    assert.equal(fee.p30Estimated, true);
+    assert.equal(fee.powerBasis.includes("× 0,45"), true);
+    assert.match(fee.p30Source, /174 кВт/);
+  }
   const customs = calculatePersonalImportCustoms({ rules: customsRules, powertrain: "BEV",
     ageCategory: "up_to_3_years", customsValueRub: 2_000_000, eurRubRate: 90,
-    engineDisplacementCc: null, p30PowerKw: null, p30PeakPowerKw: 120,
-    p30Source: "Каталог производителя", erevSerialConfirmed: false, declarationDate: "2026-11-30" });
-  assert.equal(customs.status, "blocked");
+    engineDisplacementCc: null, p30PowerKw: null, p30PeakPowerKw: 174,
+    p30Source: "Drom: Электродвигатель — мощность 174 кВт", erevSerialConfirmed: false, declarationDate: "2026-11-30" });
+  assert.equal(customs.status, "calculated");
+  if (customs.status === "calculated") {
+    assert.equal(customs.excisePowerKw, 78.3);
+    assert.equal(customs.p30Estimated, true);
+    assert.equal(customs.warnings.length, 1);
+  }
 });
 
-test("HEV and PHEV block calculation without documented P30 despite peak motor power", () => {
+test("HEV and PHEV add estimated P30 to ICE power when documented P30 is absent", () => {
   for (const powertrain of ["HEV", "PHEV"] as const) {
     const result = calculatePersonalUseRecyclingFee({
       ...common, powertrain, p30PowerKw: null, p30PeakPowerKw: 40,
+      p30Source: "Drom: aggregate traction motor peak power 40 kW",
       engineDisplacementCc: 1496, icePowerKw: 100, erevSerialConfirmed: false,
     });
-    assert.equal(result.status, "blocked");
+    assert.equal(result.status, "calculated");
+    if (result.status === "calculated") {
+      assert.equal(result.calculatedPowerKw, 118);
+      assert.equal(result.p30Estimated, true);
+    }
+  }
+});
+
+test("Lexus RX350h aggregate motor power is not split by axle before P30 fallback", () => {
+  const result = calculatePersonalUseRecyclingFee({
+    ...common, powertrain: "HEV", p30PowerKw: null, p30PeakPowerKw: 174,
+    p30Source: "Drom: Электродвигатель — мощность 174 кВт",
+    engineDisplacementCc: 2487, icePowerKw: 139.7, erevSerialConfirmed: false,
+  });
+  assert.equal(result.status, "calculated");
+  if (result.status === "calculated") {
+    assert.equal(result.calculatedPowerKw, 218);
+    assert.equal(result.p30Estimated, true);
   }
 });
