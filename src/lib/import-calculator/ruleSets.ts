@@ -36,23 +36,27 @@ type RuleSetRow = {
 function record(value: unknown): value is Record<string, unknown> { return value !== null && typeof value === "object" && !Array.isArray(value); }
 function positive(value: unknown): boolean { return typeof value === "number" && Number.isFinite(value) && value > 0; }
 function nonNegative(value: unknown): boolean { return typeof value === "number" && Number.isFinite(value) && value >= 0; }
-function limit(value: unknown): boolean { return value === Number.POSITIVE_INFINITY || positive(value); }
+function limit(value: unknown): boolean { return value === null || value === Number.POSITIVE_INFINITY || positive(value); }
 function brackets(value: unknown, limitKey: string, amountKeys: string[]): boolean {
   if (!Array.isArray(value) || value.length === 0) return false;
   let previous = 0;
-  for (const item of value) {
-    if (!record(item) || !limit(item[limitKey]) || (item[limitKey] as number) <= previous ||
+  for (let index = 0; index < value.length; index += 1) {
+    const item = value[index];
+    if (!record(item) || !limit(item[limitKey]) ||
+        (item[limitKey] === null ? index !== value.length - 1 : (item[limitKey] as number) <= previous) ||
         !amountKeys.every((key) => nonNegative(item[key]))) return false;
-    previous = item[limitKey] as number;
+    if (item[limitKey] !== null) previous = item[limitKey] as number;
   }
   return true;
 }
 function orderedLimitObjects(value: unknown, key: string): boolean {
   if (!Array.isArray(value) || value.length === 0) return false;
   let previous = 0;
-  for (const item of value) {
-    if (!record(item) || !limit(item[key]) || (item[key] as number) <= previous) return false;
-    previous = item[key] as number;
+  for (let index = 0; index < value.length; index += 1) {
+    const item = value[index];
+    if (!record(item) || !limit(item[key]) ||
+        (item[key] === null ? index !== value.length - 1 : (item[key] as number) <= previous)) return false;
+    if (item[key] !== null) previous = item[key] as number;
   }
   return true;
 }
@@ -114,8 +118,8 @@ export async function getVerifiedImportRuleSet<T>(input: {
   jurisdiction?: string;
 }): Promise<VerifiedImportRuleSet<T>> {
   const result = await query<RuleSetRow>(
-    `SELECT id, jurisdiction, rule_code, powertrain_type, effective_from,
-      !row.legal_source_name?.trim() || !legalUrlIsHttps ||
+    `SELECT id, jurisdiction, rule_code, powertrain_type, effective_from, effective_to,
+      legal_source_name, legal_source_url, source_checked_at, rules
      FROM import_rule_sets
      WHERE jurisdiction = $1
        AND rule_code = $2
