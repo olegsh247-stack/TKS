@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "packageId": "ru-personal-import-2026-12-01",
+  "controlDate": "2026-12-01",
+  "sourceCheckedAt": "2026-12-02",
+  "status": "candidate",
+  "productionLoadAllowed": false,
+  "note": "Кандидатный пакет для ручного review и последующего импорта. Не является SQL seed и не должен автоматически переводиться в verified.",
+  "rulesets": [
+    {
+      "jurisdiction": "RU",
+      "ruleCode": "CUSTOMS_PERSONAL_IMPORT",
+      "powertrainType": "ALL",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "status": "draft",
+      "legalSourceName": "Решение Совета ЕЭК №107; ТК ЕАЭС; Постановление Правительства РФ №1637; НК РФ",
+      "legalSourceUrl": "https://docs.eaeunion.org/documents/317/8824/",
+      "sourceCheckedAt": "2026-12-02",
+      "rules": {
+        "customsFee": [
+          {
+            "maxRub": 200000,
+            "amountRub": 1231
+          },
+          {
+            "maxRub": 450000,
+            "amountRub": 2462
+          },
+          {
+            "maxRub": 1200000,
+            "amountRub": 4924
+          },
+          {
+            "maxRub": 2700000,
+            "amountRub": 13541
+          },
+          {
+            "maxRub": 4200000,
+            "amountRub": 18465
+          },
+          {
+            "maxRub": 5500000,
+            "amountRub": 21344
+          },
+          {
+            "maxRub": 10000000,
+            "amountRub": 49240
+          },
+          {
+            "maxRub": null,
+            "amountRub": 73860
+          }
+        ],
+        "under3Rates": [
+          {
+            "maxEur": 8500,
+            "percentage": 0.54,
+            "minimumEurPerCc": 2.5
+          },
+          {
+            "maxEur": 16700,
+            "percentage": 0.48,
+            "minimumEurPerCc": 3.5
+          },
+          {
+            "maxEur": 42300,
+            "percentage": 0.48,
+            "minimumEurPerCc": 5.5
+          },
+          {
+            "maxEur": 84500,
+            "percentage": 0.48,
+            "minimumEurPerCc": 7.5
+          },
+          {
+            "maxEur": 169000,
+            "percentage": 0.48,
+            "minimumEurPerCc": 15
+          },
+          {
+            "maxEur": null,
+            "percentage": 0.48,
+            "minimumEurPerCc": 20
+          }
+        ],
+        "displacementRates": {
+          "over_3_to_5_years": [
+            {
+              "maxCc": 1000,
+              "eurPerCc": 1.5
+            },
+            {
+              "maxCc": 1500,
+              "eurPerCc": 1.7
+            },
+            {
+              "maxCc": 1800,
+              "eurPerCc": 2.5
+            },
+            {
+              "maxCc": 2300,
+              "eurPerCc": 2.7
+            },
+            {
+              "maxCc": 3000,
+              "eurPerCc": 3
+            },
+            {
+              "maxCc": null,
+              "eurPerCc": 3.6
+            }
+          ],
+          "over_5_years": [
+            {
+              "maxCc": 1000,
+              "eurPerCc": 3
+            },
+            {
+              "maxCc": 1500,
+              "eurPerCc": 3.2
+            },
+            {
+              "maxCc": 1800,
+              "eurPerCc": 3.5
+            },
+            {
+              "maxCc": 2300,
+              "eurPerCc": 4.8
+            },
+            {
+              "maxCc": 3000,
+              "eurPerCc": 5
+            },
+            {
+              "maxCc": null,
+              "eurPerCc": 5.7
+            }
+          ]
+        },
+        "exciseRates": {
+          "2026": [
+            {
+              "maxKw": 67.5,
+              "rubPerHp": 0
+            },
+            {
+              "maxKw": 112.5,
+              "rubPerHp": 64
+            },
+            {
+              "maxKw": 150,
+              "rubPerHp": 613
+            },
+            {
+              "maxKw": 225,
+              "rubPerHp": 1004
+            },
+            {
+              "maxKw": 300,
+              "rubPerHp": 1711
+            },
+            {
+              "maxKw": 375,
+              "rubPerHp": 1771
+            },
+            {
+              "maxKw": null,
+              "rubPerHp": 1829
+            }
+          ]
+        },
+        "electricDutyRate": 0.15,
+        "electricVatRate": 0.22,
+        "legalBasis": [
+          "Решение Совета ЕЭК № 107 от 20.12.2017, приложение № 2, таблица 2, пункты 3 и 4",
+          "ТК ЕАЭС, статьи 266(12), 267",
+          "Постановление Правительства РФ № 1637 от 28.11.2024, пункты 1 и 6",
+          "НК РФ, статьи 160, 164 и 193",
+          "Решение Коллегии ЕЭК № 81 от 23.09.2025"
+        ]
+      }
+    },
+    {
+      "jurisdiction": "RU",
+      "ruleCode": "RECYCLING_FEE_PERSONAL",
+      "powertrainType": "ALL",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "status": "draft",
+      "legalSourceName": "Постановление Правительства РФ №1291 в редакции Постановления №1713",
+      "legalSourceUrl": "https://publication.pravo.gov.ru/document/0001202511010019",
+      "sourceCheckedAt": "2026-12-02",
+      "rules": {
+        "baseRateRub": 20000,
+        "personalEvMaxPowerKw": 58.84,
+        "personalIceHybridMaxPowerKw": 117.68,
+        "personalMaxDisplacementCc": 3000,
+        "personalReducedCoefficients": {
+          "upTo3Years": 0.17,
+          "over3Years": 0.26
+        },
+        "evErevBrackets": [
+          {
+            "maxPowerKw": 58.84,
+            "upTo3Years": 40.04,
+            "over3Years": 70.44
+          },
+          {
+            "maxPowerKw": 73.55,
+            "upTo3Years": 49.56,
+            "over3Years": 82.08
+          },
+          {
+            "maxPowerKw": 95.61,
+            "upTo3Years": 65.88,
+            "over3Years": 95.64
+          },
+          {
+            "maxPowerKw": 117.68,
+            "upTo3Years": 78,
+            "over3Years": 111.36
+          },
+          {
+            "maxPowerKw": 139.75,
+            "upTo3Years": 92.4,
+            "over3Years": 129.72
+          },
+          {
+            "maxPowerKw": 161.81,
+            "upTo3Years": 109.68,
+            "over3Years": 151.2
+          },
+          {
+            "maxPowerKw": 183.88,
+            "upTo3Years": 129.96,
+            "over3Years": 176.16
+          },
+          {
+            "maxPowerKw": 205.94,
+            "upTo3Years": 153.96,
+            "over3Years": 205.2
+          },
+          {
+            "maxPowerKw": null,
+            "upTo3Years": 182.4,
+            "over3Years": 239.04
+          }
+        ],
+        "iceHybridBrackets": [
+          {
+            "maxCc": 1000,
+            "powerBrackets": [
+              {
+                "maxPowerKw": 117.68,
+                "upTo3Years": 14.88,
+                "over3Years": 27.6
+              },
+              {
+                "maxPowerKw": 139.75,
+                "upTo3Years": 15.36,
+                "over3Years": 28.43
+              },
+              {
+                "maxPowerKw": 161.81,
+                "upTo3Years": 15.84,
+                "over3Years": 29.28
+              },
+              {
+                "maxPowerKw": 183.88,
+                "upTo3Years": 16.2,
+                "over3Years": 30.12
+              },
+              {
+                "maxPowerKw": null,
+                "upTo3Years": 17.28,
+                "over3Years": 30.12
+              }
+            ]
+          },
+          {
+            "maxCc": 2000,
+            "powerBrackets": [
+              {
+                "maxPowerKw": 117.68,
+                "upTo3Years": 40.04,
+                "over3Years": 70.44
+              },
+              {
+                "maxPowerKw": 139.75,
+                "upTo3Years": 45,
+                "over3Years": 74.64
+              },
+              {
+                "maxPowerKw": 161.81,
+                "upTo3Years": 47.64,
+                "over3Years": 79.2
+              },
+              {
+                "maxPowerKw": 183.88,
+                "upTo3Years": 50.52,
+                "over3Years": 83.88
+              },
+              {
+                "maxPowerKw": 205.94,
+                "upTo3Years": 57.12,
+                "over3Years": 91.92
+              },
+              {
+                "maxPowerKw": 228,
+                "upTo3Years": 64.56,
+                "over3Years": 100.56
+              },
+              {
+                "maxPowerKw": 250.07,
+                "upTo3Years": 72.96,
+                "over3Years": 110.16
+              },
+              {
+                "maxPowerKw": 272.13,
+                "upTo3Years": 83.16,
+                "over3Years": 120.6
+              },
+              {
+                "maxPowerKw": 294.2,
+                "upTo3Years": 94.8,
+                "over3Years": 132
+              },
+              {
+                "maxPowerKw": 316.26,
+                "upTo3Years": 108,
+                "over3Years": 144.6
+              },
+              {
+                "maxPowerKw": 338.33,
+                "upTo3Years": 123.24,
+                "over3Years": 158.4
+              },
+              {
+                "maxPowerKw": 367.75,
+                "upTo3Years": 140.4,
+                "over3Years": 173.4
+              },
+              {
+                "maxPowerKw": null,
+                "upTo3Years": 160.08,
+                "over3Years": 189.84
+              }
+            ]
+          },
+          {
+            "maxCc": 3000,
+            "powerBrackets": [
+              {
+                "maxPowerKw": 117.68,
+                "upTo3Years": 112.52,
+                "over3Years": 170.36
+              },
+              {
+                "maxPowerKw": 139.75,
+                "upTo3Years": 115.34,
+                "over3Years": 172.8
+              },
+              {
+                "maxPowerKw": 161.81,
+                "upTo3Years": 118.2,
+                "over3Years": 175.08
+              },
+              {
+                "maxPowerKw": 183.88,
+                "upTo3Years": 120.12,
+                "over3Years": 177.6
+              },
+              {
+                "maxPowerKw": 205.94,
+                "upTo3Years": 126,
+                "over3Years": 183
+              },
+              {
+                "maxPowerKw": 228,
+                "upTo3Years": 131.04,
+                "over3Years": 188.52
+              },
+              {
+                "maxPowerKw": 250.07,
+                "upTo3Years": 136.32,
+                "over3Years": 193.68
+              },
+              {
+                "maxPowerKw": 272.13,
+                "upTo3Years": 141.72,
+                "over3Years": 199.08
+              },
+              {
+                "maxPowerKw": 294.2,
+                "upTo3Years": 147.48,
+                "over3Years": 204.72
+              },
+              {
+                "maxPowerKw": 316.26,
+                "upTo3Years": 153.36,
+                "over3Years": 210.48
+              },
+              {
+                "maxPowerKw": 338.33,
+                "upTo3Years": 159.48,
+                "over3Years": 216.36
+              },
+              {
+                "maxPowerKw": 367.75,
+                "upTo3Years": 165.84,
+                "over3Years": 222.36
+              },
+              {
+                "maxPowerKw": null,
+                "upTo3Years": 172.44,
+                "over3Years": 228.6
+              }
+            ]
+          },
+          {
+            "maxCc": 3500,
+            "powerBrackets": [
+              {
+                "maxPowerKw": 117.68,
+                "upTo3Years": 129.2,
+                "over3Years": 197.81
+              },
+              {
+                "maxPowerKw": 139.75,
+                "upTo3Years": 131.76,
+                "over3Years": 200.04
+              },
+              {
+                "maxPowerKw": 161.81,
+                "upTo3Years": 134.4,
+                "over3Years": 202.2
+              },
+              {
+                "maxPowerKw": 183.88,
+                "upTo3Years": 137.16,
+                "over3Years": 204.36
+              },
+              {
+                "maxPowerKw": 205.94,
+                "upTo3Years": 140.52,
+                "over3Years": 207.24
+              },
+              {
+                "maxPowerKw": 228,
+                "upTo3Years": 144,
+                "over3Years": 212.4
+              },
+              {
+                "maxPowerKw": 250.07,
+                "upTo3Years": 151.92,
+                "over3Years": 217.8
+              },
+              {
+                "maxPowerKw": 272.13,
+                "upTo3Years": 160.32,
+                "over3Years": 224.28
+              },
+              {
+                "maxPowerKw": 294.2,
+                "upTo3Years": 169.2,
+                "over3Years": 231
+              },
+              {
+                "maxPowerKw": 316.26,
+                "upTo3Years": 178.44,
+                "over3Years": 237.96
+              },
+              {
+                "maxPowerKw": 338.33,
+                "upTo3Years": 188.28,
+                "over3Years": 245.04
+              },
+              {
+                "maxPowerKw": 367.75,
+                "upTo3Years": 198.6,
+                "over3Years": 252.48
+              },
+              {
+                "maxPowerKw": null,
+                "upTo3Years": 209.52,
+                "over3Years": 260.04
+              }
+            ]
+          },
+          {
+            "maxCc": null,
+            "powerBrackets": [
+              {
+                "maxPowerKw": 117.68,
+                "upTo3Years": 164.53,
+                "over3Years": 216.29
+              },
+              {
+                "maxPowerKw": 139.75,
+                "upTo3Years": 167.28,
+                "over3Years": 219.48
+              },
+              {
+                "maxPowerKw": 161.81,
+                "upTo3Years": 170.16,
+                "over3Years": 222.84
+              },
+              {
+                "maxPowerKw": 183.88,
+                "upTo3Years": 173.04,
+                "over3Years": 226.2
+              },
+              {
+                "maxPowerKw": 205.94,
+                "upTo3Years": 176.52,
+                "over3Years": 231.36
+              },
+              {
+                "maxPowerKw": 228,
+                "upTo3Years": 180,
+                "over3Years": 236.64
+              },
+              {
+                "maxPowerKw": 250.07,
+                "upTo3Years": 186.36,
+                "over3Years": 249.6
+              },
+              {
+                "maxPowerKw": 272.13,
+                "upTo3Years": 192.88,
+                "over3Years": 263.4
+              },
+              {
+                "maxPowerKw": 294.2,
+                "upTo3Years": 199.68,
+                "over3Years": 277.92
+              },
+              {
+                "maxPowerKw": 316.26,
+                "upTo3Years": 206.64,
+                "over3Years": 293.16
+              },
+              {
+                "maxPowerKw": 338.33,
+                "upTo3Years": 213.84,
+                "over3Years": 309.36
+              },
+              {
+                "maxPowerKw": 367.75,
+                "upTo3Years": 221.28,
+                "over3Years": 326.4
+              },
+              {
+                "maxPowerKw": null,
+                "upTo3Years": 229.08,
+                "over3Years": 344.28
+              }
+            ]
+          }
+        ],
+        "legalBasis": "Постановление Правительства РФ № 1291 от 26.12.2013, раздел I перечня M1, в редакции Постановления № 1713 от 01.11.2025; сноски 6 и 7."
+      }
+    }
+  ]
+}
