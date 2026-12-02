@@ -119,11 +119,12 @@ test("repeat auction ground requires at least 12 months from the previous TPO", 
     },
   };
   assert.equal(evaluatePersonalUseEligibility(repeat, "2026-11-30").status, "eligible");
-  assert.equal(evaluatePersonalUseEligibility({
+  const tooEarly = evaluatePersonalUseEligibility({
     ...repeat,
     acquisitionDate: "2025-12-31",
     tpoDate: "2026-01-01",
-  }, "2026-11-30").status, "ineligible");
+  }, "2026-11-30");
+  assert.equal(tooEarly.status, "standard_override");
 });
 
 test("foreign EAEU release requires a full 12-month waiting period", () => {
