@@ -15,6 +15,8 @@ const base = {
   manufactureDay: 10,
   paymentDate: "2026-11-30",
   erevSerialConfirmed: false,
+  personalUseConditionsConfirmed: true,
+  personalUseConditionsMet: true,
 };
 
 test("ICE within 160 hp and 3.0 L receives the reduced personal-use fee", () => {
@@ -163,7 +165,7 @@ test("EREV requires documented confirmation of serial architecture", () => {
   if (result.status === "blocked") assert.match(result.reason, /последовательн|генератор/i);
 });
 
-test("personal-use calculation does not require a separate user confirmation", () => {
+test("personal-use calculation applies reduced fee only after explicit eligibility confirmation", () => {
   const result = calculatePersonalUseRecyclingFee(base);
   assert.equal(result.status, "calculated");
   if (result.status === "calculated") {
@@ -296,5 +298,21 @@ test("ICE at 3,001 cc does not qualify for the reduced fee", () => {
   if (result.status === "calculated") {
     assert.equal(result.calculationType, "standard");
     assert.equal(result.amountRub, 2_584_000);
+  }
+});
+
+test("unconfirmed personal-use conditions block recycling-fee calculation", () => {
+  const result = calculatePersonalUseRecyclingFee({ ...base, personalUseConditionsConfirmed: false });
+  assert.equal(result.status, "blocked");
+  if (result.status === "blocked") assert.match(result.reason, /условий личного ввоза/i);
+});
+
+test("confirmed failure of personal-use conditions selects the general coefficient table", () => {
+  const result = calculatePersonalUseRecyclingFee({ ...base, personalUseConditionsMet: false });
+  assert.equal(result.status, "calculated");
+  if (result.status === "calculated") {
+    assert.equal(result.calculationType, "standard");
+    assert.equal(result.coefficient, 70.44);
+    assert.equal(result.amountRub, 1_408_800);
   }
 });
