@@ -128,7 +128,7 @@ function evaluateAlternative(
     const validPreviousDates = previousDates.filter((date): date is Date => date !== null);
     const latestPreviousTpo = validPreviousDates.reduce(
       (latest, date) => date > latest ? date : latest,
-      validPreviousDates[0],
+      validPreviousDates[0]!,
     );
     const acquisitionDate = parseDate(input.acquisitionDate);
     if (!acquisitionDate) return { status: "unknown", reason: "Не указана корректная дата текущей покупки на торгах." };
