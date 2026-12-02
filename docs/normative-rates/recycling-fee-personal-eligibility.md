@@ -66,7 +66,7 @@ A confirmed fact must have a traceable evidence reference. An evidence reference
 
 ### Alternative-ground contract
 
-- `unified_customs_payment`: `customsPaymentMethod` is `unified_rates` or `aggregate_payment`; `releaseAuthority` is `russian_customs`, `foreign_customs`, or `unknown`; a foreign release requires `releaseDate`.
+- `unified_customs_payment`: `customsPaymentMethod` is `unified_rates` or `aggregate_payment`, and `paymentConfirmed` must confirm actual payment; `releaseAuthority` is `russian_customs`, `foreign_customs`, or `unknown`; a foreign release requires `releaseDate`.
 - `first_auction_purchase`: current acquisition type must be `federal_auction` and the purchase must be at the specified Federal Property Management Agency auction and the complete prior-vehicle history must contain no previous personal-use import or auction purchase.
 - `repeat_auction_purchase`: current acquisition type must be `federal_auction` and the purchase must be at the specified Federal Property Management Agency auction and the purchase date must be at least 12 months after the latest prior personal-use vehicle's TPO.
 - `permanent_resettlement_exemption`: current acquisition must be an import and the exemption under paragraph 6 of Annex 3 to EEC Council Decision No. 107 must be confirmed.
