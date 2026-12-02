@@ -7,6 +7,7 @@ import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/r
 import { buildImportCostReport } from "../src/lib/import-calculator/calculationReport.ts";
 import { CHINA_LOGISTICS_CNY } from "../src/lib/import-calculator/vehiclePricing.ts";
 import { customsRules, recyclingRules } from "./fixtures/calculatorRules.ts";
+import { eligiblePersonalUse } from "./fixtures/personalUseEligibility.ts";
 
 const cbrXml = `<?xml version="1.0" encoding="windows-1251"?>
 <ValCurs Date="30.11.2026" name="Foreign Currency Market">
