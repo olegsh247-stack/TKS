@@ -254,7 +254,7 @@ export function evaluatePersonalUseEligibility(
   }
 
   const previousTpoDates = input.history.previousVehicles.map((vehicle) => parseDate(vehicle.tpoDate));
-  if (previousTpoDates.some((date) => date === null)) {
+  if (previousTpoDates.some((date) => date === null) || input.history.previousVehicles.some((vehicle) => !vehicle.tpoReference.trim())) {
     return {
       status: "unverified",
       reason: "В истории предыдущих автомобилей есть некорректная или отсутствующая дата ТПО.",
