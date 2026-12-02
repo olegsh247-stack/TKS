@@ -41,6 +41,7 @@ test("foreign-release waiting period uses calculation submission date, not fee p
       alternativeGround: {
         type: "unified_customs_payment",
         customsPaymentMethod: "aggregate_payment",
+      paymentConfirmed: "confirmed",
         releaseAuthority: "foreign_customs",
         releaseDate: "2025-12-01",
       },
