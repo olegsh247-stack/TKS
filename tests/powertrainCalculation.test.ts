@@ -11,6 +11,8 @@ const common = {
   manufactureDay: 10,
   paymentDate: "2026-11-30",
   p30Source: "ЭПТС",
+  personalUseConditionsConfirmed: true,
+  personalUseConditionsMet: true,
 };
 
 test("BEV uses documented P30 for recycling fee and aggregate customs", () => {
@@ -81,38 +83,23 @@ for (const powertrain of ["PHEV", "HEV"] as const) {
   });
 }
 
-test("BEV estimates missing P30 from peak motor power and marks it", () => {
+test("BEV blocks calculation when documented P30 is missing even if peak power is known", () => {
   const fee = calculatePersonalUseRecyclingFee({ ...common, powertrain: "BEV", p30PowerKw: null,
     p30PeakPowerKw: 120, engineDisplacementCc: null, icePowerKw: null, erevSerialConfirmed: false });
-  assert.equal(fee.status, "calculated");
-  if (fee.status === "calculated") {
-    assert.equal(fee.calculatedPowerKw, 54);
-    assert.equal(fee.p30Estimated, true);
-    assert.match(fee.powerBasis, /Оценочная P30/);
-  }
+  assert.equal(fee.status, "blocked");
   const customs = calculatePersonalImportCustoms({ rules: customsRules, powertrain: "BEV",
     ageCategory: "up_to_3_years", customsValueRub: 2_000_000, eurRubRate: 90,
     engineDisplacementCc: null, p30PowerKw: null, p30PeakPowerKw: 120,
     p30Source: "Каталог производителя", erevSerialConfirmed: false, declarationDate: "2026-11-30" });
-  assert.equal(customs.status, "calculated");
-  if (customs.status === "calculated") {
-    assert.equal(customs.excisePowerKw, 54);
-    assert.equal(customs.p30Estimated, true);
-    assert.match(customs.warnings.join(" "), /P30 оценён/);
-  }
+  assert.equal(customs.status, "blocked");
 });
 
-test("HEV and PHEV estimate missing P30 from documented peak motor power", () => {
+test("HEV and PHEV block calculation without documented P30 despite peak motor power", () => {
   for (const powertrain of ["HEV", "PHEV"] as const) {
     const result = calculatePersonalUseRecyclingFee({
       ...common, powertrain, p30PowerKw: null, p30PeakPowerKw: 40,
       engineDisplacementCc: 1496, icePowerKw: 100, erevSerialConfirmed: false,
     });
-    assert.equal(result.status, "calculated");
-    if (result.status === "calculated") {
-      assert.equal(result.calculatedPowerKw, 118);
-      assert.equal(result.p30Estimated, true);
-      assert.match(result.powerBasis, /оценочная P30/);
-    }
+    assert.equal(result.status, "blocked");
   }
 });
