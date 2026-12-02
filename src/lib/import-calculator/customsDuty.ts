@@ -28,13 +28,13 @@ export type CustomsPaymentResult =
   | { status: "blocked"; reason: string };
 
 export type CustomsDutyRules = {
-  customsFee: Array<{ maxRub: number; amountRub: number }>;
-  under3Rates: Array<{ maxEur: number; percentage: number; minimumEurPerCc: number }>;
+  customsFee: Array<{ maxRub: number | null; amountRub: number }>;
+  under3Rates: Array<{ maxEur: number | null; percentage: number; minimumEurPerCc: number }>;
   displacementRates: {
-    over_3_to_5_years: Array<{ maxCc: number; eurPerCc: number }>;
+    over_3_to_5_years: Array<{ maxCc: number | null; eurPerCc: number }>;
     over_5_years: Array<{ maxCc: number; eurPerCc: number }>;
   };
-  exciseRates: Record<number, Array<{ maxKw: number; rubPerHp: number }>>;
+  exciseRates: Record<number, Array<{ maxKw: number | null; rubPerHp: number }>>;
   electricDutyRate: number;
   electricVatRate: number;
   legalBasis: string[];
@@ -60,7 +60,7 @@ function roundMoney(value: number): number {
 }
 
 function getCustomsFee(customsValueRub: number, brackets: CustomsDutyRules["customsFee"]): number | null {
-  return brackets.find((bracket) => customsValueRub <= bracket.maxRub)?.amountRub ?? null;
+  return brackets.find((bracket) => bracket.maxRub === null || customsValueRub <= bracket.maxRub)?.amountRub ?? null;
 }
 
 function getExcise(
@@ -70,7 +70,7 @@ function getExcise(
 ): { amountRub: number; rateRubPerHp: number } | null {
   const brackets = ratesByYear[year];
   if (!brackets) return null;
-  const bracket = brackets.find((item) => powerKw <= item.maxKw);
+  const bracket = brackets.find((item) => item.maxKw === null || powerKw <= item.maxKw);
   if (!bracket) return null;
   const amountRub = bracket.rubPerHp === 0
     ? 0
@@ -85,7 +85,7 @@ function getUnifiedPaymentEur(
   rules: CustomsDutyRules,
 ): number | null {
   if (ageCategory === "up_to_3_years") {
-    const bracket = rules.under3Rates.find((item) => customsValueEur <= item.maxEur);
+    const bracket = rules.under3Rates.find((item) => item.maxEur === null || customsValueEur <= item.maxEur);
     if (!bracket) return null;
     return Math.max(
       customsValueEur * bracket.percentage,
@@ -94,7 +94,7 @@ function getUnifiedPaymentEur(
   }
 
   const ageRates = rules.displacementRates[ageCategory];
-  const bracket = ageRates.find((item) => displacementCc <= item.maxCc);
+  const bracket = ageRates.find((item) => item.maxCc === null || displacementCc <= item.maxCc);
   return bracket ? displacementCc * bracket.eurPerCc : null;
 }
 
