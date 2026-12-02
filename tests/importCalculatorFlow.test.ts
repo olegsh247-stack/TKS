@@ -114,6 +114,7 @@ test("incomplete recycling-fee evidence prevents a complete import total", async
       manufactureMonth: 1,
       manufactureDay: 10,
       paymentDate: "2026-11-30",
+      calculationSubmissionDate: "2026-11-30",
       erevSerialConfirmed: false,
       personalUseEligibility: eligiblePersonalUse,
     });
