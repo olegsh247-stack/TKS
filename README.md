@@ -25,3 +25,12 @@ contains arithmetic fixtures only, not legal rates, and must never be seeded int
 No production calculation is available until legal sources, effective dates, complete brackets
 and coefficients have been reviewed and entered as verified rulesets. Missing, overlapping,
 unsupported or malformed rulesets block calculation.
+
+## Candidate legal ruleset package
+
+The date-effective candidate package for the personal-import rules as of 2026-12-01 is
+`data/rulesets/ru-personal-import-2026-12-01.json`. It contains separate customs and M1
+recycling-fee rulesets with 2026 effective dates and source provenance. The package and both
+embedded rulesets remain `candidate` / `draft`; this file is not a database seed and must not
+be loaded or promoted to `verified` automatically. The JSON representation uses `null` for
+an unbounded upper bracket, as required for PostgreSQL JSONB compatibility.
