@@ -134,6 +134,7 @@ test("State Programme family-member ground is independently confirmed", () => {
 test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
+    acquisitionDate: "2026-10-01",
     tpoDate: "2026-11-30",
     registrationDate: "2026-12-01",
     history: {
