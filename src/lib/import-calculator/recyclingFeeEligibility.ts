@@ -4,7 +4,7 @@ export type EligibilityEvidenceReference = {
   documentType: string;
   reference: string;
 };
-export type VehicleAcquisitionType = "import" | "auction";
+export type VehicleAcquisitionType = "import" | "federal_auction";
 
 export type PreviousPersonalUseVehicle = {
   acquisitionType: VehicleAcquisitionType;
@@ -118,7 +118,7 @@ function evaluateAlternative(
   }
 
   if (ground.type === "first_auction_purchase") {
-    if (input.acquisitionType !== "auction") {
+    if (input.acquisitionType !== "federal_auction") {
       return { status: "no", reason: "Основание первой покупки применяется только к приобретению автомобиля на указанных федеральных торгах." };
     }
     if (!input.history.complete) return { status: "unknown", reason: "История предыдущего личного ввоза и покупок на федеральных торгах не подтверждена полностью." };
@@ -129,7 +129,7 @@ function evaluateAlternative(
   }
 
   if (ground.type === "repeat_auction_purchase") {
-    if (input.acquisitionType !== "auction") {
+    if (input.acquisitionType !== "federal_auction") {
       return { status: "no", reason: "Основание повторной покупки применяется только к приобретению автомобиля на указанных федеральных торгах." };
     }
     if (!input.history.complete) return { status: "unknown", reason: "История предыдущих личных автомобилей не подтверждена полностью." };
