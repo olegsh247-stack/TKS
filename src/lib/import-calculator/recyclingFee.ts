@@ -17,6 +17,7 @@ export type RecyclingFeeInput = {
   manufactureMonth: number | null;
   manufactureDay?: number | null;
   paymentDate: string;
+  calculationSubmissionDate: string;
   erevSerialConfirmed: boolean;
   personalUseEligibility: PersonalUseEligibilityInput;
 };
@@ -29,6 +30,7 @@ export type RecyclingFeeResult =
       ageBand: VehicleAgeBand;
       calculationType: RecyclingFeeCalculationType;
       personalUseEligibility: PersonalUseEligibilityResult;
+      postPaymentAlienationRuleApplies: boolean;
       powertrain: ReferencePowertrain;
       powerBasis: string;
       calculatedPowerKw: number;
@@ -92,7 +94,7 @@ function getPowerBracket(
 export function calculatePersonalUseRecyclingFee(
   input: RecyclingFeeInput,
 ): RecyclingFeeResult {
-  const personalUseEligibility = evaluatePersonalUseEligibility(input.personalUseEligibility, input.paymentDate);
+  const personalUseEligibility = evaluatePersonalUseEligibility(input.personalUseEligibility, input.calculationSubmissionDate);
   if (personalUseEligibility.status === "unverified") {
     return { status: "blocked", reason: personalUseEligibility.reason };
   }
@@ -254,6 +256,7 @@ export function calculatePersonalUseRecyclingFee(
     ageBand,
     calculationType,
     personalUseEligibility,
+    postPaymentAlienationRuleApplies: calculationType === "personal_reduced" && input.personalUseEligibility.acquisitionType === "import",
     powertrain: input.powertrain,
     powerBasis,
     calculatedPowerKw,
