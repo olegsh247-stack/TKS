@@ -271,8 +271,17 @@ export function evaluatePersonalUseEligibility(
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
+  if (previousTpoDates.some((date) => date! > acquisitionDate)) {
+    return {
+      status: "unverified",
+      reason: "История противоречива: ТПО предыдущего автомобиля датирован позже приобретения текущего автомобиля.",
+      repeatVehicleOverride: "unknown",
+      postPaymentAlienationRuleInScope,
+      postPaymentAlienationDeadline: alienationDeadline,
+    };
+  }
   const repeatVehicleOverride = previousTpoDates.some(
-    (date) => tpoDate < addMonthsClamped(date!, 12),
+    (date) => acquisitionDate < addMonthsClamped(date!, 12),
   );
   if (repeatVehicleOverride) {
     return {
