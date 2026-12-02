@@ -194,5 +194,5 @@ test("early-alienation obligation is reported only for an imported vehicle", () 
     acquisitionType: "auction",
     alternativeGround: { type: "first_auction_purchase" },
   }, "2026-11-30");
-  assert.equal(auction.postPaymentAlienationRuleApplies, false);
+  assert.equal(auction.postPaymentAlienationRuleInScope, false);
 });
