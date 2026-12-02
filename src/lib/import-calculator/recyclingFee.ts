@@ -1,5 +1,6 @@
 import type { ReferencePowertrain } from "./types";
 import { classifyCustomsAge } from "./customsAge";
+import { evaluatePersonalUseEligibility, type PersonalUseEligibilityInput, type PersonalUseEligibilityResult } from "./recyclingFeeEligibility";
 
 export type VehicleAgeBand = "up_to_3_years" | "over_3_years";
 export type RecyclingFeeCalculationType = "personal_reduced" | "standard";
@@ -17,8 +18,7 @@ export type RecyclingFeeInput = {
   manufactureDay?: number | null;
   paymentDate: string;
   erevSerialConfirmed: boolean;
-  personalUseConditionsConfirmed: boolean;
-  personalUseConditionsMet: boolean;
+  personalUseEligibility: PersonalUseEligibilityInput;
 };
 
 export type RecyclingFeeResult =
@@ -28,6 +28,7 @@ export type RecyclingFeeResult =
       coefficient: number;
       ageBand: VehicleAgeBand;
       calculationType: RecyclingFeeCalculationType;
+      personalUseEligibility: PersonalUseEligibilityResult;
       powertrain: ReferencePowertrain;
       powerBasis: string;
       calculatedPowerKw: number;
@@ -91,8 +92,9 @@ function getPowerBracket(
 export function calculatePersonalUseRecyclingFee(
   input: RecyclingFeeInput,
 ): RecyclingFeeResult {
-  if (!input.personalUseConditionsConfirmed) {
-    return { status: "blocked", reason: "Подтверди выполнение условий личного ввоза для выбора пониженного или общего коэффициента утильсбора." };
+  const personalUseEligibility = evaluatePersonalUseEligibility(input.personalUseEligibility, input.paymentDate);
+  if (personalUseEligibility.status === "unverified") {
+    return { status: "blocked", reason: personalUseEligibility.reason };
   }
 
   if (input.powertrain === "EREV" && !input.erevSerialConfirmed) {
@@ -206,7 +208,7 @@ export function calculatePersonalUseRecyclingFee(
     : input.rules.personalIceHybridMaxPowerKw;
   const personalDisplacementLimitApplies = !isElectric;
   const eligibleForReducedPersonalFee =
-    input.personalUseConditionsMet &&
+    personalUseEligibility.status === "eligible" &&
     calculatedPowerKw <= personalPowerLimit &&
     (!personalDisplacementLimitApplies ||
       (engineDisplacementCc !== null && engineDisplacementCc <= input.rules.personalMaxDisplacementCc));
@@ -251,6 +253,7 @@ export function calculatePersonalUseRecyclingFee(
     coefficient,
     ageBand,
     calculationType,
+    personalUseEligibility,
     powertrain: input.powertrain,
     powerBasis,
     calculatedPowerKw,
