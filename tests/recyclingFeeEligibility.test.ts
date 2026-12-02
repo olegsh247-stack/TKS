@@ -158,7 +158,7 @@ test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions"
       evidence: [{ documentType: "history_check", reference: "test-history" }],
       previousVehicles: [{ acquisitionType: "import", tpoDate: "2026-06-01", tpoReference: "test-prior-tpo" }],
     },
-  }, "2026-11-30");
+  }, "2026-12-01");
   assert.equal(result.status, "standard_override");
   if (result.status === "standard_override") assert.equal(result.repeatVehicleOverride, true);
 });
@@ -174,7 +174,7 @@ test("note 6 does not override when the current vehicle is acquired on the 12-mo
       evidence: [{ documentType: "history_check", reference: "test-history" }],
       previousVehicles: [{ acquisitionType: "import", tpoDate: "2025-06-01", tpoReference: "test-prior-tpo" }],
     },
-  }, "2026-11-30");
+  }, "2026-12-01");
   assert.equal(result.status, "eligible");
 });
 
