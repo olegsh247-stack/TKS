@@ -84,7 +84,7 @@ test("recycling ruleset carries all 66 M1 rows and supports open-ended EV, displ
   const ice = calculatePersonalUseRecyclingFee({
     rules: recycling, powertrain: "ICE", p30PowerKw: null, p30Source: "ЭПТС",
     engineDisplacementCc: 5_000, icePowerKw: 400, manufactureYear: 2026,
-    manufactureMonth: 1, manufactureDay: 1, paymentDate: "2026-12-01", erevSerialConfirmed: false, personalUseConditionsConfirmed: true, personalUseConditionsMet: true,
+    manufactureMonth: 1, manufactureDay: 1, paymentDate: "2026-12-01", calculationSubmissionDate: "2026-12-01", erevSerialConfirmed: false, personalUseEligibility: eligiblePersonalUse,
   });
   assert.equal(ice.status, "calculated");
   if (ice.status === "calculated") assert.equal(ice.coefficient, 229.08);
