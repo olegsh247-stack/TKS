@@ -1,6 +1,7 @@
 import type { ReferencePowertrain } from "./types";
 import { classifyCustomsAge } from "./customsAge";
 import { evaluatePersonalUseEligibility, type PersonalUseEligibilityInput, type PersonalUseEligibilityResult } from "./recyclingFeeEligibility";
+import { resolveP30Power } from "./p30Power";
 
 export type VehicleAgeBand = "up_to_3_years" | "over_3_years";
 export type RecyclingFeeCalculationType = "personal_reduced" | "standard";
@@ -147,23 +148,23 @@ export function calculatePersonalUseRecyclingFee(
   let p30Estimated = false;
   let engineDisplacementCc: number | null = null;
 
+  let resolvedP30Source = input.p30Source;
   if (isElectric) {
-    p30Estimated = false;
-    const resolvedP30PowerKw = input.p30PowerKw;
-    if (!input.p30Source.trim()) {
+    const p30 = resolveP30Power({
+      documentedP30Kw: input.p30PowerKw,
+      aggregatePeakMotorPowerKw: input.p30PeakPowerKw ?? null,
+      source: input.p30Source,
+    });
+    if (!p30) {
       return {
         status: "blocked",
-        reason: "Укажи документальный источник максимальной 30-минутной мощности (ОТТС, СБКТС, ЭПТС или иной допустимый документ).",
+        reason: "Нужна документированная P30 либо подтверждённая суммарная пиковая мощность тяговых электродвигателей и источник для оценки P30.",
       };
     }
-    if (!Number.isFinite(resolvedP30PowerKw) || (resolvedP30PowerKw ?? 0) <= 0) {
-      return {
-        status: "blocked",
-        reason: "Нужна документально подтверждённая максимальная 30-минутная мощность тяговых электродвигателей. Пиковая мощность её не заменяет.",
-      };
-    }
-    calculatedPowerKw = normalizePowerKw(resolvedP30PowerKw as number);
-    powerBasis = p30Estimated ? "Оценочная P30: пиковая мощность тягового электродвигателя × 0,45" : "Суммарная максимальная 30-минутная мощность тяговых электродвигателей (P30)";
+    p30Estimated = p30.estimated;
+    resolvedP30Source = p30.source;
+    calculatedPowerKw = normalizePowerKw(p30.powerKw);
+    powerBasis = p30.basis;
   } else {
     if (!Number.isFinite(input.engineDisplacementCc) || (input.engineDisplacementCc ?? 0) <= 0) {
       return {
@@ -190,18 +191,23 @@ export function calculatePersonalUseRecyclingFee(
       calculatedPowerKw = icePower;
       powerBasis = "Мощность двигателя внутреннего сгорания";
     } else {
-      p30Estimated = false;
-      const hybridP30 = input.p30PowerKw;
-      if (!Number.isFinite(hybridP30) || (hybridP30 ?? 0) <= 0) {
+      const p30 = resolveP30Power({
+        documentedP30Kw: input.p30PowerKw,
+        aggregatePeakMotorPowerKw: input.p30PeakPowerKw ?? null,
+        source: input.p30Source,
+      });
+      if (!p30) {
         return {
           status: "blocked",
-          reason: "Для HEV/PHEV укажи документально подтверждённую суммарную максимальную 30-минутную мощность тяговых электродвигателей (P30).",
+          reason: "Для HEV/PHEV нужна документированная P30 либо подтверждённая суммарная пиковая мощность электродвигателей и источник для оценки P30.",
         };
       }
-      calculatedPowerKw = normalizePowerKw(icePower + normalizePowerKw(hybridP30 as number));
-      powerBasis = p30Estimated
-        ? "Мощность ДВС + оценочная P30 (пиковая мощность тягового электродвигателя × 0,45)"
-        : "Мощность ДВС + суммарная максимальная 30-минутная мощность тяговых электродвигателей";
+      p30Estimated = p30.estimated;
+      resolvedP30Source = p30.source;
+      calculatedPowerKw = normalizePowerKw(icePower + normalizePowerKw(p30.powerKw));
+      powerBasis = p30.estimated
+        ? "Мощность ДВС + оценочная P30 (суммарная пиковая мощность электродвигателей × 0,45)"
+        : "Мощность ДВС + суммарная максимальная 30-минутная мощность электродвигателей";
     }
   }
 
@@ -261,7 +267,7 @@ export function calculatePersonalUseRecyclingFee(
     powerBasis,
     calculatedPowerKw,
     p30Estimated,
-    p30Source: input.p30Source,
+    p30Source: resolvedP30Source,
     engineDisplacementCc,
     baseRateRub: input.rules.baseRateRub,
     legalBasis: input.rules.legalBasis,
