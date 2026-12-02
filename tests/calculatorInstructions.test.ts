@@ -19,6 +19,7 @@ test("vehicle workflow excludes irrelevant trim selection and repeat questions",
   assert.match(workflow, /Не показывать заводские комплектации/);
   assert.match(workflow, /Не запрашивать повторно сведения/);
   assert.match(workflow, /Не спрашивать «новый или с пробегом»/);
+  assert.match(workflow, /не включай в цену автомобиля или таможенную стоимость/i);
 });
 
 test("Drom aggregate electric motor power is not summed again by axle", () => {
