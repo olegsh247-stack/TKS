@@ -31,6 +31,28 @@ test("ICE within 160 hp and 3.0 L receives the reduced personal-use fee", () => 
   assert.equal(result.calculatedPowerKw, 110);
 });
 
+test("foreign-release waiting period uses calculation submission date, not fee payment date", () => {
+  const result = calculatePersonalUseRecyclingFee({
+    ...base,
+    paymentDate: "2026-11-30",
+    calculationSubmissionDate: "2026-12-01",
+    personalUseEligibility: {
+      ...eligiblePersonalUse,
+      alternativeGround: {
+        type: "unified_customs_payment",
+        customsPaymentMethod: "aggregate_payment",
+        releaseAuthority: "foreign_customs",
+        releaseDate: "2025-12-01",
+      },
+    },
+  });
+  assert.equal(result.status, "calculated");
+  if (result.status === "calculated") {
+    assert.equal(result.personalUseEligibility.status, "eligible");
+    assert.equal(result.calculationType, "personal_reduced");
+  }
+});
+
 test("ICE over 160 hp uses the 2026 standard coefficient table", () => {
   const result = calculatePersonalUseRecyclingFee({
     ...base,
