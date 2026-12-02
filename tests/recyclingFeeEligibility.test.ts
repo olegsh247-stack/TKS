@@ -44,9 +44,18 @@ test("registration exactly on the 12-month deadline is accepted", () => {
   assert.equal(result.status, "eligible");
 });
 
+test("pending registration does not establish reduced eligibility", () => {
+  const result = evaluatePersonalUseEligibility({
+    ...base,
+    registrationDate: null,
+  }, "2026-11-30");
+  assert.equal(result.status, "unverified");
+});
+
 test("registration after the 12-month deadline is rejected", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
+    acquisitionDate: "2025-02-28",
     tpoDate: "2025-02-28",
     registrationDate: "2026-03-01",
   }, "2026-03-01");
