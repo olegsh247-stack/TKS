@@ -38,7 +38,7 @@ export type PersonalUseEligibilityResult =
       alternativeGround: PersonalUseAlternativeGround["type"];
       registrationDeadline: string;
       repeatVehicleOverride: false;
-      postPaymentAlienationRuleApplies: boolean;
+      postPaymentAlienationRuleInScope: boolean;
       postPaymentAlienationDeadline: string | null;
       reason: string;
     }
@@ -73,7 +73,7 @@ function iso(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-function factResult(fact: EligibilityFact, label: string): "ok" | "no" | "unknown" {
+function factResult(fact: EligibilityFact): "ok" | "no" | "unknown" {
   if (fact === "confirmed") return "ok";
   if (fact === "not_confirmed") return "no";
   return "unknown";
@@ -138,7 +138,7 @@ function evaluateAlternative(
     if (input.acquisitionType !== "import") {
       return { status: "no", reason: "Освобождение при постоянном переселении относится к ввозу автомобиля." };
     }
-    const state = factResult(ground.exemptionConfirmed, "exemption");
+    const state = factResult(ground.exemptionConfirmed);
     return state === "ok"
       ? { status: "ok", reason: "Подтверждено освобождение при постоянном переселении по пункту 6 приложения № 3 к Решению № 107." }
       : { status: state, reason: "Не подтверждено применимое освобождение при постоянном переселении." };
@@ -147,7 +147,7 @@ function evaluateAlternative(
   if (input.acquisitionType !== "import") {
     return { status: "no", reason: "Основание для члена семьи участника Государственной программы относится к ввозу автомобиля." };
   }
-  const state = factResult(ground.familyStatusConfirmed, "family status");
+  const state = factResult(ground.familyStatusConfirmed);
   return state === "ok"
     ? { status: "ok", reason: "Подтверждён статус члена семьи участника Государственной программы переселения." }
     : { status: state, reason: "Не подтверждён статус члена семьи участника Государственной программы переселения." };
@@ -155,18 +155,18 @@ function evaluateAlternative(
 
 export function evaluatePersonalUseEligibility(
   input: PersonalUseEligibilityInput,
-  calculationDateValue: string,
+  calculationSubmissionDateValue: string,
 ): PersonalUseEligibilityResult {
-  const calculationDate = parseDate(calculationDateValue);
+  const calculationDate = parseDate(calculationSubmissionDateValue);
   const tpoDate = parseDate(input.tpoDate);
   const acquisitionDate = parseDate(input.acquisitionDate);
   const postPaymentAlienationRuleApplies = input.acquisitionType === "import";
   const alienationDeadline = tpoDate ? iso(addMonthsClamped(tpoDate, 12)) : null;
 
-  if (!calculationDate || !tpoDate || !acquisitionDate) {
+  if (!calculationDate || !tpoDate || !acquisitionDate || acquisitionDate > tpoDate || tpoDate > calculationDate) {
     return {
       status: "unverified",
-      reason: "Для проверки льготы нужны корректные даты расчёта, приобретения автомобиля и ТПО.",
+      reason: "Для проверки льготы нужны корректные и согласованные даты подачи расчёта, приобретения автомобиля и ТПО.",
       repeatVehicleOverride: "unknown",
       postPaymentAlienationRuleApplies,
       postPaymentAlienationDeadline: alienationDeadline,
