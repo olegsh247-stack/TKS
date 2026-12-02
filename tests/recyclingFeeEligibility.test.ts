@@ -15,7 +15,7 @@ test("reduced personal-use eligibility requires every cumulative condition", () 
     assert.equal(result.alternativeGround, "unified_customs_payment");
     assert.equal(result.registrationDeadline, "2027-01-01");
     assert.equal(result.repeatVehicleOverride, false);
-    assert.equal(result.postPaymentAlienationRuleApplies, true);
+    assert.equal(result.postPaymentAlienationRuleInScope, true);
   }
 });
 
@@ -37,6 +37,7 @@ test("missing personal-use declaration does not establish eligibility", () => {
 test("registration exactly on the 12-month deadline is accepted", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
+    acquisitionDate: "2025-02-28",
     tpoDate: "2025-02-28",
     registrationDate: "2026-02-28",
   }, "2026-03-01");
