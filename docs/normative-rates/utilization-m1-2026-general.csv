@@ -1,0 +1,91 @@
+# Коэффициенты утилизационного сбора M1 — общая матрица 2026
+
+**Контрольная дата:** 01.12.2026  
+**Источник значений:** раздел I, пункты 1 и 2 перечня к Постановлению Правительства РФ № 1291 в редакции Постановления № 1713 от 01.11.2025.  
+**Базовая ставка:** 20 000 ₽.  
+**Формула:** сумма = 20 000 ₽ × коэффициент.
+
+CSV-файл содержит общие коэффициенты для:
+- транспортных средств с электродвигателями, включая последовательные гибриды;
+- автомобилей с ДВС по диапазонам рабочего объёма;
+- нового ТС и ТС, с даты выпуска которого прошло более 3 лет.
+
+Значения коэффициентов перенесены из колонок **2026 года** (новое ТС / более 3 лет) таблиц раздела I. Значения коэффициентов не являются суммой сбора в рублях.
+
+## Правила применения
+
+1. Матрица применяется к транспортным средствам, для которых не применяется специальный личный коэффициент, а также в случаях, прямо указанных в сноске 6 к перечню: производство в РФ, ввоз не для личного пользования, повторный личный ввоз до истечения 12 месяцев и доплата при отчуждении до истечения 12 месяцев.
+2. Для обычного личного ввоза сначала проверять специальную таблицу пункта 3 (BEV/последовательные гибриды) и пункта 4 (ДВС/иные гибриды) раздела I. Льготные коэффициенты и условия вынесены в [utilization-m1-personal-2026.md](utilization-m1-personal-2026.md).
+3. Мощность указывается в кВт и определяется по сноске 2 к перечню: для BEV/последовательных гибридов — суммарная максимальная 30-минутная мощность тяговых электродвигателей; для иных гибридов — сумма мощности ДВС и максимальной 30-минутной мощности электродвигателей.
+4. Границы диапазонов воспроизведены в единицах и формате нормативного перечня. Не переводить их в округлённые значения л.с. для выбора строки.
+5. Если классификация силовой установки или данные о мощности/объёме не подтверждены документами ТС, расчёт должен быть остановлен.
+
+## CSV
+
+vehicle_class,engine_cc_range,power_kw_range,coefficient_new,coefficient_over_3_years,base_rate_rub,calculation_note
+BEV_OR_SERIES_HYBRID,N/A,0–58.84,40.04,70.44,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,58.85–73.55,49.56,82.08,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,73.56–95.61,65.88,95.64,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,95.62–117.68,78,111.36,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,117.69–139.75,92.4,129.72,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,139.76–161.81,109.68,151.2,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,161.82–183.88,129.96,176.16,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,183.89–205.94,153.96,205.2,20000,amount_rub = base_rate_rub * coefficient
+BEV_OR_SERIES_HYBRID,N/A,205.95+,182.4,239.04,20000,amount_rub = base_rate_rub * coefficient
+ICE,0–1000,0–117.68,14.88,27.6,20000,amount_rub = base_rate_rub * coefficient
+ICE,0–1000,117.69–139.75,15.36,28.43,20000,amount_rub = base_rate_rub * coefficient
+ICE,0–1000,139.76–161.81,15.84,29.28,20000,amount_rub = base_rate_rub * coefficient
+ICE,0–1000,161.82–183.88,16.2,30.12,20000,amount_rub = base_rate_rub * coefficient
+ICE,0–1000,183.89+,17.28,30.12,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,0–117.68,40.04,70.44,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,117.69–139.75,45,74.64,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,139.76–161.81,47.64,79.2,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,161.82–183.88,50.52,83.88,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,183.89–205.94,57.12,91.92,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,205.95–228,64.56,100.56,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,228.01–250.07,72.96,110.16,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,250.08–272.13,83.16,120.6,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,272.14–294.20,94.8,132,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,294.21–316.26,108,144.6,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,316.27–338.33,123.24,158.4,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,338.34–367.75,140.4,173.4,20000,amount_rub = base_rate_rub * coefficient
+ICE,1000–2000,367.76+,160.08,189.84,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,0–117.68,112.52,170.36,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,117.69–139.75,115.34,172.8,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,139.76–161.81,118.2,175.08,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,161.82–183.88,120.12,177.6,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,183.89–205.94,126,183,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,205.95–228,131.04,188.52,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,228.01–250.07,136.32,193.68,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,250.08–272.13,141.72,199.08,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,272.14–294.20,147.48,204.72,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,294.21–316.26,153.36,210.48,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,316.27–338.33,159.48,216.36,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,338.34–367.75,165.84,222.36,20000,amount_rub = base_rate_rub * coefficient
+ICE,2000–3000,367.76+,172.44,228.6,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,0–117.68,129.2,197.81,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,117.69–139.75,131.76,200.04,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,139.76–161.81,134.4,202.2,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,161.82–183.88,137.16,204.36,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,183.89–205.94,140.52,207.24,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,205.95–228,144,212.4,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,228.01–250.07,151.92,217.8,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,250.08–272.13,160.32,224.28,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,272.14–294.20,169.2,231,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,294.21–316.26,178.44,237.96,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,316.27–338.33,188.28,245.04,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,338.34–367.75,198.6,252.48,20000,amount_rub = base_rate_rub * coefficient
+ICE,3000–3500,367.76+,209.52,260.04,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,0–117.68,164.53,216.29,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,117.69–139.75,167.28,219.48,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,139.76–161.81,170.16,222.84,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,161.82–183.88,173.04,226.2,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,183.89–205.94,176.52,231.36,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,205.95–228,180,236.64,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,228.01–250.07,186.36,249.6,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,250.08–272.13,192.88,263.4,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,272.14–294.20,199.68,277.92,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,294.21–316.26,206.64,293.16,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,316.27–338.33,213.84,309.36,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,338.34–367.75,221.28,326.4,20000,amount_rub = base_rate_rub * coefficient
+ICE,3500+,367.76+,229.08,344.28,20000,amount_rub = base_rate_rub * coefficient
