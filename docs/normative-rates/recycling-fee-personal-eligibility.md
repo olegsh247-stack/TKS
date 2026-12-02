@@ -53,7 +53,7 @@ A confirmed fact must have a traceable evidence reference. An evidence reference
 
 | Field | Meaning |
 |---|---|
-| `acquisitionType` | `import` or `auction` |
+| `acquisitionType` | `import` or `federal_auction` (only the specified Federal Property Management Agency auction) |
 | `acquisitionDate` | Date the payer imported or acquired the current vehicle |
 | `tpoDate` | Date of the customs receipt order relating to the current vehicle |
 | `registrationDate` | Actual registration date to the payer; missing/pending registration does not establish eligibility |
@@ -67,8 +67,8 @@ A confirmed fact must have a traceable evidence reference. An evidence reference
 ### Alternative-ground contract
 
 - `unified_customs_payment`: `customsPaymentMethod` is `unified_rates` or `aggregate_payment`; `releaseAuthority` is `russian_customs`, `foreign_customs`, or `unknown`; a foreign release requires `releaseDate`.
-- `first_auction_purchase`: current acquisition must be an eligible federal auction purchase and the complete prior-vehicle history must contain no previous personal-use import or auction purchase.
-- `repeat_auction_purchase`: current acquisition must be an eligible federal auction purchase and the purchase date must be at least 12 months after the latest prior personal-use vehicle's TPO.
+- `first_auction_purchase`: current acquisition type must be `federal_auction` and the purchase must be at the specified Federal Property Management Agency auction and the complete prior-vehicle history must contain no previous personal-use import or auction purchase.
+- `repeat_auction_purchase`: current acquisition type must be `federal_auction` and the purchase must be at the specified Federal Property Management Agency auction and the purchase date must be at least 12 months after the latest prior personal-use vehicle's TPO.
 - `permanent_resettlement_exemption`: current acquisition must be an import and the exemption under paragraph 6 of Annex 3 to EEC Council Decision No. 107 must be confirmed.
 - `state_program_family_member`: current acquisition must be an import and the family-member status must be confirmed.
 
