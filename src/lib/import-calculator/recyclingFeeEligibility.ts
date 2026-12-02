@@ -1,9 +1,15 @@
 export type EligibilityFact = "confirmed" | "not_confirmed" | "unknown";
+
+export type EligibilityEvidenceReference = {
+  documentType: string;
+  reference: string;
+};
 export type VehicleAcquisitionType = "import" | "auction";
 
 export type PreviousPersonalUseVehicle = {
   acquisitionType: VehicleAcquisitionType;
   tpoDate: string;
+  tpoReference: string;
 };
 
 export type PersonalUseAlternativeGround =
@@ -24,10 +30,15 @@ export type PersonalUseEligibilityInput = {
   tpoDate: string;
   registrationDate: string | null;
   payerIsAcquirer: EligibilityFact;
+  payerEvidence: EligibilityEvidenceReference[];
   personalUseDeclared: EligibilityFact;
+  personalUseDeclarationEvidence: EligibilityEvidenceReference[];
+  registrationEvidence: EligibilityEvidenceReference[];
+  alternativeEvidence: EligibilityEvidenceReference[];
   alternativeGround: PersonalUseAlternativeGround;
   history: {
     complete: boolean;
+    evidence: EligibilityEvidenceReference[];
     previousVehicles: PreviousPersonalUseVehicle[];
   };
 };
@@ -122,7 +133,7 @@ function evaluateAlternative(
       return { status: "no", reason: "Для повторной покупки на торгах не найден предыдущий личный ввоз или приобретение." };
     }
     const previousDates = input.history.previousVehicles.map((vehicle) => parseDate(vehicle.tpoDate));
-    if (previousDates.some((date) => date === null)) {
+    if (previousDates.some((date) => date === null) || input.history.previousVehicles.some((vehicle) => !vehicle.tpoReference.trim())) {
       return { status: "unknown", reason: "В истории предыдущих автомобилей отсутствует корректная дата ТПО." };
     }
     const validPreviousDates = previousDates.filter((date): date is Date => date !== null);
@@ -177,7 +188,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (input.payerIsAcquirer !== "confirmed") {
+  if (!input.payerEvidence.length) {\n    return { status: "unverified", reason: "Не приложено подтверждение личности плательщика как импортёра или покупателя на торгах.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n\n  if (input.payerIsAcquirer !== "confirmed") {
     return {
       status: input.payerIsAcquirer === "not_confirmed" ? "ineligible" : "unverified",
       reason: "Не подтверждено, что плательщик утильсбора является лицом, ввёзшим автомобиль или приобретшим его на указанных торгах.",
@@ -187,7 +198,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (input.personalUseDeclared !== "confirmed") {
+  if (!input.personalUseDeclarationEvidence.length) {\n    return { status: "unverified", reason: "Не приложено подтверждение заявления о личном использовании в расчёте утильсбора.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n\n  if (input.personalUseDeclared !== "confirmed") {
     return {
       status: input.personalUseDeclared === "not_confirmed" ? "ineligible" : "unverified",
       reason: "Не подтверждено заявление плательщика о предполагаемом личном использовании автомобиля в расчёте утильсбора.",
@@ -198,7 +209,7 @@ export function evaluatePersonalUseEligibility(
   }
 
   const registrationDate = input.registrationDate ? parseDate(input.registrationDate) : null;
-  if (!registrationDate) {
+  if (!registrationDate || !input.registrationEvidence.length) {
     return {
       status: "unverified",
       reason: "Не подтверждена регистрация автомобиля на плательщика в течение 12 месяцев с даты ТПО.",
@@ -217,7 +228,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  const alternative = evaluateAlternative(input, calculationDate);
+  if (!input.alternativeEvidence.length) {\n    return { status: "unverified", reason: "Не приложено подтверждение выбранного альтернативного основания сноски 7.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n\n  const alternative = evaluateAlternative(input, calculationDate);
   if (alternative.status !== "ok") {
     return {
       status: alternative.status === "no" ? "ineligible" : "unverified",
@@ -228,7 +239,7 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.history.complete) {
+  if (!input.history.complete || !input.history.evidence.length) {
     return {
       status: "unverified",
       reason: "История предыдущих автомобилей плательщика неполная; невозможно исключить применение общих коэффициентов по сноске 6.",
