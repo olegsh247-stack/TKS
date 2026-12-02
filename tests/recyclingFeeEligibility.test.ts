@@ -81,7 +81,7 @@ test("registration after the 12-month deadline is rejected", () => {
 test("first auction ground requires a complete history with no previous personal vehicle", () => {
   const auction: PersonalUseEligibilityInput = {
     ...base,
-    acquisitionType: "auction",
+    acquisitionType: "federal_auction",
     acquisitionDate: "2026-01-01",
     alternativeGround: { type: "first_auction_purchase" },
   };
@@ -96,7 +96,7 @@ test("first auction ground requires a complete history with no previous personal
 test("repeat auction ground requires at least 12 months from the previous TPO", () => {
   const repeat: PersonalUseEligibilityInput = {
     ...base,
-    acquisitionType: "auction",
+    acquisitionType: "federal_auction",
     acquisitionDate: "2026-01-01",
     alternativeGround: { type: "repeat_auction_purchase" },
     history: {
@@ -191,7 +191,7 @@ test("early-alienation obligation is reported only for an imported vehicle", () 
   assert.equal(imported.postPaymentAlienationRuleInScope, true);
   const auction = evaluatePersonalUseEligibility({
     ...base,
-    acquisitionType: "auction",
+    acquisitionType: "federal_auction",
     alternativeGround: { type: "first_auction_purchase" },
   }, "2026-11-30");
   assert.equal(auction.postPaymentAlienationRuleInScope, false);
