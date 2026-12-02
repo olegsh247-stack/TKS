@@ -32,7 +32,7 @@ export type CustomsDutyRules = {
   under3Rates: Array<{ maxEur: number | null; percentage: number; minimumEurPerCc: number }>;
   displacementRates: {
     over_3_to_5_years: Array<{ maxCc: number | null; eurPerCc: number }>;
-    over_5_years: Array<{ maxCc: number; eurPerCc: number }>;
+    over_5_years: Array<{ maxCc: number | null; eurPerCc: number }>;
   };
   exciseRates: Record<number, Array<{ maxKw: number | null; rubPerHp: number }>>;
   electricDutyRate: number;
