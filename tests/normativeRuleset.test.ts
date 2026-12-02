@@ -5,6 +5,7 @@ import { configureTksDatabase, resetTksDatabase } from "../src/lib/import-calcul
 import { getVerifiedImportRuleSet } from "../src/lib/import-calculator/ruleSets.ts";
 import { calculatePersonalImportCustoms, type CustomsDutyRules } from "../src/lib/import-calculator/customsDuty.ts";
 import { calculatePersonalUseRecyclingFee, type RecyclingFeeRules } from "../src/lib/import-calculator/recyclingFee.ts";
+import { eligiblePersonalUse } from "./fixtures/personalUseEligibility.ts";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/rulesets/ru-personal-import-2026-12-01.json", import.meta.url), "utf8")) as {
   status: string;
@@ -75,7 +76,7 @@ test("recycling ruleset carries all 66 M1 rows and supports open-ended EV, displ
   const ev = calculatePersonalUseRecyclingFee({
     rules: recycling, powertrain: "BEV", p30PowerKw: 250, p30Source: "ЭПТС",
     engineDisplacementCc: null, icePowerKw: null, manufactureYear: 2026,
-    manufactureMonth: 1, manufactureDay: 1, paymentDate: "2026-12-01", erevSerialConfirmed: false, personalUseConditionsConfirmed: true, personalUseConditionsMet: true,
+    manufactureMonth: 1, manufactureDay: 1, paymentDate: "2026-12-01", calculationSubmissionDate: "2026-12-01", erevSerialConfirmed: false, personalUseEligibility: eligiblePersonalUse,
   });
   assert.equal(ev.status, "calculated");
   if (ev.status === "calculated") assert.equal(ev.coefficient, 182.4);
