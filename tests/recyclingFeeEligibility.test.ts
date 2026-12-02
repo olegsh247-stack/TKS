@@ -133,6 +133,7 @@ test("foreign EAEU release requires a full 12-month waiting period", () => {
     alternativeGround: {
       type: "unified_customs_payment",
       customsPaymentMethod: "aggregate_payment",
+      paymentConfirmed: "confirmed",
       releaseAuthority: "foreign_customs",
       releaseDate: "2025-12-01",
     },
