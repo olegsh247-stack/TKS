@@ -17,22 +17,29 @@
 GitHub Actions выполняет обе проверки при push в `main` и рабочие ветки `feature/**`.
 
 
-## Assistant workflow and power evidence
+## Рабочий порядок ассистента и подтверждение мощности
 
-Every `asd` request must begin by reopening the current-branch versions of
-`skills/tks-calculator/SKILL.md`, `docs/vehicle-identification.md` and
-`prompts/calculator-system-prompt.md`, then checking the applicable normative
-rules. The assistant must reconcile already-known dialogue inputs before any
-vehicle search. The regression suite checks that these preflight requirements
-and the critical identification rules remain present in all instruction sources.
+Перед каждым запросом `asd` ассистент заново открывает актуальные версии
+`skills/tks-calculator/SKILL.md`, `docs/vehicle-identification.md` и
+`prompts/calculator-system-prompt.md`, затем проверяет применимые нормативные
+правила. До поиска автомобиля он сверяет уже известные данные диалога и ранее
+согласованные решения. Регрессионные тесты проверяют, что это требование и
+критические правила идентификации сохранены во всех инструкциях.
 
-For electric power, use Drom's aggregate field `Электродвигатель — Мощность, кВт`
-as the total traction-motor peak power. Never add front and rear motor ratings
-again when Drom already reports the aggregate. Documented P30 takes priority;
-when absent, the agreed estimate is aggregate peak traction-motor power × 0.45.
-Every estimate must retain its source and be explicitly labelled as estimated.
-The calculation code and tests implement this fallback for recycling-fee power
-and BEV/EREV customs excise power.
+**Граница исполнения:** наличие этих файлов в GitHub само по себе не загружает
+их в контекст ассистента. Для обязательного выполнения предварительного этапа
+Skill и системный промт должны быть подключены к фактическому рабочему
+окружению ассистента. Если файлы текущей ветки недоступны, сценарий
+идентификации нельзя продолжать так, будто инструкции прочитаны.
+
+Для мощности электропривода используй агрегатное поле Drom
+`Электродвигатель — Мощность, кВт` как общую пиковую мощность тяговых
+электродвигателей. Не складывай повторно мощности переднего и заднего
+электромоторов, если Drom уже показывает общую мощность. Документированная
+P30 имеет приоритет; если её нет, согласованная оценка равна суммарной пиковой
+мощности электродвигателей × 0,45. Для каждой оценки сохраняй источник и
+явно помечай её как оценочную. Код расчёта и тесты применяют это правило для
+мощности утильсбора и акциза BEV/EREV.
 
 ## Production calculation gate
 
