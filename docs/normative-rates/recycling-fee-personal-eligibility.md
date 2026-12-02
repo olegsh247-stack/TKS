@@ -54,8 +54,8 @@ A confirmed fact must have a traceable evidence reference. An evidence reference
 | Field | Meaning |
 |---|---|
 | `acquisitionType` | `import` or `federal_auction` (only the specified Federal Property Management Agency auction) |
-| `acquisitionDate` | Date the payer imported or acquired the current vehicle |
-| `tpoDate` | Date of the customs receipt order relating to the current vehicle |
+| `acquisitionDate` + `acquisitionEvidence` | Date and documentary reference for the current import into Russia or qualifying auction purchase |
+| `tpoDate` + `currentTpoReference` | Date and reference of the customs receipt order relating to the current vehicle |
 | `registrationDate` | Actual registration date to the payer; missing/pending registration does not establish eligibility |
 | `payerIsAcquirer` + `payerEvidence` | Confirms that the payer is the importer or qualifying auction buyer |
 | `personalUseDeclared` + `personalUseDeclarationEvidence` | Confirms the declaration of intended personal use in the recycling-fee calculation |
@@ -84,7 +84,7 @@ The date used for the foreign-release waiting period is the **calculation submis
 - A missing registration date is not treated as proof of compliance. The current implementation fails closed until registration within the 12-month period is evidenced.
 - The technical power/displacement thresholds are checked only after the legal eligibility result. Meeting the legal conditions alone does not qualify a vehicle outside the reduced technical bands.
 
-The calculation layer is now structured and fail-closed. Evidence storage, completeness of the payer's history, and end-to-end evidence verification are not yet backed by persistence or an interface; those remain outside this code-only stage.
+The calculation layer is now structured and fail-closed. Code validates that evidence references are present and non-empty; it does not inspect the underlying documents or independently establish that a history source is complete. Evidence storage, completeness of the payer's history, and end-to-end evidence verification are not yet backed by persistence or an interface; those remain outside this code-only stage.
   
 ## Legal sources
 
