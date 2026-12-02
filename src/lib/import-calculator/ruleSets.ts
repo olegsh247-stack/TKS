@@ -47,6 +47,8 @@ function brackets(value: unknown, limitKey: string, amountKeys: string[]): boole
         !amountKeys.every((key) => nonNegative(item[key]))) return false;
     if (item[limitKey] !== null) previous = item[limitKey] as number;
   }
+  const last = value[value.length - 1];
+  if (!record(last) || (last[limitKey] !== null && last[limitKey] !== Number.POSITIVE_INFINITY)) return false;
   return true;
 }
 function orderedLimitObjects(value: unknown, key: string): boolean {
@@ -58,6 +60,8 @@ function orderedLimitObjects(value: unknown, key: string): boolean {
         (item[key] === null ? index !== value.length - 1 : (item[key] as number) <= previous)) return false;
     if (item[key] !== null) previous = item[key] as number;
   }
+  const last = value[value.length - 1];
+  if (!record(last) || (last[key] !== null && last[key] !== Number.POSITIVE_INFINITY)) return false;
   return true;
 }
 
