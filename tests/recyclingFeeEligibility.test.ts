@@ -127,6 +127,31 @@ test("repeat auction ground requires at least 12 months from the previous TPO", 
   assert.equal(tooEarly.status, "standard_override");
 });
 
+test("unified customs-payment alternative requires confirmed payment", () => {
+  const unknownPayment = evaluatePersonalUseEligibility({
+    ...base,
+    alternativeGround: {
+      type: "unified_customs_payment",
+      customsPaymentMethod: "unified_rates",
+      paymentConfirmed: "unknown",
+      releaseAuthority: "russian_customs",
+      releaseDate: null,
+    },
+  }, "2026-11-30");
+  const unpaid = evaluatePersonalUseEligibility({
+    ...base,
+    alternativeGround: {
+      type: "unified_customs_payment",
+      customsPaymentMethod: "unified_rates",
+      paymentConfirmed: "not_confirmed",
+      releaseAuthority: "russian_customs",
+      releaseDate: null,
+    },
+  }, "2026-11-30");
+  assert.equal(unknownPayment.status, "unverified");
+  assert.equal(unpaid.status, "ineligible");
+});
+
 test("foreign EAEU release requires a full 12-month waiting period", () => {
   const foreignRelease: PersonalUseEligibilityInput = {
     ...base,
