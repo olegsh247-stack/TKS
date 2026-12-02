@@ -3,7 +3,9 @@ import type { PersonalUseEligibilityInput } from "../../src/lib/import-calculato
 export const eligiblePersonalUse: PersonalUseEligibilityInput = {
   acquisitionType: "import",
   acquisitionDate: "2026-01-01",
+  acquisitionEvidence: [{ documentType: "import_record", reference: "fixture-import-record" }],
   tpoDate: "2026-01-01",
+  currentTpoReference: "fixture-current-tpo",
   registrationDate: "2026-01-02",
   payerIsAcquirer: "confirmed",
   payerEvidence: [{ documentType: "import_declaration", reference: "fixture-import-declaration" }],
