@@ -103,6 +103,7 @@ test("BEV uses agreed estimated P30 from aggregate peak motor power when documen
   if (customs.status === "calculated") {
     assert.equal(customs.excisePowerKw, 78.3);
     assert.equal(customs.p30Estimated, true);
+    assert.match(customs.p30Source ?? "", /Drom.*174 кВт/);
     assert.equal(customs.warnings.length, 1);
   }
 });
