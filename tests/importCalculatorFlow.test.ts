@@ -67,8 +67,7 @@ test("complete personal ICE import flow calculates CBR conversion, customs and r
       manufactureDay: 10,
       paymentDate: declarationDate,
       erevSerialConfirmed: false,
-      personalUseConditionsConfirmed: true,
-      personalUseConditionsMet: true,
+      personalUseEligibility: eligiblePersonalUse,
     });
     assert.equal(recycling.status, "calculated");
     if (recycling.status !== "calculated") return;
@@ -115,8 +114,7 @@ test("incomplete recycling-fee evidence prevents a complete import total", async
       manufactureDay: 10,
       paymentDate: "2026-11-30",
       erevSerialConfirmed: false,
-      personalUseConditionsConfirmed: true,
-      personalUseConditionsMet: true,
+      personalUseEligibility: eligiblePersonalUse,
     });
     const report = buildImportCostReport({ vehiclePriceCny: 100_000, rates, customs, recyclingFee: recycling });
     assert.equal(recycling.status, "blocked");
