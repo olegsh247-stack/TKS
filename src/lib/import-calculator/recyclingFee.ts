@@ -17,6 +17,8 @@ export type RecyclingFeeInput = {
   manufactureDay?: number | null;
   paymentDate: string;
   erevSerialConfirmed: boolean;
+  personalUseConditionsConfirmed: boolean;
+  personalUseConditionsMet: boolean;
 };
 
 export type RecyclingFeeResult =
@@ -89,6 +91,10 @@ function getPowerBracket(
 export function calculatePersonalUseRecyclingFee(
   input: RecyclingFeeInput,
 ): RecyclingFeeResult {
+  if (!input.personalUseConditionsConfirmed) {
+    return { status: "blocked", reason: "Подтверди выполнение условий личного ввоза для выбора пониженного или общего коэффициента утильсбора." };
+  }
+
   if (input.powertrain === "EREV" && !input.erevSerialConfirmed) {
     return {
       status: "blocked",
@@ -138,8 +144,8 @@ export function calculatePersonalUseRecyclingFee(
   let engineDisplacementCc: number | null = null;
 
   if (isElectric) {
-    p30Estimated = input.p30PowerKw == null && Number.isFinite(input.p30PeakPowerKw) && (input.p30PeakPowerKw ?? 0) > 0;
-    const resolvedP30PowerKw = p30Estimated ? Math.round((input.p30PeakPowerKw as number) * 0.45 * 100) / 100 : input.p30PowerKw;
+    p30Estimated = false;
+    const resolvedP30PowerKw = input.p30PowerKw;
     if (!input.p30Source.trim()) {
       return {
         status: "blocked",
@@ -149,7 +155,7 @@ export function calculatePersonalUseRecyclingFee(
     if (!Number.isFinite(resolvedP30PowerKw) || (resolvedP30PowerKw ?? 0) <= 0) {
       return {
         status: "blocked",
-        reason: "Нужна подтверждённая максимальная 30-минутная мощность тяговых электродвигателей. Пиковая мощность не подходит.",
+        reason: "Нужна документально подтверждённая максимальная 30-минутная мощность тяговых электродвигателей. Пиковая мощность её не заменяет.",
       };
     }
     calculatedPowerKw = normalizePowerKw(resolvedP30PowerKw as number);
@@ -180,12 +186,12 @@ export function calculatePersonalUseRecyclingFee(
       calculatedPowerKw = icePower;
       powerBasis = "Мощность двигателя внутреннего сгорания";
     } else {
-      p30Estimated = input.p30PowerKw == null && Number.isFinite(input.p30PeakPowerKw) && (input.p30PeakPowerKw ?? 0) > 0;
-      const hybridP30 = p30Estimated ? Math.round((input.p30PeakPowerKw as number) * 0.45 * 100) / 100 : input.p30PowerKw;
+      p30Estimated = false;
+      const hybridP30 = input.p30PowerKw;
       if (!Number.isFinite(hybridP30) || (hybridP30 ?? 0) <= 0) {
         return {
           status: "blocked",
-          reason: "Для HEV/PHEV укажи документальную P30 либо пиковую мощность электродвигателя для оценки P30 по коэффициенту 0,45.",
+          reason: "Для HEV/PHEV укажи документально подтверждённую суммарную максимальную 30-минутную мощность тяговых электродвигателей (P30).",
         };
       }
       calculatedPowerKw = normalizePowerKw(icePower + normalizePowerKw(hybridP30 as number));
@@ -200,6 +206,7 @@ export function calculatePersonalUseRecyclingFee(
     : input.rules.personalIceHybridMaxPowerKw;
   const personalDisplacementLimitApplies = !isElectric;
   const eligibleForReducedPersonalFee =
+    input.personalUseConditionsMet &&
     calculatedPowerKw <= personalPowerLimit &&
     (!personalDisplacementLimitApplies ||
       (engineDisplacementCc !== null && engineDisplacementCc <= input.rules.personalMaxDisplacementCc));
@@ -254,6 +261,6 @@ export function calculatePersonalUseRecyclingFee(
     legalBasis: input.rules.legalBasis,
     note: calculationType === "personal_reduced"
       ? "Применён пониженный коэффициент для личного ввоза: автомобиль соответствует пределу мощности и, где применимо, объёма двигателя. Сохранение льготы зависит от фактического выполнения всех условий примечания 7."
-      : "Пониженный коэффициент для личного ввоза неприменим по мощности или объёму двигателя. Применён полный коэффициент действующей проверенной таблицы; сам по себе это не означает коммерческий характер ввоза.",
+      : "Пониженный коэффициент не применяется: условия личного ввоза не подтверждены как выполненные либо превышен предел мощности/объёма. Применён общий коэффициент проверенной таблицы.",
   };
 }
