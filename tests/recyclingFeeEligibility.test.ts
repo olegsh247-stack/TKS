@@ -19,6 +19,19 @@ test("reduced personal-use eligibility requires every cumulative condition", () 
   }
 });
 
+test("current acquisition and TPO require their own evidence references", () => {
+  const missingAcquisition = evaluatePersonalUseEligibility({
+    ...base,
+    acquisitionEvidence: [],
+  }, "2026-11-30");
+  const missingTpo = evaluatePersonalUseEligibility({
+    ...base,
+    currentTpoReference: "",
+  }, "2026-11-30");
+  assert.equal(missingAcquisition.status, "unverified");
+  assert.equal(missingTpo.status, "unverified");
+});
+
 test("confirmed facts without document references do not establish eligibility", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
