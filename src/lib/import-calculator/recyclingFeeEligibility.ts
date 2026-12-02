@@ -188,7 +188,11 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.payerEvidence.length) {\n    return { status: "unverified", reason: "Не приложено подтверждение личности плательщика как импортёра или покупателя на торгах.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n\n  if (input.payerIsAcquirer !== "confirmed") {
+  if (!input.payerEvidence.length) {
+    return { status: "unverified", reason: "Не приложено подтверждение личности плательщика как импортёра или покупателя на торгах.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
+  }
+
+  if (input.payerIsAcquirer !== "confirmed") {
     return {
       status: input.payerIsAcquirer === "not_confirmed" ? "ineligible" : "unverified",
       reason: "Не подтверждено, что плательщик утильсбора является лицом, ввёзшим автомобиль или приобретшим его на указанных торгах.",
@@ -198,7 +202,11 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.personalUseDeclarationEvidence.length) {\n    return { status: "unverified", reason: "Не приложено подтверждение заявления о личном использовании в расчёте утильсбора.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n\n  if (input.personalUseDeclared !== "confirmed") {
+  if (!input.personalUseDeclarationEvidence.length) {
+    return { status: "unverified", reason: "Не приложено подтверждение заявления о личном использовании в расчёте утильсбора.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
+  }
+
+  if (input.personalUseDeclared !== "confirmed") {
     return {
       status: input.personalUseDeclared === "not_confirmed" ? "ineligible" : "unverified",
       reason: "Не подтверждено заявление плательщика о предполагаемом личном использовании автомобиля в расчёте утильсбора.",
@@ -228,7 +236,11 @@ export function evaluatePersonalUseEligibility(
     };
   }
 
-  if (!input.alternativeEvidence.length) {\n    return { status: "unverified", reason: "Не приложено подтверждение выбранного альтернативного основания сноски 7.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n\n  const alternative = evaluateAlternative(input, calculationDate);
+  if (!input.alternativeEvidence.length) {
+    return { status: "unverified", reason: "Не приложено подтверждение выбранного альтернативного основания сноски 7.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
+  }
+
+  const alternative = evaluateAlternative(input, calculationDate);
   if (alternative.status !== "ok") {
     return {
       status: alternative.status === "no" ? "ineligible" : "unverified",
