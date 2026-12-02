@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
 import { recyclingRules } from "./fixtures/calculatorRules.ts";
+import { eligiblePersonalUse } from "./fixtures/personalUseEligibility.ts";
 
 const base = {
   rules: recyclingRules,
