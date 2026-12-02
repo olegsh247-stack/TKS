@@ -163,6 +163,23 @@ test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions"
   if (result.status === "standard_override") assert.equal(result.repeatVehicleOverride, true);
 });
 
+test("note 6 override is evaluated even when the selected first-auction ground also fails", () => {
+  const result = evaluatePersonalUseEligibility({
+    ...base,
+    acquisitionType: "federal_auction",
+    acquisitionDate: "2026-10-01",
+    tpoDate: "2026-11-30",
+    registrationDate: "2026-12-01",
+    alternativeGround: { type: "first_auction_purchase" },
+    history: {
+      complete: true,
+      evidence: [{ documentType: "history_check", reference: "test-history" }],
+      previousVehicles: [{ acquisitionType: "import", tpoDate: "2026-06-01", tpoReference: "test-prior-tpo" }],
+    },
+  }, "2026-12-01");
+  assert.equal(result.status, "standard_override");
+});
+
 test("note 6 does not override when the current vehicle is acquired on the 12-month anniversary", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
