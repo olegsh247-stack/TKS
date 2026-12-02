@@ -12,7 +12,7 @@ test("loads a date-effective verified rule set and preserves its legal provenanc
     legal_source_url: "https://example.test/law", source_checked_at: "2026-11-30", rules: customsRules,
   };
   let capturedSql = "";
-  const executor: TksQueryExecutor = async <Row>(sql) => {
+  const executor: TksQueryExecutor = async <Row>(sql: string) => {
     capturedSql = sql;
     return { rows: [row as Row] };
   };
