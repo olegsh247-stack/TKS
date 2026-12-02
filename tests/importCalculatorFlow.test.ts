@@ -5,7 +5,7 @@ import { calculatePersonalImportCustoms } from "../src/lib/import-calculator/cus
 import { getImportCurrencyRates } from "../src/lib/import-calculator/exchangeRates.ts";
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
 import { buildImportCostReport } from "../src/lib/import-calculator/calculationReport.ts";
-import { CHINA_LOGISTICS_CNY } from "../src/lib/import-calculator/vehiclePricing.ts";
+import { CHINA_LOGISTICS_CNY, resolveVehiclePrice, type Che168PriceObservation } from "../src/lib/import-calculator/vehiclePricing.ts";
 import { customsRules, recyclingRules } from "./fixtures/calculatorRules.ts";
 import { eligiblePersonalUse } from "./fixtures/personalUseEligibility.ts";
 
