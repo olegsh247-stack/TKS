@@ -1,5 +1,6 @@
 import type { CustomsAgeCategory } from "./customsAge";
 import type { ReferencePowertrain } from "./types";
+import { resolveP30Power } from "./p30Power";
 
 export type CustomsPaymentMethod = "unified_rate" | "aggregate";
 
@@ -127,8 +128,7 @@ export function calculatePersonalImportCustoms(
   const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
   if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
   const warnings: string[] = [];
-  const p30Estimated = false;
-  const resolvedP30PowerKw = input.p30PowerKw;
+  let p30Estimated = false;
 
   if (input.powertrain === "BEV" || input.powertrain === "EREV") {
     if (input.powertrain === "EREV" && !input.erevSerialConfirmed) {
@@ -137,20 +137,21 @@ export function calculatePersonalImportCustoms(
         reason: "Для EREV нужно подтвердить по техдокументации, что ДВС работает только как генератор и не имеет механической связи с трансмиссией.",
       };
     }
-    if (!Number.isFinite(resolvedP30PowerKw) || (resolvedP30PowerKw ?? 0) <= 0) {
+    const p30 = resolveP30Power({
+      documentedP30Kw: input.p30PowerKw,
+      aggregatePeakMotorPowerKw: input.p30PeakPowerKw ?? null,
+      source: input.p30Source,
+    });
+    if (!p30) {
       return {
         status: "blocked",
-        reason: "Для совокупного платежа BEV/EREV нужна документально подтверждённая максимальная 30-минутная мощность электропривода; пиковая мощность её не заменяет.",
+        reason: "Для совокупного платежа BEV/EREV нужна документированная P30 либо подтверждённая суммарная пиковая мощность электропривода и источник для оценки P30.",
       };
     }
-    if (!input.p30Source.trim()) {
-      return {
-        status: "blocked",
-        reason: "Для расчёта акциза BEV/EREV укажи документальный источник P30.",
-      };
-    }
+    p30Estimated = p30.estimated;
+    if (p30Estimated) warnings.push("P30 оценена как 45% от документированной суммарной пиковой мощности тяговых электродвигателей.");
 
-    const excise = getExcise(resolvedP30PowerKw as number, declarationYear, input.rules.exciseRates);
+    const excise = getExcise(p30.powerKw, declarationYear, input.rules.exciseRates);
     if (!excise) {
       return {
         status: "blocked",
@@ -177,7 +178,7 @@ export function calculatePersonalImportCustoms(
       vatRate,
       customsFeeRub,
       totalCustomsRub,
-      excisePowerKw: resolvedP30PowerKw,
+      excisePowerKw: p30.powerKw,
       p30Estimated,
       exciseRateRubPerHp: excise.rateRubPerHp,
       warnings,
