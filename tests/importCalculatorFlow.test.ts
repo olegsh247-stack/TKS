@@ -124,3 +124,94 @@ test("incomplete recycling-fee evidence prevents a complete import total", async
     assert.equal(report.totalEstimatedCostRub, null);
   });
 });
+
+
+test("BMW X1 2022 sDrive20Li completes the personal-import calculation from exact Che168 observations", async () => {
+  await withCbrFixture(async () => {
+    const declarationDate = "2026-11-30";
+    const modelYear = 2022;
+    const modificationKey = "sDrive20Li";
+    const observations: Che168PriceObservation[] = [
+      { sourceUrl: "https://www.che168.com/dealer/123615/58789528.html?offertype=110", observedAt: "2026-12-01T15:00:00Z", modelYear, modificationKey, priceCny: 139_800, mileageKm: 45_000 },
+      { sourceUrl: "https://www.che168.com/dealer/611572/60349552.html?offertype=110", observedAt: "2026-12-01T15:00:00Z", modelYear, modificationKey, priceCny: 153_800, mileageKm: 25_000 },
+      { sourceUrl: "https://www.che168.com/dealer/611572/60377176.html?offertype=110", observedAt: "2026-12-01T15:00:00Z", modelYear, modificationKey, priceCny: 142_000, mileageKm: 25_000 },
+    ];
+    const price = resolveVehiclePrice({
+      modelYear,
+      modificationKey,
+      observations,
+      asOfDate: "2026-12-02",
+    });
+    assert.equal(price.status, "estimated");
+    if (price.status !== "estimated") return;
+    assert.equal(price.amountCny, 145_200);
+    assert.equal(price.observationsCount, 3);
+
+    const rates = await getImportCurrencyRates(declarationDate);
+    const customsAge = classifyCustomsAge(modelYear, null, declarationDate);
+    assert.equal(customsAge.status, "calculated");
+    if (customsAge.status !== "calculated") return;
+    assert.equal(customsAge.category, "over_3_to_5_years");
+    assert.equal(customsAge.dateBasis, "year_july_1");
+
+    // BMW X1 sDrive20Li 2022: 1,499 cm³ petrol engine, 103 kW (140 hp).
+    const engineDisplacementCc = 1_499;
+    const icePowerKw = 103;
+    const vehiclePriceRub = price.amountCny * rates.rates.CNY.rubPerUnit;
+    const customs = calculatePersonalImportCustoms({
+      rules: customsRules,
+      powertrain: "ICE",
+      ageCategory: customsAge.category,
+      customsValueRub: vehiclePriceRub,
+      eurRubRate: rates.rates.EUR.rubPerUnit,
+      engineDisplacementCc,
+      p30PowerKw: null,
+      p30Source: "ПТС",
+      erevSerialConfirmed: false,
+      declarationDate,
+    });
+    assert.equal(customs.status, "calculated");
+    if (customs.status !== "calculated") return;
+    assert.equal(customs.method, "unified_rate");
+    assert.equal(customs.unifiedPaymentEur, 3_747.5);
+    assert.equal(customs.customsFeeRub, 13_541);
+    assert.equal(customs.totalCustomsRub, 350_816);
+
+    const recycling = calculatePersonalUseRecyclingFee({
+      rules: recyclingRules,
+      powertrain: "ICE",
+      p30PowerKw: null,
+      p30Source: "ПТС",
+      engineDisplacementCc,
+      icePowerKw,
+      manufactureYear: modelYear,
+      manufactureMonth: null,
+      paymentDate: declarationDate,
+      calculationSubmissionDate: declarationDate,
+      erevSerialConfirmed: false,
+      personalUseEligibility: eligiblePersonalUse,
+    });
+    assert.equal(recycling.status, "calculated");
+    if (recycling.status !== "calculated") return;
+    assert.equal(recycling.calculationType, "personal_reduced");
+    assert.equal(recycling.amountRub, 5_200);
+
+    const report = buildImportCostReport({
+      vehiclePriceCny: price.amountCny,
+      priceResolution: price,
+      rates,
+      customs,
+      recyclingFee: recycling,
+    });
+    assert.equal(report.status, "calculated");
+    assert.equal(report.vehiclePriceRub, 1_669_800);
+    assert.equal(report.chinaLogisticsCny, 13_000);
+    assert.equal(report.chinaLogisticsRub, 149_500);
+    assert.equal(report.customsPaymentsRub, 350_816);
+    assert.equal(report.recyclingFeeRub, 5_200);
+    assert.equal(report.totalEstimatedCostRub, 2_175_316);
+    assert.equal(report.vehiclePriceSource, "che168.com");
+    assert.equal(report.vehiclePriceObservationsCount, 3);
+    assert.equal(report.vehiclePriceEditable, true);
+  });
+});
