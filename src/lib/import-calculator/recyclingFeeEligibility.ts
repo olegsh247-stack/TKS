@@ -46,7 +46,7 @@ export type PersonalUseEligibilityResult =
       status: "ineligible" | "standard_override" | "unverified";
       reason: string;
       repeatVehicleOverride: boolean | "unknown";
-      postPaymentAlienationRuleApplies: boolean;
+      postPaymentAlienationRuleInScope: boolean;
       postPaymentAlienationDeadline: string | null;
     };
 
@@ -164,7 +164,7 @@ export function evaluatePersonalUseEligibility(
   const calculationDate = parseDate(calculationSubmissionDateValue);
   const tpoDate = parseDate(input.tpoDate);
   const acquisitionDate = parseDate(input.acquisitionDate);
-  const postPaymentAlienationRuleApplies = input.acquisitionType === "import";
+  const postPaymentAlienationRuleInScope = input.acquisitionType === "import";
   const alienationDeadline = tpoDate ? iso(addMonthsClamped(tpoDate, 12)) : null;
 
   if (!calculationDate || !tpoDate || !acquisitionDate || acquisitionDate > tpoDate || tpoDate > calculationDate) {
@@ -172,7 +172,7 @@ export function evaluatePersonalUseEligibility(
       status: "unverified",
       reason: "Для проверки льготы нужны корректные и согласованные даты подачи расчёта, приобретения автомобиля и ТПО.",
       repeatVehicleOverride: "unknown",
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -182,7 +182,7 @@ export function evaluatePersonalUseEligibility(
       status: input.payerIsAcquirer === "not_confirmed" ? "ineligible" : "unverified",
       reason: "Не подтверждено, что плательщик утильсбора является лицом, ввёзшим автомобиль или приобретшим его на указанных торгах.",
       repeatVehicleOverride: false,
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -192,7 +192,7 @@ export function evaluatePersonalUseEligibility(
       status: input.personalUseDeclared === "not_confirmed" ? "ineligible" : "unverified",
       reason: "Не подтверждено заявление плательщика о предполагаемом личном использовании автомобиля в расчёте утильсбора.",
       repeatVehicleOverride: false,
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -203,7 +203,7 @@ export function evaluatePersonalUseEligibility(
       status: "unverified",
       reason: "Не подтверждена регистрация автомобиля на плательщика в течение 12 месяцев с даты ТПО.",
       repeatVehicleOverride: false,
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -212,7 +212,7 @@ export function evaluatePersonalUseEligibility(
       status: "ineligible",
       reason: "Автомобиль зарегистрирован на плательщика вне срока: в течение 12 месяцев с даты ТПО.",
       repeatVehicleOverride: false,
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -223,7 +223,7 @@ export function evaluatePersonalUseEligibility(
       status: alternative.status === "no" ? "ineligible" : "unverified",
       reason: alternative.reason,
       repeatVehicleOverride: false,
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -233,7 +233,7 @@ export function evaluatePersonalUseEligibility(
       status: "unverified",
       reason: "История предыдущих автомобилей плательщика неполная; невозможно исключить применение общих коэффициентов по сноске 6.",
       repeatVehicleOverride: "unknown",
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -244,7 +244,7 @@ export function evaluatePersonalUseEligibility(
       status: "unverified",
       reason: "В истории предыдущих автомобилей есть некорректная или отсутствующая дата ТПО.",
       repeatVehicleOverride: "unknown",
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -256,7 +256,7 @@ export function evaluatePersonalUseEligibility(
       status: "standard_override",
       reason: "Сработало ограничение сноски 6: текущий автомобиль ввезён или приобретён на торгах до истечения 12 месяцев с даты ТПО по другому личному автомобилю.",
       repeatVehicleOverride: true,
-      postPaymentAlienationRuleApplies,
+      postPaymentAlienationRuleInScope,
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
@@ -266,7 +266,7 @@ export function evaluatePersonalUseEligibility(
     alternativeGround: input.alternativeGround.type,
     registrationDeadline: iso(addMonthsClamped(tpoDate, 12)),
     repeatVehicleOverride: false,
-    postPaymentAlienationRuleApplies,
+    postPaymentAlienationRuleInScope,
     postPaymentAlienationDeadline: alienationDeadline,
     reason: alternative.reason,
   };
