@@ -11,6 +11,7 @@ const common = {
   manufactureMonth: 1,
   manufactureDay: 10,
   paymentDate: "2026-11-30",
+  calculationSubmissionDate: "2026-11-30",
   p30Source: "ЭПТС",
   personalUseEligibility: eligiblePersonalUse,
 };
