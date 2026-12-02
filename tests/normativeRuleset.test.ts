@@ -68,6 +68,9 @@ test("customs ruleset supports all eight fee bands and JSON null as the open-end
 test("recycling ruleset carries all 66 M1 rows and supports open-ended EV, displacement and power bands", () => {
   assert.equal(recycling.evErevBrackets.length, 9);
   assert.equal(recycling.iceHybridBrackets.length, 5);
+  assert.equal(recycling.evErevBrackets.length + recycling.iceHybridBrackets.reduce((sum, item) => sum + item.powerBrackets.length, 0), 66);
+  assert.equal(recycling.evErevBrackets.at(-1)?.maxPowerKw, null);
+  assert.equal(recycling.iceHybridBrackets.at(-1)?.powerBrackets.at(-1)?.maxPowerKw, null);
   assert.equal(recycling.iceHybridBrackets.at(-1)?.maxCc, null);
   const ev = calculatePersonalUseRecyclingFee({
     rules: recycling, powertrain: "BEV", p30PowerKw: 250, p30Source: "ЭПТС",
