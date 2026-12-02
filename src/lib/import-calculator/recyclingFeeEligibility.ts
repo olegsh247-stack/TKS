@@ -80,7 +80,11 @@ function addMonthsClamped(date: Date, months: number): Date {
   return new Date(Date.UTC(targetFirst.getUTCFullYear(), targetFirst.getUTCMonth(), Math.min(day, lastDay)));
 }
 
-function hasEvidence(items: readonly EligibilityEvidenceReference[]): boolean {\n  return items.length > 0 && items.every((item) => item.documentType.trim().length > 0 && item.reference.trim().length > 0);\n}\n\nfunction iso(date: Date): string {
+function hasEvidence(items: readonly EligibilityEvidenceReference[]): boolean {
+  return items.length > 0 && items.every((item) => item.documentType.trim().length > 0 && item.reference.trim().length > 0);
+}
+
+function iso(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
@@ -226,7 +230,10 @@ export function evaluatePersonalUseEligibility(
       postPaymentAlienationDeadline: alienationDeadline,
     };
   }
-  if (registrationDate > calculationDate) {\n    return { status: "unverified", reason: "Указана будущая дата регистрации; факт регистрации ещё не подтверждён.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };\n  }\n  if (registrationDate < tpoDate || registrationDate > addMonthsClamped(tpoDate, 12)) {
+  if (registrationDate > calculationDate) {
+    return { status: "unverified", reason: "Указана будущая дата регистрации; факт регистрации ещё не подтверждён.", repeatVehicleOverride: false, postPaymentAlienationRuleInScope, postPaymentAlienationDeadline: alienationDeadline };
+  }
+  if (registrationDate < tpoDate || registrationDate > addMonthsClamped(tpoDate, 12)) {
     return {
       status: "ineligible",
       reason: "Автомобиль зарегистрирован на плательщика вне срока: в течение 12 месяцев с даты ТПО.",
