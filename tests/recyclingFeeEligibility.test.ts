@@ -19,6 +19,22 @@ test("reduced personal-use eligibility requires every cumulative condition", () 
   }
 });
 
+test("confirmed facts without document references do not establish eligibility", () => {
+  const result = evaluatePersonalUseEligibility({
+    ...base,
+    payerEvidence: [],
+  }, "2026-11-30");
+  assert.equal(result.status, "unverified");
+});
+
+test("a future planned registration date is not treated as completed registration", () => {
+  const result = evaluatePersonalUseEligibility({
+    ...base,
+    registrationDate: "2026-12-15",
+  }, "2026-11-30");
+  assert.equal(result.status, "unverified");
+});
+
 test("unknown payer identity does not establish eligibility", () => {
   const result = evaluatePersonalUseEligibility({ ...base, payerIsAcquirer: "unknown" }, "2026-11-30");
   assert.equal(result.status, "unverified");
