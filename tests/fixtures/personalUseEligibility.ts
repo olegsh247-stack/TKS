@@ -16,6 +16,7 @@ export const eligiblePersonalUse: PersonalUseEligibilityInput = {
   alternativeGround: {
     type: "unified_customs_payment",
     customsPaymentMethod: "unified_rates",
+      paymentConfirmed: "confirmed",
     releaseAuthority: "russian_customs",
     releaseDate: null,
   },
