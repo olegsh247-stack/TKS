@@ -8,7 +8,7 @@ const prompt = readFileSync(new URL("../prompts/calculator-system-prompt.md", im
 
 test("all assistant instruction sources require fresh preflight before asd processing", () => {
   for (const [name, content] of [["Skill", skill], ["workflow", workflow], ["system prompt", prompt]] as const) {
-    assert.match(content, /до любого ответа|перед обработкой.*запрос/i, `${name}: missing preflight instruction`);
+    assert.match(content, /до любого ответа|перед обработкой каждого нового (сообщения|запроса)/i, `${name}: missing preflight instruction`);
     assert.match(content, /SKILL\.md/);
     assert.match(content, /vehicle-identification\.md/);
     assert.match(content, /calculator-system-prompt\.md/);
