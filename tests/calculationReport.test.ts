@@ -4,13 +4,12 @@ import { buildImportCostReport } from "../src/lib/import-calculator/calculationR
 import { calculatePersonalUseRecyclingFee } from "../src/lib/import-calculator/recyclingFee.ts";
 import { recyclingRules } from "./fixtures/calculatorRules.ts";
 
-test("final report retains the estimated P30 marker and its source", () => {
+test("final report retains documented P30 and its source without estimating it", () => {
   const recyclingFee = calculatePersonalUseRecyclingFee({
     rules: recyclingRules,
     powertrain: "BEV",
-    p30PowerKw: null,
-    p30PeakPowerKw: 120,
-    p30Source: "Каталог производителя",
+    p30PowerKw: 54,
+    p30Source: "ЭПТС",
     engineDisplacementCc: null,
     icePowerKw: null,
     manufactureYear: 2024,
@@ -18,6 +17,8 @@ test("final report retains the estimated P30 marker and its source", () => {
     manufactureDay: 10,
     paymentDate: "2026-11-30",
     erevSerialConfirmed: false,
+    personalUseConditionsConfirmed: true,
+    personalUseConditionsMet: true,
   });
   assert.equal(recyclingFee.status, "calculated");
   const report = buildImportCostReport({
@@ -28,7 +29,7 @@ test("final report retains the estimated P30 marker and its source", () => {
   });
   assert.equal(report.recyclingFeeBreakdown?.status, "calculated");
   if (report.recyclingFeeBreakdown?.status === "calculated") {
-    assert.equal(report.recyclingFeeBreakdown.p30Estimated, true);
-    assert.equal(report.recyclingFeeBreakdown.p30Source, "Каталог производителя");
+    assert.equal(report.recyclingFeeBreakdown.p30Estimated, false);
+    assert.equal(report.recyclingFeeBreakdown.p30Source, "ЭПТС");
   }
 });
