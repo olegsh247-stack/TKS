@@ -70,10 +70,10 @@ test("first auction ground requires a complete history with no previous personal
     alternativeGround: { type: "first_auction_purchase" },
   };
   assert.equal(evaluatePersonalUseEligibility(auction, "2026-11-30").status, "eligible");
-  assert.equal(evaluatePersonalUseEligibility({ ...auction, history: { complete: false, previousVehicles: [] } }, "2026-11-30").status, "unverified");
+  assert.equal(evaluatePersonalUseEligibility({ ...auction, history: { complete: false, evidence: [], previousVehicles: [] } }, "2026-11-30").status, "unverified");
   assert.equal(evaluatePersonalUseEligibility({
     ...auction,
-    history: { complete: true, previousVehicles: [{ acquisitionType: "import", tpoDate: "2024-01-01" }] },
+    history: { complete: true, evidence: [{ documentType: "history_check", reference: "test-history" }], previousVehicles: [{ acquisitionType: "import", tpoDate: "2024-01-01", tpoReference: "test-prior-tpo" }] },
   }, "2026-11-30").status, "ineligible");
 });
 
@@ -85,7 +85,8 @@ test("repeat auction ground requires at least 12 months from the previous TPO", 
     alternativeGround: { type: "repeat_auction_purchase" },
     history: {
       complete: true,
-      previousVehicles: [{ acquisitionType: "import", tpoDate: "2025-01-01" }],
+      evidence: [{ documentType: "history_check", reference: "test-history" }],
+      previousVehicles: [{ acquisitionType: "import", tpoDate: "2025-01-01", tpoReference: "test-prior-tpo" }],
     },
   };
   assert.equal(evaluatePersonalUseEligibility(repeat, "2026-11-30").status, "eligible");
@@ -137,7 +138,8 @@ test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions"
     registrationDate: "2026-12-01",
     history: {
       complete: true,
-      previousVehicles: [{ acquisitionType: "import", tpoDate: "2026-06-01" }],
+      evidence: [{ documentType: "history_check", reference: "test-history" }],
+      previousVehicles: [{ acquisitionType: "import", tpoDate: "2026-06-01", tpoReference: "test-prior-tpo" }],
     },
   }, "2026-11-30");
   assert.equal(result.status, "standard_override");
@@ -147,7 +149,7 @@ test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions"
 test("incomplete previous-vehicle history blocks reduced eligibility", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
-    history: { complete: false, previousVehicles: [] },
+    history: { complete: false, evidence: [], previousVehicles: [] },
   }, "2026-11-30");
   assert.equal(result.status, "unverified");
 });
