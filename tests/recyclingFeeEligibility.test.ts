@@ -150,15 +150,15 @@ test("State Programme family-member ground is independently confirmed", () => {
 test("note 6 repeat-vehicle restriction overrides otherwise eligible conditions", () => {
   const result = evaluatePersonalUseEligibility({
     ...base,
-    acquisitionDate: "2026-10-01",
-    tpoDate: "2026-11-30",
-    registrationDate: "2026-12-01",
+    acquisitionDate: "2026-05-31",
+    tpoDate: "2026-06-02",
+    registrationDate: "2026-06-03",
     history: {
       complete: true,
       evidence: [{ documentType: "history_check", reference: "test-history" }],
-      previousVehicles: [{ acquisitionType: "import", tpoDate: "2026-06-01", tpoReference: "test-prior-tpo" }],
+      previousVehicles: [{ acquisitionType: "import", tpoDate: "2025-06-01", tpoReference: "test-prior-tpo" }],
     },
-  }, "2026-12-01");
+  }, "2026-06-03");
   assert.equal(result.status, "standard_override");
   if (result.status === "standard_override") assert.equal(result.repeatVehicleOverride, true);
 });
