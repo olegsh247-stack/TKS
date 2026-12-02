@@ -34,7 +34,7 @@ test("ICE within 160 hp and 3.0 L receives the reduced personal-use fee", () => 
 test("foreign-release waiting period uses calculation submission date, not fee payment date", () => {
   const result = calculatePersonalUseRecyclingFee({
     ...base,
-    paymentDate: "2026-11-30",
+    paymentDate: "2026-12-02",
     calculationSubmissionDate: "2026-12-01",
     personalUseEligibility: {
       ...eligiblePersonalUse,
