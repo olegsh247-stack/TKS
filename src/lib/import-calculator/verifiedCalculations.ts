@@ -28,7 +28,7 @@ export async function calculateRecyclingFeeWithVerifiedRules(input: {
   powertrain: ReferencePowertrain; paymentDate: string; manufactureYear: number; manufactureMonth: number | null;
   manufactureDay?: number | null; p30PowerKw: number | null; p30PeakPowerKw?: number | null; p30Source: string;
   engineDisplacementCc: number | null; icePowerKw: number | null; erevSerialConfirmed: boolean;
-  personalUseConditionsConfirmed: boolean; personalUseConditionsMet: boolean;
+  personalUseEligibility: import("./recyclingFeeEligibility").PersonalUseEligibilityInput;
 }): Promise<AuditedCalculation<RecyclingFeeResult>> {
   try {
     const set = await loadRecyclingFeeRules({ powertrain: input.powertrain, calculationDate: input.paymentDate });
