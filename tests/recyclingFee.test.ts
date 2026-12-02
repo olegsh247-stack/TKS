@@ -314,7 +314,7 @@ test("auction purchase does not trigger the imported-vehicle alienation top-up r
     ...base,
     personalUseEligibility: {
       ...eligiblePersonalUse,
-      acquisitionType: "auction",
+      acquisitionType: "federal_auction",
       alternativeGround: { type: "first_auction_purchase" },
     },
   });
