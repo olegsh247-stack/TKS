@@ -11,7 +11,11 @@ test("loads a date-effective verified rule set and preserves its legal provenanc
     effective_from: "2026-01-01", effective_to: null, legal_source_name: "Official act",
     legal_source_url: "https://example.test/law", source_checked_at: "2026-11-30", rules: customsRules,
   };
-  const executor: TksQueryExecutor = async <Row>() => ({ rows: [row as Row] });
+  let capturedSql = "";
+  const executor: TksQueryExecutor = async <Row>(sql) => {
+    capturedSql = sql;
+    return { rows: [row as Row] };
+  };
   configureTksDatabase(executor);
   try {
     const result = await getVerifiedImportRuleSet<CustomsDutyRules>({
@@ -21,6 +25,9 @@ test("loads a date-effective verified rule set and preserves its legal provenanc
     assert.equal(result.rules.customsFee.length > 0, true);
     assert.equal(result.legalSourceUrl, "https://example.test/law");
     assert.equal(result.effectiveFrom, "2026-01-01");
+    assert.match(capturedSql, /SELECT id, jurisdiction, rule_code, powertrain_type, effective_from, effective_to,/);
+    assert.match(capturedSql, /legal_source_name, legal_source_url, source_checked_at, rules/);
+    assert.doesNotMatch(capturedSql, /!row\\.|legalUrlIsHttps/);
   } finally {
     resetTksDatabase();
   }
