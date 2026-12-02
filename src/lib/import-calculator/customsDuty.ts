@@ -127,9 +127,8 @@ export function calculatePersonalImportCustoms(
   const customsFeeRub = getCustomsFee(input.customsValueRub, input.rules.customsFee);
   if (customsFeeRub === null) return { status: "blocked", reason: "Для даты оформления нет подходящей подтверждённой ставки таможенного сбора." };
   const warnings: string[] = [];
-  const p30Estimated = (input.powertrain === "BEV" || input.powertrain === "EREV") && input.p30PowerKw == null && Number.isFinite(input.p30PeakPowerKw) && (input.p30PeakPowerKw ?? 0) > 0;
-  const resolvedP30PowerKw = p30Estimated ? Math.round((input.p30PeakPowerKw as number) * 0.45 * 100) / 100 : input.p30PowerKw;
-  if (p30Estimated) warnings.push("P30 оценён: пиковая мощность тягового электродвигателя × 0,45; требуется документальная проверка.");
+  const p30Estimated = false;
+  const resolvedP30PowerKw = input.p30PowerKw;
 
   if (input.powertrain === "BEV" || input.powertrain === "EREV") {
     if (input.powertrain === "EREV" && !input.erevSerialConfirmed) {
@@ -141,7 +140,7 @@ export function calculatePersonalImportCustoms(
     if (!Number.isFinite(resolvedP30PowerKw) || (resolvedP30PowerKw ?? 0) <= 0) {
       return {
         status: "blocked",
-        reason: "Для совокупного платежа BEV/EREV нужна подтверждённая максимальная 30-минутная мощность электропривода.",
+        reason: "Для совокупного платежа BEV/EREV нужна документально подтверждённая максимальная 30-минутная мощность электропривода; пиковая мощность её не заменяет.",
       };
     }
     if (!input.p30Source.trim()) {
