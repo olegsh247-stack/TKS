@@ -30,7 +30,7 @@ test("package checksum is deterministic for identical input", async () => {
 test("preflight rejects any attempt to mark a candidate package production-loadable", async () => {
   const parsed = JSON.parse(await readFile(packageUrl, "utf8")) as Record<string, unknown>;
   parsed.productionLoadAllowed = true;
-  assert.throws(() => preflightRulesetPackage(parsed), /candidate\/non-production/i);
+  assert.throws(() => preflightRulesetPackage(parsed), /productionLoadAllowed=false/i);
 });
 
 test("preflight rejects a verified row inside a candidate package", async () => {
