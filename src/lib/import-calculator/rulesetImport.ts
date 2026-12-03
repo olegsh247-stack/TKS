@@ -44,6 +44,7 @@ export async function importRulesetPackageAsDraft(
   const packageData = packageInput as RulesetPackage;
 
   return withTransaction(async (execute) => {
+    await execute("SELECT pg_advisory_xact_lock(hashtext($1))", [`package:${preflight.packageId}`]);
     const existingPackage = await execute<PackageLedgerRow>(
       `SELECT id, package_id, package_checksum, status
        FROM import_rule_set_packages
@@ -81,10 +82,16 @@ export async function importRulesetPackageAsDraft(
       };
     }
 
-    // Serialize competing imports for each jurisdiction/rule/powertrain scope.
+    // Acquire all scope locks in a stable order to avoid deadlocks between packages
+    // whose ruleset entries happen to be listed in different orders.
+    const lockKeys = [...new Set(packageData.rulesets.map((entry) =>
+      [entry.jurisdiction, entry.ruleCode, entry.powertrainType].join("|"),
+    ))].sort();
+    for (const lockKey of lockKeys) {
+      await execute("SELECT pg_advisory_xact_lock(hashtext($1))", [`ruleset:${lockKey}`]);
+    }
+
     for (const entry of packageData.rulesets) {
-      const lockKey = [entry.jurisdiction, entry.ruleCode, entry.powertrainType].join("|");
-      await execute("SELECT pg_advisory_xact_lock(hashtext($1))", [lockKey]);
       const conflicts = await execute<ExistingRuleSetRow>(
         `SELECT id, status
          FROM import_rule_sets
