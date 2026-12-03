@@ -8,6 +8,10 @@ import { calculatePersonalUseRecyclingFee, type RecyclingFeeRules } from "../src
 import { eligiblePersonalUse } from "./fixtures/personalUseEligibility.ts";
 
 const bundle = JSON.parse(readFileSync(new URL("../data/rulesets/ru-personal-import-2026-12-01.json", import.meta.url), "utf8")) as {
+  schemaVersion: number;
+  packageId: string;
+  controlDate: string;
+  sourceCheckedAt: string;
   status: string;
   productionLoadAllowed: boolean;
   rulesets: Array<{
@@ -93,7 +97,7 @@ test("recycling ruleset carries all 66 M1 rows and supports open-ended EV, displ
 
 test("candidate package passes static metadata and bracket preflight without being promoted", () => {
   const validDate = (value: string) =>
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
     !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime()) &&
     new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 
@@ -119,7 +123,7 @@ test("candidate package passes static metadata and bracket preflight without bei
     assert.ok(item.effectiveTo >= item.effectiveFrom);
     assert.ok(validDate(item.sourceCheckedAt));
     assert.ok(item.legalSourceName.trim());
-    assert.match(item.legalSourceUrl, /^https:\\/\\//);
+    assert.match(item.legalSourceUrl, /^https:\/\//);
   }
 
   const assertBrackets = (
@@ -165,7 +169,7 @@ test("candidate package passes static metadata and bracket preflight without bei
 test("general M1 CSV and candidate JSON contain the same 66 coefficient pairs", () => {
   const csv = readFileSync(new URL("../docs/normative-rates/utilization-m1-2026-general.csv", import.meta.url), "utf8")
     .trim()
-    .split(/\\r?\\n/);
+    .split(/\r?\n/);
   const rows = csv.slice(1).map((line) => line.split(","));
   const expected = [
     ...recycling.evErevBrackets.map((row) => [row.upTo3Years, row.over3Years]),
