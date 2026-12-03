@@ -97,4 +97,4 @@ The calculation layer is now structured and fail-closed. Code validates that evi
 - Government Resolution No. 89 of 06.02.2026 (does not amend notes 6 or 7):  
   https://www.alta.ru/tamdoc/26ps0089/
 
-**Important:** this document is a technical decomposition of the cited rules. Before enabling reduced coefficients in production, verify the legal wording and every branch against the complete currently effective official text and the actual declaration workflow.
+**Important:** this document is a technical decomposition of the cited rules. Before applying reduced coefficients in a calculation, verify the legal wording and every condition against the complete currently effective official text and the user's supporting documents.
