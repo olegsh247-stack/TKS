@@ -75,6 +75,14 @@ closed on missing, overlapping, or malformed data. Preserve this behavior.
 
 ## Current implementation boundary
 
-The repository contains a candidate JSON package, deterministic static preflight (`preflightRulesetPackage`), a read-only database dry-run (`dryRunRulesetImport`), and a runtime reader for verified rulesets. The dry-run checks target columns and overlapping effective periods and issues SELECT statements only.
+Implemented in the working branch:
 
-Controlled draft import, package/checksum audit persistence, independent legal promotion, and an end-to-end human approval trail are not implemented. The current database schema has no package import ledger, so the dry-run deliberately reports `importReady: false`. Do not describe the candidate JSON as loaded, verified, or production-ready.
+- deterministic candidate-package preflight, including full tariff payload validation through the same validator used by the production ruleset reader;
+- read-only database dry-run, including required-column checks, package/checksum reconciliation, and effective-period conflict detection;
+- migration `0006_ruleset_package_import_audit.sql` for package/checksum provenance;
+- transactional draft importer `importRulesetPackageAsDraft`, with advisory locks, overlap rejection, idempotency checks, and draft-only inserts;
+- automated tests for preflight, dry-run, transactional behavior, rollback signaling, and idempotency.
+
+The importer requires a caller-supplied transaction runner that binds all queries to one PostgreSQL transaction. The repository currently has only an injected query executor; no concrete transaction adapter is configured. The migration has not been executed against any database. No package has been imported, and no ruleset has been promoted to `verified`.
+
+Do not describe the candidate JSON as loaded, verified, or production-ready until the migration and importer have been separately reviewed and tested against a disposable non-production database, followed by independent legal approval.
