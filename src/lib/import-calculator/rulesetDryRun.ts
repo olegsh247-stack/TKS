@@ -14,6 +14,7 @@ type ExistingRuleSet = {
 
 type ExistingPackage = {
   id: number | string;
+  package_id: string;
   package_checksum: string;
   status: "imported_draft";
 };
@@ -84,14 +85,15 @@ export async function dryRunRulesetImport(
 
   if (schemaReady && auditSchemaReady) {
     const packageResult = await execute<ExistingPackage>(
-      `SELECT id, package_checksum, status
+      `SELECT id, package_id, package_checksum, status
        FROM import_rule_set_packages
        WHERE package_id = $1 OR package_checksum = $2`,
       [packageCheck.packageId, packageCheck.checksum],
     );
     if (packageResult.rows.length > 0) {
       const existing = packageResult.rows[0];
-      if (packageResult.rows.length !== 1 || existing.package_checksum !== packageCheck.checksum ||
+      if (packageResult.rows.length !== 1 || existing.package_id !== packageCheck.packageId ||
+          existing.package_checksum !== packageCheck.checksum ||
           existing.status !== "imported_draft") {
         blockers.push("Package ID or checksum already exists with different content or state.");
       } else {
