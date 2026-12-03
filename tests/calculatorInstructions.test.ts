@@ -38,7 +38,7 @@ test("all assistant instruction sources retain the agreed P30 fallback", () => {
 
 test("TKS instructions define a standalone calculator and consistent response cards", () => {
   assert.doesNotMatch(skill, /Правила Даши/i);
-  assert.doesNotMatch(prompt, /Ты — Даша/i);
+  assert.doesNotMatch(prompt, /Даша|Dasha/i);
   for (const [name, content] of [["Skill", skill], ["system prompt", prompt]] as const) {
     for (const section of ["Автомобиль", "Цена автомобиля", "Курс ЦБ РФ", "Таможенные платежи", "Утилизационный сбор", "Логистика по Китаю", "Итог"]) {
       assert.ok(content.includes(section), `${name}: missing response card ${section}`);
