@@ -1,3 +1,4 @@
+import { validateImportRuleSetPayload } from "./ruleSets";
 import { createHash } from "node:crypto";
 
 export type RulesetPackageEntry = {
@@ -65,6 +66,7 @@ function assertEntry(entry: unknown, index: number): asserts entry is RulesetPac
       (entry.effectiveTo !== null && entry.effectiveTo < entry.effectiveFrom)) {
     throw new Error(`rulesets[${index}] has an invalid effective date range.`);
   }
+  validateImportRuleSetPayload(String(entry.ruleCode), entry.rules);
   if (entry.status !== "draft" || !requiredText(entry.legalSourceName) ||
       typeof entry.legalSourceUrl !== "string" || !entry.legalSourceUrl.startsWith("https://") ||
       !isDate(entry.sourceCheckedAt)) {
