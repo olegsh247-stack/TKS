@@ -46,6 +46,9 @@ test("draft import writes one package ledger and only draft ruleset rows in one 
   assert.equal(result.packageImportId, 88);
   assert.equal(result.importedCount, 2);
   assert.deepEqual(result.rulesetIds, [100, 101]);
+  const advisoryLocks = statements.filter((sql) => sql.includes("pg_advisory_xact_lock"));
+  assert.equal(advisoryLocks.length, 3);
+  assert.ok(statements[0].includes("pg_advisory_xact_lock"));
   assert.equal(statements.filter(sql => sql.includes("INSERT INTO import_rule_set_packages")).length, 1);
   assert.equal(statements.filter(sql => sql.includes("INSERT INTO import_rule_sets")).length, 2);
   assert.ok(statements.every(sql => !/\\bUPDATE\\b|\\bDELETE\\b/i.test(sql)));
@@ -116,4 +119,22 @@ test("blank importer identity is rejected", async () => {
   };
   await assert.rejects(importRulesetPackageAsDraft(await loadPackage(), "  ", runner), /identity is required/i);
   assert.equal(transactionOpened, false);
+});
+
+test("same checksum under a different package ID is rejected", async () => {
+  const input = await loadPackage();
+  const checksum = preflightRulesetPackage(input).checksum;
+  const state = { committed: false, rolledBack: false };
+  const execute: TksQueryExecutor = async <Row>(sql: string) => {
+    if (sql.includes("FROM import_rule_set_packages")) {
+      return { rows: [{ id: 88, package_id: "different-package-id", package_checksum: checksum, status: "imported_draft" } as Row] };
+    }
+    throw new Error("Package identity mismatch must stop before any other query.");
+  };
+  await assert.rejects(
+    importRulesetPackageAsDraft(input, "reviewer@example.test", transactionFor(execute, state)),
+    /different content or state/i,
+  );
+  assert.equal(state.committed, false);
+  assert.equal(state.rolledBack, true);
 });
