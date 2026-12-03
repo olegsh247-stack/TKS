@@ -7,6 +7,7 @@ export type TksTransactionRunner = <Result>(
 
 type PackageLedgerRow = {
   id: number | string;
+  package_id: string;
   package_checksum: string;
   status: "imported_draft";
 };
@@ -44,7 +45,7 @@ export async function importRulesetPackageAsDraft(
 
   return withTransaction(async (execute) => {
     const existingPackage = await execute<PackageLedgerRow>(
-      `SELECT id, package_checksum, status
+      `SELECT id, package_id, package_checksum, status
        FROM import_rule_set_packages
        WHERE package_id = $1 OR package_checksum = $2
        FOR UPDATE`,
@@ -54,6 +55,7 @@ export async function importRulesetPackageAsDraft(
     if (existingPackage.rows.length > 0) {
       const existing = existingPackage.rows[0];
       if (existingPackage.rows.length !== 1 ||
+          existing.package_id !== preflight.packageId ||
           existing.package_checksum !== preflight.checksum ||
           existing.status !== "imported_draft") {
         throw new Error("Package ID or checksum already exists with different content or state.");
