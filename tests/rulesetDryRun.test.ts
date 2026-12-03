@@ -95,7 +95,7 @@ test("database dry-run recognizes an already imported matching package", async (
   const executor: TksQueryExecutor = async <Row>(sql: string) => {
     if (sql.includes("information_schema.columns")) return { rows: fullSchema as Row[] };
     if (sql.includes("FROM import_rule_set_packages")) {
-      return { rows: [{ id: 44, package_checksum: checksum, status: "imported_draft" } as Row] };
+      return { rows: [{ id: 44, package_id: "ru-personal-import-2026-12-01", package_checksum: checksum, status: "imported_draft" } as Row] };
     }
     if (sql.includes("SELECT id FROM import_rule_sets")) return { rows: [{ id: 10 }, { id: 11 }] as Row[] };
     throw new Error("Unexpected SQL in idempotency dry-run test.");
