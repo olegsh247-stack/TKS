@@ -38,7 +38,7 @@ TKS — набор инструкций, проверенных норматив
 - `skills/tks-calculator/SKILL.md`
 - `docs/vehicle-identification.md`
 - `prompts/calculator-system-prompt.md`
-- `docs/normative-rates/registry-2026-12-01.md`
+- `docs/normative-rates/registry-2026-12-03.md`
 - `docs/normative-rates/` — нормативные материалы и таблицы
 - `data/rulesets/` — вспомогательные наборы данных; статус каждого набора обязателен к проверке
 
