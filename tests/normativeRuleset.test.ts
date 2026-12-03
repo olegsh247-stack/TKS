@@ -89,3 +89,97 @@ test("recycling ruleset carries all 66 M1 rows and supports open-ended EV, displ
   assert.equal(ice.status, "calculated");
   if (ice.status === "calculated") assert.equal(ice.coefficient, 229.08);
 });
+
+
+test("candidate package passes static metadata and bracket preflight without being promoted", () => {
+  const validDate = (value: string) =>
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(value) &&
+    !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime()) &&
+    new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
+  assert.equal(bundle.schemaVersion, 1);
+  assert.equal(typeof bundle.packageId, "string");
+  assert.ok(bundle.packageId.trim());
+  assert.ok(validDate(bundle.controlDate));
+  assert.ok(validDate(bundle.sourceCheckedAt));
+  assert.equal(bundle.status, "candidate");
+  assert.equal(bundle.productionLoadAllowed, false);
+
+  const keys = bundle.rulesets.map((item) =>
+    [item.jurisdiction, item.ruleCode, item.powertrainType, item.effectiveFrom].join("|"),
+  );
+  assert.equal(new Set(keys).size, keys.length, "ruleset identity tuple must be unique");
+
+  for (const item of bundle.rulesets) {
+    assert.equal(item.jurisdiction, "RU");
+    assert.equal(item.powertrainType, "ALL");
+    assert.equal(item.status, "draft");
+    assert.ok(validDate(item.effectiveFrom));
+    assert.ok(validDate(item.effectiveTo));
+    assert.ok(item.effectiveTo >= item.effectiveFrom);
+    assert.ok(validDate(item.sourceCheckedAt));
+    assert.ok(item.legalSourceName.trim());
+    assert.match(item.legalSourceUrl, /^https:\\/\\//);
+  }
+
+  const assertBrackets = (
+    rows: Array<Record<string, unknown>>,
+    limitKey: string,
+    amountKeys: string[],
+  ) => {
+    assert.ok(rows.length > 0);
+    let previous = 0;
+    rows.forEach((row, index) => {
+      const ceiling = row[limitKey];
+      if (index === rows.length - 1) {
+        assert.equal(ceiling, null, `${limitKey}: final bracket must be open-ended`);
+      } else {
+        assert.equal(typeof ceiling, "number");
+        assert.ok((ceiling as number) > previous, `${limitKey}: ceilings must be strictly ascending`);
+        previous = ceiling as number;
+      }
+      for (const key of amountKeys) {
+        assert.equal(typeof row[key], "number");
+        assert.ok(Number.isFinite(row[key]));
+        assert.ok((row[key] as number) >= 0);
+      }
+    });
+  };
+
+  const customsPayload = customs as unknown as Record<string, unknown>;
+  assertBrackets(customsPayload.customsFee as Array<Record<string, unknown>>, "maxRub", ["amountRub"]);
+  assertBrackets(customsPayload.under3Rates as Array<Record<string, unknown>>, "maxEur", ["percentage", "minimumEurPerCc"]);
+  const displacement = customsPayload.displacementRates as Record<string, Array<Record<string, unknown>>>;
+  assertBrackets(displacement.over_3_to_5_years, "maxCc", ["eurPerCc"]);
+  assertBrackets(displacement.over_5_years, "maxCc", ["eurPerCc"]);
+  const excise = customsPayload.exciseRates as Record<string, Array<Record<string, unknown>>>;
+  for (const rows of Object.values(excise)) assertBrackets(rows, "maxKw", ["rubPerHp"]);
+
+  assertBrackets(recycling.evErevBrackets as unknown as Array<Record<string, unknown>>, "maxPowerKw", ["upTo3Years", "over3Years"]);
+  for (const group of recycling.iceHybridBrackets) {
+    assertBrackets(group.powerBrackets as unknown as Array<Record<string, unknown>>, "maxPowerKw", ["upTo3Years", "over3Years"]);
+  }
+  assert.equal(recycling.iceHybridBrackets.at(-1)?.maxCc, null);
+});
+
+test("general M1 CSV and candidate JSON contain the same 66 coefficient pairs", () => {
+  const csv = readFileSync(new URL("../docs/normative-rates/utilization-m1-2026-general.csv", import.meta.url), "utf8")
+    .trim()
+    .split(/\\r?\\n/);
+  const rows = csv.slice(1).map((line) => line.split(","));
+  const expected = [
+    ...recycling.evErevBrackets.map((row) => [row.upTo3Years, row.over3Years]),
+    ...recycling.iceHybridBrackets.flatMap((group) =>
+      group.powerBrackets.map((row) => [row.upTo3Years, row.over3Years]),
+    ),
+  ];
+
+  assert.equal(rows.length, 66);
+  assert.equal(expected.length, 66);
+  rows.forEach((row, index) => {
+    assert.equal(row.length, 7, `CSV row ${index + 2} must have seven columns`);
+    assert.equal(Number(row[3]), expected[index]?.[0], `new coefficient mismatch on CSV row ${index + 2}`);
+    assert.equal(Number(row[4]), expected[index]?.[1], `over-3-years coefficient mismatch on CSV row ${index + 2}`);
+    assert.equal(Number(row[5]), 20_000, `base rate mismatch on CSV row ${index + 2}`);
+  });
+});
