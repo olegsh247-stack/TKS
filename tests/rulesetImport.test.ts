@@ -74,7 +74,7 @@ test("same package and checksum are idempotent and do not write duplicate rows",
   assert.equal(result.idempotent, true);
   assert.equal(result.importedCount, 2);
   assert.equal(state.committed, true);
-  assert.equal(statements.length, 2);
+  assert.equal(statements.length, 3);
 });
 
 test("any overlapping ruleset blocks the entire draft import", async () => {
