@@ -74,12 +74,13 @@ function assertEntry(entry: unknown, index: number): asserts entry is RulesetPac
 
 export function preflightRulesetPackage(input: unknown): PackagePreflight {
   if (!isRecord(input) || !Array.isArray(input.rulesets)) throw new Error("Ruleset package must be an object with rulesets[].");
-  if (input.schemaVersion !== 1 || !requiredText(input.packageId) ||
-      !isDate(input.controlDate) || !isDate(input.sourceCheckedAt) ||
-      input.status !== "candidate" || input.productionLoadAllowed !== false ||
-      input.rulesets.length === 0) {
-    throw new Error("Package envelope is invalid or is not explicitly marked candidate/non-production.");
-  }
+  if (input.schemaVersion !== 1) throw new Error("Unsupported ruleset package schemaVersion.");
+  if (!requiredText(input.packageId)) throw new Error("Ruleset package packageId is required.");
+  if (!isDate(input.controlDate)) throw new Error("Ruleset package controlDate is invalid.");
+  if (!isDate(input.sourceCheckedAt)) throw new Error("Ruleset package sourceCheckedAt is invalid.");
+  if (input.status !== "candidate") throw new Error("Ruleset package status must remain candidate.");
+  if (input.productionLoadAllowed !== false) throw new Error("Candidate package must set productionLoadAllowed=false.");
+  if (input.rulesets.length === 0) throw new Error("Ruleset package must contain at least one ruleset.");
 
   const entries = input.rulesets;
   const keys = new Set<string>();
@@ -91,7 +92,6 @@ export function preflightRulesetPackage(input: unknown): PackagePreflight {
     keys.add(key);
   }
 
-  // Same-scope date ranges inside one package must not overlap.
   for (let i = 0; i < entries.length; i += 1) {
     const left = entries[i] as RulesetPackageEntry;
     for (let j = i + 1; j < entries.length; j += 1) {
@@ -106,12 +106,11 @@ export function preflightRulesetPackage(input: unknown): PackagePreflight {
     }
   }
 
-  const canonical = JSON.stringify(input);
-  const checksum = createHash("sha256").update(canonical, "utf8").digest("hex");
+  const checksum = createHash("sha256").update(JSON.stringify(input), "utf8").digest("hex");
   return {
-    packageId: input.packageId,
+    packageId: input.packageId as string,
     checksum,
-    controlDate: input.controlDate,
+    controlDate: input.controlDate as string,
     rulesetCount: entries.length,
     rulesets: entries.map((entry) => {
       const item = entry as RulesetPackageEntry;
