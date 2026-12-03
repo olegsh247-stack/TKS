@@ -75,7 +75,6 @@ closed on missing, overlapping, or malformed data. Preserve this behavior.
 
 ## Current implementation boundary
 
-The repository contains a candidate JSON package and a runtime reader for verified rulesets.
-It does not yet contain a reviewed importer, dry-run command, promotion workflow, or an
-end-to-end audit trail for human approval. Do not describe the candidate JSON as loaded,
-verified, or production-ready.
+The repository contains a candidate JSON package, deterministic static preflight (`preflightRulesetPackage`), a read-only database dry-run (`dryRunRulesetImport`), and a runtime reader for verified rulesets. The dry-run checks target columns and overlapping effective periods and issues SELECT statements only.
+
+Controlled draft import, package/checksum audit persistence, independent legal promotion, and an end-to-end human approval trail are not implemented. The current database schema has no package import ledger, so the dry-run deliberately reports `importReady: false`. Do not describe the candidate JSON as loaded, verified, or production-ready.
