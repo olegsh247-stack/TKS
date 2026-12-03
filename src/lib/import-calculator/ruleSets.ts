@@ -102,6 +102,10 @@ function validatePayload(code: string, value: unknown): void {
   } else throw new Error(`No validator registered for ruleset ${code}; calculation blocked.`);
 }
 
+export function validateImportRuleSetPayload(ruleCode: string, value: unknown): void {
+  validatePayload(ruleCode, value);
+}
+
 function parseRules<T>(value: unknown, ruleCode: string): T {
   const parsed = typeof value === "string" ? JSON.parse(value) as unknown : value;
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
