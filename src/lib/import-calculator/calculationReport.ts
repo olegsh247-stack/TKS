@@ -4,11 +4,11 @@ import type { RecyclingFeeResult } from "./recyclingFee";
 import { CHINA_LOGISTICS_CNY, type VehiclePriceResolution } from "./vehiclePricing";
 
 export type ImportCostReport = {
-  currency: "RUB"; vehiclePriceRub: number | null; vehiclePriceCny: number | null;
+  currency: "RUB"; exchangeRates: CurrencyRates | null; vehiclePriceRub: number | null; vehiclePriceCny: number | null;
   vehiclePriceMethod: "che168_mean" | "manual" | null; vehiclePriceSource: "che168.com" | null;
   vehiclePriceObservationsCount: number | null; vehiclePriceSourceUrls: string[]; vehiclePriceEditable: true;
   chinaLogisticsCny: number; chinaLogisticsRub: number | null;
-  customsPaymentsRub: number | null; customsBreakdown: CustomsPaymentResult | null;
+  customsPaymentsRub: number | null; mandatoryPaymentsRub: number | null; customsBreakdown: CustomsPaymentResult | null;
   recyclingFeeRub: number | null; recyclingFeeBreakdown: RecyclingFeeResult | null; totalEstimatedCostRub: number | null;
   status: "calculated" | "incomplete"; missing: string[];
 };
@@ -33,13 +33,14 @@ export function buildImportCostReport(input: {
   const recyclingFeeRub = input.recyclingFee?.status === "calculated" ? input.recyclingFee.amountRub : null;
   const complete = missing.length === 0;
   const priceResolution = input.priceResolution ?? null;
-  return { currency: "RUB", vehiclePriceRub, vehiclePriceCny: input.vehiclePriceCny,
+  return { currency: "RUB", exchangeRates: input.rates, vehiclePriceRub, vehiclePriceCny: input.vehiclePriceCny,
     vehiclePriceMethod: priceResolution?.status === "estimated" ? "che168_mean" : priceResolution?.status === "manual" ? "manual" : null,
     vehiclePriceSource: priceResolution?.status === "estimated" ? "che168.com" : null,
     vehiclePriceObservationsCount: priceResolution?.status === "estimated" ? priceResolution.observationsCount : null,
     vehiclePriceSourceUrls: priceResolution?.status === "estimated" ? priceResolution.sourceUrls : [],
     vehiclePriceEditable: true,
     chinaLogisticsCny: CHINA_LOGISTICS_CNY, chinaLogisticsRub, customsPaymentsRub,
+    mandatoryPaymentsRub: complete ? (customsPaymentsRub as number) + (recyclingFeeRub as number) : null,
     customsBreakdown: input.customs, recyclingFeeRub, recyclingFeeBreakdown: input.recyclingFee,
     totalEstimatedCostRub: complete ? (vehiclePriceRub as number) + (chinaLogisticsRub as number) + (customsPaymentsRub as number) + (recyclingFeeRub as number) : null,
     status: complete ? "calculated" : "incomplete", missing };
