@@ -62,6 +62,7 @@ test("same package and checksum are idempotent and do not write duplicate rows",
   const statements: string[] = [];
   const execute: TksQueryExecutor = async <Row>(sql: string) => {
     statements.push(sql);
+    if (sql.includes("SELECT pg_advisory_xact_lock")) return { rows: [] };
     if (sql.includes("FROM import_rule_set_packages")) {
       return { rows: [{ id: 88, package_id: "ru-personal-import-2026-12-01", package_checksum: checksum, status: "imported_draft" } as Row] };
     }
@@ -126,6 +127,7 @@ test("same checksum under a different package ID is rejected", async () => {
   const checksum = preflightRulesetPackage(input).checksum;
   const state = { committed: false, rolledBack: false };
   const execute: TksQueryExecutor = async <Row>(sql: string) => {
+    if (sql.includes("SELECT pg_advisory_xact_lock")) return { rows: [] };
     if (sql.includes("FROM import_rule_set_packages")) {
       return { rows: [{ id: 88, package_id: "different-package-id", package_checksum: checksum, status: "imported_draft" } as Row] };
     }
