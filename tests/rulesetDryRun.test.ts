@@ -28,8 +28,8 @@ test("database dry-run is SELECT-only and reports the exact draft rows", async (
   assert.equal(report.proposedRows.length, 2);
   assert.equal(report.importReady, false);
   assert.ok(report.blockers.some((item) => item.includes("package/checksum audit schema")));
-  assert.ok(statements.every((sql) => /^\\s*SELECT\\b/i.test(sql)));
-  assert.ok(statements.every((sql) => !/\\b(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\\b/i.test(sql)));
+  assert.ok(statements.every((sql) => /^\s*SELECT\b/i.test(sql)));
+  assert.ok(statements.every((sql) => !/\b(INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/i.test(sql)));
 });
 
 test("database dry-run reports missing schema columns and skips ruleset lookup", async () => {
