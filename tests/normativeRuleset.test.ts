@@ -187,3 +187,38 @@ test("general M1 CSV and candidate JSON contain the same 66 coefficient pairs", 
     assert.equal(Number(row[5]), 20_000, `base rate mismatch on CSV row ${index + 2}`);
   });
 });
+
+
+test("2026 import customs-fee tariff matches the amended legal schedule at every boundary", () => {
+  const expected = [
+    { maxRub: 200_000, amountRub: 1_231 },
+    { maxRub: 450_000, amountRub: 2_462 },
+    { maxRub: 1_200_000, amountRub: 4_924 },
+    { maxRub: 2_700_000, amountRub: 13_541 },
+    { maxRub: 4_200_000, amountRub: 18_465 },
+    { maxRub: 5_500_000, amountRub: 21_344 },
+    { maxRub: 10_000_000, amountRub: 49_240 },
+    { maxRub: null, amountRub: 73_860 },
+  ];
+  assert.deepEqual(customs.customsFee, expected);
+
+  const calculateFee = (customsValueRub: number) => calculatePersonalImportCustoms({
+    rules: customs, powertrain: "ICE", ageCategory: "over_3_to_5_years",
+    customsValueRub, eurRubRate: 100, engineDisplacementCc: 3_501,
+    p30PowerKw: null, p30Source: "ЭПТС", erevSerialConfirmed: false, declarationDate: "2026-12-01",
+  });
+
+  for (let index = 0; index < expected.length; index += 1) {
+    const bracket = expected[index]!;
+    const value = bracket.maxRub ?? 10_000_001;
+    const result = calculateFee(value);
+    assert.equal(result.status, "calculated");
+    if (result.status === "calculated") assert.equal(result.customsFeeRub, bracket.amountRub);
+
+    if (bracket.maxRub !== null && index + 1 < expected.length) {
+      const next = calculateFee(bracket.maxRub + 1);
+      assert.equal(next.status, "calculated");
+      if (next.status === "calculated") assert.equal(next.customsFeeRub, expected[index + 1]!.amountRub);
+    }
+  }
+});
