@@ -222,3 +222,21 @@ test("2026 import customs-fee tariff matches the amended legal schedule at every
     }
   }
 });
+
+
+test("production loader fails closed when the candidate package has no verified database row", async () => {
+  configureTksDatabase(async <Row>(sql: string) => {
+    assert.match(sql, /AND status = 'verified'/);
+    return { rows: [] as Row[] };
+  });
+  try {
+    await assert.rejects(
+      getVerifiedImportRuleSet({
+        ruleCode: "CUSTOMS_PERSONAL_IMPORT", powertrain: "ICE", calculationDate: "2026-12-01",
+      }),
+      /No verified CUSTOMS_PERSONAL_IMPORT ruleset/,
+    );
+  } finally {
+    resetTksDatabase();
+  }
+});
