@@ -210,7 +210,7 @@ test("BMW X1 2022 sDrive20Li completes the personal-import calculation from exac
     assert.equal(report.customsPaymentsRub, 350_816);
     assert.equal(report.recyclingFeeRub, 5_200);
     assert.equal(report.mandatoryPaymentsRub, 356_016);
-    assert.equal(report.exchangeRates?.source, "https://www.cbr.ru/scripts/XML_daily.asp?date_req=30/11/2026");
+    assert.equal(report.exchangeRates?.source, "https://www.cbr.ru/scripts/XML_daily.asp?date_req=30%2F11%2F2026");
     assert.equal(report.exchangeRates?.rates.CNY.rubPerUnit, 11.5);
     assert.equal(report.exchangeRates?.rates.USD.rubPerUnit, 80);
     assert.equal(report.exchangeRates?.rates.EUR.rubPerUnit, 90);
