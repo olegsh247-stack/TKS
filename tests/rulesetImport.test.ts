@@ -60,7 +60,7 @@ test("same package and checksum are idempotent and do not write duplicate rows",
   const execute: TksQueryExecutor = async <Row>(sql: string) => {
     statements.push(sql);
     if (sql.includes("SELECT id, package_checksum, status")) {
-      return { rows: [{ id: 88, package_checksum: checksum, status: "imported_draft" } as Row] };
+      return { rows: [{ id: 88, package_id: "ru-personal-import-2026-12-01", package_checksum: checksum, status: "imported_draft" } as Row] };
     }
     if (sql.includes("SELECT id FROM import_rule_sets")) return { rows: [{ id: 100 }, { id: 101 }] as Row[] };
     throw new Error("Idempotent import must not execute further SQL.");
