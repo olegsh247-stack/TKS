@@ -29,7 +29,7 @@ test("draft import writes one package ledger and only draft ruleset rows in one 
   let nextRuleId = 100;
   const execute: TksQueryExecutor = async <Row>(sql: string) => {
     statements.push(sql);
-    if (sql.includes("SELECT id, package_checksum, status")) return { rows: [] };
+    if (sql.includes("FROM import_rule_set_packages")) return { rows: [] };
     if (sql.includes("SELECT pg_advisory_xact_lock")) return { rows: [] };
     if (sql.includes("SELECT id, status")) return { rows: [] };
     if (sql.includes("INSERT INTO import_rule_set_packages")) return { rows: [{ id: 88 } as Row] };
@@ -59,7 +59,7 @@ test("same package and checksum are idempotent and do not write duplicate rows",
   const statements: string[] = [];
   const execute: TksQueryExecutor = async <Row>(sql: string) => {
     statements.push(sql);
-    if (sql.includes("SELECT id, package_checksum, status")) {
+    if (sql.includes("FROM import_rule_set_packages")) {
       return { rows: [{ id: 88, package_id: "ru-personal-import-2026-12-01", package_checksum: checksum, status: "imported_draft" } as Row] };
     }
     if (sql.includes("SELECT id FROM import_rule_sets")) return { rows: [{ id: 100 }, { id: 101 }] as Row[] };
@@ -77,7 +77,7 @@ test("any overlapping ruleset blocks the entire draft import", async () => {
   const statements: string[] = [];
   const execute: TksQueryExecutor = async <Row>(sql: string) => {
     statements.push(sql);
-    if (sql.includes("SELECT id, package_checksum, status")) return { rows: [] };
+    if (sql.includes("FROM import_rule_set_packages")) return { rows: [] };
     if (sql.includes("SELECT pg_advisory_xact_lock")) return { rows: [] };
     if (sql.includes("SELECT id, status")) return { rows: [{ id: 5, status: "verified" } as Row] };
     throw new Error("No insert should occur after a conflict.");
