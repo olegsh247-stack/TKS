@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "packageId": "ru-personal-import-2026-12-01",
-  "controlDate": "2026-12-01",
-  "sourceCheckedAt": "2026-12-03",
+  "controlDate": "2026-12-04",
+  "sourceCheckedAt": "2026-12-04",
   "status": "candidate",
   "note": "Предварительный набор тарифных данных для сверки с официальными нормативными актами. Не является подтверждением действующих ставок; статус каждого правила требует отдельной проверки.",
   "rulesets": [
@@ -15,7 +15,7 @@
       "status": "draft",
       "legalSourceName": "Решение Совета ЕЭК №107; ТК ЕАЭС; Постановление Правительства РФ №1637 в редакции №1638 и №1907; НК РФ; Решение Коллегии ЕЭК №81",
       "legalSourceUrl": "https://docs.eaeunion.org/documents/317/8824/",
-      "sourceCheckedAt": "2026-12-03",
+      "sourceCheckedAt": "2026-12-04",
       "rules": {
         "customsFee": [
           {
@@ -36,19 +36,19 @@
           },
           {
             "maxRub": 4200000,
-            "amountRub": 16524
+            "amountRub": 18465
           },
           {
             "maxRub": 5500000,
             "amountRub": 21344
           },
           {
-            "maxRub": 7000000,
-            "amountRub": 27540
+            "maxRub": 10000000,
+            "amountRub": 49240
           },
           {
             "maxRub": null,
-            "amountRub": 30000
+            "amountRub": 73860
           }
         ],
         "under3Rates": [
@@ -189,7 +189,7 @@
       "status": "draft",
       "legalSourceName": "Постановление Правительства РФ №1291 в редакции Постановления №1713",
       "legalSourceUrl": "https://publication.pravo.gov.ru/document/0001202511010019",
-      "sourceCheckedAt": "2026-12-02",
+      "sourceCheckedAt": "2026-12-04",
       "rules": {
         "baseRateRub": 20000,
         "personalEvMaxPowerKw": 58.84,
