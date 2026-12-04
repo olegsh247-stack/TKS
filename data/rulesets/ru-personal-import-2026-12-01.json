@@ -562,7 +562,8 @@
         ],
         "legalBasis": "Постановление Правительства РФ № 1291 от 26.12.2013, раздел I перечня M1, в редакции Постановления № 1713 от 01.11.2025; сноски 6 и 7.",
         "electricPowerEstimateMultiplier": 0.45,
-        "electricPowerEstimatePolicy": "aggregate_peak_traction_motor_power_kw * 0.45; for hybrids add ICE power only when ICE mechanically drives the vehicle; for BEV and series EREV do not add generator ICE power"
+        "electricPowerEstimatePolicy": "aggregate_peak_traction_motor_power_kw * 0.45; for hybrids add ICE power only when ICE mechanically drives the vehicle; for BEV and series EREV do not add generator ICE power",
+        "personalSelectionPolicy": "Always evaluate the personal reduced row first: BEV/series EREV <=58.84 kW; ICE/HEV/PHEV <=117.68 kW and ICE displacement <=3000 cc. If eligible, use personalReducedCoefficients (0.17 new / 0.26 over 3 years). Otherwise use the matching non-reduced M1 bracket by powertrain, displacement, assessed power and age. Never treat fallback as commercial import. Boundary values are inclusive."
       }
     }
   ]
