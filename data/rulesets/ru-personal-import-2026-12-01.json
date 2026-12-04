@@ -177,7 +177,9 @@
           "Постановление Правительства РФ № 1637 от 28.11.2024, пункты 1 и 6, в редакции Постановлений № 1638 от 23.10.2025 и № 1907 от 27.11.2025 (действует с 01.01.2026)",
           "НК РФ, статьи 160, 164 и 193",
           "Решение Коллегии ЕЭК № 81 от 23.09.2025"
-        ]
+        ],
+        "electricPowerEstimateMultiplier": 0.45,
+        "electricPowerEstimatePolicy": "aggregate_peak_traction_motor_power_kw * 0.45; for hybrids add ICE power only when ICE mechanically drives the vehicle; for BEV and series EREV do not add generator ICE power"
       }
     },
     {
@@ -558,7 +560,9 @@
             ]
           }
         ],
-        "legalBasis": "Постановление Правительства РФ № 1291 от 26.12.2013, раздел I перечня M1, в редакции Постановления № 1713 от 01.11.2025; сноски 6 и 7."
+        "legalBasis": "Постановление Правительства РФ № 1291 от 26.12.2013, раздел I перечня M1, в редакции Постановления № 1713 от 01.11.2025; сноски 6 и 7.",
+        "electricPowerEstimateMultiplier": 0.45,
+        "electricPowerEstimatePolicy": "aggregate_peak_traction_motor_power_kw * 0.45; for hybrids add ICE power only when ICE mechanically drives the vehicle; for BEV and series EREV do not add generator ICE power"
       }
     }
   ]
