@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "rulesetId": "ru-n1-2026-12-05",
+  "jurisdiction": "RU",
+  "controlDate": "2026-12-05",
+  "vehicleCategory": "N1",
+  "tariffHeading": "8704",
+  "status": "candidate",
+  "purpose": "Separate N1 vehicle-class data. Not an approved complete customs tariff ruleset.",
+  "sources": [
+    {
+      "id": "SRC-UTIL-N1-1291",
+      "status": "SOURCE_VERIFIED",
+      "act": "Постановление Правительства РФ № 1291 от 26.12.2013",
+      "section": "II",
+      "note": "2026 coefficients and 150000 RUB base rate verified in consolidated edition dated 2026-02-06; ordinary first personal N1 import uses the standard Section II coefficient as the most likely interpretation, with RECOMMENDED_CLARIFICATION status."
+    },
+    {
+      "id": "SRC-CUS-107-173",
+      "status": "DRAFT",
+      "act": "Распоряжение Коллегии ЕЭК № 173 от 17.11.2026",
+      "note": "Draft amendment to Decision No. 107; not effective law."
+    },
+    {
+      "id": "SRC-CUS-107-141",
+      "status": "ADOPTED_NOT_EFFECTIVE",
+      "act": "Решение Коллегии ЕЭК № 141 от 17.11.2026",
+      "note": "Pick-Up up to 5 t, 8704 60 000 0; entry into force no earlier than 2026-12-20 and only after linked Council decision."
+    },
+    {
+      "id": "SRC-CUS-107-ITEM4",
+      "status": "VERIFIED",
+      "act": "EAEU Customs Code Articles 2(1)(50) and 266; EEC Council Decision No. 107, Annex 2, Table 2, item 4",
+      "note": "For personal-use goods classified under 8704 21/31/41/51 with technically permissible maximum mass not exceeding 5000 kg, use aggregate customs payment (СТП); do not add separate commercial duty, VAT or excise."
+    },
+    {
+      "id": "SRC-CUS-FEE-1637",
+      "status": "VERIFIED",
+      "act": "Government Decree of the Russian Federation No. 1637, paragraph 6 in conjunction with paragraph 1",
+      "note": "For vehicles covered by item 4 of Table 2 Annex 2 Decision No. 107, apply the import customs-clearance fee scale in paragraph 1 separately."
+    }
+  ],
+  "recyclingFee": {
+    "status": "SOURCE_VERIFIED",
+    "baseRateRub": 150000,
+    "coefficientSource": "Постановление № 1291, раздел II, сноска 8",
+    "massMetric": "technically_permissible_maximum_mass_kg",
+    "personalImportApplicability": "RECOMMENDED_CLARIFICATION",
+    "personalImportNote": "Do not inherit M1 reduced coefficients. For a first ordinary personal N1 import, TKS uses the standard Section II coefficient by technically permissible maximum mass and age as the most likely interpretation, with status RECOMMENDED_CLARIFICATION. Show the possible alternative reading of footnote 6: Section II coefficients may not apply to the first ordinary personal import; the amount under that reading is undetermined. Do not use zero or M1 coefficients.",
+    "brackets": [
+      {
+        "minMassKg": 0,
+        "maxMassKg": 2500,
+        "newVehicleCoefficient": 6.13,
+        "over3YearsCoefficient": 8.91
+      },
+      {
+        "minMassKg": 2500,
+        "maxMassKg": 3500,
+        "minExclusive": true,
+        "newVehicleCoefficient": 6.6,
+        "over3YearsCoefficient": 9.61
+      },
+      {
+        "minMassKg": 3500,
+        "maxMassKg": 5000,
+        "minExclusive": true,
+        "newVehicleCoefficient": 6.91,
+        "over3YearsCoefficient": 10.29
+      }
+    ],
+    "formula": "150000 * applicable_section_II_coefficient",
+    "calculatedReferenceAmountsRub": [
+      {
+        "massBand": "up_to_2500_kg",
+        "newVehicle": 919500,
+        "over3Years": 1336500
+      },
+      {
+        "massBand": "over_2500_up_to_3500_kg",
+        "newVehicle": 990000,
+        "over3Years": 1441500
+      },
+      {
+        "massBand": "over_3500_up_to_5000_kg",
+        "newVehicle": 1036500,
+        "over3Years": 1543500
+      }
+    ],
+    "primaryInterpretation": "MOST_LIKELY_STANDARD_SECTION_II_COEFFICIENT",
+    "alternativeInterpretation": "Section II coefficients may be read as not applying to the first ordinary personal N1 import; amount under this reading is undetermined, not zero and not an M1 reduced coefficient."
+  },
+  "customs": {
+    "status": "PARTIALLY_VERIFIED",
+    "heading": "8704",
+    "personalImportMethod": "AGGREGATE_CUSTOMS_PAYMENT",
+    "qualifyingSubheadings": [
+      "8704 21",
+      "8704 31",
+      "8704 41",
+      "8704 51"
+    ],
+    "maximumTechnicallyPermissibleMassKg": 5000,
+    "personalUseLegalBasis": "EAEU Customs Code Article 2(1)(50)",
+    "paymentLegalBasis": "EEC Council Decision No. 107, Annex 2, Table 2, item 4; EAEU Customs Code Article 266",
+    "separateCommercialDutyVatExciseOnTopOfAggregatePayment": false,
+    "customsClearanceFeeApplicability": "VERIFIED",
+    "customsClearanceFeeLegalBasis": "Government Decree No. 1637, paragraph 6 referring to paragraph 1 import scale",
+    "excludedOrPendingSubheadings": {
+      "8704 60 000 0": "ADOPTED_NOT_EFFECTIVE as of 2026-12-05; Decision No. 141 effective no earlier than 2026-12-20 and only after linked EEC Council decision",
+      "other_8704": "NOT_ROUTED"
+    },
+    "restrictions": [
+      "Require documented N1 category and exact 8704 subheading.",
+      "Do not apply passenger-car 8703 rates.",
+      "Do not treat EEC Board Order No. 173 draft as effective.",
+      "For 8704 60 000 0, do not apply the future personal-use route before both effective-date conditions are met."
+    ]
+  },
+  "routing": {
+    "categorySource": "vehicle_approval_or_registration_classification",
+    "doNotInferN1FromBodyStyleAlone": true,
+    "massField": "technically_permissible_maximum_mass_kg",
+    "doNotUseM1Rules": true
+  }
+}
