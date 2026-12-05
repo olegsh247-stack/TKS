@@ -34,7 +34,7 @@
     "coefficientSource": "Постановление № 1291, раздел II, сноска 8",
     "massMetric": "technically_permissible_maximum_mass_kg",
     "personalImportApplicability": "PENDING",
-    "personalImportNote": "Do not inherit M1 reduced coefficients. Footnote 7 defines personal-import conditions for Section I; confirm the legal route for N1 before issuing an assessed amount.",
+    "personalImportNote": "Footnote 6 lists coefficient-applicability cases, including non-personal imports and specified repeat personal imports; footnote 7 defines personal-use vehicle only for Section I. Do not inherit M1 reduced coefficients or assume Section II coefficients automatically apply to an ordinary personal N1 import; legal routing remains PENDING.",
     "brackets": [
       {
         "minMassKg": 0,
