@@ -41,3 +41,21 @@ jobs:
         env:
           PGPASSWORD: postgres
         run: psql -h localhost -U postgres -d tks_test -v ON_ERROR_STOP=1 -f database/tests/schema_integrity.sql
+      - name: Validate versioned snapshot JSON Schema
+        run: |
+          python -m pip install jsonschema
+          python - <<'PY'
+          import copy, json
+          from jsonschema import Draft202012Validator
+          with open("docs/schemas/calculation-snapshot-v1.schema.json", encoding="utf-8") as f:
+              schema = json.load(f)
+          with open("database/tests/fixtures/calculation-snapshot-v1.valid.json", encoding="utf-8") as f:
+              fixture = json.load(f)
+          Draft202012Validator.check_schema(schema)
+          validator = Draft202012Validator(schema)
+          validator.validate(fixture)
+          invalid = copy.deepcopy(fixture)
+          invalid["price"]["condition"] = "user_entered"
+          assert not validator.is_valid(invalid), "invalid price condition was accepted"
+          print("Snapshot schema and positive/negative fixtures passed.")
+          PY
