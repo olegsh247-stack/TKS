@@ -355,3 +355,26 @@ https://github.com/olegsh247-stack/TKS/actions/runs/48361294703
 - production migration/deployment — не выполнялись и не входят в этот этап.
 
 Следующий этап разработки: backend skeleton с auth middleware и сервисным слоем поверх зафиксированных контрактов. До появления middleware RLS baseline остаётся проверенной SQL-основой, но не заявляется как готовая защита работающего приложения.
+
+
+## Приложение C. Backend skeleton — 09.12.2026
+
+Согласован стек: **Node.js 22+ / TypeScript / Fastify 5 / PostgreSQL 16+**, архитектура — модульный монолит.
+
+Добавлен backend-каркас в `backend/`:
+- строгая конфигурация окружения;
+- PostgreSQL pool и транзакционный wrapper с `SET LOCAL ROLE tks_runtime`;
+- JWT verification через `jose`, issuer/audience/expiry и remote JWKS;
+- transaction-local verified subject для существующих RLS policies;
+- liveness/readiness;
+- `GET /v1/me`;
+- owner-scoped `GET /v1/calculations` с keyset pagination;
+- unit test cursor и отдельный backend CI workflow.
+
+**Граница реализации:** endpoint создания расчёта намеренно не добавлен. До реализации canonical snapshot/hash, idempotency service, проверки нормативных статусов и доменного расчётного ядра API не должен создавать completed или requires_review расчёты фиктивно. Внешние источники и вычисления в HTTP-код не встраивались.
+
+Подробный перечень файлов, trust boundary, ограничений и проверок: `docs/BACKEND-IMPLEMENTATION-STATUS.md`.
+
+**CI:** workflow `.github/workflows/backend-ci.yml` добавлен; результаты typecheck/test/build фиксируются в аудиторском статусе после фактического завершения GitHub Actions. Успех заранее не заявлять.
+
+Production DB, секреты, auth provider и deployment не создавались и не менялись.
