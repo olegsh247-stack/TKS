@@ -484,7 +484,7 @@ BEGIN
       RAISE EXCEPTION 'first version cannot have a predecessor' USING ERRCODE='23514';
     ELSIF NEW.version_no > 1 THEN
       SELECT version_no INTO prev_no FROM calculation_versions
-       WHERE id = NEW.previous_version_id AND calculation_id = NEW.calculation_id;
+       WHERE id = NEW.previous_version_id AND calculation_id = NEW.calculation_id AND state = 'sealed';
       IF prev_no IS DISTINCT FROM NEW.version_no - 1 THEN
         RAISE EXCEPTION 'previous_version_id must reference immediately preceding version of same calculation' USING ERRCODE='23514';
       END IF;
@@ -597,6 +597,12 @@ BEGIN
   SELECT publication_state INTO v_state FROM normative_versions WHERE id = v_id FOR UPDATE;
   IF v_state IS DISTINCT FROM 'draft' THEN
     RAISE EXCEPTION 'normative rules can only be changed in draft versions' USING ERRCODE='55000';
+  END IF;
+  IF TG_OP = 'UPDATE' AND OLD.normative_version_id IS DISTINCT FROM NEW.normative_version_id THEN
+    SELECT publication_state INTO v_state FROM normative_versions WHERE id = OLD.normative_version_id FOR UPDATE;
+    IF v_state IS DISTINCT FROM 'draft' THEN
+      RAISE EXCEPTION 'rules cannot be moved out of a published normative version' USING ERRCODE='55000';
+    END IF;
   END IF;
   IF TG_OP = 'DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
 END;
