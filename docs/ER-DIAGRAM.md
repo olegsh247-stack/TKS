@@ -29,7 +29,6 @@ erDiagram
   CURRENCIES ||--o{ CALCULATION_PAYMENTS : payment_currency
   CURRENCIES ||--o{ CALCULATION_EXPENSES : expense_currency
   USER_ROLES ||--o{ USERS : role
-  CALCULATIONS ||--o{ CALCULATION_VERSIONS : has_versions
   CALCULATION_VERSIONS ||--o| CALCULATION_VERSIONS : previous_version
   CALCULATIONS ||--o{ CALCULATION_VERSIONS : versions
   CALCULATION_VERSIONS ||--o{ CALCULATION_SOURCES : source_snapshot
