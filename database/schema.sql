@@ -35,7 +35,17 @@ CREATE TABLE currencies (
   code CHAR(3) PRIMARY KEY,
   name VARCHAR(80) NOT NULL,
   cb_nominal_units INTEGER NOT NULL DEFAULT 1,
-  CONSTRAINT currency_code_format CHECK (code ~ '^[A-Z]{3}
+  CONSTRAINT currency_code_format CHECK (code ~ '^[A-Z]{3}$'),
+  CONSTRAINT currency_nominal_positive CHECK (cb_nominal_units > 0),
+  CONSTRAINT currency_code_nominal_uq UNIQUE(code,cb_nominal_units)
+);
+INSERT INTO currencies(code,name,cb_nominal_units) VALUES
+ ('CNY','Chinese yuan',1),('EUR','Euro',1),('USD','US dollar',1),
+ ('JPY','Japanese yen',100),('KRW','South Korean won',100),
+ ('GBP','Pound sterling',1),('CHF','Swiss franc',1),('CAD','Canadian dollar',1),
+ ('AUD','Australian dollar',1);
+
+CREATE TABLE brands (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name VARCHAR(160) NOT NULL,
   normalized_name VARCHAR(180) NOT NULL,
@@ -188,7 +198,7 @@ CREATE TABLE normative_versions (
   published_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT normative_period_valid CHECK (valid_to IS NULL OR valid_to >= valid_from),
-  CONSTRAINT normative_published_hash CHECK (publication_state <> 'published' OR (content_sha256 ~ '^[0-9a-f]{64}
+  CONSTRAINT normative_published_hash CHECK (publication_state <> 'published' OR (content_sha256 ~ '^[0-9a-f]{64}$' AND published_at IS NOT NULL))
 );
 CREATE INDEX normative_versions_effective_idx ON normative_versions(valid_from,valid_to,status);
 
@@ -311,7 +321,20 @@ CREATE TABLE calculation_versions (
   CONSTRAINT calculation_version_positive CHECK (version_no > 0),
   CONSTRAINT calculation_version_hash CHECK (
     (state = 'building' AND snapshot_sha256 IS NULL AND sealed_at IS NULL) OR
-    (state = 'sealed' AND snapshot_sha256 ~ '^[0-9a-f]{64}
+    (state = 'sealed' AND snapshot_sha256 ~ '^[0-9a-f]{64}$' AND sealed_at IS NOT NULL)
+  ),
+  CONSTRAINT calculation_version_fingerprint CHECK (request_fingerprint ~ '^[0-9a-f]{64}$'),
+  CONSTRAINT calculation_version_year CHECK (model_year BETWEEN 1886 AND 2200),
+  CONSTRAINT calculation_version_amounts CHECK (price_amount > 0 AND price_rub > 0 AND tks_total_rub >= price_rub AND full_estimated_total_rub >= tks_total_rub),
+  CONSTRAINT calculation_version_number_uq UNIQUE(calculation_id,version_no),
+  CONSTRAINT calculation_version_id_owner_uq UNIQUE(id,calculation_id),
+  CONSTRAINT calculation_version_idempotency_uq UNIQUE(calculation_id,idempotency_key),
+  CONSTRAINT calculation_version_previous_fk FOREIGN KEY(previous_version_id,calculation_id)
+    REFERENCES calculation_versions(id,calculation_id) ON DELETE RESTRICT,
+  CONSTRAINT calculation_version_prev_shape CHECK (
+    (version_no = 1 AND previous_version_id IS NULL) OR
+    (version_no > 1 AND previous_version_id IS NOT NULL)
+  )
 );
 CREATE INDEX calculation_versions_latest_idx ON calculation_versions(calculation_id,version_no DESC);
 CREATE INDEX calculation_versions_history_brand_idx ON calculation_versions(lower(brand_name),created_at DESC);
