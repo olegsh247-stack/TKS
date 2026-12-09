@@ -378,6 +378,7 @@ CREATE TABLE calculation_payments (
   calculation_base NUMERIC(20,4),
   rate_snapshot JSONB NOT NULL,
   legal_basis_snapshot JSONB NOT NULL,
+  rounding_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb,
   verification verification_status NOT NULL,
   details_snapshot JSONB NOT NULL DEFAULT '{}'::jsonb,
   CONSTRAINT payment_amount_nonnegative CHECK (amount >= 0)
