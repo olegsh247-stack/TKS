@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tks.local/schemas/calculation-snapshot-v1.schema.json",
+  "title": "TKS calculation snapshot v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "algorithm_version",
+    "created_at",
+    "vehicle",
+    "price",
+    "exchange_rates",
+    "normative",
+    "payments",
+    "expenses",
+    "totals"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "algorithm_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "vehicle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brand",
+        "model",
+        "modification",
+        "model_year",
+        "market_country",
+        "powertrain",
+        "technical_profile"
+      ],
+      "properties": {
+        "brand": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_year": {
+          "type": "integer",
+          "minimum": 1886,
+          "maximum": 2200
+        },
+        "market_country": {
+          "type": "string",
+          "minLength": 2
+        },
+        "powertrain": {
+          "enum": [
+            "ICE",
+            "HEV",
+            "PHEV",
+            "BEV",
+            "EREV"
+          ]
+        },
+        "technical_profile": {
+          "type": "object"
+        }
+      }
+    },
+    "price": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency",
+        "condition",
+        "origin",
+        "amount_rub",
+        "source"
+      ],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "condition": {
+          "enum": [
+            "new",
+            "used"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "market_offer",
+            "user_entered"
+          ]
+        },
+        "amount_rub": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "exchange_rates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "currency",
+          "source_rate_value",
+          "quoted_units",
+          "rate_to_rub",
+          "rate_date",
+          "source_url"
+        ],
+        "properties": {
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "source_rate_value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "quoted_units": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rate_to_rub": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rate_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "normative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version_code",
+        "control_date",
+        "content_sha256",
+        "rules"
+      ],
+      "properties": {
+        "version_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule_code",
+              "verification",
+              "legal_basis",
+              "effective_date"
+            ],
+            "properties": {
+              "rule_code": {
+                "type": "string"
+              },
+              "verification": {
+                "enum": [
+                  "verified",
+                  "source_verified",
+                  "pending",
+                  "draft",
+                  "adopted_not_effective",
+                  "recommended_clarification",
+                  "not_applicable",
+                  "superseded"
+                ]
+              },
+              "legal_basis": {
+                "type": "string"
+              },
+              "effective_date": {
+                "type": "string",
+                "format": "date"
+              },
+              "rule_snapshot": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "payments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "amount_rub",
+          "base",
+          "rate",
+          "verification",
+          "rounding"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "amount_rub": {
+            "type": "number",
+            "minimum": 0
+          },
+          "base": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rate": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "source_verified",
+              "pending",
+              "draft",
+              "adopted_not_effective",
+              "recommended_clarification",
+              "not_applicable",
+              "superseded"
+            ]
+          },
+          "rounding": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "rule_id",
+              "mode",
+              "scale",
+              "stage",
+              "unrounded",
+              "rounded"
+            ],
+            "properties": {
+              "rule_id": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "HALF_UP",
+                  "HALF_EVEN",
+                  "DOWN",
+                  "UP",
+                  "CEILING",
+                  "FLOOR"
+                ]
+              },
+              "scale": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "stage": {
+                "enum": [
+                  "component",
+                  "final_total"
+                ]
+              },
+              "unrounded": {
+                "type": "number"
+              },
+              "rounded": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "expenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "amount",
+          "currency",
+          "amount_rub"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "amount_rub": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price_rub",
+        "customs_payments_rub",
+        "recycling_fee_rub",
+        "tks_total_rub",
+        "full_estimated_total_rub"
+      ],
+      "properties": {
+        "price_rub": {
+          "type": "number",
+          "minimum": 0
+        },
+        "customs_payments_rub": {
+          "type": "number",
+          "minimum": 0
+        },
+        "recycling_fee_rub": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tks_total_rub": {
+          "type": "number",
+          "minimum": 0
+        },
+        "full_estimated_total_rub": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
