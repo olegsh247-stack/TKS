@@ -53,6 +53,17 @@ BEGIN
     calculation_version_id,payment_code,amount,rate_snapshot,legal_basis_snapshot,verification
   ) VALUES (ver,'customs-test',7000,'{}'::jsonb,'{}'::jsonb,'pending');
 
+  -- Exchange-rate nominal must match the currency registry (JPY=100, CNY=1).
+  rejected := FALSE;
+  BEGIN
+    INSERT INTO exchange_rate_snapshots(
+      calculation_version_id,currency_code,source_rate_value,quoted_units,rate_to_rub,
+      rate_date,retrieved_at,source_url
+    ) VALUES (ver,'JPY',0.08,1,0.08,DATE '2026-01-01',now(),'https://example.invalid/rates');
+  EXCEPTION WHEN OTHERS THEN rejected := TRUE;
+  END;
+  IF NOT rejected THEN RAISE EXCEPTION 'wrong exchange-rate nominal was accepted'; END IF;
+
   -- A version with unverified source/payment data cannot be sealed as completed.
   rejected := FALSE;
   BEGIN
@@ -139,16 +150,6 @@ BEGIN
   END;
   IF NOT rejected THEN RAISE EXCEPTION 'published normative rule UPDATE was accepted'; END IF;
 
-  -- Exchange-rate nominal must match the currency registry (JPY=100, CNY=1).
-  rejected := FALSE;
-  BEGIN
-    INSERT INTO exchange_rate_snapshots(
-      calculation_version_id,currency_code,source_rate_value,quoted_units,rate_to_rub,
-      rate_date,retrieved_at,source_url
-    ) VALUES (ver,'JPY',0.08,1,0.08,DATE '2026-01-01',now(),'https://example.invalid/rates');
-  EXCEPTION WHEN OTHERS THEN rejected := TRUE;
-  END;
-  IF NOT rejected THEN RAISE EXCEPTION 'wrong exchange-rate nominal was accepted'; END IF;
 END;
 $$;
 
