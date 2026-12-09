@@ -47,13 +47,13 @@
 ## 4. Проверки перед приёмкой схемы
 
 - [x] DDL применяется на чистой PostgreSQL 16+ (PostgreSQL 16.16, GitHub Actions run 15).
-- [ ] DDL можно безопасно откатить в тестовом окружении.
+- [ ] DDL можно безопасно откатить в тестовом окружении (отдельный rollback-сценарий ещё не добавлен).
 - [ ] FK и UNIQUE проверены тестами на дубли и orphan rows.
-- [ ] Невалидные диапазоны дат/мощностей/цен отвергаются.
+- [ ] Полный набор невалидных диапазонов дат/мощностей/цен ещё не покрыт; проверены отдельные CHECK и unit-consistency constraints.
 - [x] Snapshot child INSERT после seal, UPDATE и TRUNCATE отклоняются триггерами в регрессионных тестах; runtime GRANT/REVOKE ещё не настроены.
 - [ ] Нельзя создать calculation со статусом error.
-- [ ] Повтор idempotency key с тем же fingerprint не создаёт дубль.
-- [ ] Повтор key с иным fingerprint возвращает конфликт.
+- [x] Повторный idempotency key на уровне версии блокируется уникальным ограничением; возврат существующего результата при том же fingerprint остаётся обязанностью сервиса.
+- [x] Повтор key с иным fingerprint не может создать вторую версию из-за уникального idempotency key; сервис должен возвращать конфликт.
 - [ ] Два пользователя не читают историю друг друга.
 - [ ] Админский доступ к чужой истории аудируется.
 - [x] UPDATE опубликованной нормативной версии и её правила отклоняется регрессионными тестами.
@@ -92,14 +92,9 @@
 **Важно:** наличие исправлений в документах и DDL не доказывает прохождение тестов. Production-миграция и запуск приложения не выполнялись.
 
 
-## 7. Подтверждённый прогон PostgreSQL
+## 7. Подтверждённые CI-прогоны
 
 - Workflow: PostgreSQL schema integrity.
-- Run: 15.
-- Commit: 93e0e60ea354a6c9f705884c7d7a92cee995e30a.
-- PostgreSQL: 16.16.
-- Apply schema: success.
-- SQL integrity regression tests: success.
-- Тесты выполняются в транзакции и завершаются ROLLBACK; постоянная база проекта не затрагивается.
-
-Отдельная проверка JSON Schema добавлена в следующий CI шаг и должна быть отмечена закрытой только после успешного соответствующего workflow run.
+- Run 15, commit 93e0e60ea354a6c9f705884c7d7a92cee995e30a: PostgreSQL 16.16, apply schema — success, SQL integrity regression tests — success.
+- Run 17, commit fcb89a6fa29986fdccb765b3d8b414a642770ad5: PostgreSQL apply и SQL tests — success; JSON Schema Draft 2020-12 self-check — success; валидный fixture принят, отрицательный fixture отклонён.
+- SQL tests выполняются в транзакции и завершаются ROLLBACK; постоянная база проекта не затрагивается.
