@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "calculation_status": "requires_review",
+  "algorithm_version": "tks-engine-test-1",
+  "created_at": "2026-12-09T12:00:00Z",
+  "vehicle": {
+    "brand": "Test Brand",
+    "model": "Test Model",
+    "modification": "Test Trim",
+    "model_year": 2026,
+    "market_country": "CN",
+    "powertrain": "PHEV",
+    "technical_profile": {
+      "ice_displacement_cc": 1498,
+      "ice_power_kw": 110,
+      "electric_peak_power_kw": 150,
+      "total_system_power_kw": 250
+    }
+  },
+  "price": {
+    "amount": "10000.0000",
+    "currency": "CNY",
+    "condition": "new",
+    "origin": "user_entered",
+    "amount_rub": "123000.00",
+    "source": null
+  },
+  "exchange_rates": [
+    {
+      "currency": "CNY",
+      "source_rate_value": "12.3000",
+      "quoted_units": 1,
+      "rate_to_rub": "12.3000000000",
+      "rate_date": "2026-12-09",
+      "source_url": "https://www.cbr.ru/"
+    }
+  ],
+  "normative": {
+    "version_code": "ru-personal-2026-12-05",
+    "control_date": "2026-12-05",
+    "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "rules": [
+      {
+        "rule_code": "customs-test",
+        "verification": "pending",
+        "legal_basis": "Test fixture only",
+        "effective_date": "2026-01-01",
+        "rule_snapshot": {}
+      }
+    ]
+  },
+  "payments": [
+    {
+      "code": "customs-test",
+      "amount_rub": "7000.00",
+      "base": null,
+      "rate": null,
+      "verification": "pending",
+      "rounding": {
+        "rule_id": "rounding-pending",
+        "mode": "HALF_UP",
+        "scale": 2,
+        "stage": "component",
+        "unrounded": "7000.0000",
+        "rounded": "7000.00"
+      }
+    }
+  ],
+  "expenses": [
+    {
+      "code": "china-logistics",
+      "amount": "15000",
+      "currency": "CNY",
+      "amount_rub": "184500.00"
+    }
+  ],
+  "totals": {
+    "price_rub": "123000.00",
+    "customs_payments_rub": "7000.00",
+    "recycling_fee_rub": "0.00",
+    "tks_total_rub": "130000.00",
+    "full_estimated_total_rub": "414500.00"
+  }
+}
