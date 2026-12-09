@@ -20,7 +20,12 @@ erDiagram
   NORMATIVE_VERSIONS ||--o{ VEHICLE_TKS_CLASSIFICATIONS : classifies
   VEHICLE_MODIFICATIONS ||--o{ VEHICLE_TKS_CLASSIFICATIONS : receives
   USERS ||--o{ CALCULATIONS : owns
-  COUNTRIES ||--o{ CALCULATIONS : import_market
+  COUNTRIES ||--o{ CALCULATIONS : import_country
+  COUNTRIES ||--o{ CALCULATION_VERSIONS : vehicle_market
+  SOURCE_SYSTEMS ||--o{ SOURCE_SYSTEM_COUNTRIES : enabled_in
+  COUNTRIES ||--o{ SOURCE_SYSTEM_COUNTRIES : supports
+  CURRENCIES ||--o{ EXCHANGE_RATE_SNAPSHOTS : denominates
+  USER_ROLES ||--o{ USERS : role
   CALCULATIONS ||--o{ CALCULATION_VERSIONS : versions
   CALCULATION_VERSIONS ||--o{ CALCULATION_SOURCES : source_snapshot
   CALCULATION_VERSIONS ||--o{ CALCULATION_PAYMENTS : charges
@@ -76,3 +81,15 @@ erDiagram
 - Snapshot-таблицы защищены от UPDATE/DELETE runtime-ролью и триггерами.
 - Для каждой версии расчёта — уникальный номер в рамках корневого расчёта и SHA-256 канонического содержимого.
 - Нормативная версия в расчёте — ссылка для навигации; воспроизводимость обеспечивает полный снимок применённых ставок и оснований.
+
+
+## 6. Уточнения целостности и жизненного цикла
+
+- calculations.country_id — страна ввоза; vehicle_generations.market_country_id и calculation_versions.vehicle_market_country_id — рынок автомобиля. Страна происхождения марки — отдельный атрибут.
+- Доступность source_systems задаётся связью source_system_countries.
+- Состояние calculation_versions: building → sealed. Дочерние строки разрешено добавлять только в building; после запечатывания запрещены любые изменения и TRUNCATE.
+- Статус completed / requires_review хранится на версии. Корень содержит текущую проекцию статуса и номер последней версии.
+- calculation_versions содержит неизменяемую индексируемую проекцию для истории. Полный JSON snapshot и дочерние структурированные записи должны быть согласованы перед seal.
+- Версии пересчёта имеют отдельный idempotency key и fingerprint; previous_version_id обязан указывать на непосредственно предыдущую версию того же расчёта.
+- audit_events, опубликованные нормативные версии и их правила — append-only/immutable.
+- Валюты, роли и основания мощности электропривода ограничены справочниками/ENUM.
