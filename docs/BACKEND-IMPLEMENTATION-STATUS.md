@@ -2,7 +2,7 @@
 
 **Date:** 09.12.2026  
 **Stage:** backend skeleton (TypeScript + Fastify + PostgreSQL)  
-**Status:** source added to feature branch; CI result must be checked before calling this stage verified.  
+**Status:** backend source typecheck, unit tests and build passed in GitHub Actions.  
 **Scope:** application/API foundation only. No calculator engine, production database, secrets, identity provider or deployment.
 
 ## 1. Technology decisions
@@ -85,13 +85,19 @@ The database login must be a dedicated non-owner role that is a member of `tks_r
 
 ## 7. Verification evidence
 
-Backend CI workflow: `.github/workflows/backend-ci.yml`. Expected checks:
+Backend CI workflow: `.github/workflows/backend-ci.yml`.
+
+**GitHub Actions Run 48364067430 — success**  
+Tested source commit: `a3299a05506125462bbbc3065511e03b64d83b5e`  
+https://github.com/olegsh247-stack/TKS/actions/runs/48364067430
+
+All steps passed:
 - npm dependency installation;
 - TypeScript typecheck;
 - Vitest unit tests;
 - TypeScript build.
 
-Record a successful run and exact tested commit here after GitHub Actions completes. Until then, source existence is not equivalent to verified build/test success.
+The current branch HEAD is later (`ed5c6439c3302d89b2b8d6cb1270dcf8f346c826`). A Git comparison confirms the three commits after the tested source commit modify documentation only (`README.md`, this status report and `docs/FINAL-IMPLEMENTATION-PLAN.md`); backend source and workflow were unchanged. The backend source at current HEAD is therefore identical to the tested source commit.
 
 ## 8. Safe next steps
 
