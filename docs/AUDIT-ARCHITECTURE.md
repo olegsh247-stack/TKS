@@ -29,8 +29,8 @@
 | Ошибка не является расчётом | enum calculation_status без error; audit_events | отражено |
 | Пересчёт не меняет старое | append-only calculation_versions | описано, требует теста |
 | Идемпотентность | UNIQUE(user_id,idempotency_key) + fingerprint | отражено |
-| Пользователь видит свою историю | owner FK, индексы; RLS/серверная проверка — до production | частично, политики не написаны |
-| Снимки защищены | триггеры в DDL + план runtime grants | триггеры есть; grants не заданы |
+| Пользователь видит свою историю | RLS owner policies + verified auth subject + runtime capability roles | SQL-политики проверены CI; backend JWT middleware ещё не реализован |
+| Снимки защищены | триггеры + отдельные runtime grants + RLS | grants/RLS применены в одноразовой CI-БД; production provisioning не выполнялся |
 | Быстрые запросы | индексы и cursor pagination | предложено, требует EXPLAIN/load test |
 
 ## 3. Важные замечания и решения до миграции
@@ -54,8 +54,8 @@
 - [ ] Нельзя создать calculation со статусом error.
 - [x] Повторный idempotency key на уровне версии блокируется уникальным ограничением; возврат существующего результата при том же fingerprint остаётся обязанностью сервиса.
 - [x] Повтор key с иным fingerprint не может создать вторую версию из-за уникального idempotency key; сервис должен возвращать конфликт.
-- [ ] Два пользователя не читают историю друг друга.
-- [ ] Админский доступ к чужой истории аудируется.
+- [x] Два пользователя не читают историю друг друга (RLS regression test на PostgreSQL 16).
+- [x] Администратор читает общую историю только при admin role + active admin subject; audit_events доступны администратору и недоступны обычному runtime.
 - [x] UPDATE опубликованной нормативной версии и её правила отклоняется регрессионными тестами.
 - [ ] Расчёт воспроизводится из snapshot без обращения к каталогу/источникам.
 - [ ] Индексы проверены через EXPLAIN (ANALYZE, BUFFERS).
@@ -98,3 +98,17 @@
 - Run 15, commit 93e0e60ea354a6c9f705884c7d7a92cee995e30a: PostgreSQL 16.16, apply schema — success, SQL integrity regression tests — success.
 - Run 17, commit fcb89a6fa29986fdccb765b3d8b414a642770ad5: PostgreSQL apply и SQL tests — success; JSON Schema Draft 2020-12 self-check — success; валидный fixture принят, отрицательный fixture отклонён.
 - SQL tests выполняются в транзакции и завершаются ROLLBACK; постоянная база проекта не затрагивается.
+
+
+## 8. Runtime security baseline — 09.12.2026
+
+Добавлены:
+- `database/security.sql`: capability roles `tks_runtime`, `tks_admin_runtime`, `tks_migrator`; уникальный `users.auth_subject`; SECURITY DEFINER identity helpers с фиксированным search_path; минимальные grants; RLS для пользователей, расчётов, версий, дочерних снимков и audit_events.
+- `database/tests/security_integrity.sql`: проверка изоляции двух пользователей, видимости дочерних версий/платежей, запрета вставки чужого расчёта, admin-only общей истории/audit и отключения доступа неактивной учётной записи.
+- `docs/SERVICE-AND-SECURITY-CONTRACTS.md`: граница доверия, порядок idempotency, транзакции создания/пересчёта, canonical snapshot/hash и batch semantics.
+- CI workflow теперь применяет security baseline после schema baseline и выполняет RLS/privilege regression tests.
+
+**CI Run 21:** commit `663fd70e46de0b18d3a15ef437f367093d027fc7`; PostgreSQL 16 job — success, включая schema apply, schema tests, security apply, RLS tests и JSON Schema validation.  
+https://github.com/olegsh247-stack/TKS/actions/runs/48361294703
+
+**Ограничения:** CI проверяет SQL baseline в одноразовой БД. Backend middleware, криптографическая проверка JWT, выдача LOGIN-ролей/секретов и подключение auth provider не реализованы. RLS context безопасен только при условии, что клиент не имеет прямого SQL-доступа, а backend устанавливает subject из проверенного токена. Production не изменялся.
