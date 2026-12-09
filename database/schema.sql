@@ -453,12 +453,25 @@ BEGIN
      OR NEW.created_at IS DISTINCT FROM OLD.created_at THEN
     RAISE EXCEPTION 'calculation identity and owner are immutable' USING ERRCODE='55000';
   END IF;
+  IF NEW.latest_version_no IS DISTINCT FROM OLD.latest_version_no
+     OR NEW.status IS DISTINCT FROM OLD.status THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM calculation_versions v
+       WHERE v.calculation_id = NEW.id
+         AND v.version_no = NEW.latest_version_no
+         AND v.state = 'sealed'
+         AND v.status = NEW.status
+    ) THEN
+      RAISE EXCEPTION 'calculation root status/latest version must match a sealed version' USING ERRCODE='23514';
+    END IF;
+  END IF;
   RETURN NEW;
 END;
 $$;
 CREATE TRIGGER calculations_identity_immutable
   BEFORE UPDATE OR DELETE ON calculations FOR EACH ROW
   EXECUTE FUNCTION guard_calculation_root_identity();
+CREATE TRIGGER calculations_no_truncate BEFORE TRUNCATE ON calculations FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
 
 CREATE OR REPLACE FUNCTION guard_calculation_version_lifecycle() RETURNS trigger
 LANGUAGE plpgsql AS $$
@@ -517,7 +530,7 @@ BEGIN
   IF TG_OP <> 'INSERT' THEN
     RAISE EXCEPTION 'calculation snapshot child rows are append-only' USING ERRCODE='55000';
   END IF;
-  SELECT state INTO parent_state FROM calculation_versions WHERE id = NEW.calculation_version_id;
+  SELECT state INTO parent_state FROM calculation_versions WHERE id = NEW.calculation_version_id FOR UPDATE;
   IF parent_state IS DISTINCT FROM 'building' THEN
     RAISE EXCEPTION 'snapshot children can only be inserted while version is building' USING ERRCODE='55000';
   END IF;
@@ -580,7 +593,7 @@ LANGUAGE plpgsql AS $$
 DECLARE v_state publication_state; v_id BIGINT;
 BEGIN
   v_id := CASE WHEN TG_OP = 'DELETE' THEN OLD.normative_version_id ELSE NEW.normative_version_id END;
-  SELECT publication_state INTO v_state FROM normative_versions WHERE id = v_id;
+  SELECT publication_state INTO v_state FROM normative_versions WHERE id = v_id FOR UPDATE;
   IF v_state IS DISTINCT FROM 'draft' THEN
     RAISE EXCEPTION 'normative rules can only be changed in draft versions' USING ERRCODE='55000';
   END IF;
