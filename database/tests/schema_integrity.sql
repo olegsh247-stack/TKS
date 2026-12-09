@@ -27,6 +27,14 @@ BEGIN
   VALUES ('test-normative-v1',DATE '2026-01-01',DATE '2026-01-01','tests/fixture.md','verified')
   RETURNING id INTO nv;
 
+  INSERT INTO normative_rules(
+    normative_version_id,rule_code,vehicle_category,conditions,value_type,numeric_value,
+    unit,legal_source,legal_reference,verification,valid_from
+  ) VALUES (nv,'test-rule','M1','{}'::jsonb,'number',1,'RUB','test source','test reference','verified',DATE '2026-01-01');
+
+  UPDATE normative_versions SET publication_state='published',
+    content_sha256=repeat('b',64),published_at=now() WHERE id=nv;
+
   INSERT INTO calculations(user_id,country_id,status,idempotency_key,request_fingerprint)
   VALUES (u1,c_ru,'requires_review','create-1',repeat('1',64))
   RETURNING id INTO calc;
@@ -64,6 +72,10 @@ BEGIN
   END;
   IF NOT rejected THEN RAISE EXCEPTION 'wrong exchange-rate nominal was accepted'; END IF;
 
+  INSERT INTO exchange_rate_snapshots(
+    calculation_version_id,currency_code,source_rate_value,quoted_units,rate_to_rub,
+    rate_date,retrieved_at,source_url
+  ) VALUES (ver,'CNY',12.3,1,12.3,DATE '2026-01-01',now(),'https://example.invalid/cny');
   -- A version with unverified source/payment data cannot be sealed as completed.
   rejected := FALSE;
   BEGIN
@@ -128,14 +140,6 @@ BEGIN
   IF NOT rejected THEN RAISE EXCEPTION 'audit TRUNCATE was accepted'; END IF;
 
   -- Published normative versions and rules cannot be changed.
-  INSERT INTO normative_rules(
-    normative_version_id,rule_code,vehicle_category,conditions,value_type,numeric_value,
-    unit,legal_source,legal_reference,verification,valid_from
-  ) VALUES (nv,'test-rule','M1','{}'::jsonb,'number',1,'RUB','test source','test reference','verified',DATE '2026-01-01');
-
-  UPDATE normative_versions SET publication_state='published',
-    content_sha256=repeat('b',64),published_at=now() WHERE id=nv;
-
   rejected := FALSE;
   BEGIN
     UPDATE normative_versions SET control_date=DATE '2026-01-02' WHERE id=nv;
