@@ -150,7 +150,7 @@ BEGIN
       vehicle_market_country_id,model_year,price_amount,price_currency_code,price_rub,
       tks_total_rub,full_estimated_total_rub,snapshot
     ) VALUES (
-      calc,3,ver,'test-duplicate',nv,'recalc-2',repeat('4',64),'Test Brand','Test Model','Test Trim',
+      calc,2,ver,'test-duplicate',nv,'recalc-2',repeat('4',64),'Test Brand','Test Model','Test Trim',
       c_cn,2026,10000,'CNY',123000,130000,140000,'{}'::jsonb
     );
   EXCEPTION WHEN OTHERS THEN rejected := TRUE;
