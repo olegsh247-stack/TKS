@@ -14,8 +14,8 @@ DECLARE
   ver UUID;
   rejected BOOLEAN;
 BEGIN
-  INSERT INTO countries(code,iso2,name) VALUES ('RU','RU','Russia'),('CN','CN','China')
-    RETURNING id INTO c_ru;
+  INSERT INTO countries(code,iso2,name) VALUES ('RU','RU','Russia'),('CN','CN','China');
+  SELECT id INTO c_ru FROM countries WHERE code='RU';
   SELECT id INTO c_cn FROM countries WHERE code='CN';
 
   INSERT INTO users(email,auth_provider,password_hash) VALUES
