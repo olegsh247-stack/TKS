@@ -123,6 +123,40 @@ BEGIN
   END;
   IF NOT rejected THEN RAISE EXCEPTION 'calculation owner reassignment was accepted'; END IF;
 
+  -- Root status cannot diverge from its latest sealed version.
+  rejected := FALSE;
+  BEGIN
+    UPDATE calculations SET status='completed' WHERE id=calc;
+  EXCEPTION WHEN OTHERS THEN rejected := TRUE;
+  END;
+  IF NOT rejected THEN RAISE EXCEPTION 'root status diverged from latest version'; END IF;
+
+  -- A recalculation must link to the immediately previous sealed version.
+  INSERT INTO calculation_versions(
+    calculation_id,version_no,previous_version_id,algorithm_version,normative_version_id,
+    idempotency_key,request_fingerprint,brand_name,model_name,modification_name,
+    vehicle_market_country_id,model_year,price_amount,price_currency_code,price_rub,
+    tks_total_rub,full_estimated_total_rub,snapshot
+  ) VALUES (
+    calc,2,ver,'test-2',nv,'recalc-2',repeat('3',64),'Test Brand','Test Model','Test Trim',
+    c_cn,2026,10000,'CNY',123000,130000,140000,'{}'::jsonb
+  );
+
+  rejected := FALSE;
+  BEGIN
+    INSERT INTO calculation_versions(
+      calculation_id,version_no,previous_version_id,algorithm_version,normative_version_id,
+      idempotency_key,request_fingerprint,brand_name,model_name,modification_name,
+      vehicle_market_country_id,model_year,price_amount,price_currency_code,price_rub,
+      tks_total_rub,full_estimated_total_rub,snapshot
+    ) VALUES (
+      calc,3,ver,'test-duplicate',nv,'recalc-2',repeat('4',64),'Test Brand','Test Model','Test Trim',
+      c_cn,2026,10000,'CNY',123000,130000,140000,'{}'::jsonb
+    );
+  EXCEPTION WHEN OTHERS THEN rejected := TRUE;
+  END;
+  IF NOT rejected THEN RAISE EXCEPTION 'duplicate recalculation idempotency key was accepted'; END IF;
+
   -- Audit events are append-only and cannot be truncated.
   INSERT INTO audit_events(actor_user_id,event_type,severity) VALUES (u1,'schema_test','info');
   rejected := FALSE;
