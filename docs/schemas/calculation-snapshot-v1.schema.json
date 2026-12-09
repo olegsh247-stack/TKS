@@ -89,8 +89,8 @@
       ],
       "properties": {
         "amount": {
-          "type": "number",
-          "exclusiveMinimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         },
         "currency": {
           "type": "string",
@@ -109,8 +109,8 @@
           ]
         },
         "amount_rub": {
-          "type": "number",
-          "exclusiveMinimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         },
         "source": {
           "type": [
@@ -139,16 +139,16 @@
             "pattern": "^[A-Z]{3}$"
           },
           "source_rate_value": {
-            "type": "number",
-            "exclusiveMinimum": 0
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
           },
           "quoted_units": {
             "type": "integer",
             "minimum": 1
           },
           "rate_to_rub": {
-            "type": "number",
-            "exclusiveMinimum": 0
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
           },
           "rate_date": {
             "type": "string",
@@ -243,20 +243,29 @@
             "type": "string"
           },
           "amount_rub": {
-            "type": "number",
-            "minimum": 0
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
           },
           "base": {
-            "type": [
-              "number",
-              "null"
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "rate": {
-            "type": [
-              "number",
-              "string",
-              "null"
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "verification": {
@@ -308,10 +317,12 @@
                 ]
               },
               "unrounded": {
-                "type": "number"
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
               },
               "rounded": {
-                "type": "number"
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
               }
             }
           }
@@ -334,16 +345,16 @@
             "type": "string"
           },
           "amount": {
-            "type": "number",
-            "minimum": 0
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
           },
           "currency": {
             "type": "string",
             "pattern": "^[A-Z]{3}$"
           },
           "amount_rub": {
-            "type": "number",
-            "minimum": 0
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
           }
         }
       }
@@ -360,24 +371,24 @@
       ],
       "properties": {
         "price_rub": {
-          "type": "number",
-          "minimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         },
         "customs_payments_rub": {
-          "type": "number",
-          "minimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         },
         "recycling_fee_rub": {
-          "type": "number",
-          "minimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         },
         "tks_total_rub": {
-          "type": "number",
-          "minimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         },
         "full_estimated_total_rub": {
-          "type": "number",
-          "minimum": 0
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
         }
       }
     }
