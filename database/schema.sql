@@ -43,7 +43,7 @@ INSERT INTO currencies(code,name,cb_nominal_units) VALUES
  ('CNY','Chinese yuan',1),('EUR','Euro',1),('USD','US dollar',1),
  ('JPY','Japanese yen',100),('KRW','South Korean won',100),
  ('GBP','Pound sterling',1),('CHF','Swiss franc',1),('CAD','Canadian dollar',1),
- ('AUD','Australian dollar',1);
+ ('AUD','Australian dollar',1),('RUB','Russian ruble',1);
 
 CREATE TABLE brands (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -141,6 +141,9 @@ CREATE TABLE vehicle_technical_profiles (
     (total_system_power_ps IS NULL OR total_system_power_ps >= 0) AND
     (battery_capacity_kwh IS NULL OR battery_capacity_kwh >= 0)
   ),
+  CONSTRAINT profile_ice_power_units_consistent CHECK (ice_power_kw IS NULL OR ice_power_ps IS NULL OR abs(ice_power_kw - ice_power_ps * 0.73549875) <= greatest(1.0, ice_power_kw * 0.02)),
+  CONSTRAINT profile_electric_power_units_consistent CHECK (electric_peak_power_kw IS NULL OR electric_peak_power_ps IS NULL OR abs(electric_peak_power_kw - electric_peak_power_ps * 0.73549875) <= greatest(1.0, electric_peak_power_kw * 0.02)),
+  CONSTRAINT profile_system_power_units_consistent CHECK (total_system_power_kw IS NULL OR total_system_power_ps IS NULL OR abs(total_system_power_kw - total_system_power_ps * 0.73549875) <= greatest(1.0, total_system_power_kw * 0.02)),
   CONSTRAINT profile_mod_version_uq UNIQUE (modification_id,profile_version)
 );
 CREATE UNIQUE INDEX vehicle_technical_profiles_one_current_uq
@@ -284,6 +287,7 @@ CREATE TABLE calculations (
   idempotency_key VARCHAR(160) NOT NULL,
   request_fingerprint CHAR(64) NOT NULL,
   CONSTRAINT calculation_latest_version_positive CHECK (latest_version_no > 0),
+  CONSTRAINT calculations_fingerprint_valid CHECK (request_fingerprint ~ '^[0-9a-f]{64}$'),
   CONSTRAINT calculations_idempotency_uq UNIQUE(user_id,idempotency_key)
 );
 CREATE INDEX calculations_user_created_idx ON calculations(user_id,created_at DESC,id DESC);
