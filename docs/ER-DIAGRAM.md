@@ -25,6 +25,7 @@ erDiagram
   SOURCE_SYSTEMS ||--o{ SOURCE_SYSTEM_COUNTRIES : enabled_in
   COUNTRIES ||--o{ SOURCE_SYSTEM_COUNTRIES : supports
   CURRENCIES ||--o{ EXCHANGE_RATE_SNAPSHOTS : denominates
+  CURRENCIES ||--o{ CALCULATION_VERSIONS : price_currency
   CURRENCIES ||--o{ CALCULATION_SOURCES : price_currency
   CURRENCIES ||--o{ CALCULATION_PAYMENTS : payment_currency
   CURRENCIES ||--o{ CALCULATION_EXPENSES : expense_currency
