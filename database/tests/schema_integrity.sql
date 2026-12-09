@@ -43,10 +43,10 @@ BEGIN
     calculation_id,version_no,algorithm_version,normative_version_id,
     idempotency_key,request_fingerprint,brand_name,model_name,modification_name,
     vehicle_market_country_id,model_year,price_amount,price_currency_code,price_rub,
-    tks_total_rub,full_estimated_total_rub,input_snapshot,result_snapshot
+    tks_total_rub,full_estimated_total_rub,snapshot
   ) VALUES (
     calc,1,'test-1',nv,'recalc-1',repeat('2',64),'Test Brand','Test Model','Test Trim',
-    c_cn,2026,10000,'CNY',123000,130000,140000,'{}'::jsonb,'{}'::jsonb
+    c_cn,2026,10000,'CNY',123000,130000,140000,'{}'::jsonb
   ) RETURNING id INTO ver;
 
   INSERT INTO calculation_sources(
