@@ -17,6 +17,8 @@ export async function buildApp(config: AppConfig, pool: Pool): Promise<FastifyIn
     disableRequestLogging: false
   });
 
+  app.decorateRequest("auth", null);
+
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof UnauthorizedError) {
       return reply.code(401).send({ error: "unauthorized", message: error.message });
