@@ -331,3 +331,27 @@ TKS разрабатывается и тестируется самостоят�
 Порядок этапов: восстановленная ER и физическая модель; исправленный DDL и тесты PostgreSQL 16+; JSON Schema и округление; проверка транзакций, идемпотентности, неизменяемости и изоляции истории; backend skeleton; каталог и админ-верификация; адаптеры источников; идентификация и цены; расчётное ядро; история; UI и админпанель; интеграционные, security, performance и recovery tests.
 
 Интеграция TKS с любым другим сайтом или проектом не входит в план и требует отдельного согласования. Само увеличение числа физических таблиц для нормализации уже утверждённых функций не считается расширением функционального объёма.
+
+
+## Приложение B. Фактический статус security/service этапа (09.12.2026)
+
+**Выполнено в ветке `feature/calculator-module-transfer`:**
+- подготовлен отдельный `database/security.sql` с capability roles, минимальными grants, RLS и привязкой к verified auth subject;
+- добавлен `users.auth_subject` с уникальным индексом;
+- добавлены SQL regression tests изоляции владельцев, admin read scope, дочерних снимков и деактивированных пользователей;
+- CI PostgreSQL 16 применяет schema baseline, затем security baseline и запускает оба набора SQL-тестов;
+- описаны контракты verified auth context, idempotency, создания/пересчёта, canonical snapshot/hash и batch semantics.
+
+**Подтверждение:** GitHub Actions run 21, commit `663fd70e46de0b18d3a15ef437f367093d027fc7`, все шаги PostgreSQL 16 и JSON Schema завершились успешно:  
+https://github.com/olegsh247-stack/TKS/actions/runs/48361294703
+
+**Ограничения, не считать закрытыми:**
+- реальный auth provider и криптографическая JWT verification;
+- backend middleware, устанавливающий verified subject внутри каждой транзакции;
+- provisioning LOGIN roles, секретов и окружения;
+- сервисная реализация idempotency/replay и проверка snapshot parity/hash;
+- автоматическое audit-событие при чтении администратором чужой истории;
+- конкурентные тесты, EXPLAIN/load и backup/restore;
+- production migration/deployment — не выполнялись и не входят в этот этап.
+
+Следующий этап разработки: backend skeleton с auth middleware и сервисным слоем поверх зафиксированных контрактов. До появления middleware RLS baseline остаётся проверенной SQL-основой, но не заявляется как готовая защита работающего приложения.
