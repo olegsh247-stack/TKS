@@ -537,11 +537,11 @@ BEGIN
 END;
 $$;
 CREATE OR REPLACE FUNCTION reject_snapshot_truncate() RETURNS trigger
-LANGUAGE plpgsql AS $
+LANGUAGE plpgsql AS $$
 BEGIN
   RAISE EXCEPTION 'TRUNCATE is forbidden for immutable history tables' USING ERRCODE='55000';
 END;
-$;
+$$;
 
 CREATE TRIGGER calculations_no_truncate BEFORE TRUNCATE ON calculations FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
 
