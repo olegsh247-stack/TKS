@@ -475,7 +475,7 @@ CREATE TRIGGER calculations_identity_immutable
 
 CREATE OR REPLACE FUNCTION guard_calculation_version_lifecycle() RETURNS trigger
 LANGUAGE plpgsql AS $$
-DECLARE has_unverified BOOLEAN; prev_no INTEGER;
+DECLARE has_unverified BOOLEAN; prev_no INTEGER; norm_status normative_version_status; norm_publication publication_state;
 BEGIN
   IF TG_OP = 'INSERT' THEN
     IF NEW.state <> 'building' THEN
@@ -503,8 +503,137 @@ BEGIN
         IS DISTINCT FROM (to_jsonb(OLD) - ARRAY['state','snapshot_sha256','sealed_at']) THEN
     RAISE EXCEPTION 'only building -> sealed transition is allowed' USING ERRCODE='55000';
   END IF;
-  IF NEW.snapshot_sha256 IS NULL OR NEW.snapshot_sha256 !~ '^[0-9a-f]{64}$' OR NEW.sealed_at IS NULL THEN
+  IF NEW.snapshot_sha256 IS NULL OR NEW.snapshot_sha256 !~ '^[0-9a-f]{64}
+  IF has_unverified AND NEW.status = 'completed' THEN
+    RAISE EXCEPTION 'completed version cannot contain unverified source/payment records; use requires_review' USING ERRCODE='23514';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER calculation_versions_lifecycle
+  BEFORE INSERT OR UPDATE OR DELETE ON calculation_versions FOR EACH ROW
+  EXECUTE FUNCTION guard_calculation_version_lifecycle();
+
+CREATE OR REPLACE FUNCTION guard_snapshot_child_write() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE parent_state calculation_version_state;
+BEGIN
+  IF TG_OP <> 'INSERT' THEN
+    RAISE EXCEPTION 'calculation snapshot child rows are append-only' USING ERRCODE='55000';
+  END IF;
+  SELECT state INTO parent_state FROM calculation_versions WHERE id = NEW.calculation_version_id FOR UPDATE;
+  IF parent_state IS DISTINCT FROM 'building' THEN
+    RAISE EXCEPTION 'snapshot children can only be inserted while version is building' USING ERRCODE='55000';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE OR REPLACE FUNCTION reject_snapshot_truncate() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'TRUNCATE is forbidden for immutable history tables' USING ERRCODE='55000';
+END;
+$$;
+
+CREATE TRIGGER calculations_no_truncate BEFORE TRUNCATE ON calculations FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+
+CREATE TRIGGER calculation_sources_write_guard
+  BEFORE INSERT OR UPDATE OR DELETE ON calculation_sources FOR EACH ROW EXECUTE FUNCTION guard_snapshot_child_write();
+CREATE TRIGGER calculation_payments_write_guard
+  BEFORE INSERT OR UPDATE OR DELETE ON calculation_payments FOR EACH ROW EXECUTE FUNCTION guard_snapshot_child_write();
+CREATE TRIGGER exchange_rates_write_guard
+  BEFORE INSERT OR UPDATE OR DELETE ON exchange_rate_snapshots FOR EACH ROW EXECUTE FUNCTION guard_snapshot_child_write();
+CREATE TRIGGER calculation_expenses_write_guard
+  BEFORE INSERT OR UPDATE OR DELETE ON calculation_expenses FOR EACH ROW EXECUTE FUNCTION guard_snapshot_child_write();
+
+CREATE TRIGGER calculation_sources_no_truncate BEFORE TRUNCATE ON calculation_sources FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+CREATE TRIGGER calculation_payments_no_truncate BEFORE TRUNCATE ON calculation_payments FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+CREATE TRIGGER exchange_rates_no_truncate BEFORE TRUNCATE ON exchange_rate_snapshots FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+CREATE TRIGGER calculation_expenses_no_truncate BEFORE TRUNCATE ON calculation_expenses FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+CREATE TRIGGER calculation_versions_no_truncate BEFORE TRUNCATE ON calculation_versions FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+
+-- Published normative versions and their rules are immutable.
+CREATE OR REPLACE FUNCTION guard_normative_version_write() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.publication_state <> 'draft' THEN
+      RAISE EXCEPTION 'normative version must be created as draft' USING ERRCODE='23514';
+    END IF;
+    RETURN NEW;
+  ELSIF TG_OP = 'DELETE' THEN
+    IF OLD.publication_state = 'published' THEN
+      RAISE EXCEPTION 'published normative version is immutable' USING ERRCODE='55000';
+    END IF;
+    RETURN OLD;
+  END IF;
+  IF OLD.publication_state = 'published' THEN
+    RAISE EXCEPTION 'published normative version is immutable; create a new version' USING ERRCODE='55000';
+  END IF;
+  IF NEW.publication_state = 'published'
+     AND (NEW.content_sha256 IS NULL OR NEW.content_sha256 !~ '^[0-9a-f]{64}$' OR NEW.published_at IS NULL) THEN
+    RAISE EXCEPTION 'publishing requires content hash and timestamp' USING ERRCODE='23514';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+CREATE TRIGGER normative_versions_write_guard
+  BEFORE INSERT OR UPDATE OR DELETE ON normative_versions FOR EACH ROW EXECUTE FUNCTION guard_normative_version_write();
+CREATE TRIGGER normative_versions_no_truncate BEFORE TRUNCATE ON normative_versions FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+
+CREATE OR REPLACE FUNCTION guard_normative_rule_write() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE v_state publication_state; v_id BIGINT;
+BEGIN
+  v_id := CASE WHEN TG_OP = 'DELETE' THEN OLD.normative_version_id ELSE NEW.normative_version_id END;
+  SELECT publication_state INTO v_state FROM normative_versions WHERE id = v_id FOR UPDATE;
+  IF v_state IS DISTINCT FROM 'draft' THEN
+    RAISE EXCEPTION 'normative rules can only be changed in draft versions' USING ERRCODE='55000';
+  END IF;
+  IF TG_OP = 'UPDATE' AND OLD.normative_version_id IS DISTINCT FROM NEW.normative_version_id THEN
+    SELECT publication_state INTO v_state FROM normative_versions WHERE id = OLD.normative_version_id FOR UPDATE;
+    IF v_state IS DISTINCT FROM 'draft' THEN
+      RAISE EXCEPTION 'rules cannot be moved out of a published normative version' USING ERRCODE='55000';
+    END IF;
+  END IF;
+  IF TG_OP = 'DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
+END;
+$$;
+CREATE TRIGGER normative_rules_write_guard
+  BEFORE INSERT OR UPDATE OR DELETE ON normative_rules FOR EACH ROW EXECUTE FUNCTION guard_normative_rule_write();
+CREATE TRIGGER normative_rules_no_truncate BEFORE TRUNCATE ON normative_rules FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+
+-- Audit log is append-only, including protection against TRUNCATE.
+CREATE OR REPLACE FUNCTION reject_audit_mutation() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION 'audit_events is append-only' USING ERRCODE='55000';
+END;
+$$;
+CREATE TRIGGER audit_events_no_update_delete
+  BEFORE UPDATE OR DELETE ON audit_events FOR EACH ROW EXECUTE FUNCTION reject_audit_mutation();
+CREATE TRIGGER audit_events_no_truncate
+  BEFORE TRUNCATE ON audit_events FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
+
+COMMIT;
+ OR NEW.sealed_at IS NULL THEN
     RAISE EXCEPTION 'sealed version requires canonical SHA-256 and sealed_at' USING ERRCODE='23514';
+  END IF;
+  SELECT status,publication_state INTO norm_status,norm_publication
+    FROM normative_versions WHERE id = NEW.normative_version_id;
+  IF norm_publication IS DISTINCT FROM 'published' THEN
+    RAISE EXCEPTION 'calculation requires a published normative version' USING ERRCODE='23514';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM calculation_sources WHERE calculation_version_id=NEW.id) THEN
+    RAISE EXCEPTION 'calculation version requires a price/source snapshot' USING ERRCODE='23514';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM calculation_payments WHERE calculation_version_id=NEW.id) THEN
+    RAISE EXCEPTION 'calculation version requires payment rows' USING ERRCODE='23514';
+  END IF;
+  IF NEW.price_currency_code <> 'RUB'
+     AND NOT EXISTS (SELECT 1 FROM exchange_rate_snapshots
+                      WHERE calculation_version_id=NEW.id AND currency_code=NEW.price_currency_code) THEN
+    RAISE EXCEPTION 'calculation version requires the price currency FX snapshot' USING ERRCODE='23514';
   END IF;
   SELECT EXISTS (
     SELECT 1 FROM calculation_payments p
@@ -512,6 +641,8 @@ BEGIN
     UNION ALL
     SELECT 1 FROM calculation_sources s
     WHERE s.calculation_version_id = NEW.id AND s.verification <> 'verified'
+    UNION ALL
+    SELECT 1 WHERE norm_status <> 'verified'
   ) INTO has_unverified;
   IF has_unverified AND NEW.status = 'completed' THEN
     RAISE EXCEPTION 'completed version cannot contain unverified source/payment records; use requires_review' USING ERRCODE='23514';
