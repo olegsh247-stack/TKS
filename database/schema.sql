@@ -471,7 +471,6 @@ $$;
 CREATE TRIGGER calculations_identity_immutable
   BEFORE UPDATE OR DELETE ON calculations FOR EACH ROW
   EXECUTE FUNCTION guard_calculation_root_identity();
-CREATE TRIGGER calculations_no_truncate BEFORE TRUNCATE ON calculations FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
 
 CREATE OR REPLACE FUNCTION guard_calculation_version_lifecycle() RETURNS trigger
 LANGUAGE plpgsql AS $$
@@ -538,11 +537,13 @@ BEGIN
 END;
 $$;
 CREATE OR REPLACE FUNCTION reject_snapshot_truncate() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql AS $
 BEGIN
   RAISE EXCEPTION 'TRUNCATE is forbidden for immutable history tables' USING ERRCODE='55000';
 END;
-$$;
+$;
+
+CREATE TRIGGER calculations_no_truncate BEFORE TRUNCATE ON calculations FOR EACH STATEMENT EXECUTE FUNCTION reject_snapshot_truncate();
 
 CREATE TRIGGER calculation_sources_write_guard
   BEFORE INSERT OR UPDATE OR DELETE ON calculation_sources FOR EACH ROW EXECUTE FUNCTION guard_snapshot_child_write();
