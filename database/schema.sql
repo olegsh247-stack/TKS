@@ -5,13 +5,14 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS citext;
 
 CREATE TYPE record_status AS ENUM ('verified','deprecated');
 CREATE TYPE powertrain_type AS ENUM ('ICE','HEV','PHEV','BEV','EREV');
 CREATE TYPE hybrid_topology AS ENUM ('none','parallel','series','power_split','unknown');
 CREATE TYPE mapping_status AS ENUM ('verified','requires_review','rejected');
-CREATE TYPE normative_version_status AS ENUM ('draft','verified','source_verified','pending','adopted_not_effective','superseded');
-CREATE TYPE verification_status AS ENUM ('verified','source_verified','pending','recommended_clarification','not_applicable','superseded');
+CREATE TYPE normative_version_status AS ENUM ('draft','verified','source_verified','pending','adopted_not_effective','recommended_clarification','not_applicable','superseded');
+CREATE TYPE verification_status AS ENUM ('verified','source_verified','pending','draft','adopted_not_effective','recommended_clarification','not_applicable','superseded');
 CREATE TYPE calculation_status AS ENUM ('completed','requires_review');
 CREATE TYPE vehicle_condition AS ENUM ('new','used','user_entered');
 CREATE TYPE price_type AS ENUM ('dealer','msrp','listing','user_input','other');
@@ -226,6 +227,16 @@ CREATE TABLE users (
   )
 );
 
+ALTER TABLE vehicle_modifications
+  ADD CONSTRAINT vehicle_modifications_verified_by_fk
+  FOREIGN KEY (verified_by) REFERENCES users(id) ON DELETE RESTRICT;
+ALTER TABLE vehicle_technical_profiles
+  ADD CONSTRAINT technical_profiles_verified_by_fk
+  FOREIGN KEY (verified_by) REFERENCES users(id) ON DELETE RESTRICT;
+ALTER TABLE source_vehicle_mappings
+  ADD CONSTRAINT source_mappings_verified_by_fk
+  FOREIGN KEY (verified_by) REFERENCES users(id) ON DELETE RESTRICT;
+
 CREATE TABLE calculations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
@@ -345,8 +356,7 @@ CREATE INDEX audit_events_created_idx ON audit_events(created_at DESC);
 CREATE INDEX audit_events_entity_idx ON audit_events(entity_type,entity_id,created_at DESC);
 CREATE INDEX audit_events_actor_idx ON audit_events(actor_user_id,created_at DESC);
 
--- Case-insensitive email uniqueness uses CITEXT.
-CREATE EXTENSION IF NOT EXISTS citext;
+-- Case-insensitive email uniqueness uses CITEXT, installed before users.
 
 -- Runtime role grants are environment-specific and intentionally not created here.
 -- RLS policies must be added together with the actual auth/session implementation.
