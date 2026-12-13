@@ -30,21 +30,19 @@ function App() {
       </header>
 
       <section className="search-section" aria-label="Поиск автомобиля">
-        <div className="section-block country-block">
-          <div className="country-grid" aria-label="Страна ввоза">
-            {countries.map((item) => (
-              <button
-                className={`country-button${country === item.id ? " is-active" : ""}`}
-                type="button"
-                key={item.id}
-                disabled={!item.available}
-                aria-pressed={country === item.id}
-                onClick={() => setCountry(item.id)}
-              >
-                {item.label}{!item.available && <span> · позже</span>}
-              </button>
-            ))}
-          </div>
+        <div className="country-grid" aria-label="Страна ввоза">
+          {countries.map((item) => (
+            <button
+              className={`country-button${country === item.id ? " is-active" : ""}`}
+              type="button"
+              key={item.id}
+              disabled={!item.available}
+              aria-pressed={country === item.id}
+              onClick={() => setCountry(item.id)}
+            >
+              {item.label}{!item.available && <span> · позже</span>}
+            </button>
+          ))}
         </div>
 
         <form className="section-block vehicle-form" onSubmit={handleFind}>
