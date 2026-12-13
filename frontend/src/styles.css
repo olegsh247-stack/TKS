@@ -17,8 +17,7 @@
 * { box-sizing: border-box; }
 html, body, #root { min-width: 320px; min-height: 100%; margin: 0; }
 body { min-height: 100vh; background: var(--page-bg); }
-button, input { font: inherit; }
-button, input { -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .page-shell {
@@ -55,25 +54,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   background: var(--block-bg);
 }
 
-.country-block {
-  padding: 18px 20px;
-  background: transparent;
-}
-
 .country-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 9px;
 }
 
 .country-button {
-  min-height: 44px;
-  padding: 0 20px;
+  min-height: 38px;
+  padding: 0 16px;
   border: 1px solid #405675;
   border-radius: 999px;
   color: #b4c1d3;
   background: var(--block-bg-soft);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   transition: background .16s ease, border-color .16s ease, color .16s ease;
@@ -171,13 +165,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   letter-spacing: -.015em;
 }
 
-.search-results {
-  background: var(--block-bg-soft);
-}
-
-.calculation-block {
-  background: var(--block-bg);
-}
+.search-results { background: var(--block-bg-soft); }
+.calculation-block { background: var(--block-bg); }
 
 @media (max-width: 900px) {
   .page-shell { width: min(100% - 48px, 720px); padding-top: 26px; }
@@ -192,9 +181,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   .page-shell { width: calc(100% - 32px); padding-top: 20px; }
   .site-header { min-height: 40px; margin-bottom: 22px; }
   .brand-name { font-size: 26px; }
-  .country-block { padding: 14px; }
-  .country-grid { gap: 8px; }
-  .country-button { min-height: 40px; padding: 0 14px; font-size: 13px; }
+  .country-grid { gap: 7px; }
+  .country-button { min-height: 35px; padding: 0 12px; font-size: 12px; }
   .vehicle-form { grid-template-columns: 1fr; gap: 13px; padding: 16px; }
   .field input, .find-button { height: 50px; min-height: 50px; }
   .find-button { grid-column: auto; }
