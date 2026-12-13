@@ -329,20 +329,95 @@ button:focus-visible, input:focus-visible { outline: 2px solid rgba(245, 184, 63
 .action-button:disabled { opacity: .8; cursor: not-allowed; }
 .clear-button:hover, .all-button:hover { background: rgba(245, 184, 63, .08); }
 
-@media (max-width: 1250px) {
-  .currency-bar { right: 30px; gap: 12px; }
-  .currency-tickers { gap: 11px; }
-  .currency-ticker { min-width: 61px; }
-  .currency-source { display: none; }
+/* Brand header: exchange rates sit beside TKS, never in the results column. */
+.brand-top-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 22px;
+}
+
+.brand-top-row .brand-name { padding-top: 2px; }
+
+.currency-widget { min-width: 0; }
+
+.currency-widget-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 13px;
+  margin-bottom: 7px;
+  color: #8295ae;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.currency-widget-meta time {
+  margin-left: auto;
+  color: #6f839d;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.currency-widget-meta .rate-status-dot { flex: 0 0 6px; }
+.currency-error { color: #d99595; font-weight: 500; letter-spacing: 0; }
+
+.currency-widget .currency-tickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+
+.currency-widget .currency-ticker {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 6px;
+  min-width: 0;
+  padding: 2px 0;
+  white-space: nowrap;
+}
+
+.currency-widget .ticker-code {
+  color: #8fa1ba;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.currency-widget .currency-ticker strong {
+  overflow: hidden;
+  color: #e6edf7;
+  font-size: 12px;
+  line-height: 1.1;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.025em;
+  text-overflow: ellipsis;
+}
+
+.currency-widget .ticker-change {
+  grid-column: 2;
+  margin-top: 2px;
+  font-size: 8px;
+  line-height: 1;
 }
 
 @media (max-width: 1100px) {
   .calculator-layout { grid-template-columns: minmax(300px, 32%) minmax(0, 1fr); }
   .sidebar { padding-right: 25px; padding-left: 25px; }
+  .brand-top-row { column-gap: 15px; }
   .results-panel { padding-right: 30px; padding-left: 30px; }
   .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .results-notice { font-size: 16px; }
-  .currency-heading { display: none; }
+  .currency-widget .currency-tickers { gap: 5px 8px; }
+  .currency-widget .ticker-code { font-size: 8px; }
+  .currency-widget .currency-ticker strong { font-size: 11px; }
 }
 
 @media (max-width: 720px) {
@@ -350,30 +425,18 @@ button:focus-visible, input:focus-visible { outline: 2px solid rgba(245, 184, 63
   .sidebar { min-height: auto; padding: 28px 22px 26px; border-right: 0; border-bottom: 1px solid #263b57; }
   .brand-name { font-size: 27px; }
   .brand-caption { margin-top: 15px; font-size: 15px; }
+  .brand-top-row { grid-template-columns: auto minmax(0, 1fr); column-gap: 25px; }
+  .currency-widget { width: 100%; max-width: 260px; justify-self: end; }
+  .currency-widget .currency-tickers { gap: 6px 15px; }
+  .currency-widget .ticker-code { font-size: 9px; }
+  .currency-widget .currency-ticker strong { font-size: 12px; }
   .country-grid { margin-top: 20px; }
   .country-button { min-height: 48px; font-size: 14px; }
   .vehicle-form { gap: 16px; margin-top: 20px; }
   .field { gap: 7px; font-size: 14px; }
   .field input { height: 52px; font-size: 15px; }
   .find-button { min-height: 54px; font-size: 18px; }
-  .results-panel { min-height: 620px; padding: 94px 22px 26px; }
-  .currency-bar {
-    top: 25px;
-    right: 22px;
-    left: 22px;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 48px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(53, 80, 113, .45);
-  }
-  .currency-heading { display: flex; gap: 5px; padding-right: 9px; font-size: 9px; }
-  .currency-heading time { display: none; }
-  .currency-tickers { flex: 1; justify-content: space-between; gap: 7px; }
-  .currency-ticker { min-width: 0; column-gap: 4px; }
-  .ticker-code { font-size: 9px; }
-  .currency-ticker strong { font-size: 12px; }
-  .ticker-change { font-size: 8px; }
+  .results-panel { min-height: 620px; padding: 29px 22px 26px; }
   .results-panel h1 { font-size: 28px; }
   .results-notice { min-height: auto; margin-top: 20px; padding: 15px; font-size: 14px; }
   .result-grid { grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 17px; }
@@ -386,7 +449,10 @@ button:focus-visible, input:focus-visible { outline: 2px solid rgba(245, 184, 63
 }
 
 @media (max-width: 390px) {
-  .currency-heading { display: none; }
+  .brand-top-row { column-gap: 14px; }
+  .currency-widget-meta { font-size: 8px; }
+  .currency-widget-meta time { font-size: 8px; }
+  .currency-widget .currency-tickers { gap: 5px 8px; }
   .result-grid { grid-template-columns: 1fr; }
   .result-actions { flex-direction: column; }
   .action-button { width: 100%; }
