@@ -17,9 +17,9 @@ const resultCards = [
 ];
 
 const currencyList = [
-  { code: "CNY", name: "Юань", id: "R01375" },
-  { code: "EUR", name: "Евро", id: "R01239" },
   { code: "USD", name: "Доллар", id: "R01235" },
+  { code: "EUR", name: "Евро", id: "R01239" },
+  { code: "CNY", name: "Юань", id: "R01375" },
   { code: "JPY", name: "Йена", id: "R01820" },
 ] as const;
 
@@ -49,9 +49,7 @@ function App() {
 
     async function loadRates() {
       try {
-        const response = await fetch("https://www.cbr-xml-daily.ru/daily_json.js", {
-          cache: "no-store",
-        });
+        const response = await fetch("https://www.cbr-xml-daily.ru/daily_json.js", { cache: "no-store" });
         if (!response.ok) throw new Error("Не удалось получить курсы");
         const data = (await response.json()) as CbrResponse;
 
@@ -86,12 +84,10 @@ function App() {
 
   function handleFind(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     if (!brand.trim() || !model.trim() || !year.trim()) {
       setNotice("Заполни марку, модель и год выпуска.");
       return;
     }
-
     setNotice("Поиск и расчёт пока не подключены. Поля готовы для следующего этапа разработки.");
   }
 
@@ -110,7 +106,34 @@ function App() {
     <main className="calculator-layout">
       <aside className="sidebar">
         <div className="brand-block">
-          <div className="brand-name">TKS</div>
+          <div className="brand-top-row">
+            <div className="brand-name">TKS</div>
+            <div className="currency-widget" aria-label="Курсы валют ЦБ РФ">
+              <div className="currency-widget-meta">
+                <span className={`rate-status-dot ${ratesStatus}`} />
+                <span>ЦБ РФ</span>
+                {ratesDate && <time>{ratesDate}</time>}
+                {ratesStatus === "error" && <span className="currency-error">нет связи</span>}
+              </div>
+              <div className="currency-tickers">
+                {currencyList.map((currency) => {
+                  const quote = quotes.find((item) => item.code === currency.code);
+                  return (
+                    <div className="currency-ticker" key={currency.code} title={currency.name}>
+                      <span className="ticker-code">{currency.code}</span>
+                      <strong>{quote ? formatRate(quote.rate) : "—"}</strong>
+                      {quote && (
+                        <span className={`ticker-change ${quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat"}`}>
+                          {quote.change > 0 ? "▲" : quote.change < 0 ? "▼" : "·"}
+                          {quote.change !== 0 && formatRate(Math.abs(quote.change))}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
           <div className="brand-caption">Таможенный калькулятор</div>
         </div>
 
@@ -132,36 +155,16 @@ function App() {
         <form className="vehicle-form" onSubmit={handleFind}>
           <label className="field">
             <span>Марка</span>
-            <input
-              value={brand}
-              onChange={(event) => setBrand(event.target.value)}
-              placeholder="например, марка"
-              autoComplete="off"
-            />
+            <input value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="например, марка" autoComplete="off" />
           </label>
-
           <label className="field">
             <span>Модель</span>
-            <input
-              value={model}
-              onChange={(event) => setModel(event.target.value)}
-              placeholder="например, модель"
-              autoComplete="off"
-            />
+            <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="например, модель" autoComplete="off" />
           </label>
-
           <label className="field">
             <span>Год</span>
-            <input
-              value={year}
-              onChange={(event) => setYear(event.target.value)}
-              placeholder="год выпуска"
-              inputMode="numeric"
-              maxLength={4}
-              autoComplete="off"
-            />
+            <input value={year} onChange={(event) => setYear(event.target.value)} placeholder="год выпуска" inputMode="numeric" maxLength={4} autoComplete="off" />
           </label>
-
           <button className="find-button" type="submit">Найти</button>
         </form>
 
@@ -169,40 +172,10 @@ function App() {
       </aside>
 
       <section className="results-panel" aria-labelledby="results-title">
-        <header className="currency-bar" aria-label="Курсы валют">
-          <div className="currency-heading">
-            <span className={`rate-status-dot ${ratesStatus}`} />
-            <span>ЦБ РФ</span>
-            {ratesDate && <time>{ratesDate}</time>}
-          </div>
-          <div className="currency-tickers">
-            {currencyList.map((currency) => {
-              const quote = quotes.find((item) => item.code === currency.code);
-              return (
-                <div className="currency-ticker" key={currency.code} title={currency.name}>
-                  <span className="ticker-code">{currency.code}</span>
-                  <strong>{quote ? formatRate(quote.rate) : "—"}</strong>
-                  {quote && (
-                    <span className={`ticker-change ${quote.change > 0 ? "up" : quote.change < 0 ? "down" : "flat"}`}>
-                      {quote.change > 0 ? "▲" : quote.change < 0 ? "▼" : "·"}
-                      {quote.change !== 0 && formatRate(Math.abs(quote.change))}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-          <span className="currency-source">
-            {ratesStatus === "error" ? "Нет связи" : ratesStatus === "loading" ? "Загрузка" : "₽"}
-          </span>
-        </header>
-
         <h1 id="results-title">Результаты и расчёт</h1>
-
         <div className="results-notice">
           Поиск и расчёт пока не подключены, поэтому цифр нет. Ниже структура будущей карточки расчёта.
         </div>
-
         <div className="result-grid">
           {resultCards.map((card) => (
             <article className="result-card" key={card.id}>
@@ -212,7 +185,6 @@ function App() {
             </article>
           ))}
         </div>
-
         <div className="result-actions">
           <button className="action-button clear-button" type="button" onClick={clearForm}>Очистить</button>
           <button className="action-button selected-button" type="button" disabled>Рассчитать выбранные</button>
