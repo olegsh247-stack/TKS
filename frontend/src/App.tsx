@@ -10,8 +10,12 @@ const countries = [
 const currencyCodes = ["USD", "EUR", "CNY", "JPY"] as const;
 type CurrencyCode = (typeof currencyCodes)[number];
 type CurrencyRate = { code: CurrencyCode; value: number };
+type Page = "calculation" | "catalog";
 
 function App() {
+  const [page, setPage] = useState<Page>(() =>
+    window.location.hash === "#catalog" ? "catalog" : "calculation",
+  );
   const [country, setCountry] = useState<(typeof countries)[number]["id"]>("china");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
@@ -20,6 +24,12 @@ function App() {
   const [rates, setRates] = useState<CurrencyRate[]>([]);
   const [rateDate, setRateDate] = useState("");
   const [ratesUnavailable, setRatesUnavailable] = useState(false);
+
+  useEffect(() => {
+    const syncPage = () => setPage(window.location.hash === "#catalog" ? "catalog" : "calculation");
+    window.addEventListener("hashchange", syncPage);
+    return () => window.removeEventListener("hashchange", syncPage);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -76,7 +86,13 @@ function App() {
   return (
     <main className="page-shell">
       <header className="site-header">
-        <div className="brand-name">TKS</div>
+        <div className="header-brand-group">
+          <a className="brand-name" href="#calculation" aria-label="TKS — расчёт">TKS</a>
+          <nav className="site-nav" aria-label="Меню сайта">
+            <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Расчёт</a>
+            <a className={page === "catalog" ? "nav-link is-active" : "nav-link"} href="#catalog" aria-current={page === "catalog" ? "page" : undefined}>Каталог</a>
+          </nav>
+        </div>
         <a
           className="currency-ticker"
           href="https://www.cbr.ru/currency_base/daily/"
@@ -102,49 +118,56 @@ function App() {
         </a>
       </header>
 
-      <section className="search-section" aria-label="Поиск автомобиля">
-        <div className="country-grid" aria-label="Страна ввоза">
-          {countries.map((item) => (
-            <button
-              className={`country-button${country === item.id ? " is-active" : ""}`}
-              type="button"
-              key={item.id}
-              disabled={!item.available}
-              aria-pressed={country === item.id}
-              onClick={() => setCountry(item.id)}
-            >
-              {item.label}{!item.available && <span> · позже</span>}
-            </button>
-          ))}
-        </div>
+      {page === "calculation" ? (
+        <>
+          <section className="search-section" aria-label="Поиск автомобиля">
+            <div className="country-grid" aria-label="Страна ввоза">
+              {countries.map((item) => (
+                <button
+                  className={`country-button${country === item.id ? " is-active" : ""}`}
+                  type="button"
+                  key={item.id}
+                  disabled={!item.available}
+                  aria-pressed={country === item.id}
+                  onClick={() => setCountry(item.id)}
+                >
+                  {item.label}{!item.available && <span> · позже</span>}
+                </button>
+              ))}
+            </div>
 
-        <form className="section-block vehicle-form" onSubmit={handleFind}>
-          <label className="field">
-            <span>Марка</span>
-            <input value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="Например, Toyota" autoComplete="off" />
-          </label>
-          <label className="field">
-            <span>Модель</span>
-            <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="Например, RAV4" autoComplete="off" />
-          </label>
-          <label className="field">
-            <span>Год</span>
-            <input value={year} onChange={(event) => setYear(event.target.value)} placeholder="Год выпуска" inputMode="numeric" maxLength={4} autoComplete="off" />
-          </label>
-          <button className="find-button" type="submit">Найти</button>
-        </form>
-        {notice && <p className="notice" role="status">{notice}</p>}
-      </section>
+            <form className="section-block vehicle-form" onSubmit={handleFind}>
+              <label className="field">
+                <span>Марка</span>
+                <input value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="Например, Toyota" autoComplete="off" />
+              </label>
+              <label className="field">
+                <span>Модель</span>
+                <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="Например, RAV4" autoComplete="off" />
+              </label>
+              <label className="field">
+                <span>Год</span>
+                <input value={year} onChange={(event) => setYear(event.target.value)} placeholder="Год выпуска" inputMode="numeric" maxLength={4} autoComplete="off" />
+              </label>
+              <button className="find-button" type="submit">Найти</button>
+            </form>
+            {notice && <p className="notice" role="status">{notice}</p>}
+          </section>
 
-      <section className="workspace-grid">
-        <section className="section-block search-results" aria-labelledby="search-results-title">
-          <h2 id="search-results-title">Результаты поиска</h2>
+          <section className="workspace-grid">
+            <section className="section-block search-results" aria-labelledby="search-results-title">
+              <h2 id="search-results-title">Результаты поиска</h2>
+            </section>
+            <section className="section-block calculation-block" aria-labelledby="calculation-title">
+              <h2 id="calculation-title">Расчёт</h2>
+            </section>
+          </section>
+        </>
+      ) : (
+        <section className="section-block catalog-page" aria-labelledby="catalog-title">
+          <h1 id="catalog-title">Каталог</h1>
         </section>
-
-        <section className="section-block calculation-block" aria-labelledby="calculation-title">
-          <h2 id="calculation-title">Расчёт</h2>
-        </section>
-      </section>
+      )}
     </main>
   );
 }
