@@ -93,29 +93,31 @@ function App() {
             <a className={page === "catalog" ? "nav-link is-active" : "nav-link"} href="#catalog" aria-current={page === "catalog" ? "page" : undefined}>Каталог</a>
           </nav>
         </div>
-        <a
-          className="currency-ticker"
-          href="https://www.cbr.ru/currency_base/daily/"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Официальные курсы валют Банка России"
-        >
-          <div className="ticker-grid">
-            {currencyCodes.map((code) => {
-              const rate = rates.find((item) => item.code === code);
-              return (
-                <div className="ticker-item" key={code}>
-                  <span className="ticker-code">{code}</span>
-                  <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
-                  <span className="ticker-unit">₽</span>
-                </div>
-              );
-            })}
-          </div>
-          <span className="ticker-caption">
-            {ratesUnavailable ? "Курсы временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate}` : "Загрузка курсов ЦБ РФ"}
-          </span>
-        </a>
+        {page === "calculation" && (
+          <a
+            className="currency-ticker"
+            href="https://www.cbr.ru/currency_base/daily/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Официальные курсы валют Банка России"
+          >
+            <div className="ticker-grid">
+              {currencyCodes.map((code) => {
+                const rate = rates.find((item) => item.code === code);
+                return (
+                  <div className="ticker-item" key={code}>
+                    <span className="ticker-code">{code}</span>
+                    <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
+                    <span className="ticker-unit">₽</span>
+                  </div>
+                );
+              })}
+            </div>
+            <span className="ticker-caption">
+              {ratesUnavailable ? "Курсы временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate}` : "Загрузка курсов ЦБ РФ"}
+            </span>
+          </a>
+        )}
       </header>
 
       {page === "calculation" ? (
@@ -164,8 +166,29 @@ function App() {
           </section>
         </>
       ) : (
-        <section className="section-block catalog-page" aria-labelledby="catalog-title">
+        <section className="catalog-page" aria-labelledby="catalog-title">
           <h1 id="catalog-title">Каталог</h1>
+          <form className="catalog-search" onSubmit={(event) => event.preventDefault()}>
+            <input aria-label="Поиск по каталогу" placeholder="Поиск по марке или модели автомобиля" />
+            <button className="find-button" type="submit">Ввод</button>
+          </form>
+          <div className="catalog-tools">
+            <label className="catalog-control">
+              <span>Фильтр</span>
+              <select defaultValue="all" aria-label="Фильтр автомобилей">
+                <option value="all">Все автомобили</option>
+              </select>
+            </label>
+            <label className="catalog-control">
+              <span>Сортировка</span>
+              <select defaultValue="default" aria-label="Сортировка автомобилей">
+                <option value="default">По умолчанию</option>
+              </select>
+            </label>
+          </div>
+          <div className="catalog-list" aria-live="polite">
+            <p className="catalog-empty">Список автомобилей пока пуст.</p>
+          </div>
         </section>
       )}
     </main>
