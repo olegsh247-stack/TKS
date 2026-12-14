@@ -162,9 +162,18 @@ function App() {
     });
 
     return filtered.sort((a, b) => {
-      if (catalogSort === "price-asc") return priceValue(a.price) - priceValue(b.price);
-      if (catalogSort === "price-desc") return priceValue(b.price) - priceValue(a.price);
-      if (catalogSort === "year-desc") return b.year.localeCompare(a.year);
+      if (catalogSort === "price-asc" || catalogSort === "price-desc") {
+        const aPrice = priceValue(a.price);
+        const bPrice = priceValue(b.price);
+        if (!Number.isFinite(aPrice)) return 1;
+        if (!Number.isFinite(bPrice)) return -1;
+        return catalogSort === "price-asc" ? aPrice - bPrice : bPrice - aPrice;
+      }
+      if (catalogSort === "year-desc") {
+        const aYear = Number.parseInt(a.year, 10) || 0;
+        const bYear = Number.parseInt(b.year, 10) || 0;
+        return bYear - aYear;
+      }
       return a.brand.localeCompare(b.brand, "ru") || a.model.localeCompare(b.model, "ru") || a.trim.localeCompare(b.trim, "ru");
     });
   }, [catalogCars, catalogFilter, catalogQuery, catalogSort]);
