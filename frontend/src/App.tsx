@@ -108,7 +108,7 @@ function App() {
     const controller = new AbortController();
     async function loadCatalog() {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}catalog.csv`, {
+        const response = await fetch(new URL("catalog.csv", window.location.href).toString(), {
           signal: controller.signal,
           cache: "no-store",
         });
