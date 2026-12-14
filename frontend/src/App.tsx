@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -7,12 +7,59 @@ const countries = [
   { id: "japan", label: "Япония", available: false },
 ] as const;
 
+const currencyCodes = ["USD", "EUR", "CNY", "JPY"] as const;
+type CurrencyCode = (typeof currencyCodes)[number];
+type CurrencyRate = { code: CurrencyCode; value: number };
+
 function App() {
   const [country, setCountry] = useState<(typeof countries)[number]["id"]>("china");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
   const [notice, setNotice] = useState("");
+  const [rates, setRates] = useState<CurrencyRate[]>([]);
+  const [rateDate, setRateDate] = useState("");
+  const [ratesUnavailable, setRatesUnavailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadRates() {
+      try {
+        const response = await fetch("https://www.cbr.ru/scripts/XML_daily.asp", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Не удалось получить курсы");
+        const xmlText = await response.text();
+        const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+        if (xml.querySelector("parsererror")) throw new Error("Ошибка формата курсов");
+
+        const date = xml.documentElement.getAttribute("Date") ?? "";
+        const parsed = currencyCodes.map((code) => {
+          const item = Array.from(xml.querySelectorAll("Valute")).find(
+            (node) => node.querySelector("CharCode")?.textContent?.trim() === code,
+          );
+          if (!item) throw new Error(`Нет курса ${code}`);
+          const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
+          const value = Number(item.querySelector("Value")?.textContent?.trim().replace(",", "."));
+          if (!nominal || !Number.isFinite(value)) throw new Error(`Некорректный курс ${code}`);
+          return { code, value: value / nominal };
+        });
+
+        if (!controller.signal.aborted) {
+          setRates(parsed);
+          setRateDate(date);
+          setRatesUnavailable(false);
+        }
+      } catch {
+        if (!controller.signal.aborted) setRatesUnavailable(true);
+      }
+    }
+
+    loadRates();
+    return () => controller.abort();
+  }, []);
 
   function handleFind(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,10 +70,36 @@ function App() {
     setNotice("Поиск модификаций пока не подключён.");
   }
 
+  const formatRate = (value: number) =>
+    value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
   return (
     <main className="page-shell">
       <header className="site-header">
         <div className="brand-name">TKS</div>
+        <a
+          className="currency-ticker"
+          href="https://www.cbr.ru/currency_base/daily/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Официальные курсы валют Банка России"
+        >
+          <div className="ticker-grid">
+            {currencyCodes.map((code) => {
+              const rate = rates.find((item) => item.code === code);
+              return (
+                <div className="ticker-item" key={code}>
+                  <span className="ticker-code">{code}</span>
+                  <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
+                  <span className="ticker-unit">₽</span>
+                </div>
+              );
+            })}
+          </div>
+          <span className="ticker-caption">
+            {ratesUnavailable ? "Курсы временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate}` : "Загрузка курсов ЦБ РФ"}
+          </span>
+        </a>
       </header>
 
       <section className="search-section" aria-label="Поиск автомобиля">
