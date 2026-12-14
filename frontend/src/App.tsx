@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -11,6 +11,32 @@ const currencyCodes = ["USD", "EUR", "CNY", "JPY"] as const;
 type CurrencyCode = (typeof currencyCodes)[number];
 type CurrencyRate = { code: CurrencyCode; value: number };
 type Page = "calculation" | "catalog";
+type CatalogCar = {
+  brand: string;
+  model: string;
+  trim: string;
+  year: string;
+  type: string;
+  engine: string;
+  volume: string;
+  iceKw: string;
+  motorKw: string;
+  range: string;
+  price: string;
+};
+
+function parseCatalogCsv(source: string): CatalogCar[] {
+  const lines = source.trim().split(/\\r?\\n/);
+  return lines.slice(1).filter(Boolean).map((line) => {
+    const [brand, model, trim, year, type, engine, volume, iceKw, motorKw, range, price] = line.split("|");
+    return { brand, model, trim, year, type, engine, volume, iceKw, motorKw, range, price };
+  }).filter((car) => car.brand && car.model && car.trim);
+}
+
+function priceValue(value: string): number {
+  const parsed = Number(value.replace(/[^0-9]/g, ""));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
+}
 
 function App() {
   const [page, setPage] = useState<Page>(() =>
@@ -24,6 +50,13 @@ function App() {
   const [rates, setRates] = useState<CurrencyRate[]>([]);
   const [rateDate, setRateDate] = useState("");
   const [ratesUnavailable, setRatesUnavailable] = useState(false);
+  const [catalogCars, setCatalogCars] = useState<CatalogCar[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
+  const [catalogSearchInput, setCatalogSearchInput] = useState("");
+  const [catalogQuery, setCatalogQuery] = useState("");
+  const [catalogFilter, setCatalogFilter] = useState("all");
+  const [catalogSort, setCatalogSort] = useState("default");
 
   useEffect(() => {
     const syncPage = () => setPage(window.location.hash === "#catalog" ? "catalog" : "calculation");
@@ -71,6 +104,32 @@ function App() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadCatalog() {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}catalog.csv`, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Каталог не загрузился");
+        const csv = await response.text();
+        const cars = parseCatalogCsv(csv);
+        if (!cars.length) throw new Error("В файле нет автомобилей");
+        if (!controller.signal.aborted) {
+          setCatalogCars(cars);
+          setCatalogError(false);
+        }
+      } catch {
+        if (!controller.signal.aborted) setCatalogError(true);
+      } finally {
+        if (!controller.signal.aborted) setCatalogLoading(false);
+      }
+    }
+    loadCatalog();
+    return () => controller.abort();
+  }, []);
+
   function handleFind(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!brand.trim() || !model.trim() || !year.trim()) {
@@ -79,6 +138,36 @@ function App() {
     }
     setNotice("Поиск модификаций пока не подключён.");
   }
+
+  function handleCatalogSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setCatalogQuery(catalogSearchInput.trim().toLocaleLowerCase("ru"));
+  }
+
+  const catalogBrands = useMemo(
+    () => [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
+    [catalogCars],
+  );
+
+  const visibleCars = useMemo(() => {
+    const query = catalogQuery;
+    const filtered = catalogCars.filter((car) => {
+      const matchesQuery = !query || [car.brand, car.model, car.trim, car.year, car.engine]
+        .join(" ").toLocaleLowerCase("ru").includes(query);
+      const matchesFilter = catalogFilter === "all"
+        || (catalogFilter === "electric" && car.type === "BEV")
+        || (catalogFilter === "ice" && car.type === "ICEV")
+        || car.brand === catalogFilter;
+      return matchesQuery && matchesFilter;
+    });
+
+    return filtered.sort((a, b) => {
+      if (catalogSort === "price-asc") return priceValue(a.price) - priceValue(b.price);
+      if (catalogSort === "price-desc") return priceValue(b.price) - priceValue(a.price);
+      if (catalogSort === "year-desc") return b.year.localeCompare(a.year);
+      return a.brand.localeCompare(b.brand, "ru") || a.model.localeCompare(b.model, "ru") || a.trim.localeCompare(b.trim, "ru");
+    });
+  }, [catalogCars, catalogFilter, catalogQuery, catalogSort]);
 
   const formatRate = (value: number) =>
     value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -168,26 +257,77 @@ function App() {
       ) : (
         <section className="catalog-page" aria-labelledby="catalog-title">
           <h1 id="catalog-title">Каталог</h1>
-          <form className="catalog-search" onSubmit={(event) => event.preventDefault()}>
-            <input aria-label="Поиск по каталогу" placeholder="Поиск по марке или модели автомобиля" />
+          <form className="catalog-search" onSubmit={handleCatalogSearch}>
+            <input
+              aria-label="Поиск по каталогу"
+              placeholder="Поиск по марке или модели автомобиля"
+              value={catalogSearchInput}
+              onChange={(event) => setCatalogSearchInput(event.target.value)}
+            />
             <button className="find-button" type="submit">Ввод</button>
           </form>
           <div className="catalog-tools">
             <label className="catalog-control">
               <span>Фильтр</span>
-              <select defaultValue="all" aria-label="Фильтр автомобилей">
+              <select value={catalogFilter} onChange={(event) => setCatalogFilter(event.target.value)} aria-label="Фильтр автомобилей">
                 <option value="all">Все автомобили</option>
+                <option value="electric">Электромобили</option>
+                <option value="ice">Бензиновые</option>
+                {catalogBrands.map((name) => <option value={name} key={name}>{name}</option>)}
               </select>
             </label>
             <label className="catalog-control">
               <span>Сортировка</span>
-              <select defaultValue="default" aria-label="Сортировка автомобилей">
-                <option value="default">По умолчанию</option>
+              <select value={catalogSort} onChange={(event) => setCatalogSort(event.target.value)} aria-label="Сортировка автомобилей">
+                <option value="default">По марке и модели</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="year-desc">Сначала новые</option>
               </select>
             </label>
           </div>
+          <div className="catalog-results-line">
+            {catalogLoading ? "Загрузка каталога…" : catalogError ? "Не удалось загрузить каталог" : `Найдено модификаций: ${visibleCars.length}`}
+          </div>
           <div className="catalog-list" aria-live="polite">
-            <p className="catalog-empty">Список автомобилей пока пуст.</p>
+            {catalogLoading ? (
+              <p className="catalog-empty">Загружаем автомобили…</p>
+            ) : catalogError ? (
+              <p className="catalog-empty">Проверь файл каталога и попробуй обновить страницу.</p>
+            ) : visibleCars.length ? (
+              <div className="catalog-cards">
+                {visibleCars.map((car, index) => {
+                  const electricPower = car.motorKw && car.motorKw !== "—" ? car.motorKw : "";
+                  const power = electricPower
+                    ? `${electricPower.split(" (")[0]} кВт${electricPower.includes("(") ? ` · 30 сек: ${electricPower.match(/\\(([^)]+)\\)/)?.[1] ?? ""} кВт` : ""}`
+                    : car.iceKw && car.iceKw !== "—" ? `${car.iceKw} кВт` : "—";
+                  const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
+                  return (
+                    <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                      <div className="car-card-heading">
+                        <div className="car-title-group">
+                          <h2>{car.brand} {car.model}</h2>
+                          <p>{car.trim}</p>
+                        </div>
+                        <div className="car-price">
+                          <span>Цена в Китае</span>
+                          <strong>{price}</strong>
+                        </div>
+                      </div>
+                      <div className="car-specs">
+                        <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
+                        <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
+                        <div><span>Объём ДВС</span><strong>{car.volume && car.volume !== "—" ? car.volume : "—"}</strong></div>
+                        <div><span>Мощность</span><strong>{power}</strong></div>
+                        <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="catalog-empty">По заданным условиям автомобили не найдены.</p>
+            )}
           </div>
         </section>
       )}
