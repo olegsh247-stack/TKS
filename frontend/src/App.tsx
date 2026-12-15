@@ -163,7 +163,7 @@ function App() {
     const controller = new AbortController();
     async function loadCatalog() {
       try {
-        const catalogUrl = new URL(`${import.meta.env.BASE_URL}Catalog/All_Cars_Chat_Summary.xlsx`, window.location.origin);
+        const catalogUrl = new URL("Catalog/All_Cars_Chat_Summary.xlsx", window.location.href);
         catalogUrl.searchParams.set("v", String(Date.now()));
         const response = await fetch(catalogUrl.toString(), {
           signal: controller.signal,
