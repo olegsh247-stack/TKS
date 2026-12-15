@@ -104,7 +104,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .car-specs { display: flex; flex-wrap: wrap; gap: 18px 30px; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
 .car-specs div { display: grid; gap: 4px; }
 .car-specs span { color: #8193aa; font-size: 10px; }
-.car-specs strong { color: #dce5f1; font-size: 12px; font-weight: 600; }
+.car-specs strong { color: #dce5f1; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .catalog-empty { margin: 0; padding: 28px 20px; color: var(--muted); font-size: 14px; }
 @media (max-width: 900px) {
   .page-shell { width: min(100% - 48px, 720px); padding-top: 26px; }
