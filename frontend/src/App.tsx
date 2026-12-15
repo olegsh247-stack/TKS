@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -33,6 +33,16 @@ function parseCatalogCsv(source: string): CatalogCar[] {
   }).filter((car) => car.brand && car.model && car.trim);
 }
 
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize("NFKC")
+    .toLocaleLowerCase("ru")
+    .replace(/[‐‑‒–—-]/g, " ")
+    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\\s+/g, " ");
+}
+
 function priceValue(value: string): number {
   const parsed = Number(value.replace(/[^0-9]/g, ""));
   return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
@@ -57,6 +67,8 @@ function App() {
   const [catalogQuery, setCatalogQuery] = useState("");
   const [catalogFilter, setCatalogFilter] = useState("all");
   const [catalogSort, setCatalogSort] = useState("default");
+  const [quickSearchInput, setQuickSearchInput] = useState("");
+  const lastQuickAutofill = useRef<{ brand: string; model: string } | null>(null);
 
   useEffect(() => {
     const syncPage = () => setPage(window.location.hash === "#catalog" ? "catalog" : "calculation");
@@ -144,7 +156,46 @@ function App() {
     setCatalogQuery(catalogSearchInput.trim().toLocaleLowerCase("ru"));
   }
 
-  const catalogBrands = useMemo(
+  const quickSearchMatches = useMemo(() => {
+    const query = normalizeSearchText(quickSearchInput);
+    if (!query) return [];
+    return catalogCars.filter((car) => {
+      const brandName = normalizeSearchText(car.brand);
+      const modelName = normalizeSearchText(car.model);
+      return brandName && modelName && query.includes(brandName) && query.includes(modelName);
+    });
+  }, [catalogCars, quickSearchInput]);
+
+  useEffect(() => {
+    const uniquePairs = new Map(
+      quickSearchMatches.map((car) => [
+        `${normalizeSearchText(car.brand)}|${normalizeSearchText(car.model)}`,
+        { brand: car.brand, model: car.model },
+      ]),
+    );
+
+    if (uniquePairs.size === 1) {
+      const pair = [...uniquePairs.values()][0];
+      setBrand(pair.brand);
+      setModel(pair.model);
+      lastQuickAutofill.current = pair;
+      return;
+    }
+
+    if (uniquePairs.size === 0 && lastQuickAutofill.current) {
+      const previous = lastQuickAutofill.current;
+      setBrand((current) => current === previous.brand ? "" : current);
+      setModel((current) => current === previous.model ? "" : current);
+      lastQuickAutofill.current = null;
+    } else if (uniquePairs.size > 1 && lastQuickAutofill.current) {
+      const previous = lastQuickAutofill.current;
+      setBrand((current) => current === previous.brand ? "" : current);
+      setModel((current) => current === previous.model ? "" : current);
+      lastQuickAutofill.current = null;
+    }
+  }, [quickSearchMatches]);
+
+  const catalogBrands = useMemo(() =>
     () => [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
     [catalogCars],
   );
@@ -251,12 +302,49 @@ function App() {
               </label>
               <button className="find-button" type="submit">Найти</button>
             </form>
+            <div className="quick-search-row">
+              <label className="quick-search-field">
+                <span>Быстрый поиск по названию</span>
+                <input
+                  value={quickSearchInput}
+                  onChange={(event) => setQuickSearchInput(event.target.value)}
+                  placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
+                  autoComplete="off"
+                />
+              </label>
+            </div>
             {notice && <p className="notice" role="status">{notice}</p>}
           </section>
 
           <section className="workspace-grid">
             <section className="section-block search-results" aria-labelledby="search-results-title">
               <h2 id="search-results-title">Результаты поиска</h2>
+              {quickSearchInput.trim() && (
+                <div className="quick-search-results" aria-live="polite">
+                  {catalogLoading ? (
+                    <p className="catalog-empty">Загружаем каталог…</p>
+                  ) : catalogError ? (
+                    <p className="catalog-empty">Не удалось загрузить каталог.</p>
+                  ) : quickSearchMatches.length ? (
+                    <>
+                      <p className="quick-results-count">Найдено модификаций: {quickSearchMatches.length}</p>
+                      <div className="quick-results-list">
+                        {quickSearchMatches.map((car, index) => (
+                          <article className="quick-result-item" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                            <div>
+                              <strong>{car.brand} {car.model}</strong>
+                              <span>{car.trim}</span>
+                            </div>
+                            <small>{car.year && car.year !== "—" ? car.year : "Год не указан"}</small>
+                          </article>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <p className="catalog-empty">Совпадений в каталоге не найдено.</p>
+                  )}
+                </div>
+              )}
             </section>
             <section className="section-block calculation-block" aria-labelledby="calculation-title">
               <h2 id="calculation-title">Расчёт</h2>
