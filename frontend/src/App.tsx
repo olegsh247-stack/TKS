@@ -1,0 +1,522 @@
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import * as XLSX from "xlsx";
+
+const countries = [
+  { id: "china", label: "Китай", available: true },
+  { id: "europe", label: "Европа", available: false },
+  { id: "usa", label: "США", available: false },
+  { id: "japan", label: "Япония", available: false },
+] as const;
+
+const currencyCodes = ["USD", "EUR", "CNY", "JPY"] as const;
+type CurrencyCode = (typeof currencyCodes)[number];
+type CurrencyRate = { code: CurrencyCode; value: number };
+type Page = "calculation" | "catalog";
+type CatalogCar = {
+  brand: string;
+  model: string;
+  trim: string;
+  year: string;
+  type: string;
+  bodyType: string;
+  country: string;
+  engine: string;
+  iceKw: string;
+  electricKw: string;
+  electric30Kw: string;
+  range: string;
+  price: string;
+};
+
+function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
+  const workbook = XLSX.read(buffer, { type: "array", cellDates: false });
+  const serviceSheets = new Set(["пояснения", "источник"]);
+  const dataSheets = workbook.SheetNames.filter((name) => !serviceSheets.has(name.trim().toLocaleLowerCase("ru")));
+  const cars: CatalogCar[] = [];
+
+  const value = (row: Record<string, unknown>, ...names: string[]) => {
+    for (const name of names) {
+      const found = row[name];
+      if (found !== undefined && found !== null && String(found).trim() !== "") return String(found).trim();
+    }
+    return "—";
+  };
+
+  for (const sheetName of dataSheets) {
+    const sheet = workbook.Sheets[sheetName];
+    if (!sheet) continue;
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "—", raw: false });
+    for (const row of rows) {
+      const brand = value(row, "Марка");
+      const model = value(row, "Модель");
+      const trim = value(row, "Модификация");
+      if ([brand, model, trim].some((item) => item === "—")) continue;
+
+      const saleDate = value(row, "Дата продаж");
+      const yearValue = value(row, "Год");
+      const year = yearValue !== "—"
+        ? yearValue
+        : (saleDate.match(/\b20\d{2}\b/)?.[0] ?? trim.match(/\b20\d{2}\b/)?.[0] ?? "—");
+
+      cars.push({
+        brand, model, trim, year,
+        type: value(row, "Тип", "Тип двигателя"),
+        bodyType: value(row, "Тип кузова"),
+        country: value(row, "Страна продажи"),
+        engine: value(row, "Двигатель"),
+        iceKw: value(row, "ДВС, kW", "Мощность ДВС, kW"),
+        electricKw: value(row, "Электро, kW"),
+        electric30Kw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
+        range: value(row, "Запас хода"),
+        price: value(row, "Цена", "Цена от"),
+      });
+    }
+  }
+
+  return cars;
+}
+
+function normalizeSearchText(value: string): string {
+  return value
+    .normalize("NFKC")
+    .toLocaleLowerCase("ru")
+    .replace(/[‐‑‒–—-]/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function priceValue(value: string): number {
+  const parsed = Number(value.replace(/[^0-9]/g, ""));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
+}
+
+function App() {
+  const [page, setPage] = useState<Page>(() =>
+    window.location.hash === "#catalog" ? "catalog" : "calculation",
+  );
+  const [country, setCountry] = useState<(typeof countries)[number]["id"]>("china");
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const [year, setYear] = useState("");
+  const [notice, setNotice] = useState("");
+  const [rates, setRates] = useState<CurrencyRate[]>([]);
+  const [rateDate, setRateDate] = useState("");
+  const [ratesUnavailable, setRatesUnavailable] = useState(false);
+  const [catalogCars, setCatalogCars] = useState<CatalogCar[]>([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState(false);
+  const [catalogSearchInput, setCatalogSearchInput] = useState("");
+  const [catalogQuery, setCatalogQuery] = useState("");
+  const [catalogFilter, setCatalogFilter] = useState("all");
+  const [catalogSort, setCatalogSort] = useState("default");
+  const [quickSearchInput, setQuickSearchInput] = useState("");
+  const [catalogQuickSearchInput, setCatalogQuickSearchInput] = useState("");
+  const lastQuickAutofill = useRef<{ brand: string; model: string } | null>(null);
+
+  useEffect(() => {
+    const syncPage = () => setPage(window.location.hash === "#catalog" ? "catalog" : "calculation");
+    window.addEventListener("hashchange", syncPage);
+    return () => window.removeEventListener("hashchange", syncPage);
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadRates() {
+      try {
+        const response = await fetch("https://www.cbr.ru/scripts/XML_daily.asp", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Не удалось получить курсы");
+        const xmlText = await response.text();
+        const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+        if (xml.querySelector("parsererror")) throw new Error("Ошибка формата курсов");
+
+        const date = xml.documentElement.getAttribute("Date") ?? "";
+        const parsed = currencyCodes.map((code) => {
+          const item = Array.from(xml.querySelectorAll("Valute")).find(
+            (node) => node.querySelector("CharCode")?.textContent?.trim() === code,
+          );
+          if (!item) throw new Error(`Нет курса ${code}`);
+          const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
+          const value = Number(item.querySelector("Value")?.textContent?.trim().replace(",", "."));
+          if (!nominal || !Number.isFinite(value)) throw new Error(`Некорректный курс ${code}`);
+          return { code, value: value / nominal };
+        });
+
+        if (!controller.signal.aborted) {
+          setRates(parsed);
+          setRateDate(date);
+          setRatesUnavailable(false);
+        }
+      } catch {
+        if (!controller.signal.aborted) setRatesUnavailable(true);
+      }
+    }
+
+    loadRates();
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadCatalog() {
+      try {
+        const catalogUrl = new URL("Catalog/All_Cars_Chat_Summary.xlsx", window.location.href);
+        catalogUrl.searchParams.set("v", String(Date.now()));
+        const response = await fetch(catalogUrl.toString(), {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Не удалось загрузить Excel-файл каталога");
+        const workbookBuffer = await response.arrayBuffer();
+        const cars = parseCatalogWorkbook(workbookBuffer);
+        if (!cars.length) throw new Error("В файле нет автомобилей");
+        if (!controller.signal.aborted) {
+          setCatalogCars(cars);
+          setCatalogError(false);
+        }
+      } catch {
+        if (!controller.signal.aborted) setCatalogError(true);
+      } finally {
+        if (!controller.signal.aborted) setCatalogLoading(false);
+      }
+    }
+    loadCatalog();
+    return () => controller.abort();
+  }, []);
+
+  function handleFind(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!brand.trim() || !model.trim() || !year.trim()) {
+      setNotice("Заполни марку, модель и год выпуска.");
+      return;
+    }
+    setNotice("Поиск модификаций пока не подключён.");
+  }
+
+  function handleCatalogSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setCatalogQuery(catalogSearchInput.trim().toLocaleLowerCase("ru"));
+  }
+
+  const findQuickSearchMatches = (input: string) => {
+    const query = normalizeSearchText(input);
+    if (!query) return [];
+    return catalogCars.filter((car) => {
+      const brandName = normalizeSearchText(car.brand);
+      const modelName = normalizeSearchText(car.model);
+      return brandName && modelName && query.includes(brandName) && query.includes(modelName);
+    });
+  };
+
+  const quickSearchMatches = useMemo(() => {
+    return findQuickSearchMatches(quickSearchInput);
+  }, [catalogCars, quickSearchInput]);
+
+  const catalogQuickSearchMatches = useMemo(() =>
+    findQuickSearchMatches(catalogQuickSearchInput),
+  [catalogCars, catalogQuickSearchInput]);
+
+  useEffect(() => {
+    const uniquePairs = new Map(
+      quickSearchMatches.map((car) => [
+        `${normalizeSearchText(car.brand)}|${normalizeSearchText(car.model)}`,
+        { brand: car.brand, model: car.model },
+      ] as const),
+    );
+
+    if (uniquePairs.size === 1) {
+      const pair = [...uniquePairs.values()][0];
+      setBrand(pair.brand);
+      setModel(pair.model);
+      lastQuickAutofill.current = pair;
+      return;
+    }
+
+    if (uniquePairs.size === 0 && lastQuickAutofill.current) {
+      const previous = lastQuickAutofill.current;
+      setBrand((current) => current === previous.brand ? "" : current);
+      setModel((current) => current === previous.model ? "" : current);
+      lastQuickAutofill.current = null;
+    } else if (uniquePairs.size > 1 && lastQuickAutofill.current) {
+      const previous = lastQuickAutofill.current;
+      setBrand((current) => current === previous.brand ? "" : current);
+      setModel((current) => current === previous.model ? "" : current);
+      lastQuickAutofill.current = null;
+    }
+  }, [quickSearchMatches]);
+
+  const catalogBrands = useMemo(() =>
+    [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
+    [catalogCars],
+  );
+
+  const visibleCars = useMemo(() => {
+    const query = catalogQuery;
+    const filtered = catalogCars.filter((car) => {
+      const matchesQuery = !query || [car.brand, car.model, car.trim, car.year, car.type, car.bodyType, car.engine]
+        .join(" ").toLocaleLowerCase("ru").includes(query);
+      const matchesFilter = catalogFilter === "all"
+        || (catalogFilter === "electric" && car.type === "BEV")
+        || (catalogFilter === "ice" && car.type === "ICEV")
+        || car.brand === catalogFilter;
+      return matchesQuery && matchesFilter;
+    });
+
+    return filtered.sort((a, b) => {
+      if (catalogSort === "price-asc" || catalogSort === "price-desc") {
+        const aPrice = priceValue(a.price);
+        const bPrice = priceValue(b.price);
+        if (!Number.isFinite(aPrice)) return 1;
+        if (!Number.isFinite(bPrice)) return -1;
+        return catalogSort === "price-asc" ? aPrice - bPrice : bPrice - aPrice;
+      }
+      if (catalogSort === "year-desc") {
+        const aYear = Number.parseInt(a.year, 10) || 0;
+        const bYear = Number.parseInt(b.year, 10) || 0;
+        return bYear - aYear;
+      }
+      return a.brand.localeCompare(b.brand, "ru") || a.model.localeCompare(b.model, "ru") || a.trim.localeCompare(b.trim, "ru");
+    });
+  }, [catalogCars, catalogFilter, catalogQuery, catalogSort]);
+
+  const formatRate = (value: number) =>
+    value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  return (
+    <main className="page-shell">
+      <header className="site-header">
+        <div className="header-brand-group">
+          <a className="brand-name" href="#calculation" aria-label="TKS — калькулятор">TKS</a>
+          <nav className="site-nav" aria-label="Меню сайта">
+            <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Калькулятор</a>
+            <a className={page === "catalog" ? "nav-link is-active" : "nav-link"} href="#catalog" aria-current={page === "catalog" ? "page" : undefined}>Каталог</a>
+          </nav>
+        </div>
+        {page === "calculation" && (
+          <a
+            className="currency-ticker"
+            href="https://www.cbr.ru/currency_base/daily/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Официальные курсы валют Банка России"
+          >
+            <div className="ticker-grid">
+              {currencyCodes.map((code) => {
+                const rate = rates.find((item) => item.code === code);
+                return (
+                  <div className="ticker-item" key={code}>
+                    <span className="ticker-code">{code}</span>
+                    <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
+                    <span className="ticker-unit">₽</span>
+                  </div>
+                );
+              })}
+            </div>
+            <span className="ticker-caption">
+              {ratesUnavailable ? "Курсы временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate}` : "Загрузка курсов ЦБ РФ"}
+            </span>
+          </a>
+        )}
+      </header>
+
+      {page === "calculation" ? (
+        <>
+          <section className="search-section" aria-label="Поиск автомобиля">
+            <div className="country-quick-row">
+              <div className="country-grid" aria-label="Страна ввоза">
+                {countries.map((item) => (
+                  <button
+                    className={`country-button${country === item.id ? " is-active" : ""}`}
+                    type="button"
+                    key={item.id}
+                    disabled={!item.available}
+                    aria-pressed={country === item.id}
+                    onClick={() => setCountry(item.id)}
+                  >
+                    {item.label}{!item.available && <span> · позже</span>}
+                  </button>
+                ))}
+              </div>
+              <label className="quick-search-field">
+                <span>Быстрый поиск по названию</span>
+                <input
+                  value={quickSearchInput}
+                  onChange={(event) => setQuickSearchInput(event.target.value)}
+                  placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
+                  autoComplete="off"
+                />
+              </label>
+            </div>
+
+            <form className="section-block vehicle-form" onSubmit={handleFind}>
+              <label className="field">
+                <span>Марка</span>
+                <input value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="Например, Toyota" autoComplete="off" />
+              </label>
+              <label className="field">
+                <span>Модель</span>
+                <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="Например, RAV4" autoComplete="off" />
+              </label>
+              <label className="field">
+                <span>Год</span>
+                <input value={year} onChange={(event) => setYear(event.target.value)} placeholder="Год выпуска" inputMode="numeric" maxLength={4} autoComplete="off" />
+              </label>
+              <button className="find-button" type="submit">Найти</button>
+            </form>
+            {notice && <p className="notice" role="status">{notice}</p>}
+          </section>
+
+          <section className="workspace-grid">
+            <section className="section-block search-results" aria-labelledby="search-results-title">
+              <h2 id="search-results-title">Результаты поиска</h2>
+              {quickSearchInput.trim() && (
+                <div className="quick-search-results" aria-live="polite">
+                  {catalogLoading ? (
+                    <p className="catalog-empty">Загружаем каталог…</p>
+                  ) : catalogError ? (
+                    <p className="catalog-empty">Не удалось загрузить каталог.</p>
+                  ) : quickSearchMatches.length ? (
+                    <>
+                      <p className="quick-results-count">Найдено модификаций: {quickSearchMatches.length}</p>
+                      <div className="quick-results-list">
+                        {quickSearchMatches.map((car, index) => (
+                          <article className="quick-result-item" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                            <div>
+                              <strong>{car.brand} {car.model}</strong>
+                              <span>{car.trim}</span>
+                            </div>
+                            <small>{car.year && car.year !== "—" ? car.year : "Год не указан"}</small>
+                          </article>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <p className="catalog-empty">Совпадений в каталоге не найдено.</p>
+                  )}
+                </div>
+              )}
+            </section>
+            <section className="section-block calculation-block" aria-labelledby="calculation-title">
+              <h2 id="calculation-title">ИТОГО:</h2>
+            </section>
+          </section>
+        </>
+      ) : (
+        <section className="catalog-page" aria-labelledby="catalog-title">
+          <h1 id="catalog-title">Каталог</h1>
+          <form className="catalog-search" onSubmit={handleCatalogSearch}>
+            <input
+              aria-label="Поиск по каталогу"
+              placeholder="Поиск по марке или модели автомобиля"
+              value={catalogSearchInput}
+              onChange={(event) => setCatalogSearchInput(event.target.value)}
+            />
+            <button className="find-button" type="submit">Ввод</button>
+          </form>
+          <div className="catalog-quick-search">
+            <label className="quick-search-field">
+              <span>Быстрый поиск по полному названию</span>
+              <input
+                value={catalogQuickSearchInput}
+                onChange={(event) => setCatalogQuickSearchInput(event.target.value)}
+                placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
+                autoComplete="off"
+              />
+            </label>
+            {catalogQuickSearchInput.trim() && (
+              <div className="quick-search-results" aria-live="polite">
+                {catalogLoading ? <p className="catalog-empty">Загружаем каталог…</p> : catalogError ? (
+                  <p className="catalog-empty">Не удалось загрузить каталог.</p>
+                ) : catalogQuickSearchMatches.length ? (
+                  <>
+                    <p className="quick-results-count">Найдено модификаций: {catalogQuickSearchMatches.length}</p>
+                    <div className="quick-results-list">
+                      {catalogQuickSearchMatches.map((car, index) => (
+                        <article className="quick-result-item" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                          <div><strong>{car.brand} {car.model}</strong><span>{car.trim}</span></div>
+                          <small>{car.year && car.year !== "—" ? car.year : "Год не указан"}</small>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : <p className="catalog-empty">Совпадений в каталоге не найдено.</p>}
+              </div>
+            )}
+          </div>
+          <div className="catalog-tools">
+            <label className="catalog-control">
+              <span>Фильтр</span>
+              <select value={catalogFilter} onChange={(event) => setCatalogFilter(event.target.value)} aria-label="Фильтр автомобилей">
+                <option value="all">Все автомобили</option>
+                <option value="electric">Электромобили</option>
+                <option value="ice">Бензиновые</option>
+                {catalogBrands.map((name) => <option value={name} key={name}>{name}</option>)}
+              </select>
+            </label>
+            <label className="catalog-control">
+              <span>Сортировка</span>
+              <select value={catalogSort} onChange={(event) => setCatalogSort(event.target.value)} aria-label="Сортировка автомобилей">
+                <option value="default">По марке и модели</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="year-desc">Сначала новые</option>
+              </select>
+            </label>
+          </div>
+          <div className="catalog-results-line">
+            {catalogLoading ? "Загрузка каталога…" : catalogError ? "Не удалось загрузить каталог" : `Найдено модификаций: ${visibleCars.length}`}
+          </div>
+          <div className="catalog-list" aria-live="polite">
+            {catalogLoading ? (
+              <p className="catalog-empty">Загружаем автомобили…</p>
+            ) : catalogError ? (
+              <p className="catalog-empty">Проверь файл каталога и попробуй обновить страницу.</p>
+            ) : visibleCars.length ? (
+              <div className="catalog-cards">
+                {visibleCars.map((car, index) => {
+                  const powerParts = [
+                    car.iceKw && car.iceKw !== "—" ? `ДВС ${car.iceKw} кВт` : "",
+                    car.electricKw && car.electricKw !== "—" ? `Электро ${car.electricKw} кВт` : "",
+                    car.electric30Kw && car.electric30Kw !== "—" ? `30 сек ${car.electric30Kw} кВт` : "",
+                  ].filter(Boolean);
+                  const power = powerParts.length ? powerParts.join(" · ") : "—";
+                  const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
+                  return (
+                    <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                      <div className="car-card-heading">
+                        <div className="car-title-group">
+                          <h2>{car.brand} {car.model}</h2>
+                          <p>{car.trim}</p>
+                        </div>
+                        <div className="car-price">
+                          <span>Цена в Китае</span>
+                          <strong>{price}</strong>
+                        </div>
+                      </div>
+                      <div className="car-specs">
+                        <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
+                        <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
+                        <div><span>Тип</span><strong>{car.type || "—"}</strong></div>
+                        <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
+                        <div><span>Мощность</span><strong>{power}</strong></div>
+                        <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="catalog-empty">По заданным условиям автомобили не найдены.</p>
+            )}
+          </div>
+        </section>
+      )}
+    </main>
+  );
+}
+
+export default App;
