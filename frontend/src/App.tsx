@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import * as XLSX from "xlsx";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -17,6 +18,8 @@ type CatalogCar = {
   trim: string;
   year: string;
   type: string;
+  bodyType: string;
+  country: string;
   engine: string;
   volume: string;
   iceKw: string;
@@ -25,12 +28,51 @@ type CatalogCar = {
   price: string;
 };
 
-function parseCatalogCsv(source: string): CatalogCar[] {
-  const lines = source.trim().split(/\r?\n/);
-  return lines.slice(1).filter(Boolean).map((line) => {
-    const [brand, model, trim, year, type, engine, volume, iceKw, motorKw, range, price] = line.split("|");
-    return { brand, model, trim, year, type, engine, volume, iceKw, motorKw, range, price };
-  }).filter((car) => car.brand && car.model && car.trim);
+function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
+  const workbook = XLSX.read(buffer, { type: "array", cellDates: false });
+  const dataSheets = workbook.SheetNames.filter((name) => name.trim().toLocaleLowerCase("ru") !== "пояснения");
+  const cars: CatalogCar[] = [];
+
+  const value = (row: Record<string, unknown>, ...names: string[]) => {
+    for (const name of names) {
+      const found = row[name];
+      if (found !== undefined && found !== null && String(found).trim() !== "") return String(found).trim();
+    }
+    return "—";
+  };
+
+  for (const sheetName of dataSheets) {
+    const sheet = workbook.Sheets[sheetName];
+    if (!sheet) continue;
+    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "—", raw: false });
+    for (const row of rows) {
+      const brand = value(row, "Марка");
+      const model = value(row, "Модель");
+      const trim = value(row, "Модификация");
+      if ([brand, model, trim].some((item) => item === "—")) continue;
+
+      const saleDate = value(row, "Дата продаж");
+      const yearValue = value(row, "Год");
+      const year = yearValue !== "—"
+        ? yearValue
+        : (saleDate.match(/\\b20\\d{2}\\b/)?.[0] ?? trim.match(/\\b20\\d{2}\\b/)?.[0] ?? "—");
+
+      cars.push({
+        brand, model, trim, year,
+        type: value(row, "Тип двигателя"),
+        bodyType: value(row, "Тип кузова"),
+        country: value(row, "Страна продажи"),
+        engine: value(row, "Двигатель"),
+        volume: value(row, "Объем ДВС", "Объём ДВС"),
+        iceKw: value(row, "Мощность ДВС, kW", "Мощность ДВС, kW "),
+        motorKw: value(row, "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
+        range: value(row, "Запас хода"),
+        price: value(row, "Цена", "Цена от"),
+      });
+    }
+  }
+
+  return cars;
 }
 
 function normalizeSearchText(value: string): string {
@@ -121,13 +163,15 @@ function App() {
     const controller = new AbortController();
     async function loadCatalog() {
       try {
-        const response = await fetch(new URL("catalog.csv", window.location.href).toString(), {
+        const catalogUrl = new URL(`${import.meta.env.BASE_URL}Catalog/All_Cars_Chat_Summary.xlsx`, window.location.origin);
+        catalogUrl.searchParams.set("v", String(Date.now()));
+        const response = await fetch(catalogUrl.toString(), {
           signal: controller.signal,
           cache: "no-store",
         });
-        if (!response.ok) throw new Error("Каталог не загрузился");
-        const csv = await response.text();
-        const cars = parseCatalogCsv(csv);
+        if (!response.ok) throw new Error("Не удалось загрузить Excel-файл каталога");
+        const workbookBuffer = await response.arrayBuffer();
+        const cars = parseCatalogWorkbook(workbookBuffer);
         if (!cars.length) throw new Error("В файле нет автомобилей");
         if (!controller.signal.aborted) {
           setCatalogCars(cars);
@@ -212,7 +256,7 @@ function App() {
   const visibleCars = useMemo(() => {
     const query = catalogQuery;
     const filtered = catalogCars.filter((car) => {
-      const matchesQuery = !query || [car.brand, car.model, car.trim, car.year, car.engine]
+      const matchesQuery = !query || [car.brand, car.model, car.trim, car.year, car.type, car.bodyType, car.engine]
         .join(" ").toLocaleLowerCase("ru").includes(query);
       const matchesFilter = catalogFilter === "all"
         || (catalogFilter === "electric" && car.type === "BEV")
@@ -452,6 +496,7 @@ function App() {
                       </div>
                       <div className="car-specs">
                         <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
+                        <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
                         <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
                         <div><span>Объём ДВС</span><strong>{car.volume && car.volume !== "—" ? car.volume : "—"}</strong></div>
                         <div><span>Мощность</span><strong>{power}</strong></div>
