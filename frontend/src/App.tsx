@@ -245,9 +245,9 @@ function App() {
     <main className="page-shell">
       <header className="site-header">
         <div className="header-brand-group">
-          <a className="brand-name" href="#calculation" aria-label="TKS — расчёт">TKS</a>
+          <a className="brand-name" href="#calculation" aria-label="TKS — калькулятор">TKS</a>
           <nav className="site-nav" aria-label="Меню сайта">
-            <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Расчёт</a>
+            <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Калькулятор</a>
             <a className={page === "catalog" ? "nav-link is-active" : "nav-link"} href="#catalog" aria-current={page === "catalog" ? "page" : undefined}>Каталог</a>
           </nav>
         </div>
@@ -356,7 +356,7 @@ function App() {
               )}
             </section>
             <section className="section-block calculation-block" aria-labelledby="calculation-title">
-              <h2 id="calculation-title">Расчёт</h2>
+              <h2 id="calculation-title">ИТОГО:</h2>
             </section>
           </section>
         </>
