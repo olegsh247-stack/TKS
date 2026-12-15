@@ -37,10 +37,6 @@ jobs:
       - name: Build frontend
         working-directory: frontend
         run: npm run build
-      - name: Include Excel catalog
-        run: |
-          mkdir -p frontend/dist/Catalog
-          cp Catalog/All_Cars_Chat_Summary.xlsx frontend/dist/Catalog/All_Cars_Chat_Summary.xlsx
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
