@@ -3,7 +3,7 @@ name: TKS GitHub Pages
 on:
   push:
     branches:
-      - feature/calculator-module-transfer
+      - main
     paths:
       - "frontend/**"
       - ".github/workflows/github-pages.yml"
