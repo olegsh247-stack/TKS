@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - "frontend/**"
+      - "Catalog/**"
+      - "skills/catalog-data-extraction/**"
       - ".github/workflows/frontend-ci.yml"
   pull_request:
     paths:
       - "frontend/**"
+      - "Catalog/**"
+      - "skills/catalog-data-extraction/**"
       - ".github/workflows/frontend-ci.yml"
 
 permissions:
