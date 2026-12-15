@@ -56,7 +56,7 @@ function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
       const yearValue = value(row, "Год");
       const year = yearValue !== "—"
         ? yearValue
-        : (saleDate.match(/\\b20\\d{2}\\b/)?.[0] ?? trim.match(/\\b20\\d{2}\\b/)?.[0] ?? "—");
+        : (saleDate.match(/\b20\d{2}\b/)?.[0] ?? trim.match(/\b20\d{2}\b/)?.[0] ?? "—");
 
       cars.push({
         brand, model, trim, year,
