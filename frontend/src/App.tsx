@@ -26,7 +26,7 @@ type CatalogCar = {
 };
 
 function parseCatalogCsv(source: string): CatalogCar[] {
-  const lines = source.trim().split(/\\r?\\n/);
+  const lines = source.trim().split(/\r?\n/);
   return lines.slice(1).filter(Boolean).map((line) => {
     const [brand, model, trim, year, type, engine, volume, iceKw, motorKw, range, price] = line.split("|");
     return { brand, model, trim, year, type, engine, volume, iceKw, motorKw, range, price };
