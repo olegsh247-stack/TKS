@@ -68,6 +68,7 @@ function App() {
   const [catalogFilter, setCatalogFilter] = useState("all");
   const [catalogSort, setCatalogSort] = useState("default");
   const [quickSearchInput, setQuickSearchInput] = useState("");
+  const [catalogQuickSearchInput, setCatalogQuickSearchInput] = useState("");
   const lastQuickAutofill = useRef<{ brand: string; model: string } | null>(null);
 
   useEffect(() => {
@@ -156,15 +157,23 @@ function App() {
     setCatalogQuery(catalogSearchInput.trim().toLocaleLowerCase("ru"));
   }
 
-  const quickSearchMatches = useMemo(() => {
-    const query = normalizeSearchText(quickSearchInput);
+  const findQuickSearchMatches = (input: string) => {
+    const query = normalizeSearchText(input);
     if (!query) return [];
     return catalogCars.filter((car) => {
       const brandName = normalizeSearchText(car.brand);
       const modelName = normalizeSearchText(car.model);
       return brandName && modelName && query.includes(brandName) && query.includes(modelName);
     });
+  };
+
+  const quickSearchMatches = useMemo(() => {
+    return findQuickSearchMatches(quickSearchInput);
   }, [catalogCars, quickSearchInput]);
+
+  const catalogQuickSearchMatches = useMemo(() =>
+    findQuickSearchMatches(catalogQuickSearchInput),
+  [catalogCars, catalogQuickSearchInput]);
 
   useEffect(() => {
     const uniquePairs = new Map(
@@ -272,19 +281,30 @@ function App() {
       {page === "calculation" ? (
         <>
           <section className="search-section" aria-label="Поиск автомобиля">
-            <div className="country-grid" aria-label="Страна ввоза">
-              {countries.map((item) => (
-                <button
-                  className={`country-button${country === item.id ? " is-active" : ""}`}
-                  type="button"
-                  key={item.id}
-                  disabled={!item.available}
-                  aria-pressed={country === item.id}
-                  onClick={() => setCountry(item.id)}
-                >
-                  {item.label}{!item.available && <span> · позже</span>}
-                </button>
-              ))}
+            <div className="country-quick-row">
+              <div className="country-grid" aria-label="Страна ввоза">
+                {countries.map((item) => (
+                  <button
+                    className={`country-button${country === item.id ? " is-active" : ""}`}
+                    type="button"
+                    key={item.id}
+                    disabled={!item.available}
+                    aria-pressed={country === item.id}
+                    onClick={() => setCountry(item.id)}
+                  >
+                    {item.label}{!item.available && <span> · позже</span>}
+                  </button>
+                ))}
+              </div>
+              <label className="quick-search-field">
+                <span>Быстрый поиск по названию</span>
+                <input
+                  value={quickSearchInput}
+                  onChange={(event) => setQuickSearchInput(event.target.value)}
+                  placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
+                  autoComplete="off"
+                />
+              </label>
             </div>
 
             <form className="section-block vehicle-form" onSubmit={handleFind}>
@@ -302,17 +322,6 @@ function App() {
               </label>
               <button className="find-button" type="submit">Найти</button>
             </form>
-            <div className="quick-search-row">
-              <label className="quick-search-field">
-                <span>Быстрый поиск по названию</span>
-                <input
-                  value={quickSearchInput}
-                  onChange={(event) => setQuickSearchInput(event.target.value)}
-                  placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
-                  autoComplete="off"
-                />
-              </label>
-            </div>
             {notice && <p className="notice" role="status">{notice}</p>}
           </section>
 
@@ -363,6 +372,36 @@ function App() {
             />
             <button className="find-button" type="submit">Ввод</button>
           </form>
+          <div className="catalog-quick-search">
+            <label className="quick-search-field">
+              <span>Быстрый поиск по полному названию</span>
+              <input
+                value={catalogQuickSearchInput}
+                onChange={(event) => setCatalogQuickSearchInput(event.target.value)}
+                placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
+                autoComplete="off"
+              />
+            </label>
+            {catalogQuickSearchInput.trim() && (
+              <div className="quick-search-results" aria-live="polite">
+                {catalogLoading ? <p className="catalog-empty">Загружаем каталог…</p> : catalogError ? (
+                  <p className="catalog-empty">Не удалось загрузить каталог.</p>
+                ) : catalogQuickSearchMatches.length ? (
+                  <>
+                    <p className="quick-results-count">Найдено модификаций: {catalogQuickSearchMatches.length}</p>
+                    <div className="quick-results-list">
+                      {catalogQuickSearchMatches.map((car, index) => (
+                        <article className="quick-result-item" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                          <div><strong>{car.brand} {car.model}</strong><span>{car.trim}</span></div>
+                          <small>{car.year && car.year !== "—" ? car.year : "Год не указан"}</small>
+                        </article>
+                      ))}
+                    </div>
+                  </>
+                ) : <p className="catalog-empty">Совпадений в каталоге не найдено.</p>}
+              </div>
+            )}
+          </div>
           <div className="catalog-tools">
             <label className="catalog-control">
               <span>Фильтр</span>
