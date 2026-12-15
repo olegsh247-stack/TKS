@@ -38,9 +38,9 @@ function normalizeSearchText(value: string): string {
     .normalize("NFKC")
     .toLocaleLowerCase("ru")
     .replace(/[‐‑‒–—-]/g, " ")
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(/\\s+/g, " ");
+    .replace(/\s+/g, " ");
 }
 
 function priceValue(value: string): number {
@@ -171,7 +171,7 @@ function App() {
       quickSearchMatches.map((car) => [
         `${normalizeSearchText(car.brand)}|${normalizeSearchText(car.model)}`,
         { brand: car.brand, model: car.model },
-      ]),
+      ] as const),
     );
 
     if (uniquePairs.size === 1) {
