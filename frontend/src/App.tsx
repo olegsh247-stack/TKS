@@ -23,6 +23,8 @@ type CatalogCar = {
   engine: string;
   volume: string;
   iceKw: string;
+  electricKw: string;
+  electric30Kw: string;
   motorKw: string;
   range: string;
   price: string;
