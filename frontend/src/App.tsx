@@ -21,11 +21,9 @@ type CatalogCar = {
   bodyType: string;
   country: string;
   engine: string;
-  volume: string;
   iceKw: string;
   electricKw: string;
   electric30Kw: string;
-  motorKw: string;
   range: string;
   price: string;
 };
@@ -66,11 +64,9 @@ function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
         bodyType: value(row, "Тип кузова"),
         country: value(row, "Страна продажи"),
         engine: value(row, "Двигатель"),
-        volume: "—",
         iceKw: value(row, "ДВС, kW", "Мощность ДВС, kW"),
         electricKw: value(row, "Электро, kW"),
         electric30Kw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
-        motorKw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
         range: value(row, "Запас хода"),
         price: value(row, "Цена", "Цена от"),
       });
@@ -504,6 +500,7 @@ function App() {
                       <div className="car-specs">
                         <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
                         <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
+                        <div><span>Тип</span><strong>{car.type || "—"}</strong></div>
                         <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
                         <div><span>Мощность</span><strong>{power}</strong></div>
                         <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
