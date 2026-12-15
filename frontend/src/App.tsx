@@ -30,7 +30,8 @@ type CatalogCar = {
 
 function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
   const workbook = XLSX.read(buffer, { type: "array", cellDates: false });
-  const dataSheets = workbook.SheetNames.filter((name) => name.trim().toLocaleLowerCase("ru") !== "пояснения");
+  const serviceSheets = new Set(["пояснения", "источник"]);
+  const dataSheets = workbook.SheetNames.filter((name) => !serviceSheets.has(name.trim().toLocaleLowerCase("ru")));
   const cars: CatalogCar[] = [];
 
   const value = (row: Record<string, unknown>, ...names: string[]) => {
@@ -59,13 +60,15 @@ function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
 
       cars.push({
         brand, model, trim, year,
-        type: value(row, "Тип двигателя"),
+        type: value(row, "Тип", "Тип двигателя"),
         bodyType: value(row, "Тип кузова"),
         country: value(row, "Страна продажи"),
         engine: value(row, "Двигатель"),
-        volume: value(row, "Объем ДВС", "Объём ДВС"),
-        iceKw: value(row, "Мощность ДВС, kW", "Мощность ДВС, kW "),
-        motorKw: value(row, "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
+        volume: "—",
+        iceKw: value(row, "ДВС, kW", "Мощность ДВС, kW"),
+        electricKw: value(row, "Электро, kW"),
+        electric30Kw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
+        motorKw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
         range: value(row, "Запас хода"),
         price: value(row, "Цена", "Цена от"),
       });
@@ -477,10 +480,12 @@ function App() {
             ) : visibleCars.length ? (
               <div className="catalog-cards">
                 {visibleCars.map((car, index) => {
-                  const electricPower = car.motorKw && car.motorKw !== "—" ? car.motorKw : "";
-                  const power = electricPower
-                    ? `${electricPower.split(" (")[0]} кВт${electricPower.includes("(") ? ` · 30 сек: ${electricPower.match(/\\(([^)]+)\\)/)?.[1] ?? ""} кВт` : ""}`
-                    : car.iceKw && car.iceKw !== "—" ? `${car.iceKw} кВт` : "—";
+                  const powerParts = [
+                    car.iceKw && car.iceKw !== "—" ? `ДВС ${car.iceKw} кВт` : "",
+                    car.electricKw && car.electricKw !== "—" ? `Электро ${car.electricKw} кВт` : "",
+                    car.electric30Kw && car.electric30Kw !== "—" ? `30 сек ${car.electric30Kw} кВт` : "",
+                  ].filter(Boolean);
+                  const power = powerParts.length ? powerParts.join(" · ") : "—";
                   const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
                   return (
                     <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
@@ -498,7 +503,6 @@ function App() {
                         <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
                         <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
                         <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
-                        <div><span>Объём ДВС</span><strong>{car.volume && car.volume !== "—" ? car.volume : "—"}</strong></div>
                         <div><span>Мощность</span><strong>{power}</strong></div>
                         <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
                       </div>
