@@ -111,6 +111,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .site-header { margin-bottom: 30px; }
   .header-brand-group { gap: 25px; }
   .site-nav { gap: 18px; }
+  .workspace-grid { grid-template-columns: 1fr; }
   .vehicle-form > .field { grid-column: span 6; }
   .vehicle-form > .find-button { grid-column: 1 / -1; }
   .workspace-grid > .search-results, .workspace-grid > .calculation-block { grid-column: 1 / -1; }
