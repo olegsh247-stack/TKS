@@ -196,7 +196,7 @@ function App() {
   }, [quickSearchMatches]);
 
   const catalogBrands = useMemo(() =>
-    () => [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
+    [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
     [catalogCars],
   );
 
