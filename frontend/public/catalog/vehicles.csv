@@ -1,7 +1,7 @@
 brand,model,modification,body_style,market_country,price_raw,sale_date_label,powertrain,engine_label,ice_power_kw,electric_power_kw,electric_power_30s_kw,ice_power_ps,electric_power_ps,range,source_url,verification_status
-Dongfeng Honda,HR-V,240TURBO Pro (2026),SUV,China,"109,900 ¥",Jan 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,HR-V,240TURBO Max (2026),SUV,China,"112,900 ¥",Jan 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,HR-V,240TURBO 劲悦版 (2026),SUV,China,"125,900 ¥",Jan 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,HR-V,2026 1.5T Pro CVT FWD,SUV,China,"109,900 ¥",Jun 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,HR-V,2026 1.5T Max CVT FWD,SUV,China,"112,900 ¥",Jun 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,HR-V,2026 1.5T 劲悦版 CVT FWD,SUV,China,"125,900 ¥",Jun 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
 Dongfeng Honda,XR-V,Petrol 1.5L 124hp CVT FWD (2023),SUV,China,"84,900 ¥",Aug 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
 Dongfeng Honda,XR-V,Petrol 1.5L 124hp CVT FWD (2023),SUV,China,"90,900 ¥",Oct 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
 Dongfeng Honda,XR-V,Petrol 1.5L 124hp CVT FWD (2023),SUV,China,"97,900 ¥",Aug 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
@@ -241,10 +241,10 @@ Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy,Седа
 Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship,Седан,China,"99,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
 Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Super Double Package,Седан,China,"149,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
 Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Extra Equipment Package,Седан,China,"155,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
-Dongfeng Honda,Civic,2026 1.5T 129hp CVT 180TURBO Smart Fun,Седан,China,"97900 ¥",Apr 2026,ICEV,Petrol,95,,,129,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Plus,Седан,China,"109900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO 20th Anniversary Edition,Седан,China,"113900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Max,Седан,China,"129900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 129hp CVT 180TURBO Smart Fun,Седан,China,"97,900 ¥",Apr 2026,ICEV,Petrol,95,,,129,,,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Plus,Седан,China,"109,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO 20th Anniversary Edition,Седан,China,"113,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Max,Седан,China,"129,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Pro E-CVT,Седан,China,"163,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
