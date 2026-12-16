@@ -13,6 +13,12 @@ DECLARE
   calc UUID;
   ver UUID;
   rejected BOOLEAN;
+  source_id SMALLINT;
+  brand_id BIGINT;
+  model_id BIGINT;
+  generation_id BIGINT;
+  modification_id BIGINT;
+  import_run UUID;
 BEGIN
   INSERT INTO countries(code,iso2,name) VALUES ('RU','RU','Russia'),('CN','CN','China');
   SELECT id INTO c_ru FROM countries WHERE code='RU';
@@ -22,6 +28,71 @@ BEGIN
     ('schema-test-1@example.invalid','external',NULL) RETURNING id INTO u1;
   INSERT INTO users(email,auth_provider,password_hash) VALUES
     ('schema-test-2@example.invalid','external',NULL) RETURNING id INTO u2;
+
+  -- Catalog source ingestion is staged before a vehicle is accepted.
+  INSERT INTO source_systems(code,name,base_url)
+  VALUES ('autohome','Autohome','https://www.autohome.com.cn')
+  RETURNING id INTO source_id;
+  INSERT INTO brands(name,normalized_name,country_of_origin_id)
+  VALUES ('Test Brand','test brand',c_cn) RETURNING id INTO brand_id;
+  INSERT INTO vehicle_models(brand_id,name,normalized_name)
+  VALUES (brand_id,'Test Model','test model') RETURNING id INTO model_id;
+  INSERT INTO vehicle_generations(model_id,generation_code,body_code,market_country_id,production_start_year)
+  VALUES (model_id,'test-gen','SUV',c_cn,2026) RETURNING id INTO generation_id;
+  INSERT INTO vehicle_modifications(
+    generation_id,canonical_name,normalized_name,model_year,powertrain,status,verified_at,verified_by
+  ) VALUES (
+    generation_id,'Test Trim','test trim',2026,'BEV','verified',now(),u1
+  ) RETURNING id INTO modification_id;
+
+  INSERT INTO catalog_import_runs(source_system_id,run_type,source_market)
+  VALUES (source_id,'discovery','CN') RETURNING id INTO import_run;
+  INSERT INTO catalog_import_candidates(
+    import_run_id,source_system_id,external_vehicle_id,source_market,source_url,
+    raw_payload,normalized_payload,match_confidence
+  ) VALUES (
+    import_run,source_id,'autohome-test-1','CN','https://www.autohome.com.cn/test',
+    '{"name":"Test Trim"}'::jsonb,'{"brand":"Test Brand","model":"Test Model"}'::jsonb,0.98
+  );
+
+  -- Dealer price and MSRP are separate observations with source provenance.
+  INSERT INTO catalog_price_observations(
+    modification_id,source_system_id,price_type,amount,currency_code,
+    seller_name,seller_city,source_offer_id,source_url
+  ) VALUES (
+    modification_id,source_id,'dealer',123000,'CNY',
+    'Test Dealer','Shanghai','offer-1','https://www.autohome.com.cn/offer/1'
+  );
+  INSERT INTO catalog_price_observations(
+    modification_id,source_system_id,price_type,amount,currency_code,source_url
+  ) VALUES (
+    modification_id,source_id,'msrp',139800,'CNY','https://www.autohome.com.cn/model/test'
+  );
+  INSERT INTO catalog_price_observations(
+    modification_id,price_type,amount,currency_code,is_manual_override,is_locked
+  ) VALUES (modification_id,'user_input',120000,'CNY',TRUE,TRUE);
+
+  rejected := FALSE;
+  BEGIN
+    INSERT INTO catalog_price_observations(
+      modification_id,source_system_id,price_type,amount,currency_code,source_url
+    ) VALUES (modification_id,source_id,'user_input',100000,'CNY','https://example.invalid');
+  EXCEPTION WHEN OTHERS THEN rejected := TRUE;
+  END;
+  IF NOT rejected THEN RAISE EXCEPTION 'manual price without override marker was accepted'; END IF;
+
+  rejected := FALSE;
+  BEGIN
+    INSERT INTO catalog_import_candidates(
+      import_run_id,source_system_id,external_vehicle_id,source_market,source_url,
+      raw_payload,candidate_status
+    ) VALUES (
+      import_run,source_id,'autohome-test-2','CN','https://www.autohome.com.cn/test/2',
+      '{}'::jsonb,'matched'
+    );
+  EXCEPTION WHEN OTHERS THEN rejected := TRUE;
+  END;
+  IF NOT rejected THEN RAISE EXCEPTION 'matched candidate without reviewer evidence was accepted'; END IF;
 
   INSERT INTO normative_versions(version_code,valid_from,control_date,source_registry_path,status)
   VALUES ('test-normative-v1',DATE '2026-01-01',DATE '2026-01-01','tests/fixture.md','verified')
