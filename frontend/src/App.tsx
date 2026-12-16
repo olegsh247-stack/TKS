@@ -92,7 +92,7 @@ function parseCatalogCsv(input: string): CatalogCar[] {
 
     const combinedElectricPower = value(row, "electric_power_kw_30s");
     const electricPowerParts = combinedElectricPower === "—" ? [] : combinedElectricPower.split("/").map((part) => {
-      const match = part.trim().match(/^([\\d.]+)\\s*\\(([\\d.]+)\\)$/);
+      const match = part.trim().match(/^([\d.]+)\s*\(([\d.]+)\)$/);
       return { max: match?.[1] ?? "—", thirty: match?.[2] ?? "—" };
     });
 
