@@ -1,6 +1,4 @@
 brand,model,modification,body_style,market_country,price_raw,sale_date_label,powertrain,engine_label,ice_power_kw,electric_power_kw,electric_power_30s_kw,ice_power_ps,electric_power_ps,range,source_url,verification_status
-Dongfeng Honda,Lingxi L,EV 59.22kWh 218hp FWD (2025),Седан,China,"89,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,,https://www.autohome.com.cn/config/series/7407.html#pvareaid=3454437,needs_review
-Dongfeng Honda,Lingxi L,EV 59.22kWh 218hp FWD (2025),Седан,China,"95,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,,https://www.autohome.com.cn/config/series/7407.html#pvareaid=3454437,needs_review
 Dongfeng Honda,Civic,Petrol 1.5T 129hp CVT (2026),Седан,China,"97,900 ¥",Apr 2026,ICEV,Petrol,95,,,129,,,https://www.autohome.com.cn/config/series/135.html#pvareaid=3454437,needs_review
 Dongfeng Honda,Civic,Petrol 1.5T 182hp CVT (2026),Седан,China,"109,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/config/series/135.html#pvareaid=3454437,needs_review
 Dongfeng Honda,Civic,Petrol 1.5T 182hp CVT (2026),Седан,China,"113,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/config/series/135.html#pvareaid=3454437,needs_review
@@ -249,3 +247,5 @@ Changan Qiyuan,Q05,2027 Changxiang 506km 51.9kWh,SUV,China,"101,900 ¥",Oct 2026
 Changan,Eado PHEV,2025 1.5L PHEV 70km Smart New Blue Whale Beyond,Седан,China,"84,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,140,63,98,190,70 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
 Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy,Седан,China,"93,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
 Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship,Седан,China,"99,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
+Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Super Double Package,Седан,China,"149,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
+Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Extra Equipment Package,Седан,China,"155,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
