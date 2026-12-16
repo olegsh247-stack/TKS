@@ -1,11 +1,19 @@
-# Vehicle catalog data source
+# Источник данных каталога TKS
 
-The only editable source for the website Catalog is [All_Cars_Chat_Summary.xlsx](./All_Cars_Chat_Summary.xlsx).
+Единственный редактируемый источник данных каталога — `frontend/public/catalog/vehicles.csv`.
 
-- Add, correct, and remove vehicle records in the workbook, not on the website.
-- Brand worksheets contain vehicle records. The service worksheet `Источник` contains source references and must not be rendered as vehicle cards. The legacy service worksheet `Пояснения`, if present, is also excluded.
-- The website reads the workbook directly. Do not create or maintain a parallel CSV or JSON catalog.
-- The workbook structure is authoritative. Do not rename worksheets, change headers, add columns, or otherwise modify the workbook to satisfy the website.
-- The current workbook uses these field names: `Тип`, `ДВС, kW`, `Электро, kW`, and `Электро, kW (30 сек)`. The loader reads these exact headers (with limited legacy aliases where applicable).
-- Cards show the fields available in the workbook: brand, model, modification, year/date, body type, engine, power values, range, and price. A field absent from the workbook is not fabricated or shown as an empty placeholder.
-- After changing the workbook in this repository, the website must be rebuilt/published for the update to appear.
+- Сайт читает этот файл напрямую как статические данные.
+- Excel не является источником данных и не хранится в репозитории.
+- При необходимости Excel формируется экспортом из актуального CSV; обратная загрузка Excel в каталог не используется.
+- Одна строка CSV соответствует одной записи модификации/ценового наблюдения. Повторяющиеся технические версии с разными ценами сохраняются отдельно до их нормализации.
+- `source_url` хранит ссылку на исходную страницу; `verification_status` показывает статус проверки.
+- Перенесённые из старой книги строки помечены `needs_review`: миграция сохраняет исходные значения, но не подтверждает их достоверность.
+- Неизвестные значения остаются пустыми. Не заполняй их предположениями.
+
+## Поля
+
+`brand, model, modification, body_style, market_country, price_raw, sale_date_label, powertrain, engine_label, ice_power_kw, electric_power_kw, electric_power_30s_kw, ice_power_ps, electric_power_ps, range, source_url, verification_status`
+
+## Обновление
+
+Изменяй только `vehicles.csv`. После проверки изменений сайт получает обновлённый каталог из этого же файла. Excel — только выгрузка, а не второй источник истины.
