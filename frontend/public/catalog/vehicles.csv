@@ -1,11 +1,4 @@
 brand,model,modification,body_style,market_country,price_raw,sale_date_label,powertrain,engine_label,ice_power_kw,electric_power_kw,electric_power_30s_kw,ice_power_ps,electric_power_ps,range,source_url,verification_status
-Changan Qiyuan,Q05,EV 405km 40.3kWh (2026),SUV,China,"79,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,EV 506km 51.9kWh (2026),SUV,China,"79,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,EV 506km 51.9kWh (2026),SUV,China,"89,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,EV 506km 51.9kWh (2026),SUV,China,"95,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,EV 405km 40.3kWh (2025),SUV,China,"69,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,EV 405km 40.3kWh (2026),SUV,China,"99,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,EV 506km 51.9kWh (2026),SUV,China,"109,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
 Changan,Eado EV,EV 143kW FWD (2026),Седан,China,"93,400 ¥",May 2026,BEV,Electric,,143,64,,194,,,needs_review
 Changan,Eado EV,EV 143kW FWD (2026),Седан,China,"94,800 ¥",May 2026,BEV,Electric,,143,64,,194,,,needs_review
 Dongfeng Honda,Lingxi L,EV 59.22kWh 218hp FWD (2025),Седан,China,"89,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,,https://www.autohome.com.cn/config/series/7407.html#pvareaid=3454437,needs_review
@@ -241,3 +234,17 @@ Changan Kuayue,Xingxingguang EV,2026 480km Comfort 9-seat,Микрофургон
 Changan Kuayue,Xingxingguang EV,2026 480km Luxury 9-seat,Микрофургон,China,"129,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
 Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 9-seat,Микрофургон,China,"169,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
 Changan Kuayue,Xingxingguang EV,2026 480km Operational 9-seat,Микрофургон,China,"174,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Qiyuan,Q05,2026 405 Air 405km 40.3kWh,SUV,China,"79,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 405 Max 405km 40.3kWh,SUV,China,"89,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Pro 506km 51.9kWh,SUV,China,"95,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Max 506km 51.9kWh,SUV,China,"99,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Max+ 506km 51.9kWh,SUV,China,"101,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Pro+ 506km 51.9kWh,SUV,China,"95,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 405 Laser Ultra 405km 40.3kWh,SUV,China,"99,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Laser Ultra+ 506km 51.9kWh,SUV,China,"109,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 405 Laser Intelligent 405km 40.3kWh,SUV,China,"104,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Laser Intelligent 506km 51.9kWh,SUV,China,"114,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 Enjoy 405km 40.3kWh,SUV,China,"89,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 Lexiang 506km 51.9kWh,SUV,China,"89,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 Shuxiang 506km 51.9kWh,SUV,China,"95,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 Changxiang 506km 51.9kWh,SUV,China,"101,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
