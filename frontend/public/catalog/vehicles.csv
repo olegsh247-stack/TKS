@@ -333,7 +333,7 @@ SAIC-Volkswagen,ID.6 X,2022 Extreme Long Range Edition 150kW RWD,SUV,China,"293,
 SAIC-Volkswagen,ID.6 X,2022 Performance AWD Edition 230kW AWD,SUV,China,"338,888 ¥",Nov 2022,BEV,Pure electric,—,—,230 (104),—,313,555 km (CLTC),https://car.autohome.com.cn/config/series/6035.html,needs_review
 SAIC-Volkswagen,ID.6 X,2023 Upgrade Performance AWD Edition 230kW AWD,SUV,China,"329,388 ¥",Apr 2023,BEV,Pure electric,—,—,230 (104),—,313,555 km (CLTC),https://car.autohome.com.cn/config/series/6035.html,needs_review
 FAW-Volkswagen,ID.6 CROZZ,2024 PURE 132kW RWD,SUV,China,"205,900 ¥",Sep 2023,BEV,Pure electric,—,—,132 (59),—,180,480 km (CLTC),https://car.autohome.com.cn/config/series/6055.html,needs_review
-FAW-Volkswagen,ID.6 CROZZ,2024 PURE+ 150kW RWD,SUV,China,"229,900 ¥",Apr 2024,BEV,Pure electric,—,—,150 (68),—,204,601 km (CLTC),https://car.autohome.com.cn/config/series/6055.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2024 PURE+ 150kW RWD,SUV,China,"282,900 ¥",Apr 2024,BEV,Pure electric,—,—,150 (68),—,204,601 km (CLTC),https://car.autohome.com.cn/config/series/6055.html,needs_review
 FAW-Volkswagen,ID.6 CROZZ,2024 PRO 150kW RWD,SUV,China,"293,900 ¥",Sep 2023,BEV,Pure electric,—,—,150 (68),—,204,601 km (CLTC),https://car.autohome.com.cn/config/series/6055.html,needs_review
 FAW-Volkswagen,ID.6 CROZZ,2024 PRIME 230kW AWD,SUV,China,"336,900 ¥",Sep 2023,BEV,Pure electric,—,—,230 (104),—,313,560 km (CLTC),https://car.autohome.com.cn/config/series/6055.html,needs_review
 FAW-Volkswagen,ID.6 CROZZ,2024 Facelift PURE+ 150kW RWD,SUV,China,"229,900 ¥",Apr 2024,BEV,Pure electric,—,—,150 (68),—,204,601 km (CLTC),https://car.autohome.com.cn/config/series/6055.html,needs_review
@@ -445,3 +445,10 @@ SAIC-Volkswagen,ID.6 X,2023 Pure 132kW RWD,SUV,China,"259,888 ¥",Nov 2022,BEV,P
 SAIC-Volkswagen,ID.6 X,2023 Pure Long Range 150kW RWD,SUV,China,"285,888 ¥",Nov 2022,BEV,Pure electric,—,—,150 (68),—,204,617 km (CLTC),https://car.autohome.com.cn/config/spec/60744.html,needs_review
 SAIC-Volkswagen,ID.6 X,2023 Extreme Long Range 150kW RWD,SUV,China,"293,888 ¥",Nov 2022,BEV,Pure electric,—,—,150 (68),—,204,617 km (CLTC),https://car.autohome.com.cn/config/spec/60744.html,needs_review
 SAIC-Volkswagen,ID.6 X,2023 Performance AWD 230kW AWD,SUV,China,"338,888 ¥",Nov 2022,BEV,Pure electric,—,—,230 (104),—,313,555 km (CLTC),https://car.autohome.com.cn/config/spec/60746.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 Standard Range PURE 132kW RWD,SUV,China,"239,800 ¥",Jul 2021,BEV,Pure electric,—,—,132 (59),—,180,439 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 Long Range PURE+ 150kW RWD,SUV,China,"266,800 ¥",Jul 2021,BEV,Pure electric,—,—,150 (68),—,204,565 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PURE+ 150kW RWD,SUV,China,"266,800 ¥",Nov 2021,BEV,Pure electric,—,—,150 (68),—,204,586 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 Launch Edition 150kW RWD,SUV,China,"278,800 ¥",Jul 2021,BEV,Pure electric,—,—,150 (68),—,204,565 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Jul 2021,BEV,Pure electric,—,—,150 (68),—,204,565 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Nov 2021,BEV,Pure electric,—,—,150 (68),—,204,586 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
+FAW-Volkswagen,ID.6 CROZZ,2021 High Performance PRIME 230kW AWD,SUV,China,"334,800 ¥",Jul 2021,BEV,Pure electric,—,—,230 (104),—,313,516 km (NEDC),https://car.autohome.com.cn/config/spec/52024.html,needs_review
