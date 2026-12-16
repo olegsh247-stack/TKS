@@ -73,13 +73,13 @@ Wuling,Star,1.5T CVT Star Brilliance,SUV,China,"89,800 ¥",Sep 2021,ICEV,Бен�
 Wuling,Star,1.5T CVT Star Glory,SUV,China,"99,800 ¥",Sep 2021,ICEV,Бензин,1.5,108,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
 Wuling,Star,2.0L DHT Electric Power,SUV,China,"99,800 ¥",Aug 2022,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
 Wuling,Star,2.0L DHT Electric Speed,SUV,China,"109,800 ¥",Aug 2022,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Capgemini,HEV 2.0L 136hp DHT FWD (2023),MPV,China,—,Feb 2023,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,HEV 2.0L 136hp DHT FWD (2023),MPV,China,"139,800 ¥",Feb 2023,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,1.5T 177hp CVT FWD (2023),MPV,China,"109,800 ¥",Nov 2023,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,1.5T 177hp CVT FWD (2023),MPV,China,"119,800 ¥",Nov 2023,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,1.5T 147hp MT FWD (2022),MPV,China,"100,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,1.5T 147hp CVT FWD (2022),MPV,China,"100,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,1.5T 177hp CVT FWD (2022),MPV,China,"109,800 ¥",Sep 2022,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
+Wuling,Capgemini,2023 2.0L DHT 悦享型 FWD,MPV,China,"129,800 ¥",Feb 2023,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://car.autohome.com.cn/config/spec/61221.html,needs_review
+Wuling,Capgemini,2023 2.0L DHT 臻享型 FWD,MPV,China,"139,800 ¥",Feb 2023,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://car.autohome.com.cn/config/spec/61169.html,needs_review
+Wuling,Capgemini,2023 280T 1.5T CVT 超越型 FWD,MPV,China,"109,800 ¥",Nov 2023,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
+Wuling,Capgemini,2023 280T 1.5T CVT 卓越型 FWD,MPV,China,"119,800 ¥",Nov 2023,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
+Wuling,Capgemini,2022 1.5T 6MT 精英型 FWD,MPV,China,"85,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+Wuling,Capgemini,2022 1.5T CVT 精英型 FWD,MPV,China,"95,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+Wuling,Capgemini,2022 280T 1.5T CVT 尊贵型 FWD,MPV,China,"115,800 ¥",Feb 2022,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
 Wuling,Hongguang PLUS,1.5L MT Standard 5-seat,MPV,China,"58,800 ¥",Oct 2019,ICEV,Бензин,1.5,73,—,99,—,—,https://car.autohome.com.cn/config/series/5450.html,needs_review
 Wuling,Hongguang PLUS,1.5L MT Standard 7-seat,MPV,China,"59,900 ¥",Oct 2019,ICEV,Бензин,1.5,73,—,99,—,—,https://car.autohome.com.cn/config/series/5450.html,needs_review
 Wuling,Hongguang PLUS,1.5L MT Standard 8-seat,MPV,China,"60,800 ¥",Oct 2019,ICEV,Бензин,1.5,73,—,99,—,—,https://car.autohome.com.cn/config/series/5450.html,needs_review
@@ -297,3 +297,7 @@ Changan Qiyuan,Q07,2027 215激光尊享型 1.5L PHEV,SUV,China,"139,800 ¥",Oct 
 Changan Qiyuan,Q07,2027 215激光理享型 1.5L PHEV,SUV,China,"149,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,1.5,72,180 (81),98,245,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
 Changan Qiyuan,Q07,2027 215激光超享型 1.5T PHEV,SUV,China,"159,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,1.5,110,180 (81),150,245,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
 Changan Qiyuan,Q07,2027 215激光耀享型 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,1.5,110,180 (81),150,245,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Wuling,Capgemini,2023 2.0L DHT 奢享型 FWD,MPV,China,"149,800 ¥",Feb 2023,HEV,Параллельный гибрид,2.0,100,130 (59),136,177,—,https://car.autohome.com.cn/config/spec/60433.html,needs_review
+Wuling,Capgemini,2022 1.5T CVT 尊贵型 FWD,MPV,China,"106,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+Wuling,Capgemini,2022 1.5T CVT 旗舰型 FWD,MPV,China,"116,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+Wuling,Capgemini,2022 280T 1.5T CVT 旗舰型 FWD,MPV,China,"125,800 ¥",Feb 2022,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
