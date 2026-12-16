@@ -41,10 +41,6 @@ FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2025),SUV,China,"164,800 ¥",Nov 2025,
 FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD (2025),SUV,China,"164,800 ¥",Nov 2025,ICEV,Бензин,2.0,126,—,171,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
 FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"189,800 ¥",Nov 2025,HEV,Параллельный гибрид,2.5,136,99.4 (45) / 39.3 (18),185,135 / 53,—,https://car.autohome.com.cn/config/spec/75766.html,needs_review
 FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"205,800 ¥",Nov 2025,HEV,Параллельный гибрид,2.5,136,99.4 (45) / 39.3 (18),185,135 / 53,—,https://car.autohome.com.cn/config/spec/75766.html,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 59.9kWh 170kW RWD (2026),SUV,China,"129,900 ¥",Sep 2026,BEV,Электро,—,—,170 (77),—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"139,900 ¥",Sep 2026,BEV,Электро,—,—,170 (77),—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"149,900 ¥",Sep 2026,BEV,Электро,—,—,170 (77),—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"166,900 ¥",Sep 2026,BEV,Электро,—,—,170 (77),—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
 Wuling,Starlight 730 New Energy,PHEV 1.5L 106hp E-CVT FWD (2026),MPV,China,"109,800 ¥",Apr 2026,PHEV,Подключаемый гибрид,1.5,78,145 (65),106,197,125 км (EV),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
 Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"115,800 ¥",Apr 2026,BEV,Электро,—,—,100 (45),—,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
 Wuling,Starlight 730 New Energy,PHEV 1.5L 106hp E-CVT FWD (2025),MPV,China,"98,800 ¥",Nov 2025,PHEV,Подключаемый гибрид,1.5,78,145 (65),106,197,125 км (EV),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
@@ -301,3 +297,6 @@ Wuling,Capgemini,2023 2.0L DHT 奢享型 FWD,MPV,China,"149,800 ¥",Feb 2023,HEV
 Wuling,Capgemini,2022 1.5T CVT 尊贵型 FWD,MPV,China,"106,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
 Wuling,Capgemini,2022 1.5T CVT 旗舰型 FWD,MPV,China,"116,800 ¥",Sep 2022,ICEV,Бензин,1.5,108,—,147,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
 Wuling,Capgemini,2022 280T 1.5T CVT 旗舰型 FWD,MPV,China,"125,800 ¥",Feb 2022,ICEV,Бензин,1.5,130,—,177,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+FAW-Volkswagen,ID.4 CROZZ,2026 EV Pure 448km 54.3kWh RWD,SUV,China,"149,900 ¥",Aug 2025,BEV,Электро,—,—,125 (56),—,170,448 км (CLTC),https://car.autohome.com.cn/config/series/5785.html,needs_review
+FAW-Volkswagen,ID.4 CROZZ,2026 EV PURE+ 601km 80.4kWh RWD,SUV,China,"185,900 ¥",Aug 2025,BEV,Электро,—,—,170 (77),—,231,601 км (CLTC),https://car.autohome.com.cn/config/series/5785.html,needs_review
+FAW-Volkswagen,ID.4 CROZZ,2026 EV Dark Knight PRO 601km 80.4kWh RWD,SUV,China,"207,600 ¥",Aug 2025,BEV,Электро,—,—,170 (77),—,231,601 км (CLTC),https://car.autohome.com.cn/config/series/5785.html,needs_review
