@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import * as XLSX from "xlsx";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -28,52 +27,84 @@ type CatalogCar = {
   price: string;
 };
 
-function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
-  const workbook = XLSX.read(buffer, { type: "array", cellDates: false });
-  const serviceSheets = new Set(["пояснения", "источник"]);
-  const dataSheets = workbook.SheetNames.filter((name) => !serviceSheets.has(name.trim().toLocaleLowerCase("ru")));
-  const cars: CatalogCar[] = [];
+function parseCsvRows(input: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
 
-  const value = (row: Record<string, unknown>, ...names: string[]) => {
-    for (const name of names) {
-      const found = row[name];
-      if (found !== undefined && found !== null && String(found).trim() !== "") return String(found).trim();
+  for (let i = 0; i < input.length; i += 1) {
+    const char = input[i];
+    if (quoted) {
+      if (char === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field += char;
+      }
+      continue;
     }
-    return "—";
-  };
-
-  for (const sheetName of dataSheets) {
-    const sheet = workbook.Sheets[sheetName];
-    if (!sheet) continue;
-    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "—", raw: false });
-    for (const row of rows) {
-      const brand = value(row, "Марка");
-      const model = value(row, "Модель");
-      const trim = value(row, "Модификация");
-      if ([brand, model, trim].some((item) => item === "—")) continue;
-
-      const saleDate = value(row, "Дата продаж");
-      const yearValue = value(row, "Год");
-      const year = yearValue !== "—"
-        ? yearValue
-        : (saleDate.match(/\b20\d{2}\b/)?.[0] ?? trim.match(/\b20\d{2}\b/)?.[0] ?? "—");
-
-      cars.push({
-        brand, model, trim, year,
-        type: value(row, "Тип", "Тип двигателя"),
-        bodyType: value(row, "Тип кузова"),
-        country: value(row, "Страна продажи"),
-        engine: value(row, "Двигатель"),
-        iceKw: value(row, "ДВС, kW", "Мощность ДВС, kW"),
-        electricKw: value(row, "Электро, kW"),
-        electric30Kw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
-        range: value(row, "Запас хода"),
-        price: value(row, "Цена", "Цена от"),
-      });
+    if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n") {
+      row.push(field);
+      field = "";
+      if (row.some((value) => value.trim() !== "")) rows.push(row);
+      row = [];
+    } else if (char !== "\r") {
+      field += char;
     }
   }
 
-  return cars;
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some((value) => value.trim() !== "")) rows.push(row);
+  }
+  return rows;
+}
+
+function parseCatalogCsv(input: string): CatalogCar[] {
+  const [headers = [], ...rows] = parseCsvRows(input);
+  const indexes = new Map(headers.map((header, index) => [header, index]));
+  const value = (row: string[], key: string) => {
+    const index = indexes.get(key);
+    return index === undefined ? "—" : (row[index]?.trim() || "—");
+  };
+
+  return rows.flatMap((row) => {
+    const brand = value(row, "brand");
+    const model = value(row, "model");
+    const trim = value(row, "modification");
+    if ([brand, model, trim].some((item) => item === "—")) return [];
+
+    const saleDate = value(row, "sale_date_label");
+    const year = saleDate.match(/\b20\d{2}\b/)?.[0]
+      ?? trim.match(/\b20\d{2}\b/)?.[0]
+      ?? "—";
+
+    return [{
+      brand,
+      model,
+      trim,
+      year,
+      type: value(row, "powertrain"),
+      bodyType: value(row, "body_style"),
+      country: value(row, "market_country"),
+      engine: value(row, "engine_label"),
+      iceKw: value(row, "ice_power_kw"),
+      electricKw: value(row, "electric_power_kw"),
+      electric30Kw: value(row, "electric_power_30s_kw"),
+      range: value(row, "range"),
+      price: value(row, "price_raw"),
+    }];
+  });
 }
 
 function normalizeSearchText(value: string): string {
@@ -164,15 +195,15 @@ function App() {
     const controller = new AbortController();
     async function loadCatalog() {
       try {
-        const catalogUrl = new URL("https://raw.githubusercontent.com/olegsh247-stack/TKS/main/Catalog/All_Cars_Chat_Summary.xlsx");
+        const catalogUrl = new URL("catalog/vehicles.csv", window.location.href);
         catalogUrl.searchParams.set("v", String(Date.now()));
         const response = await fetch(catalogUrl.toString(), {
           signal: controller.signal,
           cache: "no-store",
         });
-        if (!response.ok) throw new Error("Не удалось загрузить Excel-файл каталога");
-        const workbookBuffer = await response.arrayBuffer();
-        const cars = parseCatalogWorkbook(workbookBuffer);
+        if (!response.ok) throw new Error("Не удалось загрузить файл каталога");
+        const catalogText = await response.text();
+        const cars = parseCatalogCsv(catalogText);
         if (!cars.length) throw new Error("В файле нет автомобилей");
         if (!controller.signal.aborted) {
           setCatalogCars(cars);
