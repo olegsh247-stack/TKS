@@ -1,299 +1,299 @@
 brand,model,modification,body_style,market_country,price_raw,sale_date_label,powertrain,engine_label,ice_power_kw,electric_power_kw,electric_power_30s_kw,ice_power_ps,electric_power_ps,range,source_url,verification_status
-Dongfeng Honda,HR-V,2026 1.5T Pro CVT FWD,SUV,China,"109,900 ¥",Jun 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,HR-V,2026 1.5T Max CVT FWD,SUV,China,"112,900 ¥",Jun 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,HR-V,2026 1.5T 劲悦版 CVT FWD,SUV,China,"125,900 ¥",Jun 2026,ICEV,Petrol,134,,,182,,,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,XR-V,2024 1.5L CVT ReLi Edition FWD,SUV,China,"84,900 ¥",Aug 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
-Dongfeng Honda,XR-V,2024 1.5L CVT ReCheng Edition FWD,SUV,China,"90,900 ¥",Oct 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
-Dongfeng Honda,XR-V,2024 1.5L CVT ReChao Edition FWD,SUV,China,"97,900 ¥",Aug 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
-Dongfeng Honda,XR-V,2024 1.5L CVT ReAi Edition FWD,SUV,China,"104,900 ¥",Aug 2023,ICEV,Petrol,91,,,124,,,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
-Leapmotor,T03,310 Comfort (2025),Хэтчбек,China,"59,900 ¥",Feb 2025,BEV,Electric,,55,25,,75,310 км (CLTC),https://www.autohome.com.cn/config/series/5515.html#pvareaid=3454437,needs_review
-Leapmotor,T03,403 Comfort (2025),Хэтчбек,China,"69,900 ¥",Feb 2025,BEV,Electric,,80,36,,109,403 км (CLTC),https://www.autohome.com.cn/config/series/5515.html#pvareaid=3454437,needs_review
-Leapmotor,A05,405 Comfort (2027),Хэтчбек,China,"63,900 ¥",Aug 2026,BEV,Electric,,70,32,,95,405 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
-Leapmotor,A05,405 Enjoy (2027),Хэтчбек,China,"67,900 ¥",Aug 2026,BEV,Electric,,70,32,,95,405 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
-Leapmotor,A05,510 Enjoy (2027),Хэтчбек,China,"75,900 ¥",Aug 2026,BEV,Electric,,90,41,,122,510 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
-Leapmotor,A05,510 LiDAR (2027),Хэтчбек,China,"85,900 ¥",Aug 2026,BEV,Electric,,90,41,,122,510 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
-Leapmotor,A05,510S (2027),Хэтчбек,China,"90,900 ¥",Aug 2026,BEV,Electric,,90,41,,122,510 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
-Leapmotor,A10,403 Comfort (2026),SUV,China,"65,800 ¥",Mar 2026,BEV,Electric,,70,32,,95,403 км (CLTC),,needs_review
-Leapmotor,A10,403 Enjoy (2026),SUV,China,"69,800 ¥",Mar 2026,BEV,Electric,,70,32,,95,403 км (CLTC),,needs_review
-Leapmotor,A10,505 Enjoy (2026),SUV,China,"76,800 ¥",Mar 2026,BEV,Electric,,90,41,,122,505 км (CLTC),,needs_review
-Leapmotor,A10,505 LiDAR (2026),SUV,China,"86,800 ¥",Mar 2026,BEV,Electric,,90,41,,122,505 км (CLTC),,needs_review
-Leapmotor,A10,505S (2026),SUV,China,"92,800 ¥",Oct 2026,BEV,Electric,,90,41,,122,505 км (CLTC),,needs_review
-Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,PHEV,Plug-in Hybrid,160,290 / 280,131 / 126,218,775,320 км (CLTC) / 245 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
-Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Plug-in Hybrid,160,290 / 280,131 / 126,218,775,320 км (CLTC) / 245 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
-Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Plug-in Hybrid,160,290 / 280,131 / 126,218,775,430 км (CLTC) / 320 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
-Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Plug-in Hybrid,160,290 / 280,131 / 126,218,775,430 км (CLTC) / 320 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 1.5T 220km Halo 5-seater (2026),SUV,China,"264,800 ¥",Apr 2026,PHEV,Plug-in Hybrid,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 1.5T 220km Ultra 5-seater (2026),SUV,China,"290,800 ¥",Apr 2026,PHEV,Plug-in Hybrid,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 2.0T 280km Ultra 5-seater (2026),SUV,China,"310,800 ¥",Apr 2026,PHEV,Plug-in Hybrid,187,123 / 230,55 / 104,254,480,280 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 1.5T 220km Halo 6-seater (2025),SUV,China,"279,900 ¥",Apr 2025,PHEV,Plug-in Hybrid,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 1.5T 220km Ultra 6-seater (2025),SUV,China,"306,900 ¥",Apr 2025,PHEV,Plug-in Hybrid,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 2.0T 280km Ultra 6-seater (2025),SUV,China,"336,900 ¥",Apr 2025,PHEV,Plug-in Hybrid,187,123 / 230,55 / 104,254,480,280 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-Lynk & Co,900,PHEV 2.0T 210km Explore 6-seater (2025),SUV,China,"386,900 ¥",Apr 2025,PHEV,Plug-in Hybrid,187,123 / 340,55 / 153,254,630,210 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
-FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2026),SUV,China,"146,800 ¥",Nov 2026,HEV,Hybrid,112,83,37,152,113,,,needs_review
-FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT AWD (2026),SUV,China,"164,800 ¥",Nov 2026,HEV,Hybrid,112,83 / 99.4,37 / 45,152,113,,,needs_review
-FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD (2026),SUV,China,"154,800 ¥",Nov 2026,ICEV,Petrol,126,,,171,,,,needs_review
-FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD (2026),SUV,China,"164,800 ¥",Nov 2026,ICEV,Petrol,126,,,171,,,,needs_review
-FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2026),SUV,China,"189,800 ¥",Nov 2026,HEV,Hybrid,136,138.7 / 189,62 / 85,185,196,,,needs_review
-FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2026),SUV,China,"205,800 ¥",Nov 2026,HEV,Hybrid,136,138.7 / 189,62 / 85,185,196,,,needs_review
-FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2025),SUV,China,"146,800 ¥",Nov 2025,HEV,Hybrid,112,83,37,152,113,,,needs_review
-FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD (2025),SUV,China,"154,800 ¥",Nov 2025,ICEV,Petrol,126,,,171,,,,needs_review
-FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2025),SUV,China,"164,800 ¥",Nov 2025,HEV,Hybrid,112,83,37,152,113,,,needs_review
-FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD (2025),SUV,China,"164,800 ¥",Nov 2025,ICEV,Petrol,126,,,171,,,,needs_review
-FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"189,800 ¥",Nov 2025,HEV,Hybrid,136,138.7 / 189,62 / 85,185,196,,,needs_review
-FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"205,800 ¥",Nov 2025,HEV,Hybrid,136,138.7 / 189,62 / 85,185,196,,,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 59.9kWh 170kW RWD (2026),SUV,China,"129,900 ¥",Sep 2026,BEV,Electric,,170,77,,231,,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"139,900 ¥",Sep 2026,BEV,Electric,,170,77,,231,,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"149,900 ¥",Sep 2026,BEV,Electric,,170,77,,231,,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"166,900 ¥",Sep 2026,BEV,Electric,,170,77,,231,,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
-Wuling,Starlight 730 New Energy,PHEV 1.5L 106hp E-CVT FWD (2026),MPV,China,"109,800 ¥",Apr 2026,PHEV,Plug-in Hybrid,78,145,65,106,197,125 км (EV),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
-Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"115,800 ¥",Apr 2026,BEV,Electric,,100,45,,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
-Wuling,Starlight 730 New Energy,PHEV 1.5L 106hp E-CVT FWD (2025),MPV,China,"98,800 ¥",Nov 2025,PHEV,Plug-in Hybrid,78,145,65,106,197,125 км (EV),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
-Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2025),MPV,China,"107,800 ¥",Nov 2025,BEV,Electric,,100,45,,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
-Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"149,800 ¥",Sep 2026,BEV,Electric,,100,45,,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
-Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"155,800 ¥",Sep 2026,BEV,Electric,,100,45,,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
-Wuling,Bingo S,325km Premium,Хэтчбек,China,"66,800 ¥",Sep 2025,BEV,Electric,,75,34,,102,325 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
-Wuling,Bingo S,325km Flagship,Хэтчбек,China,"72,800 ¥",Sep 2025,BEV,Electric,,75,34,,102,325 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
-Wuling,Bingo S,430km Premium,Хэтчбек,China,"72,800 ¥",Sep 2025,BEV,Electric,,75,34,,102,430 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
-Wuling,Bingo S,430km Flagship,Хэтчбек,China,"79,800 ¥",Sep 2025,BEV,Electric,,75,34,,102,430 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
-Wuling,Bingo S,525km Flagship,Хэтчбек,China,"89,800 ¥",Mar 2026,BEV,Electric,,75,34,,102,525 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,330km Premium,Хэтчбек,China,"56,800 ¥",May 2026,BEV,Electric,,65,29,,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,330km Premium CATL,Хэтчбек,China,"59,800 ¥",Nov 2026,BEV,Electric,,65,29,,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,330km Flagship,Хэтчбек,China,"63,800 ¥",May 2026,BEV,Electric,,65,29,,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,330km Flagship CATL,Хэтчбек,China,"66,800 ¥",Nov 2026,BEV,Electric,,65,29,,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,403km Premium,Хэтчбек,China,"64,800 ¥",May 2026,BEV,Electric,,65,29,,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,403km Premium CATL,Хэтчбек,China,"67,800 ¥",Nov 2026,BEV,Electric,,65,29,,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,403km Flagship,Хэтчбек,China,"70,800 ¥",May 2026,BEV,Electric,,65,29,,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Bingo Pro,403km Flagship CATL,Хэтчбек,China,"73,800 ¥",Nov 2026,BEV,Electric,,65,29,,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T MT Star Motion,SUV,China,"69,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T MT Star Light,SUV,China,"69,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T CVT Star Ray,SUV,China,"76,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T CVT Star Glow,SUV,China,"77,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T CVT Star Shine,SUV,China,"79,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T CVT Star Brilliance,SUV,China,"89,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,1.5T CVT Star Glory,SUV,China,"99,800 ¥",Sep 2021,ICEV,Petrol,108,,,147,,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,2.0L DHT Electric Power,SUV,China,"99,800 ¥",Aug 2022,HEV,Hybrid,100,130,59,136,177,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Star,2.0L DHT Electric Speed,SUV,China,"109,800 ¥",Aug 2022,HEV,Hybrid,100,130,59,136,177,,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Capgemini,HEV 2.0L 136hp DHT FWD (2023),MPV,China,,Feb 2023,HEV,Hybrid,100,130,59,136,177,,,needs_review
-Wuling,Capgemini,HEV 2.0L 136hp DHT FWD (2023),MPV,China,"139,800 ¥",Feb 2023,HEV,Hybrid,100,130,59,136,177,,,needs_review
-Wuling,Capgemini,1.5T 177hp CVT FWD (2023),MPV,China,"109,800 ¥",Nov 2023,ICEV,Petrol,130,,,177,,,,needs_review
-Wuling,Capgemini,1.5T 177hp CVT FWD (2023),MPV,China,"119,800 ¥",Nov 2023,ICEV,Petrol,130,,,177,,,,needs_review
-Wuling,Capgemini,1.5T 147hp MT FWD (2022),MPV,China,"100,800 ¥",Sep 2022,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Capgemini,1.5T 147hp CVT FWD (2022),MPV,China,"100,800 ¥",Sep 2022,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Capgemini,1.5T 177hp CVT FWD (2022),MPV,China,"109,800 ¥",Sep 2022,ICEV,Petrol,130,,,177,,,,needs_review
-Wuling,Hongguang PLUS,1.5L MT Standard 5-seat,MPV,China,"58,800 ¥",Oct 2019,ICEV,Petrol,73,,,99,,,,needs_review
-Wuling,Hongguang PLUS,1.5L MT Standard 7-seat,MPV,China,"59,900 ¥",Oct 2019,ICEV,Petrol,73,,,99,,,,needs_review
-Wuling,Hongguang PLUS,1.5L MT Standard 8-seat,MPV,China,"60,800 ¥",Oct 2019,ICEV,Petrol,73,,,99,,,,needs_review
-Wuling,Hongguang PLUS,1.5L MT Cargo 2-seat,MPV,China,"60,800 ¥",Oct 2019,ICEV,Petrol,73,,,99,,,,needs_review
-Wuling,Hongguang PLUS,1.5T MT Standard 5-seat,MPV,China,"64,800 ¥",Oct 2019,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Hongguang PLUS,1.5T MT Standard 7-seat,MPV,China,"65,900 ¥",Oct 2019,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Hongguang PLUS,1.5T MT Standard 8-seat,MPV,China,"66,800 ¥",Oct 2019,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Hongguang PLUS,1.5T MT Cargo 2-seat,MPV,China,"66,800 ¥",Oct 2019,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Hongguang PLUS,1.5L MT Standard 7-seat (Operational),MPV,China,"67,800 ¥",Jul 2024,ICEV,Petrol,73,,,99,,,,needs_review
-Wuling,Hongguang PLUS,1.5L MT Standard 8-seat (Operational),MPV,China,"68,800 ¥",Jul 2024,ICEV,Petrol,73,,,99,,,,needs_review
-Wuling,Hongguang PLUS,1.5T MT Standard 7-seat (Operational),MPV,China,"74,800 ¥",Jul 2024,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Hongguang PLUS,1.5T MT Standard 8-seat (Operational),MPV,China,"75,800 ¥",Jul 2024,ICEV,Petrol,108,,,147,,,,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2025),Седан,China,"69,800 ¥",May 2025,PHEV,Plug-in Hybrid,78,150,68,106,204,70 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2025),Седан,China,"94,800 ¥",May 2025,PHEV,Plug-in Hybrid,78,150,68,106,204,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2024),Седан,China,"79,800 ¥",Apr 2024,PHEV,Plug-in Hybrid,78,150,68,106,204,70 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2024),Седан,China,"92,800 ¥",Apr 2024,PHEV,Plug-in Hybrid,78,150,68,106,204,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2024),Седан,China,"95,800 ¥",Apr 2024,PHEV,Plug-in Hybrid,78,150,68,106,204,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2023),Седан,China,"79,800 ¥",Dec 2023,PHEV,Plug-in Hybrid,78,130,59,106,177,70 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2023),Седан,China,"89,800 ¥",Dec 2023,PHEV,Plug-in Hybrid,78,130,59,106,177,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,EV 50kWh 100kW FWD (2025),Седан,China,"99,800 ¥",May 2025,BEV,Electric,,100,45,,136,510 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,EV 54.5kWh 100kW FWD (2025),Седан,China,"105,800 ¥",May 2025,BEV,Electric,,100,45,,136,610 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,EV 54.5kWh 100kW FWD (2025),Седан,China,"115,800 ¥",May 2025,BEV,Electric,,100,45,,136,610 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,EV 41.9kWh 100kW FWD (2024),Седан,China,"99,800 ¥",Apr 2024,BEV,Electric,,100,45,,136,410 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Wuling,Star,EV 54.5kWh 100kW FWD (2024),Седан,China,"99,800 ¥",Apr 2024,BEV,Electric,,100,45,,136,510 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 6-seat passenger minibus 5MT,microvan,China,"35,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Standard 6-seat passenger minibus 5MT,microvan,China,"41,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Comfort 6-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Luxury 6-seat passenger minibus 5MT,microvan,China,"47,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 7-seat passenger minibus 5MT,microvan,China,"36,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Standard 7-seat passenger minibus 5MT,microvan,China,"41,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Comfort 7-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Luxury 7-seat passenger minibus 5MT,microvan,China,"47,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 5-seat passenger minibus 5MT,microvan,China,"36,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Standard 5-seat passenger minibus 5MT,microvan,China,"41,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Comfort 5-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Luxury 5-seat passenger minibus 5MT,microvan,China,"47,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 5-seat cargo van 5MT,microvan,China,"35,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Standard 5-seat cargo van 5MT,microvan,China,"40,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Comfort 5-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Luxury 5-seat cargo van 5MT,microvan,China,"46,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 2-seat cargo van 5MT,microvan,China,"35,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Standard 2-seat cargo van 5MT,microvan,China,"40,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Comfort 2-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Luxury 2-seat cargo van 5MT,microvan,China,"46,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 6-seat passenger minibus 5MT,microvan,China,"34,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Standard 6-seat passenger minibus 5MT,microvan,China,"39,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Comfort 6-seat passenger minibus 5MT,microvan,China,"43,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Luxury 6-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 7-seat passenger minibus 5MT,microvan,China,"34,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Standard 7-seat passenger minibus 5MT,microvan,China,"39,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Comfort 7-seat passenger minibus 5MT,microvan,China,"43,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Luxury 7-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 5-seat passenger minibus 5MT,microvan,China,"34,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Standard 5-seat passenger minibus 5MT,microvan,China,"39,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Comfort 5-seat passenger minibus 5MT,microvan,China,"43,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Luxury 5-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 5-seat cargo van 5MT,microvan,China,"33,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Standard 5-seat cargo van 5MT,microvan,China,"38,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Comfort 5-seat cargo van 5MT,microvan,China,"42,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Luxury 5-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 2-seat cargo van 5MT,microvan,China,"33,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Standard 2-seat cargo van 5MT,microvan,China,"38,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Comfort 2-seat cargo van 5MT,microvan,China,"42,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Luxury 2-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 240km Luxury cargo van 5-seat 38.64kWh 60kW,Микрофургон,China,"70,300 ¥",2025/02,BEV,Electric,,60,27,,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 301km Zhixiang cargo van 2-seat 41.86kWh 60kW,Микрофургон,China,"77,800 ¥",2025/02,BEV,Electric,,60,27,,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 301km Comfort cargo van 2-seat 41.86kWh 60kW,Микрофургон,China,"78,800 ¥",2025/02,BEV,Electric,,60,27,,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 301km Luxury cargo van 2-seat 41.87kWh 60kW,Микрофургон,China,"79,800 ¥",2025/02,BEV,Electric,,60,27,,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 301km Zhixiang cargo van 5-seat 41.87kWh 60kW,Микрофургон,China,"78,300 ¥",2025/02,BEV,Electric,,60,27,,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 301km Comfort cargo van 5-seat 41.87kWh 60kW,Микрофургон,China,"79,300 ¥",2025/02,BEV,Electric,,60,27,,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 301km Luxury cargo van 5-seat 41.87kWh 60kW,Микрофургон,China,"80,300 ¥",2025/02,BEV,Electric,,60,27,,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 323km Zhixiang passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"78,800 ¥",2025/02,BEV,Electric,,60,27,,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 323km Comfort passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"79,800 ¥",2025/02,BEV,Electric,,60,27,,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 323km Luxury passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"80,800 ¥",2025/02,BEV,Electric,,60,27,,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 323km Zhixiang passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"78,800 ¥",2025/02,BEV,Electric,,60,27,,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 323km Comfort passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"79,800 ¥",2025/02,BEV,Electric,,60,27,,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 323km Luxury passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"80,800 ¥",2025/02,BEV,Electric,,60,27,,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 240km Zhixiang cargo van 2-seat 38.64kWh 60kW,Микрофургон,China,"67,800 ¥",2025/02,BEV,Electric,,60,27,,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 240km Luxury cargo van 2-seat 38.64kWh 60kW,Микрофургон,China,"69,800 ¥",2025/02,BEV,Electric,,60,27,,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 240km Zhixiang cargo van 5-seat 38.64kWh 60kW,Микрофургон,China,"68,300 ¥",2025/02,BEV,Electric,,60,27,,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 259km Zhixiang passenger minibus 6-seat 38.64kWh 60kW,Микрофургон,China,"68,800 ¥",2025/02,BEV,Electric,,60,27,,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 259km Luxury passenger minibus 6-seat 38.64kWh 60kW,Микрофургон,China,"70,800 ¥",2025/02,BEV,Electric,,60,27,,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 259km Zhixiang passenger minibus 7-seat 38.64kWh 60kW,Микрофургон,China,"68,800 ¥",2025/02,BEV,Electric,,60,27,,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 259km Luxury passenger minibus 7-seat 38.64kWh 60kW,Микрофургон,China,"70,800 ¥",2025/02,BEV,Electric,,60,27,,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 240km Flagship cargo van 2-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Electric,,60,27,,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 240km Flagship cargo van 5-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Electric,,60,27,,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 259km Flagship passenger minibus 6-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Electric,,60,27,,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxing V5 EV,2025 259km Flagship passenger minibus 7-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Electric,,60,27,,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Comfort 3-seat,Микрофургон,China,"99,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Luxury 3-seat,Микрофургон,China,"102,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 3-seat,Микрофургон,China,"142,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Comfort 3-seat,Микрофургон,China,"106,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Luxury 3-seat,Микрофургон,China,"109,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Intelligent Driving 3-seat,Микрофургон,China,"149,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Comfort 3-seat,Микрофургон,China,"111,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Luxury 3-seat,Микрофургон,China,"114,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Intelligent Driving 3-seat,Микрофургон,China,"154,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 375km Comfort 3-seat,Микрофургон,China,"106,900 ¥",2025,BEV,Electric,,94,42,,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 375km Luxury 3-seat,Микрофургон,China,"109,900 ¥",2025,BEV,Electric,,94,42,,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 375km Intelligent Driving 3-seat,Микрофургон,China,"149,900 ¥",2025,BEV,Electric,,94,42,,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Comfort 7-seat 41.86kWh,Микрофургон,China,"101,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Luxury 7-seat 41.86kWh,Микрофургон,China,"104,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 7-seat 41.86kWh,Микрофургон,China,"144,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Comfort 7-seat 43.53kWh,Микрофургон,China,"108,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Luxury 7-seat 43.53kWh,Микрофургон,China,"111,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Intelligent Driving 7-seat 43.53kWh,Микрофургон,China,"151,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Comfort 7-seat 50.23kWh,Микрофургон,China,"113,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Luxury 7-seat 50.23kWh,Микрофургон,China,"116,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Intelligent Driving 7-seat 50.23kWh,Микрофургон,China,"156,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Comfort 9-seat 41.86kWh,Микрофургон,China,"103,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Luxury 9-seat 41.86kWh,Микрофургон,China,"106,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 9-seat 41.86kWh,Микрофургон,China,"146,900 ¥",2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Comfort 9-seat 43.53kWh,Микрофургон,China,"110,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Luxury 9-seat 43.53kWh,Микрофургон,China,"113,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 305km Intelligent Driving 9-seat 43.53kWh,Микрофургон,China,"153,900 ¥",2025,BEV,Electric,,94,42,,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Comfort 9-seat 50.23kWh,Микрофургон,China,"115,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Luxury 9-seat 50.23kWh,Микрофургон,China,"118,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Intelligent Driving 9-seat 50.23kWh,Микрофургон,China,"158,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 375km Comfort 9-seat 51.52kWh,Микрофургон,China,"110,900 ¥",2025,BEV,Electric,,94,42,,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 375km Luxury 9-seat 51.52kWh,Микрофургон,China,"113,900 ¥",2025,BEV,Electric,,94,42,,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 375km Intelligent Driving 9-seat 51.52kWh,Микрофургон,China,"153,900 ¥",2025,BEV,Electric,,94,42,,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2025 350km Operational Intelligent Driving 9-seat 50.23kWh,Микрофургон,China,"163,900 ¥",2025,BEV,Electric,,94,42,,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Comfort 3-seat 65kWh,Микрофургон,China,"113,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Luxury 3-seat 65kWh,Микрофургон,China,"116,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Intelligent Driving 3-seat 65kWh,Микрофургон,China,"156,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Comfort 7-seat 65kWh,Микрофургон,China,"115,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Luxury 7-seat 65kWh,Микрофургон,China,"118,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Intelligent Driving 7-seat 65kWh,Микрофургон,China,"158,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Comfort 9-seat 65kWh,Микрофургон,China,"117,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Luxury 9-seat 65kWh,Микрофургон,China,"120,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Intelligent Driving 9-seat 65kWh,Микрофургон,China,"160,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 470km Operational Intelligent Driving 9-seat 65kWh,Микрофургон,China,"165,900 ¥",2026,BEV,Electric,,94,42,,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Comfort 3-seat,Микрофургон,China,"122,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Luxury 3-seat,Микрофургон,China,"125,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 3-seat,Микрофургон,China,"165,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Comfort 7-seat,Микрофургон,China,"124,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Luxury 7-seat,Микрофургон,China,"127,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 7-seat,Микрофургон,China,"167,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Comfort 9-seat,Микрофургон,China,"126,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Luxury 9-seat,Микрофургон,China,"129,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 9-seat,Микрофургон,China,"169,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Kuayue,Xingxingguang EV,2026 480km Operational 9-seat,Микрофургон,China,"174,800 ¥",2026,BEV,Electric,,94,42,,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
-Changan Qiyuan,Q05,2026 405 Air 405km 40.3kWh,SUV,China,"79,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 405 Max 405km 40.3kWh,SUV,China,"89,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 506 Pro 506km 51.9kWh,SUV,China,"95,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 506 Max 506km 51.9kWh,SUV,China,"99,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 506 Max+ 506km 51.9kWh,SUV,China,"101,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 506 Pro+ 506km 51.9kWh,SUV,China,"95,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 405 Laser Ultra 405km 40.3kWh,SUV,China,"99,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 506 Laser Ultra+ 506km 51.9kWh,SUV,China,"109,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 405激光极智版 405km 40.3kWh,SUV,China,"104,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2026 506激光极智版 506km 51.9kWh,SUV,China,"114,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2027 405畅享版 405km 40.3kWh,SUV,China,"89,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2027 506乐享版 506km 51.9kWh,SUV,China,"89,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2027 506舒享版 506km 51.9kWh,SUV,China,"95,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q05,2027 506畅享版 506km 51.9kWh,SUV,China,"101,900 ¥",Oct 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan,Eado PHEV,2025 1.5L PHEV 70km Smart New Blue Whale Beyond,Седан,China,"84,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,140,63,98,190,70 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
-Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy,Седан,China,"93,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
-Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship,Седан,China,"99,900 ¥",Mar 2025,PHEV,Plug-in Hybrid,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
-Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Super Double Package,Седан,China,"149,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
-Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Extra Equipment Package,Седан,China,"155,800 ¥",Oct 2025,BEV,Electric,,160,72,,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
-Dongfeng Honda,Civic,2026 1.5T 129hp CVT 180TURBO Smart Fun,Седан,China,"97,900 ¥",Apr 2026,ICEV,Petrol,95,,,129,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Plus,Седан,China,"109,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO 20th Anniversary Edition,Седан,China,"113,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Max,Седан,China,"129,900 ¥",Apr 2026,ICEV,Petrol,134,,,182,,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Pro E-CVT,Седан,China,"163,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Max E-CVT,Седан,China,"177,900 ¥",Mar 2025,HEV,Hybrid,105,135,61,143,184,,https://ai.autohome.com.cn/series/135/params,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致悦版 1.5T CVT FWD,SUV,China,"246,800 ¥",,ICEV,Petrol,138,,,188,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致境版 1.5T CVT FWD,SUV,China,"256,800 ¥",,ICEV,Petrol,138,,,188,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致雅版 1.5T CVT FWD,SUV,China,"268,800 ¥",,ICEV,Petrol,138,,,188,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致雅黑爵士版 1.5T CVT FWD,SUV,China,"271,800 ¥",,ICEV,Petrol,138,,,188,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊雅版 2.0T 9AT FWD,SUV,China,"279,800 ¥",,ICEV,Petrol,192,,,261,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊享版 2.0T 9AT AWD,SUV,China,"293,800 ¥",,ICEV,Petrol,192,,,261,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊耀版 2.0T 9AT AWD,SUV,China,"326,800 ¥",,ICEV,Petrol,192,,,261,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊耀黑爵士版 2.0T 9AT AWD,SUV,China,"329,800 ¥",,ICEV,Petrol,192,,,261,,,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,CR-V,活力版 1.5T CVT FWD 5-seat,SUV,China,"137,900 ¥",,ICEV,Petrol,142,,,193,,,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
-Dongfeng Honda,CR-V,风尚版 1.5T CVT FWD 5-seat,SUV,China,"158,900 ¥",,ICEV,Petrol,142,,,193,,,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
-Dongfeng Honda,CR-V,风尚7座版 1.5T CVT FWD 7-seat,SUV,China,"165,900 ¥",,ICEV,Petrol,142,,,193,,,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
-Dongfeng Honda,CR-V,风尚四驱版 1.5T CVT AWD 5-seat,SUV,China,"171,900 ¥",,ICEV,Petrol,142,,,193,,,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
-Dongfeng Honda,CR-V,电混活力版 2.0L e:HEV E-CVT FWD,SUV,China,"156,900 ¥",,HEV,Hybrid,110,135,61,150,184,,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
-Dongfeng Honda,CR-V,电混风尚版 2.0L e:HEV E-CVT FWD,SUV,China,"166,900 ¥",,HEV,Hybrid,110,135,61,150,184,,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
-Dongfeng Honda,CR-V,电混尊享版 2.0L e:HEV E-CVT FWD,SUV,China,"176,900 ¥",,HEV,Hybrid,110,135,61,150,184,,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
-Dongfeng Honda,CR-V,电混尊享四驱版 2.0L e:HEV E-CVT AWD,SUV,China,"186,900 ¥",,HEV,Hybrid,110,135,61,150,184,,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
-Dongfeng Honda,Elysion,2026 2.0L e:HEV 经典版 E-CVT 7-seat,MPV,China,"249,800 ¥",Aug 2025,HEV,Hybrid,107,135,61,146,184,,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
-Dongfeng Honda,Elysion,2026 2.0L e:HEV 舒适版 E-CVT 7-seat,MPV,China,"268,800 ¥",Aug 2025,HEV,Hybrid,107,135,61,146,184,,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
-Dongfeng Honda,Elysion,2026 2.0L e:HEV 豪华黑爵士版 E-CVT 7-seat,MPV,China,"278,800 ¥",Aug 2025,HEV,Hybrid,107,135,61,146,184,,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
-Dongfeng Honda,Elysion,2026 2.0L e:HEV 至尊黑爵士版 E-CVT 7-seat,MPV,China,"303,800 ¥",Aug 2025,HEV,Hybrid,107,135,61,146,184,,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
-Dongfeng Honda,Civic Hatchback,极跃版 240TURBO 1.5T CVT FWD,Hatchback,China,"145,900 ¥",,ICEV,Petrol,134,,,182,,,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,needs_review
-Dongfeng Honda,Civic Hatchback,极锐版 240TURBO 1.5T CVT FWD,Hatchback,China,"153,900 ¥",,ICEV,Petrol,134,,,182,,,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,needs_review
-Dongfeng Honda,Civic Hatchback,极劲版 240TURBO 1.5T CVT FWD,Hatchback,China,"159,900 ¥",,ICEV,Petrol,134,,,182,,,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,needs_review
-Dongfeng Honda,Inspire,1.5T Plus CVT FWD,Седан,China,"129,800 ¥",,ICEV,Petrol,141,,,192,,,https://www.dongfeng-honda.com/inspire/,needs_review
-Dongfeng Honda,Inspire,1.5T Pro CVT FWD,Седан,China,"136,800 ¥",,ICEV,Petrol,141,,,192,,,https://www.dongfeng-honda.com/inspire/,needs_review
-Dongfeng Honda,Inspire,1.5T Max CVT FWD,Седан,China,"154,800 ¥",,ICEV,Petrol,141,,,192,,,https://www.dongfeng-honda.com/inspire/,needs_review
-Dongfeng Honda,Inspire,2025 2.0L e:PHEV 智耀版 E-CVT FWD,Седан,China,"268,800 ¥",Jun 2025,PHEV,Plug-in Hybrid,109,135,61,148,184,82 км (WLTC),https://www.dongfeng-honda.com/inspire/PHEV/pzb.html,needs_review
-Dongfeng Honda,S7,2025 开拓者版 RWD 89.8kWh,SUV,China,"199,900 ¥",Mar 2025,BEV,Electric,,200,90,,272,650 км (CLTC),https://www.dongfeng-honda.com/S7/configuration.html,needs_review
-Dongfeng Honda,S7,2025 领航者版 AWD 89.8kWh,SUV,China,"249,900 ¥",Mar 2025,BEV,Electric,,350,158,,476,620 км (CLTC),https://www.dongfeng-honda.com/S7/configuration.html,needs_review
-Dongfeng Honda,e:NS2,2025 锐光版 FWD 68.8kWh,SUV,China,"159,800 ¥",Mar 2025,BEV,Electric,,150,68,,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
-Dongfeng Honda,e:NS2,2025 炫光版 FWD 68.8kWh,SUV,China,"169,800 ¥",Mar 2025,BEV,Electric,,150,68,,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
-Dongfeng Honda,e:NS2,2025 熠光版 FWD 68.8kWh,SUV,China,"169,800 ¥",Mar 2025,BEV,Electric,,150,68,,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
-Dongfeng Honda,e:NS2,2025 驭光版 FWD 68.8kWh,SUV,China,"179,800 ¥",Mar 2025,BEV,Electric,,150,68,,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort cargo van 3-seat 41.86kWh,Микрофургон,China,"77,900 ¥",Aug 2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://www.autohome.com.cn/config/spec/1021523.html,needs_review
-Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort passenger minibus 7-seat 41.86kWh,Микрофургон,China,"79,900 ¥",Aug 2025,BEV,Electric,,94,42,,128,300 км (CLTC),https://www.autohome.com.cn/config/spec/1021524.html,needs_review
-Changan Qiyuan,Q07,2025 145尊耀型 1.5L PHEV,SUV,China,"129,800 ¥",May 2025,PHEV,Plug-in Hybrid,72,165,74,98,224,145 км (CLTC) / 111 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 145尊荣型 1.5L PHEV,SUV,China,"139,800 ¥",May 2025,PHEV,Plug-in Hybrid,72,165,74,98,224,145 км (CLTC) / 111 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215尊贵型 1.5L PHEV,SUV,China,"145,800 ¥",Apr 2025,PHEV,Plug-in Hybrid,72,165,74,98,224,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215尊荣型 1.5L PHEV,SUV,China,"151,800 ¥",Apr 2025,PHEV,Plug-in Hybrid,72,165,74,98,224,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215激光尊荣型 1.5L PHEV,SUV,China,"159,800 ¥",Oct 2025,PHEV,Plug-in Hybrid,72,165,74,98,224,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215旗舰型 1.5T PHEV,SUV,China,"161,800 ¥",Apr 2025,PHEV,Plug-in Hybrid,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215激光旗舰型 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2025,PHEV,Plug-in Hybrid,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215旗舰PLUS 1.5T PHEV,SUV,China,"171,800 ¥",Apr 2025,PHEV,Plug-in Hybrid,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2025 215激光旗舰PLUS 1.5T PHEV,SUV,China,"179,800 ¥",Oct 2025,PHEV,Plug-in Hybrid,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2027 215激光尊享型 1.5L PHEV,SUV,China,"139,800 ¥",Oct 2026,PHEV,Plug-in Hybrid,72,180,81,98,245,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2027 215激光理享型 1.5L PHEV,SUV,China,"149,800 ¥",Oct 2026,PHEV,Plug-in Hybrid,72,180,81,98,245,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2027 215激光超享型 1.5T PHEV,SUV,China,"159,800 ¥",Oct 2026,PHEV,Plug-in Hybrid,110,180,81,150,245,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
-Changan Qiyuan,Q07,2027 215激光耀享型 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2026,PHEV,Plug-in Hybrid,110,180,81,150,245,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Dongfeng Honda,HR-V,2026 1.5T Pro CVT FWD,SUV,China,"109,900 ¥",Jun 2026,ICEV,Бензин,134,—,—,182,—,—,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,HR-V,2026 1.5T Max CVT FWD,SUV,China,"112,900 ¥",Jun 2026,ICEV,Бензин,134,—,—,182,—,—,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,HR-V,2026 1.5T 劲悦版 CVT FWD,SUV,China,"125,900 ¥",Jun 2026,ICEV,Бензин,134,—,—,182,—,—,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,XR-V,2024 1.5L CVT ReLi Edition FWD,SUV,China,"84,900 ¥",Aug 2023,ICEV,Бензин,91,—,—,124,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
+Dongfeng Honda,XR-V,2024 1.5L CVT ReCheng Edition FWD,SUV,China,"90,900 ¥",Oct 2023,ICEV,Бензин,91,—,—,124,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
+Dongfeng Honda,XR-V,2024 1.5L CVT ReChao Edition FWD,SUV,China,"97,900 ¥",Aug 2023,ICEV,Бензин,91,—,—,124,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
+Dongfeng Honda,XR-V,2024 1.5L CVT ReAi Edition FWD,SUV,China,"104,900 ¥",Aug 2023,ICEV,Бензин,91,—,—,124,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
+Leapmotor,T03,310 Comfort (2025),Хэтчбек,China,"59,900 ¥",Feb 2025,BEV,Электро,—,55,25,—,75,310 км (CLTC),https://www.autohome.com.cn/config/series/5515.html#pvareaid=3454437,needs_review
+Leapmotor,T03,403 Comfort (2025),Хэтчбек,China,"69,900 ¥",Feb 2025,BEV,Электро,—,80,36,—,109,403 км (CLTC),https://www.autohome.com.cn/config/series/5515.html#pvareaid=3454437,needs_review
+Leapmotor,A05,405 Comfort (2027),Хэтчбек,China,"63,900 ¥",Aug 2026,BEV,Электро,—,70,32,—,95,405 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
+Leapmotor,A05,405 Enjoy (2027),Хэтчбек,China,"67,900 ¥",Aug 2026,BEV,Электро,—,70,32,—,95,405 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
+Leapmotor,A05,510 Enjoy (2027),Хэтчбек,China,"75,900 ¥",Aug 2026,BEV,Электро,—,90,41,—,122,510 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
+Leapmotor,A05,510 LiDAR (2027),Хэтчбек,China,"85,900 ¥",Aug 2026,BEV,Электро,—,90,41,—,122,510 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
+Leapmotor,A05,510S (2027),Хэтчбек,China,"90,900 ¥",Aug 2026,BEV,Электро,—,90,41,—,122,510 км (CLTC),https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
+Leapmotor,A10,403 Comfort (2026),SUV,China,"65,800 ¥",Mar 2026,BEV,Электро,—,70,32,—,95,403 км (CLTC),,needs_review
+Leapmotor,A10,403 Enjoy (2026),SUV,China,"69,800 ¥",Mar 2026,BEV,Электро,—,70,32,—,95,403 км (CLTC),,needs_review
+Leapmotor,A10,505 Enjoy (2026),SUV,China,"76,800 ¥",Mar 2026,BEV,Электро,—,90,41,—,122,505 км (CLTC),,needs_review
+Leapmotor,A10,505 LiDAR (2026),SUV,China,"86,800 ¥",Mar 2026,BEV,Электро,—,90,41,—,122,505 км (CLTC),,needs_review
+Leapmotor,A10,505S (2026),SUV,China,"92,800 ¥",Oct 2026,BEV,Электро,—,90,41,—,122,505 км (CLTC),,needs_review
+Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,PHEV,Подключаемый гибрид,160,290 / 280,131 / 126,218,775,320 км (CLTC) / 245 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
+Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Подключаемый гибрид,160,290 / 280,131 / 126,218,775,320 км (CLTC) / 245 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
+Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Подключаемый гибрид,160,290 / 280,131 / 126,218,775,430 км (CLTC) / 320 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
+Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Подключаемый гибрид,160,290 / 280,131 / 126,218,775,430 км (CLTC) / 320 км (WLTC),https://www.autohome.com.cn/config/series/8861.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 1.5T 220km Halo 5-seater (2026),SUV,China,"264,800 ¥",Apr 2026,PHEV,Подключаемый гибрид,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 1.5T 220km Ultra 5-seater (2026),SUV,China,"290,800 ¥",Apr 2026,PHEV,Подключаемый гибрид,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 2.0T 280km Ultra 5-seater (2026),SUV,China,"310,800 ¥",Apr 2026,PHEV,Подключаемый гибрид,187,123 / 230,55 / 104,254,480,280 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 1.5T 220km Halo 6-seater (2025),SUV,China,"279,900 ¥",Apr 2025,PHEV,Подключаемый гибрид,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 1.5T 220km Ultra 6-seater (2025),SUV,China,"306,900 ¥",Apr 2025,PHEV,Подключаемый гибрид,140,160 / 230,72 / 104,190,530,220 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 2.0T 280km Ultra 6-seater (2025),SUV,China,"336,900 ¥",Apr 2025,PHEV,Подключаемый гибрид,187,123 / 230,55 / 104,254,480,280 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+Lynk & Co,900,PHEV 2.0T 210km Explore 6-seater (2025),SUV,China,"386,900 ¥",Apr 2025,PHEV,Подключаемый гибрид,187,123 / 340,55 / 153,254,630,210 км (CLTC),https://www.autohome.com.cn/config/series/8002.html#pvareaid=3454437,needs_review
+FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2026),SUV,China,"146,800 ¥",Nov 2026,HEV,Параллельный гибрид,112,83,37,152,113,—,,needs_review
+FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT AWD (2026),SUV,China,"164,800 ¥",Nov 2026,HEV,Параллельный гибрид,112,83 / 99.4,37 / 45,152,113,—,,needs_review
+FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD (2026),SUV,China,"154,800 ¥",Nov 2026,ICEV,Бензин,126,—,—,171,—,—,,needs_review
+FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD (2026),SUV,China,"164,800 ¥",Nov 2026,ICEV,Бензин,126,—,—,171,—,—,,needs_review
+FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2026),SUV,China,"189,800 ¥",Nov 2026,HEV,Параллельный гибрид,136,138.7 / 189,62 / 85,185,196,—,,needs_review
+FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2026),SUV,China,"205,800 ¥",Nov 2026,HEV,Параллельный гибрид,136,138.7 / 189,62 / 85,185,196,—,,needs_review
+FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2025),SUV,China,"146,800 ¥",Nov 2025,HEV,Параллельный гибрид,112,83,37,152,113,—,,needs_review
+FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD (2025),SUV,China,"154,800 ¥",Nov 2025,ICEV,Бензин,126,—,—,171,—,—,,needs_review
+FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2025),SUV,China,"164,800 ¥",Nov 2025,HEV,Параллельный гибрид,112,83,37,152,113,—,,needs_review
+FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD (2025),SUV,China,"164,800 ¥",Nov 2025,ICEV,Бензин,126,—,—,171,—,—,,needs_review
+FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"189,800 ¥",Nov 2025,HEV,Параллельный гибрид,136,138.7 / 189,62 / 85,185,196,—,,needs_review
+FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"205,800 ¥",Nov 2025,HEV,Параллельный гибрид,136,138.7 / 189,62 / 85,185,196,—,,needs_review
+FAW-Volkswagen,ID.4 CROZZ,EV 59.9kWh 170kW RWD (2026),SUV,China,"129,900 ¥",Sep 2026,BEV,Электро,—,170,77,—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
+FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"139,900 ¥",Sep 2026,BEV,Электро,—,170,77,—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
+FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"149,900 ¥",Sep 2026,BEV,Электро,—,170,77,—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
+FAW-Volkswagen,ID.4 CROZZ,EV 77.5kWh 170kW RWD (2026),SUV,China,"166,900 ¥",Sep 2026,BEV,Электро,—,170,77,—,231,—,https://www.autohome.com.cn/config/series/8584.html#pvareaid=3454437,needs_review
+Wuling,Starlight 730 New Energy,PHEV 1.5L 106hp E-CVT FWD (2026),MPV,China,"109,800 ¥",Apr 2026,PHEV,Подключаемый гибрид,78,145,65,106,197,125 км (EV),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
+Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"115,800 ¥",Apr 2026,BEV,Электро,—,100,45,—,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
+Wuling,Starlight 730 New Energy,PHEV 1.5L 106hp E-CVT FWD (2025),MPV,China,"98,800 ¥",Nov 2025,PHEV,Подключаемый гибрид,78,145,65,106,197,125 км (EV),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
+Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2025),MPV,China,"107,800 ¥",Nov 2025,BEV,Электро,—,100,45,—,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
+Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"149,800 ¥",Sep 2026,BEV,Электро,—,100,45,—,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
+Wuling,Starlight 730 New Energy,EV 60kWh 100kW FWD (2026),MPV,China,"155,800 ¥",Sep 2026,BEV,Электро,—,100,45,—,136,500 км (CLTC),https://www.autohome.com.cn/config/series/8187.html#pvareaid=3454437,needs_review
+Wuling,Bingo S,325km Premium,Хэтчбек,China,"66,800 ¥",Sep 2025,BEV,Электро,—,75,34,—,102,325 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
+Wuling,Bingo S,325km Flagship,Хэтчбек,China,"72,800 ¥",Sep 2025,BEV,Электро,—,75,34,—,102,325 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
+Wuling,Bingo S,430km Premium,Хэтчбек,China,"72,800 ¥",Sep 2025,BEV,Электро,—,75,34,—,102,430 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
+Wuling,Bingo S,430km Flagship,Хэтчбек,China,"79,800 ¥",Sep 2025,BEV,Электро,—,75,34,—,102,430 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
+Wuling,Bingo S,525km Flagship,Хэтчбек,China,"89,800 ¥",Mar 2026,BEV,Электро,—,75,34,—,102,525 км (CLTC),https://www.autohome.com.cn/config/series/8189.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,330km Premium,Хэтчбек,China,"56,800 ¥",May 2026,BEV,Электро,—,65,29,—,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,330km Premium CATL,Хэтчбек,China,"59,800 ¥",Nov 2026,BEV,Электро,—,65,29,—,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,330km Flagship,Хэтчбек,China,"63,800 ¥",May 2026,BEV,Электро,—,65,29,—,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,330km Flagship CATL,Хэтчбек,China,"66,800 ¥",Nov 2026,BEV,Электро,—,65,29,—,87,330 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,403km Premium,Хэтчбек,China,"64,800 ¥",May 2026,BEV,Электро,—,65,29,—,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,403km Premium CATL,Хэтчбек,China,"67,800 ¥",Nov 2026,BEV,Электро,—,65,29,—,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,403km Flagship,Хэтчбек,China,"70,800 ¥",May 2026,BEV,Электро,—,65,29,—,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Bingo Pro,403km Flagship CATL,Хэтчбек,China,"73,800 ¥",Nov 2026,BEV,Электро,—,65,29,—,87,403 км (CLTC),https://www.autohome.com.cn/config/series/8585.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T MT Star Motion,SUV,China,"69,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T MT Star Light,SUV,China,"69,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T CVT Star Ray,SUV,China,"76,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T CVT Star Glow,SUV,China,"77,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T CVT Star Shine,SUV,China,"79,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T CVT Star Brilliance,SUV,China,"89,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,1.5T CVT Star Glory,SUV,China,"99,800 ¥",Sep 2021,ICEV,Бензин,108,—,—,147,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,2.0L DHT Electric Power,SUV,China,"99,800 ¥",Aug 2022,HEV,Параллельный гибрид,100,130,59,136,177,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Star,2.0L DHT Electric Speed,SUV,China,"109,800 ¥",Aug 2022,HEV,Параллельный гибрид,100,130,59,136,177,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
+Wuling,Capgemini,HEV 2.0L 136hp DHT FWD (2023),MPV,China,—,Feb 2023,HEV,Параллельный гибрид,100,130,59,136,177,—,,needs_review
+Wuling,Capgemini,HEV 2.0L 136hp DHT FWD (2023),MPV,China,"139,800 ¥",Feb 2023,HEV,Параллельный гибрид,100,130,59,136,177,—,,needs_review
+Wuling,Capgemini,1.5T 177hp CVT FWD (2023),MPV,China,"109,800 ¥",Nov 2023,ICEV,Бензин,130,—,—,177,—,—,,needs_review
+Wuling,Capgemini,1.5T 177hp CVT FWD (2023),MPV,China,"119,800 ¥",Nov 2023,ICEV,Бензин,130,—,—,177,—,—,,needs_review
+Wuling,Capgemini,1.5T 147hp MT FWD (2022),MPV,China,"100,800 ¥",Sep 2022,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Capgemini,1.5T 147hp CVT FWD (2022),MPV,China,"100,800 ¥",Sep 2022,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Capgemini,1.5T 177hp CVT FWD (2022),MPV,China,"109,800 ¥",Sep 2022,ICEV,Бензин,130,—,—,177,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5L MT Standard 5-seat,MPV,China,"58,800 ¥",Oct 2019,ICEV,Бензин,73,—,—,99,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5L MT Standard 7-seat,MPV,China,"59,900 ¥",Oct 2019,ICEV,Бензин,73,—,—,99,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5L MT Standard 8-seat,MPV,China,"60,800 ¥",Oct 2019,ICEV,Бензин,73,—,—,99,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5L MT Cargo 2-seat,MPV,China,"60,800 ¥",Oct 2019,ICEV,Бензин,73,—,—,99,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5T MT Standard 5-seat,MPV,China,"64,800 ¥",Oct 2019,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5T MT Standard 7-seat,MPV,China,"65,900 ¥",Oct 2019,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5T MT Standard 8-seat,MPV,China,"66,800 ¥",Oct 2019,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5T MT Cargo 2-seat,MPV,China,"66,800 ¥",Oct 2019,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5L MT Standard 7-seat (Operational),MPV,China,"67,800 ¥",Jul 2024,ICEV,Бензин,73,—,—,99,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5L MT Standard 8-seat (Operational),MPV,China,"68,800 ¥",Jul 2024,ICEV,Бензин,73,—,—,99,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5T MT Standard 7-seat (Operational),MPV,China,"74,800 ¥",Jul 2024,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Hongguang PLUS,1.5T MT Standard 8-seat (Operational),MPV,China,"75,800 ¥",Jul 2024,ICEV,Бензин,108,—,—,147,—,—,,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2025),Седан,China,"69,800 ¥",May 2025,PHEV,Подключаемый гибрид,78,150,68,106,204,70 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2025),Седан,China,"94,800 ¥",May 2025,PHEV,Подключаемый гибрид,78,150,68,106,204,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2024),Седан,China,"79,800 ¥",Apr 2024,PHEV,Подключаемый гибрид,78,150,68,106,204,70 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2024),Седан,China,"92,800 ¥",Apr 2024,PHEV,Подключаемый гибрид,78,150,68,106,204,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2024),Седан,China,"95,800 ¥",Apr 2024,PHEV,Подключаемый гибрид,78,150,68,106,204,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2023),Седан,China,"79,800 ¥",Dec 2023,PHEV,Подключаемый гибрид,78,130,59,106,177,70 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,PHEV 1.5L 106hp E-CVT FWD (2023),Седан,China,"89,800 ¥",Dec 2023,PHEV,Подключаемый гибрид,78,130,59,106,177,150 км (EV),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,EV 50kWh 100kW FWD (2025),Седан,China,"99,800 ¥",May 2025,BEV,Электро,—,100,45,—,136,510 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,EV 54.5kWh 100kW FWD (2025),Седан,China,"105,800 ¥",May 2025,BEV,Электро,—,100,45,—,136,610 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,EV 54.5kWh 100kW FWD (2025),Седан,China,"115,800 ¥",May 2025,BEV,Электро,—,100,45,—,136,610 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,EV 41.9kWh 100kW FWD (2024),Седан,China,"99,800 ¥",Apr 2024,BEV,Электро,—,100,45,—,136,410 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Wuling,Star,EV 54.5kWh 100kW FWD (2024),Седан,China,"99,800 ¥",Apr 2024,BEV,Электро,—,100,45,—,136,510 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 6-seat passenger minibus 5MT,Микрофургон,China,"35,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Standard 6-seat passenger minibus 5MT,Микрофургон,China,"41,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Comfort 6-seat passenger minibus 5MT,Микрофургон,China,"45,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Luxury 6-seat passenger minibus 5MT,Микрофургон,China,"47,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 7-seat passenger minibus 5MT,Микрофургон,China,"36,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Standard 7-seat passenger minibus 5MT,Микрофургон,China,"41,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Comfort 7-seat passenger minibus 5MT,Микрофургон,China,"45,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Luxury 7-seat passenger minibus 5MT,Микрофургон,China,"47,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 5-seat passenger minibus 5MT,Микрофургон,China,"36,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Standard 5-seat passenger minibus 5MT,Микрофургон,China,"41,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Comfort 5-seat passenger minibus 5MT,Микрофургон,China,"45,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Luxury 5-seat passenger minibus 5MT,Микрофургон,China,"47,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 5-seat cargo van 5MT,Микрофургон,China,"35,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Standard 5-seat cargo van 5MT,Микрофургон,China,"40,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Comfort 5-seat cargo van 5MT,Микрофургон,China,"44,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Luxury 5-seat cargo van 5MT,Микрофургон,China,"46,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 2-seat cargo van 5MT,Микрофургон,China,"35,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Standard 2-seat cargo van 5MT,Микрофургон,China,"40,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Comfort 2-seat cargo van 5MT,Микрофургон,China,"44,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L Luxury 2-seat cargo van 5MT,Микрофургон,China,"46,900 ¥",2023,ICEV,Бензин,78.5,—,—,107,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 6-seat passenger minibus 5MT,Микрофургон,China,"34,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Standard 6-seat passenger minibus 5MT,Микрофургон,China,"39,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Comfort 6-seat passenger minibus 5MT,Микрофургон,China,"43,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Luxury 6-seat passenger minibus 5MT,Микрофургон,China,"45,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 7-seat passenger minibus 5MT,Микрофургон,China,"34,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Standard 7-seat passenger minibus 5MT,Микрофургон,China,"39,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Comfort 7-seat passenger minibus 5MT,Микрофургон,China,"43,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Luxury 7-seat passenger minibus 5MT,Микрофургон,China,"45,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 5-seat passenger minibus 5MT,Микрофургон,China,"34,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Standard 5-seat passenger minibus 5MT,Микрофургон,China,"39,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Comfort 5-seat passenger minibus 5MT,Микрофургон,China,"43,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Luxury 5-seat passenger minibus 5MT,Микрофургон,China,"45,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 5-seat cargo van 5MT,Микрофургон,China,"33,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Standard 5-seat cargo van 5MT,Микрофургон,China,"38,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Comfort 5-seat cargo van 5MT,Микрофургон,China,"42,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Luxury 5-seat cargo van 5MT,Микрофургон,China,"44,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 2-seat cargo van 5MT,Микрофургон,China,"33,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Standard 2-seat cargo van 5MT,Микрофургон,China,"38,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Comfort 2-seat cargo van 5MT,Микрофургон,China,"42,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L Luxury 2-seat cargo van 5MT,Микрофургон,China,"44,900 ¥",2023,ICEV,Бензин,68,—,—,92,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 240km Luxury cargo van 5-seat 38.64kWh 60kW,Микрофургон,China,"70,300 ¥",2025/02,BEV,Электро,—,60,27,—,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 301km Zhixiang cargo van 2-seat 41.86kWh 60kW,Микрофургон,China,"77,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 301km Comfort cargo van 2-seat 41.86kWh 60kW,Микрофургон,China,"78,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 301km Luxury cargo van 2-seat 41.87kWh 60kW,Микрофургон,China,"79,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 301km Zhixiang cargo van 5-seat 41.87kWh 60kW,Микрофургон,China,"78,300 ¥",2025/02,BEV,Электро,—,60,27,—,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 301km Comfort cargo van 5-seat 41.87kWh 60kW,Микрофургон,China,"79,300 ¥",2025/02,BEV,Электро,—,60,27,—,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 301km Luxury cargo van 5-seat 41.87kWh 60kW,Микрофургон,China,"80,300 ¥",2025/02,BEV,Электро,—,60,27,—,82,301 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 323km Zhixiang passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"78,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 323km Comfort passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"79,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 323km Luxury passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"80,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 323km Zhixiang passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"78,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 323km Comfort passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"79,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 323km Luxury passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"80,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,323 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 240km Zhixiang cargo van 2-seat 38.64kWh 60kW,Микрофургон,China,"67,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 240km Luxury cargo van 2-seat 38.64kWh 60kW,Микрофургон,China,"69,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 240km Zhixiang cargo van 5-seat 38.64kWh 60kW,Микрофургон,China,"68,300 ¥",2025/02,BEV,Электро,—,60,27,—,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 259km Zhixiang passenger minibus 6-seat 38.64kWh 60kW,Микрофургон,China,"68,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 259km Luxury passenger minibus 6-seat 38.64kWh 60kW,Микрофургон,China,"70,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 259km Zhixiang passenger minibus 7-seat 38.64kWh 60kW,Микрофургон,China,"68,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 259km Luxury passenger minibus 7-seat 38.64kWh 60kW,Микрофургон,China,"70,800 ¥",2025/02,BEV,Электро,—,60,27,—,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 240km Flagship cargo van 2-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Электро,—,60,27,—,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 240km Flagship cargo van 5-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Электро,—,60,27,—,82,240 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 259km Flagship passenger minibus 6-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Электро,—,60,27,—,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxing V5 EV,2025 259km Flagship passenger minibus 7-seat 38.64kWh 60kW,Микрофургон,China,"98,000 ¥",2025/04,BEV,Электро,—,60,27,—,82,259 км (CLTC),https://www.autohome.com.cn/6340/,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Comfort 3-seat,Микрофургон,China,"99,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Luxury 3-seat,Микрофургон,China,"102,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 3-seat,Микрофургон,China,"142,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Comfort 3-seat,Микрофургон,China,"106,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Luxury 3-seat,Микрофургон,China,"109,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Intelligent Driving 3-seat,Микрофургон,China,"149,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Comfort 3-seat,Микрофургон,China,"111,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Luxury 3-seat,Микрофургон,China,"114,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Intelligent Driving 3-seat,Микрофургон,China,"154,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 375km Comfort 3-seat,Микрофургон,China,"106,900 ¥",2025,BEV,Электро,—,94,42,—,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 375km Luxury 3-seat,Микрофургон,China,"109,900 ¥",2025,BEV,Электро,—,94,42,—,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 375km Intelligent Driving 3-seat,Микрофургон,China,"149,900 ¥",2025,BEV,Электро,—,94,42,—,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Comfort 7-seat 41.86kWh,Микрофургон,China,"101,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Luxury 7-seat 41.86kWh,Микрофургон,China,"104,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 7-seat 41.86kWh,Микрофургон,China,"144,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Comfort 7-seat 43.53kWh,Микрофургон,China,"108,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Luxury 7-seat 43.53kWh,Микрофургон,China,"111,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Intelligent Driving 7-seat 43.53kWh,Микрофургон,China,"151,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Comfort 7-seat 50.23kWh,Микрофургон,China,"113,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Luxury 7-seat 50.23kWh,Микрофургон,China,"116,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Intelligent Driving 7-seat 50.23kWh,Микрофургон,China,"156,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Comfort 9-seat 41.86kWh,Микрофургон,China,"103,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Luxury 9-seat 41.86kWh,Микрофургон,China,"106,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 9-seat 41.86kWh,Микрофургон,China,"146,900 ¥",2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Comfort 9-seat 43.53kWh,Микрофургон,China,"110,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Luxury 9-seat 43.53kWh,Микрофургон,China,"113,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 305km Intelligent Driving 9-seat 43.53kWh,Микрофургон,China,"153,900 ¥",2025,BEV,Электро,—,94,42,—,128,305 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Comfort 9-seat 50.23kWh,Микрофургон,China,"115,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Luxury 9-seat 50.23kWh,Микрофургон,China,"118,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Intelligent Driving 9-seat 50.23kWh,Микрофургон,China,"158,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 375km Comfort 9-seat 51.52kWh,Микрофургон,China,"110,900 ¥",2025,BEV,Электро,—,94,42,—,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 375km Luxury 9-seat 51.52kWh,Микрофургон,China,"113,900 ¥",2025,BEV,Электро,—,94,42,—,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 375km Intelligent Driving 9-seat 51.52kWh,Микрофургон,China,"153,900 ¥",2025,BEV,Электро,—,94,42,—,128,375 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2025 350km Operational Intelligent Driving 9-seat 50.23kWh,Микрофургон,China,"163,900 ¥",2025,BEV,Электро,—,94,42,—,128,350 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Comfort 3-seat 65kWh,Микрофургон,China,"113,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Luxury 3-seat 65kWh,Микрофургон,China,"116,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Intelligent Driving 3-seat 65kWh,Микрофургон,China,"156,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Comfort 7-seat 65kWh,Микрофургон,China,"115,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Luxury 7-seat 65kWh,Микрофургон,China,"118,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Intelligent Driving 7-seat 65kWh,Микрофургон,China,"158,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Comfort 9-seat 65kWh,Микрофургон,China,"117,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Luxury 9-seat 65kWh,Микрофургон,China,"120,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Intelligent Driving 9-seat 65kWh,Микрофургон,China,"160,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 470km Operational Intelligent Driving 9-seat 65kWh,Микрофургон,China,"165,900 ¥",2026,BEV,Электро,—,94,42,—,128,470 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Comfort 3-seat,Микрофургон,China,"122,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Luxury 3-seat,Микрофургон,China,"125,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 3-seat,Микрофургон,China,"165,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Comfort 7-seat,Микрофургон,China,"124,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Luxury 7-seat,Микрофургон,China,"127,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 7-seat,Микрофургон,China,"167,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Comfort 9-seat,Микрофургон,China,"126,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Luxury 9-seat,Микрофургон,China,"129,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Intelligent Driving 9-seat,Микрофургон,China,"169,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Kuayue,Xingxingguang EV,2026 480km Operational 9-seat,Микрофургон,China,"174,800 ¥",2026,BEV,Электро,—,94,42,—,128,480 км (CLTC),https://ai.autohome.com.cn/series/8233,needs_review
+Changan Qiyuan,Q05,2026 405 Air 405km 40.3kWh,SUV,China,"79,900 ¥",Nov 2025,BEV,Электро,—,120,54,—,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 405 Max 405km 40.3kWh,SUV,China,"89,900 ¥",Nov 2025,BEV,Электро,—,120,54,—,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Pro 506km 51.9kWh,SUV,China,"95,900 ¥",Nov 2025,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Max 506km 51.9kWh,SUV,China,"99,900 ¥",Nov 2025,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Max+ 506km 51.9kWh,SUV,China,"101,900 ¥",Apr 2026,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Pro+ 506km 51.9kWh,SUV,China,"95,900 ¥",Apr 2026,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 405 Laser Ultra 405km 40.3kWh,SUV,China,"99,900 ¥",Nov 2025,BEV,Электро,—,120,54,—,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506 Laser Ultra+ 506km 51.9kWh,SUV,China,"109,900 ¥",Nov 2025,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 405激光极智版 405km 40.3kWh,SUV,China,"104,900 ¥",Apr 2026,BEV,Электро,—,120,54,—,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2026 506激光极智版 506km 51.9kWh,SUV,China,"114,900 ¥",Apr 2026,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 405畅享版 405km 40.3kWh,SUV,China,"89,900 ¥",Oct 2026,BEV,Электро,—,120,54,—,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 506乐享版 506km 51.9kWh,SUV,China,"89,900 ¥",Oct 2026,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 506舒享版 506km 51.9kWh,SUV,China,"95,900 ¥",Oct 2026,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q05,2027 506畅享版 506km 51.9kWh,SUV,China,"101,900 ¥",Oct 2026,BEV,Электро,—,120,54,—,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
+Changan,Eado PHEV,2025 1.5L PHEV 70km Smart New Blue Whale Beyond,Седан,China,"84,900 ¥",Mar 2025,PHEV,Подключаемый гибрид,72,140,63,98,190,70 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
+Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy,Седан,China,"93,900 ¥",Mar 2025,PHEV,Подключаемый гибрид,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
+Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship,Седан,China,"99,900 ¥",Mar 2025,PHEV,Подключаемый гибрид,72,158,71,98,215,145 км (CLTC),https://www.autohome.com.cn/8062/price.html,needs_review
+Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Super Double Package,Седан,China,"149,800 ¥",Oct 2025,BEV,Электро,—,160,72,—,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
+Dongfeng Honda,Lingxi L,2025 EV 520km 59.22kWh Player Extra Equipment Package,Седан,China,"155,800 ¥",Oct 2025,BEV,Электро,—,160,72,—,218,520 км (CLTC),https://car.autohome.com.cn/price/series-7407.html,needs_review
+Dongfeng Honda,Civic,2026 1.5T 129hp CVT 180TURBO Smart Fun,Седан,China,"97,900 ¥",Apr 2026,ICEV,Бензин,95,—,—,129,—,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Plus,Седан,China,"109,900 ¥",Apr 2026,ICEV,Бензин,134,—,—,182,—,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO 20th Anniversary Edition,Седан,China,"113,900 ¥",Apr 2026,ICEV,Бензин,134,—,—,182,—,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Max,Седан,China,"129,900 ¥",Apr 2026,ICEV,Бензин,134,—,—,182,—,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",Mar 2025,HEV,Параллельный гибрид,105,135,61,143,184,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Параллельный гибрид,105,135,61,143,184,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Pro E-CVT,Седан,China,"163,900 ¥",Mar 2025,HEV,Параллельный гибрид,105,135,61,143,184,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Max E-CVT,Седан,China,"177,900 ¥",Mar 2025,HEV,Параллельный гибрид,105,135,61,143,184,—,https://ai.autohome.com.cn/series/135/params,needs_review
+Dongfeng Honda,UR-V,240 TURBO 致悦版 1.5T CVT FWD,SUV,China,"246,800 ¥",—,ICEV,Бензин,138,—,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,240 TURBO 致境版 1.5T CVT FWD,SUV,China,"256,800 ¥",—,ICEV,Бензин,138,—,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,240 TURBO 致雅版 1.5T CVT FWD,SUV,China,"268,800 ¥",—,ICEV,Бензин,138,—,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,240 TURBO 致雅黑爵士版 1.5T CVT FWD,SUV,China,"271,800 ¥",—,ICEV,Бензин,138,—,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,370 TURBO 尊雅版 2.0T 9AT FWD,SUV,China,"279,800 ¥",—,ICEV,Бензин,192,—,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,370 TURBO 尊享版 2.0T 9AT AWD,SUV,China,"293,800 ¥",—,ICEV,Бензин,192,—,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,370 TURBO 尊耀版 2.0T 9AT AWD,SUV,China,"326,800 ¥",—,ICEV,Бензин,192,—,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,370 TURBO 尊耀黑爵士版 2.0T 9AT AWD,SUV,China,"329,800 ¥",—,ICEV,Бензин,192,—,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,CR-V,活力版 1.5T CVT FWD 5-seat,SUV,China,"137,900 ¥",—,ICEV,Бензин,142,—,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
+Dongfeng Honda,CR-V,风尚版 1.5T CVT FWD 5-seat,SUV,China,"158,900 ¥",—,ICEV,Бензин,142,—,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
+Dongfeng Honda,CR-V,风尚7座版 1.5T CVT FWD 7-seat,SUV,China,"165,900 ¥",—,ICEV,Бензин,142,—,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
+Dongfeng Honda,CR-V,风尚四驱版 1.5T CVT AWD 5-seat,SUV,China,"171,900 ¥",—,ICEV,Бензин,142,—,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
+Dongfeng Honda,CR-V,电混活力版 2.0L e:HEV E-CVT FWD,SUV,China,"156,900 ¥",—,HEV,Параллельный гибрид,110,135,61,150,184,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
+Dongfeng Honda,CR-V,电混风尚版 2.0L e:HEV E-CVT FWD,SUV,China,"166,900 ¥",—,HEV,Параллельный гибрид,110,135,61,150,184,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
+Dongfeng Honda,CR-V,电混尊享版 2.0L e:HEV E-CVT FWD,SUV,China,"176,900 ¥",—,HEV,Параллельный гибрид,110,135,61,150,184,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
+Dongfeng Honda,CR-V,电混尊享四驱版 2.0L e:HEV E-CVT AWD,SUV,China,"186,900 ¥",—,HEV,Параллельный гибрид,110,135,61,150,184,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,needs_review
+Dongfeng Honda,Elysion,2026 2.0L e:HEV 经典版 E-CVT 7-seat,MPV,China,"249,800 ¥",Aug 2025,HEV,Параллельный гибрид,107,135,61,146,184,—,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
+Dongfeng Honda,Elysion,2026 2.0L e:HEV 舒适版 E-CVT 7-seat,MPV,China,"268,800 ¥",Aug 2025,HEV,Параллельный гибрид,107,135,61,146,184,—,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
+Dongfeng Honda,Elysion,2026 2.0L e:HEV 豪华黑爵士版 E-CVT 7-seat,MPV,China,"278,800 ¥",Aug 2025,HEV,Параллельный гибрид,107,135,61,146,184,—,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
+Dongfeng Honda,Elysion,2026 2.0L e:HEV 至尊黑爵士版 E-CVT 7-seat,MPV,China,"303,800 ¥",Aug 2025,HEV,Параллельный гибрид,107,135,61,146,184,—,https://www.dongfeng-honda.com/elysion/HEV/configuration.html?tab=2,needs_review
+Dongfeng Honda,Civic Hatchback,极跃版 240TURBO 1.5T CVT FWD,Хэтчбек,China,"145,900 ¥",—,ICEV,Бензин,134,—,—,182,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,needs_review
+Dongfeng Honda,Civic Hatchback,极锐版 240TURBO 1.5T CVT FWD,Хэтчбек,China,"153,900 ¥",—,ICEV,Бензин,134,—,—,182,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,needs_review
+Dongfeng Honda,Civic Hatchback,极劲版 240TURBO 1.5T CVT FWD,Хэтчбек,China,"159,900 ¥",—,ICEV,Бензин,134,—,—,182,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,needs_review
+Dongfeng Honda,Inspire,1.5T Plus CVT FWD,Седан,China,"129,800 ¥",—,ICEV,Бензин,141,—,—,192,—,—,https://www.dongfeng-honda.com/inspire/,needs_review
+Dongfeng Honda,Inspire,1.5T Pro CVT FWD,Седан,China,"136,800 ¥",—,ICEV,Бензин,141,—,—,192,—,—,https://www.dongfeng-honda.com/inspire/,needs_review
+Dongfeng Honda,Inspire,1.5T Max CVT FWD,Седан,China,"154,800 ¥",—,ICEV,Бензин,141,—,—,192,—,—,https://www.dongfeng-honda.com/inspire/,needs_review
+Dongfeng Honda,Inspire,2025 2.0L e:PHEV 智耀版 E-CVT FWD,Седан,China,"268,800 ¥",Jun 2025,PHEV,Подключаемый гибрид,109,135,61,148,184,82 км (WLTC),https://www.dongfeng-honda.com/inspire/PHEV/pzb.html,needs_review
+Dongfeng Honda,S7,2025 开拓者版 RWD 89.8kWh,SUV,China,"199,900 ¥",Mar 2025,BEV,Электро,—,200,90,—,272,650 км (CLTC),https://www.dongfeng-honda.com/S7/configuration.html,needs_review
+Dongfeng Honda,S7,2025 领航者版 AWD 89.8kWh,SUV,China,"249,900 ¥",Mar 2025,BEV,Электро,—,350,158,—,476,620 км (CLTC),https://www.dongfeng-honda.com/S7/configuration.html,needs_review
+Dongfeng Honda,e:NS2,2025 锐光版 FWD 68.8kWh,SUV,China,"159,800 ¥",Mar 2025,BEV,Электро,—,150,68,—,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
+Dongfeng Honda,e:NS2,2025 炫光版 FWD 68.8kWh,SUV,China,"169,800 ¥",Mar 2025,BEV,Электро,—,150,68,—,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
+Dongfeng Honda,e:NS2,2025 熠光版 FWD 68.8kWh,SUV,China,"169,800 ¥",Mar 2025,BEV,Электро,—,150,68,—,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
+Dongfeng Honda,e:NS2,2025 驭光版 FWD 68.8kWh,SUV,China,"179,800 ¥",Mar 2025,BEV,Электро,—,150,68,—,204,545 км (CLTC),https://www.dongfeng-honda.com/ens2/pzb.html,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort cargo van 3-seat 41.86kWh,Микрофургон,China,"77,900 ¥",Aug 2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://www.autohome.com.cn/config/spec/1021523.html,needs_review
+Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort passenger minibus 7-seat 41.86kWh,Микрофургон,China,"79,900 ¥",Aug 2025,BEV,Электро,—,94,42,—,128,300 км (CLTC),https://www.autohome.com.cn/config/spec/1021524.html,needs_review
+Changan Qiyuan,Q07,2025 145尊耀型 1.5L PHEV,SUV,China,"129,800 ¥",May 2025,PHEV,Подключаемый гибрид,72,165,74,98,224,145 км (CLTC) / 111 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 145尊荣型 1.5L PHEV,SUV,China,"139,800 ¥",May 2025,PHEV,Подключаемый гибрид,72,165,74,98,224,145 км (CLTC) / 111 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215尊贵型 1.5L PHEV,SUV,China,"145,800 ¥",Apr 2025,PHEV,Подключаемый гибрид,72,165,74,98,224,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215尊荣型 1.5L PHEV,SUV,China,"151,800 ¥",Apr 2025,PHEV,Подключаемый гибрид,72,165,74,98,224,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215激光尊荣型 1.5L PHEV,SUV,China,"159,800 ¥",Oct 2025,PHEV,Подключаемый гибрид,72,165,74,98,224,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215旗舰型 1.5T PHEV,SUV,China,"161,800 ¥",Apr 2025,PHEV,Подключаемый гибрид,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215激光旗舰型 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2025,PHEV,Подключаемый гибрид,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215旗舰PLUS 1.5T PHEV,SUV,China,"171,800 ¥",Apr 2025,PHEV,Подключаемый гибрид,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2025 215激光旗舰PLUS 1.5T PHEV,SUV,China,"179,800 ¥",Oct 2025,PHEV,Подключаемый гибрид,110,165,74,150,224,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2027 215激光尊享型 1.5L PHEV,SUV,China,"139,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,72,180,81,98,245,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2027 215激光理享型 1.5L PHEV,SUV,China,"149,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,72,180,81,98,245,215 км (CLTC) / 166 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2027 215激光超享型 1.5T PHEV,SUV,China,"159,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,110,180,81,150,245,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
+Changan Qiyuan,Q07,2027 215激光耀享型 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2026,PHEV,Подключаемый гибрид,110,180,81,150,245,215 км (CLTC) / 163 км (WLTC),https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,needs_review
