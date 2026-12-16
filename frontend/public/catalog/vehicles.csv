@@ -245,14 +245,14 @@ Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,135 (61),143,184,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Pro E-CVT,Седан,China,"163,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,135 (61),143,184,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Max E-CVT,Седан,China,"177,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,135 (61),143,184,—,https://ai.autohome.com.cn/series/135/params,verified
-Dongfeng Honda,UR-V,240 TURBO 致悦版 1.5T CVT FWD,SUV,China,"246,800 ¥",—,ICEV,Gasoline,1.5,138,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致境版 1.5T CVT FWD,SUV,China,"256,800 ¥",—,ICEV,Gasoline,1.5,138,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致雅版 1.5T CVT FWD,SUV,China,"268,800 ¥",—,ICEV,Gasoline,1.5,138,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,240 TURBO 致雅黑爵士版 1.5T CVT FWD,SUV,China,"271,800 ¥",—,ICEV,Gasoline,1.5,138,—,188,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊雅版 2.0T 9AT FWD,SUV,China,"279,800 ¥",—,ICEV,Gasoline,2.0,192,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊享版 2.0T 9AT AWD,SUV,China,"293,800 ¥",—,ICEV,Gasoline,2.0,192,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊耀版 2.0T 9AT AWD,SUV,China,"326,800 ¥",—,ICEV,Gasoline,2.0,192,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
-Dongfeng Honda,UR-V,370 TURBO 尊耀黑爵士版 2.0T 9AT AWD,SUV,China,"329,800 ¥",—,ICEV,Gasoline,2.0,192,—,261,—,—,https://www.dongfeng-honda.com/ur-v/pzb.html,needs_review
+Dongfeng Honda,UR-V,240 TURBO 致悦版 1.5T CVT FWD,SUV,China,"246,800 ¥",Jul 2024,ICEV,Gasoline,1.5,138,—,188,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,240 TURBO 致境版 1.5T CVT FWD,SUV,China,"256,800 ¥",Jul 2024,ICEV,Gasoline,1.5,138,—,188,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,240 TURBO 致雅版 1.5T CVT FWD,SUV,China,"268,800 ¥",Jul 2024,ICEV,Gasoline,1.5,138,—,188,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,240 TURBO 致雅黑爵士版 1.5T CVT FWD,SUV,China,"271,800 ¥",Jul 2024,ICEV,Gasoline,1.5,138,—,188,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,370 TURBO 尊雅版 2.0T 9AT FWD,SUV,China,"279,800 ¥",Jul 2024,ICEV,Gasoline,2.0,192,—,261,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,370 TURBO 尊享版 2.0T 9AT AWD,SUV,China,"293,800 ¥",Jul 2024,ICEV,Gasoline,2.0,192,—,261,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,370 TURBO 尊耀版 2.0T 9AT AWD,SUV,China,"326,800 ¥",Jul 2024,ICEV,Gasoline,2.0,192,—,261,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
+Dongfeng Honda,UR-V,370 TURBO 尊耀黑爵士版 2.0T 9AT AWD,SUV,China,"329,800 ¥",Jul 2024,ICEV,Gasoline,2.0,192,—,261,—,—,https://car.autohome.com.cn/config/series/4304.html,verified
 Dongfeng Honda,CR-V,活力版 1.5T CVT FWD 5-seat,SUV,China,"137,900 ¥",—,ICEV,Gasoline,1.5,142,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
 Dongfeng Honda,CR-V,风尚版 1.5T CVT FWD 5-seat,SUV,China,"158,900 ¥",—,ICEV,Gasoline,1.5,142,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
 Dongfeng Honda,CR-V,风尚7座版 1.5T CVT FWD 7-seat,SUV,China,"165,900 ¥",—,ICEV,Gasoline,1.5,142,—,193,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,needs_review
