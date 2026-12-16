@@ -235,7 +235,7 @@ CREATE TABLE catalog_import_candidates (
   matched_modification_id BIGINT REFERENCES vehicle_modifications(id) ON DELETE RESTRICT,
   review_note TEXT,
   reviewed_at TIMESTAMPTZ,
-  reviewed_by BIGINT REFERENCES users(id) ON DELETE RESTRICT,
+  reviewed_by BIGINT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   CONSTRAINT catalog_candidate_confidence CHECK (
     match_confidence IS NULL OR match_confidence BETWEEN 0 AND 1
@@ -374,6 +374,9 @@ ALTER TABLE vehicle_technical_profiles
 ALTER TABLE source_vehicle_mappings
   ADD CONSTRAINT source_mappings_verified_by_fk
   FOREIGN KEY (verified_by) REFERENCES users(id) ON DELETE RESTRICT;
+ALTER TABLE catalog_import_candidates
+  ADD CONSTRAINT catalog_candidates_reviewed_by_fk
+  FOREIGN KEY (reviewed_by) REFERENCES users(id) ON DELETE RESTRICT;
 
 CREATE TABLE calculations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
