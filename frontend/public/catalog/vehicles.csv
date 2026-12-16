@@ -6,11 +6,6 @@ Changan Qiyuan,Q05,EV 506km 51.9kWh (2026),SUV,China,"95,900 ¥",Oct 2026,BEV,El
 Changan Qiyuan,Q05,EV 405km 40.3kWh (2025),SUV,China,"69,900 ¥",Nov 2025,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
 Changan Qiyuan,Q05,EV 405km 40.3kWh (2026),SUV,China,"99,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,405 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
 Changan Qiyuan,Q05,EV 506km 51.9kWh (2026),SUV,China,"109,900 ¥",Apr 2026,BEV,Electric,,120,54,,163,506 км (CLTC),https://www.autohome.com.cn/config/series/8241.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.3L Enjoy 5-seat Van,microvan,China,33900 CNY,2023,ICEV,Бензин,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Enjoy 6-seat,microvan,China,39900 CNY,2023,ICEV,Бензин,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Standard 6-seat,microvan,China,41900 CNY,2023,ICEV,Бензин,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Comfort 6-seat,microvan,China,43900 CNY,2023,ICEV,Бензин,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
-Changan Kuayue,Xingxing V3,2023 1.5L Luxury 6-seat,microvan,China,47900 CNY,2023,ICEV,Бензин,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
 Changan Kuayue,Xingxing V5 EV,2025 240km Zhixiang 2-seat 38.64kWh,Микрофургон,China,67800 CNY,2025/02,BEV,Электро,,,,,82,240 км (CLTC),,needs_review
 Changan Kuayue,Xingxing V5 EV,2025 259km Zhixiang 6-seat 38.64kWh,Микрофургон,China,68800 CNY,2025/02,BEV,Электро,,,,,82,259 км (CLTC),,needs_review
 Changan Kuayue,Xingxing V5 EV,2025 259km Luxury 7-seat 38.64kWh,Микрофургон,China,70800 CNY,2025/02,BEV,Электро,,,,,82,259 км (CLTC),,needs_review
@@ -143,3 +138,43 @@ Wuling,Star,EV 54.5kWh 100kW FWD (2025),Седан,China,"105,800 ¥",May 2025,B
 Wuling,Star,EV 54.5kWh 100kW FWD (2025),Седан,China,"115,800 ¥",May 2025,BEV,Electric,,100,45,,136,610 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
 Wuling,Star,EV 41.9kWh 100kW FWD (2024),Седан,China,"99,800 ¥",Apr 2024,BEV,Electric,,100,45,,136,410 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
 Wuling,Star,EV 54.5kWh 100kW FWD (2024),Седан,China,"99,800 ¥",Apr 2024,BEV,Electric,,100,45,,136,510 км (CLTC),https://www.autohome.com.cn/config/series/7349.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 6-seat passenger minibus 5MT,microvan,China,"35,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 6-seat passenger minibus 5MT,microvan,China,"41,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 6-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 6-seat passenger minibus 5MT,microvan,China,"47,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 7-seat passenger minibus 5MT,microvan,China,"36,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 7-seat passenger minibus 5MT,microvan,China,"41,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 7-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 7-seat passenger minibus 5MT,microvan,China,"47,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 5-seat passenger minibus 5MT,microvan,China,"36,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 5-seat passenger minibus 5MT,microvan,China,"41,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 5-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 5-seat passenger minibus 5MT,microvan,China,"47,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 5-seat cargo van 5MT,microvan,China,"35,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 5-seat cargo van 5MT,microvan,China,"40,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 5-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 5-seat cargo van 5MT,microvan,China,"46,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 2-seat cargo van 5MT,microvan,China,"35,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 78.5kW 107hp 2-seat cargo van 5MT,microvan,China,"40,900 ¥",2023,ICEV,Petrol,78.5,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 2-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.5L 79kW 107hp 2-seat cargo van 5MT,microvan,China,"46,900 ¥",2023,ICEV,Petrol,79,,,107,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 6-seat passenger minibus 5MT,microvan,China,"34,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 6-seat passenger minibus 5MT,microvan,China,"39,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 6-seat passenger minibus 5MT,microvan,China,"43,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 6-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 7-seat passenger minibus 5MT,microvan,China,"34,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 7-seat passenger minibus 5MT,microvan,China,"39,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 7-seat passenger minibus 5MT,microvan,China,"43,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 7-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat passenger minibus 5MT,microvan,China,"34,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat passenger minibus 5MT,microvan,China,"39,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat passenger minibus 5MT,microvan,China,"43,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat passenger minibus 5MT,microvan,China,"45,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat cargo van 5MT,microvan,China,"33,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat cargo van 5MT,microvan,China,"38,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat cargo van 5MT,microvan,China,"42,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 5-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 2-seat cargo van 5MT,microvan,China,"33,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 2-seat cargo van 5MT,microvan,China,"38,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 2-seat cargo van 5MT,microvan,China,"42,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
+Changan Kuayue,Xingxing V3,2023 1.3L 68kW 92hp 2-seat cargo van 5MT,microvan,China,"44,900 ¥",2023,ICEV,Petrol,68,,,92,,,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,needs_review
