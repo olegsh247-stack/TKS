@@ -20,6 +20,7 @@ type CatalogCar = {
   bodyType: string;
   country: string;
   engine: string;
+  engineDisplacement: string;
   iceKw: string;
   electricKw: string;
   electric30Kw: string;
@@ -89,6 +90,12 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       ?? trim.match(/\b20\d{2}\b/)?.[0]
       ?? "—";
 
+    const combinedElectricPower = value(row, "electric_power_kw_30s");
+    const electricPowerParts = combinedElectricPower === "—" ? [] : combinedElectricPower.split("/").map((part) => {
+      const match = part.trim().match(/^([\\d.]+)\\s*\\(([\\d.]+)\\)$/);
+      return { max: match?.[1] ?? "—", thirty: match?.[2] ?? "—" };
+    });
+
     return [{
       brand,
       model,
@@ -98,9 +105,10 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       bodyType: value(row, "body_style"),
       country: value(row, "market_country"),
       engine: value(row, "engine_label"),
+      engineDisplacement: value(row, "engine_displacement_l"),
       iceKw: value(row, "ice_power_kw"),
-      electricKw: value(row, "electric_power_kw"),
-      electric30Kw: value(row, "electric_power_30s_kw"),
+      electricKw: electricPowerParts.map((part) => part.max).join(" / ") || "—",
+      electric30Kw: electricPowerParts.map((part) => part.thirty).join(" / ") || "—",
       range: value(row, "range"),
       price: value(row, "price_raw"),
     }];
@@ -532,7 +540,7 @@ function App() {
                         <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
                         <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
                         <div><span>Тип</span><strong>{car.type || "—"}</strong></div>
-                        <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
+                        <div><span>Двигатель</span><strong>{car.engine && car.engine !== "—" ? car.engine : "—"}{car.engineDisplacement !== "—" ? ` · ${car.engineDisplacement} л` : ""}</strong></div>
                         <div><span>Мощность</span><strong>{power}</strong></div>
                         <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
                       </div>
