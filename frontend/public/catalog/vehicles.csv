@@ -1073,6 +1073,11 @@ Leapmotor,A10,505 LiDAR (2026),SUV,China,"86,800 ¥",Mar 2026,BEV,Pure electric,
 Leapmotor,A10,505S (2026),SUV,China,"92,800 ¥",Oct 2026,BEV,Pure electric,—,—,—,90,—,90,41,122,505 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/77022.html,verified
 Leapmotor,T03,310 Comfort (2025),Хэтчбек,China,"59,900 ¥",Feb 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,310 км (CLTC),—,https://car.autohome.com.cn/config/spec/71891.html,verified
 Leapmotor,T03,403 Comfort (2025),Хэтчбек,China,"69,900 ¥",Feb 2025,BEV,Pure electric,—,—,—,80,—,80,36,109,403 км (CLTC),—,https://car.autohome.com.cn/config/spec/71892.html,verified
+Li Auto,i8,2025 Max,SUV,China,"349,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,250,400,113,544,720 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/74102.html,needs_review
+Li Auto,i8,2025 Pro,SUV,China,"321,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,250,400,113,544,670 km (CLTC),Yes,https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-launches-li-i8-six-seat-battery-electric-family-suv,needs_review
+Li Auto,i8,2025 Ultra,SUV,China,"369,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,250,400,113,544,720 km (CLTC),Yes,https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-launches-li-i8-six-seat-battery-electric-family-suv,needs_review
+Li Auto,i8,2026 AWD High Performance,SUV,China,"339,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,150,250,400,113,544,720 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7727.html,needs_review
+Li Auto,i8,2026 RWD Long Range,SUV,China,"309,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,—,250,250,113,340,780 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7727.html,needs_review
 Li Auto,Li i6,2025 AWD Standard,SUV,China,"269,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,150,250,400,180,544,660 km (CLTC),Lidar,https://www.autohome.com.cn/spec/73545/,needs_review
 Li Auto,Li i6,2025 RWD Standard,SUV,China,"249,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,250,250,113,340,720 km (CLTC),Lidar,https://www.autohome.com.cn/spec/73544/,needs_review
 Li Auto,Li i6,2026 AWD Standard,SUV,China,"269,800 ¥",Oct 2026,BEV,Pure electric,—,—,—,150,250,400,180,544,710 km (CLTC),Lidar,https://www.autohome.com.cn/spec/79134,needs_review
