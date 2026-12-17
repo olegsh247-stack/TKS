@@ -16,6 +16,7 @@ type CatalogCar = {
   model: string;
   trim: string;
   year: string;
+  saleDate: string;
   type: string;
   bodyType: string;
   country: string;
@@ -100,6 +101,7 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       model,
       trim,
       year,
+      saleDate: saleDate,
       type: value(row, "powertrain"),
       bodyType: value(row, "body_style"),
       country: value(row, "market_country"),
@@ -541,7 +543,8 @@ function App() {
                         </div>
                       </div>
                       <div className="car-specs">
-                        <div><span>Год</span><strong>{shown(car.year)}</strong></div>
+                        <div><span>Дата продаж</span><strong>{shown(car.saleDate)}</strong></div>
+                        <div><span>Страна рынка</span><strong>{shown(car.country)}</strong></div>
                         <div><span>Тип кузова</span><strong>{shown(car.bodyType)}</strong></div>
                         <div><span>Тип силовой установки</span><strong>{shown(car.type)}</strong></div>
                         <div><span>Двигатель</span><strong>{shown(car.engine)}{car.engineDisplacement !== "—" ? ` · ${car.engineDisplacement} л` : ""}</strong></div>
