@@ -1217,6 +1217,36 @@ SAIC-Volkswagen,ID.6 X,2023 Upgrade Extreme Long Range Edition 150kW RWD,SUV,Chi
 SAIC-Volkswagen,ID.6 X,2023 Upgrade Performance AWD Edition 230kW AWD,SUV,China,"329,388 ¥",Apr 2023,BEV,Pure electric,—,—,—,80,150,230,104,313,555 km (CLTC),—,https://car.autohome.com.cn/config/spec/60746.html,verified
 SAIC-Volkswagen,ID.6 X,2023 Upgrade Pure Edition 132kW RWD,SUV,China,"259,888 ¥",Apr 2023,BEV,Pure electric,—,—,—,—,132,132,59,180,460 km (CLTC),—,https://car.autohome.com.cn/config/spec/60744.html,verified
 SAIC-Volkswagen,ID.6 X,2023 Upgrade Pure Long Range Edition 150kW RWD,SUV,China,"285,888 ¥",Apr 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,617 km (CLTC),—,https://car.autohome.com.cn/config/spec/60744.html,verified
+Volvo,XC40,2022 T3 Zhixing Fashion,SUV,China,264800 ¥,Jun 2021,ICEV,Gasoline,1.5,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51855.html,needs_review
+Volvo,XC40,2022 T4 AWD Zhixing Fashion,SUV,China,286800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51856.html,needs_review
+Volvo,XC40,2022 T4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51857.html,needs_review
+Volvo,XC40,2022 T4 AWD Zhiyuan Luxury Plus,SUV,China,354800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
+Volvo,XC40,2022 T4 AWD Zhiyuan Sport,SUV,China,318800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
+Volvo,XC40,2022 T4 AWD Zhiyuan Sport Plus,SUV,China,354800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
+Volvo,XC40,2023 B3 Zhixing Fashion,SUV,China,269800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B3 Zhiyuan Sport,SUV,China,286800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Luxury Plus,SUV,China,354800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Sport,SUV,China,318800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Sport Plus,SUV,China,354800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2024 B3 Zhixing Fashion,SUV,China,269800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63870.html,needs_review
+Volvo,XC40,2024 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63870.html,needs_review
+Volvo,XC40,2024 B3 Zhiyuan Sport,SUV,China,286800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63871.html,needs_review
+Volvo,XC40,2024 B4 AWD Zhiyan Sport,SUV,China,354800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63870.html,needs_review
+Volvo,XC40,2024 B4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63874.html,needs_review
+Volvo,XC40,2024 B4 AWD Zhiyuan Night Black,SUV,China,320800 ¥,Jun 2024,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
+Volvo,XC40,2024 B4 AWD Zhiyuan Sport,SUV,China,318800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63873.html,needs_review
+Volvo,XC40,2025 B3 Zhixing Fashion,SUV,China,269800 ¥,Sep 2024,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/70031.html,needs_review
+Volvo,XC40,2025 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Sep 2024,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/70032.html,needs_review
+Volvo,XC40,2025 B3 Zhiyuan Sport,SUV,China,286800 ¥,Sep 2024,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/70033.html,needs_review
+Volvo,XC40,2025 B4 AWD Zhiyan Sport,SUV,China,354800 ¥,Sep 2024,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/70036.html,needs_review
+Volvo,XC40,2025 B4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Sep 2024,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/70034.html,needs_review
+Volvo,XC40,2025 B4 AWD Zhiyuan Night Black,SUV,China,320800 ¥,Sep 2024,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/70035.html,needs_review
+Volvo,XC40,2026 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Jun 2025,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/73360.html,needs_review
+Volvo,XC40,2026 B4 AWD Zhiyan Sport,SUV,China,354800 ¥,Jun 2025,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/73360.html,needs_review
+Volvo,XC40,2026 B4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jun 2025,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/73360.html,needs_review
+Volvo,XC40,2026 B4 AWD Zhiyuan Night Black,SUV,China,320800 ¥,Jun 2025,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/73360.html,needs_review
 Wuling,Bingo Pro,330km Flagship 31.9kWh,Хэтчбек,China,"63,800 ¥",May 2026,BEV,Pure electric,—,—,—,65,—,65,29,88,330 км (CLTC),—,https://car.autohome.com.cn/config/spec/79961.html,verified
 Wuling,Bingo Pro,330km Flagship CATL 31.9kWh,Хэтчбек,China,"66,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,65,—,65,29,88,330 км (CLTC),—,https://car.autohome.com.cn/config/spec/79961.html,verified
 Wuling,Bingo Pro,330km Premium 31.9kWh,Хэтчбек,China,"56,800 ¥",May 2026,BEV,Pure electric,—,—,—,65,—,65,29,88,330 км (CLTC),—,https://car.autohome.com.cn/config/spec/79961.html,verified
