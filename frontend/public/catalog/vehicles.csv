@@ -1214,6 +1214,13 @@ Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,P
 Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
+Lynk & Co,Z10,2024 71kWh 602km RWD Pro,Sedan,China,186800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,200,—,90,272,602 km (CLTC),—,https://car.autohome.com.cn/config/spec/69474.html,needs_review
+Lynk & Co,Z10,2024 95kWh 680km AWD STARBUFF Intelligent Driving,Sedan,China,282800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,—,—,261,789,680 km (CLTC),—,https://car.autohome.com.cn/config/spec/68725.html,needs_review
+Lynk & Co,Z10,2024 95kWh 702km AWD Intelligent Driving Ultra,Sedan,China,262800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,—,—,261,789,702 km (CLTC),—,https://car.autohome.com.cn/config/spec/68725.html,needs_review
+Lynk & Co,Z10,2024 95kWh 766km RWD Max,Sedan,China,206800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,200,—,90,272,766 km (CLTC),—,https://car.autohome.com.cn/config/spec/69474.html,needs_review
+Lynk & Co,Z10,2024 95kWh 766km RWD STARBUFF,Sedan,China,216800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,200,—,90,272,766 km (CLTC),—,https://car.autohome.com.cn/config/spec/70101.html,needs_review
+Lynk & Co,Z10,2024 95kWh 806km RWD Intelligent Driving Max,Sedan,China,228800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,310,—,140,422,806 km (CLTC),—,https://car.autohome.com.cn/config/spec/68725.html,needs_review
+Lynk & Co,Z10,2025 95kWh 702km AWD Halo,Sedan,China,229800 ¥,Sep 2024,BEV,Pure electric,—,—,—,—,—,—,261,789,702 km (CLTC),—,https://car.autohome.com.cn/config/spec/70966.html,needs_review
 NIO,EC6,2022 100kWh Performance Edition,SUV,China,"494,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,615 km (NEDC),—,https://car.autohome.com.cn/config/spec/57708.html,verified
 NIO,EC6,2022 100kWh Signature Edition,SUV,China,"554,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,615 km (NEDC),—,https://car.autohome.com.cn/config/spec/57710.html,verified
 NIO,EC6,2022 100kWh Sport Edition,SUV,China,"454,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,160,320,144,435,605 km (NEDC),—,https://car.autohome.com.cn/config/spec/57706.html,verified
