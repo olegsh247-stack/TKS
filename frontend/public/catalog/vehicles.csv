@@ -394,6 +394,19 @@ FAW-Volkswagen,ID.7 VIZZION,2024 AIR 150kW RWD,Liftback,China,"227,777 ¥",Dec 2
 FAW-Volkswagen,ID.7 VIZZION,2024 Launch Edition 150kW RWD,Liftback,China,"230,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRIME 230kW AWD,Liftback,China,"262,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,80,150,230,104,313,570 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRO 150kW RWD,Liftback,China,"237,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
+GAC Toyota,Platinum 4X,2022 50.3kWh Elite,SUV,China,"199,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,150,—,150,68,204,400 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
+GAC Toyota,Platinum 4X,2022 66.7kWh Long Range Elite,SUV,China,"229,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
+GAC Toyota,Platinum 4X,2022 66.7kWh Long Range Pro,SUV,China,"249,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
+GAC Toyota,Platinum 4X,2022 66.7kWh X-MODE AWD Pro,SUV,China,"268,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,80,80,160,72,218,560 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
+GAC Toyota,Platinum 4X,2022 66.7kWh X-MODE AWD Ultra,SUV,China,"287,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,80,80,160,72,218,500 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
+GAC Toyota,Platinum 4X,2024 66.7kWh 560 AWD Max,SUV,China,"238,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,80,80,160,72,218,560 km (CLTC),—,https://car.autohome.com.cn/config/spec/65875.html,needs_review
+GAC Toyota,Platinum 4X,2024 66.7kWh 615 Air,SUV,China,"179,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/series/7520.html,needs_review
+GAC Toyota,Platinum 4X,2024 66.7kWh 615 Max,SUV,China,"219,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/series/7520.html,needs_review
+GAC Toyota,Platinum 4X,2024 66.7kWh 615 Pro,SUV,China,"199,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/series/7520.html,needs_review
+GAC Toyota,Platinum 4X,2025 66.7kWh 560 AWD Max,SUV,China,"238,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,80,80,160,72,218,560 km (CLTC),—,https://car.autohome.com.cn/config/spec/70808.html,needs_review
+GAC Toyota,Platinum 4X,2025 66.7kWh 615 Air,SUV,China,"179,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/70805.html,needs_review
+GAC Toyota,Platinum 4X,2025 66.7kWh 615 Max,SUV,China,"219,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/70805.html,needs_review
+GAC Toyota,Platinum 4X,2025 66.7kWh 615 Pro,SUV,China,"199,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/70805.html,needs_review
 Kia,Carnival,2021 2.0T Flagship Edition,MPV,China,"340,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52748.html,needs_review
 Kia,Carnival,2021 2.0T Luxury Edition,MPV,China,"288,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52745.html,needs_review
 Kia,Carnival,2021 2.0T Luxury Premium Edition,MPV,China,"320,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52747.html,needs_review
