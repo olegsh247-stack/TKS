@@ -377,6 +377,21 @@ FAW-Volkswagen,ID.7 VIZZION,2024 AIR 150kW RWD,Liftback,China,"227,777 ¥",Dec 2
 FAW-Volkswagen,ID.7 VIZZION,2024 Launch Edition 150kW RWD,Liftback,China,"230,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRIME 230kW AWD,Liftback,China,"262,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,80,150,230,104,313,570 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRO 150kW RWD,Liftback,China,"237,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
+Kia,Seltos,2023 1.4T DCT Luxury Edition,SUV,China,"14,190 ¥",Aug 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62397.html,needs_review
+Kia,Seltos,2023 1.4T DCT Prestige Edition,SUV,China,"15,190 ¥",Aug 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62398.html,needs_review
+Kia,Seltos,2023 1.4T DCT Prestige Plus Edition,SUV,China,"15,990 ¥",Aug 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62399.html,needs_review
+Kia,Seltos,2023 1.5L CVT Comfort Edition,SUV,China,"11,990 ¥",Apr 2023,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://www.autohome.com.cn/7201/sale.html,needs_review
+Kia,Seltos,2023 1.5L CVT Fashion Edition,SUV,China,"10,990 ¥",Apr 2023,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://www.autohome.com.cn/7201/sale.html,needs_review
+Kia,Seltos,2023 1.5L CVT Luxury Edition,SUV,China,"12,990 ¥",Apr 2023,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62396.html,needs_review
+Kia,Seltos,2023 1.5L CVT Prestige Edition,SUV,China,"13,990 ¥",Apr 2023,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62296.html,needs_review
+Kia,Seltos,2026 1.4T DCT Luxury Edition,SUV,China,"14,190 ¥",Jul 2025,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73684,needs_review
+Kia,Seltos,2026 1.4T DCT Prestige Edition,SUV,China,"15,190 ¥",Jul 2025,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73685,needs_review
+Kia,Seltos,2026 1.4T DCT Prestige Plus Edition,SUV,China,"15,990 ¥",Jul 2025,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73686,needs_review
+Kia,Seltos,2026 1.5L IVT Comfort Edition,SUV,China,"11,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73681,needs_review
+Kia,Seltos,2026 1.5L IVT Fashion Edition,SUV,China,"10,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73680,needs_review
+Kia,Seltos,2026 1.5L IVT Luxury Comfort Edition,SUV,China,"12,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73682,needs_review
+Kia,Seltos,2026 1.5L IVT Luxury Edition,SUV,China,"12,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73659,needs_review
+Kia,Seltos,2026 1.5L IVT Prestige Edition,SUV,China,"13,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73683,needs_review
 Kia,Sportage,2023 1.5T 2WD Luxury Edition,SUV,China,"179,800 ¥",Nov 2022,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2023 1.5T 2WD Prestige Edition,SUV,China,"189,800 ¥",Nov 2022,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2023 2.0L HEV 2WD Flagship Edition,SUV,China,"237,800 ¥",Nov 2022,HEV,Gasoline-electric hybrid,2.0,110,150,44.2,—,147,20,60.1,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
