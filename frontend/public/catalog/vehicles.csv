@@ -416,6 +416,46 @@ FAW-Volkswagen,ID.7 VIZZION,2024 AIR 150kW RWD,Liftback,China,"227,777 ¥",Dec 2
 FAW-Volkswagen,ID.7 VIZZION,2024 Launch Edition 150kW RWD,Liftback,China,"230,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRIME 230kW AWD,Liftback,China,"262,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,80,150,230,104,313,570 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRO 150kW RWD,Liftback,China,"237,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
+GAC Toyota,Levin,2022 185T CVT Luxury,Sedan,China,"129,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 185T CVT Sport,Sedan,China,"135,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 185T CVT Tech,Sedan,China,"139,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Dual Engine 1.8H E-CVT Entry,Sedan,China,"133,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Dual Engine 1.8H E-CVT Leading,Sedan,China,"136,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Dual Engine 1.8H E-CVT Luxury,Sedan,China,"142,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Dual Engine 1.8H E-CVT Premium,Sedan,China,"152,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Dual Engine 1.8H E-CVT Sport,Sedan,China,"148,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Dual Engine 1.8H E-CVT Tech,Sedan,China,"150,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 Facelift TNGA 1.5L CVT Entry,Sedan,China,"113,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 TNGA 1.5L CVT Elite,Sedan,China,"111,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 TNGA 1.5L CVT Entry,Sedan,China,"113,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 TNGA 1.5L CVT Leading,Sedan,China,"118,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 TNGA 1.5L CVT Luxury,Sedan,China,"127,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2022 TNGA 1.5L CVT Sport,Sedan,China,"131,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
+GAC Toyota,Levin,2023 185T CVT Luxury,Sedan,China,"129,800 ¥",Mar 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 185T CVT Sport,Sedan,China,"135,800 ¥",Mar 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 Intelligent Hybrid Twin Engine 1.8L Leading,Sedan,China,"133,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 Intelligent Hybrid Twin Engine 1.8L Luxury,Sedan,China,"139,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 Intelligent Hybrid Twin Engine 1.8L Sport,Sedan,China,"148,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 TNGA 1.5L CVT Entry,Sedan,China,"113,800 ¥",Mar 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 TNGA 1.5L CVT Leading,Sedan,China,"118,800 ¥",Mar 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 TNGA 1.5L CVT Luxury,Sedan,China,"127,800 ¥",Mar 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2023 TNGA 1.5L CVT Sport,Sedan,China,"133,800 ¥",Mar 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462.html,needs_review
+GAC Toyota,Levin,2024 185T CVT Luxury,Sedan,China,"129,800 ¥",Mar 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/66667.html,needs_review
+GAC Toyota,Levin,2024 185T CVT Sport,Sedan,China,"135,800 ¥",Mar 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/66667.html,needs_review
+GAC Toyota,Levin,2024 Intelligent Hybrid Twin Engine 1.8L Knight Edition,Sedan,China,"137,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/66667.html,needs_review
+GAC Toyota,Levin,2024 Intelligent Hybrid Twin Engine 1.8L Leading,Sedan,China,"129,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/66667.html,needs_review
+GAC Toyota,Levin,2024 Intelligent Hybrid Twin Engine 1.8L Luxury,Sedan,China,"135,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/66667.html,needs_review
+GAC Toyota,Levin,2024 Intelligent Hybrid Twin Engine 1.8L Sport,Sedan,China,"148,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/66667.html,needs_review
+GAC Toyota,Levin,2026 Levin L 185T Luxury,Sedan,China,"129,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L 2.0L Leading,Sedan,China,"132,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L 2.0L Leading PLUS,Sedan,China,"137,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L 2.0L Luxury,Sedan,China,"142,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L 2.0L Luxury PLUS,Sedan,China,"147,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L Intelligent Hybrid Twin Engine 1.8L Leading,Sedan,China,"129,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L Intelligent Hybrid Twin Engine 1.8L Leading PLUS,Sedan,China,"134,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L Intelligent Hybrid Twin Engine 1.8L Luxury,Sedan,China,"135,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L Intelligent Hybrid Twin Engine 1.8L Luxury PLUS,Sedan,China,"140,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
+GAC Toyota,Levin,2026 Levin L Intelligent Hybrid Twin Engine 1.8L Premium,Sedan,China,"148,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/76055.html,needs_review
 GAC Toyota,Platinum 4X,2022 50.3kWh Elite,SUV,China,"199,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,150,—,150,68,204,400 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
 GAC Toyota,Platinum 4X,2022 66.7kWh Long Range Elite,SUV,China,"229,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
 GAC Toyota,Platinum 4X,2022 66.7kWh Long Range Pro,SUV,China,"249,800 ¥",Oct 2022,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/56854.html,needs_review
