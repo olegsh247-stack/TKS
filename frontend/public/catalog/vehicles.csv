@@ -69,13 +69,13 @@ Wuling,Xingchen,1.5T CVT Star Brilliance,SUV,China,"89,800 ¥",Sep 2021,ICEV,Gas
 Wuling,Xingchen,1.5T CVT Star Glory,SUV,China,"99,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
 Wuling,Xingchen,2.0L DHT Electric Power,SUV,China,"99,800 ¥",Aug 2022,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
 Wuling,Xingchen,2.0L DHT Electric Speed,SUV,China,"109,800 ¥",Aug 2022,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://www.autohome.com.cn/config/series/6117.html#pvareaid=3454437,needs_review
-Wuling,Capgemini,2023 2.0L DHT 悦享型 FWD,MPV,China,"129,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/61221.html,needs_review
-Wuling,Capgemini,2023 2.0L DHT 臻享型 FWD,MPV,China,"139,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/61169.html,needs_review
-Wuling,Capgemini,2023 280T 1.5T CVT 超越型 FWD,MPV,China,"109,800 ¥",Nov 2023,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,2023 280T 1.5T CVT 卓越型 FWD,MPV,China,"119,800 ¥",Nov 2023,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5772.html,needs_review
-Wuling,Capgemini,2022 1.5T 6MT 精英型 FWD,MPV,China,"85,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
-Wuling,Capgemini,2022 1.5T CVT 精英型 FWD,MPV,China,"95,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
-Wuling,Capgemini,2022 280T 1.5T CVT 尊贵型 FWD,MPV,China,"115,800 ¥",Feb 2022,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+Wuling,Capgemini,2023 2.0L DHT 悦享型 FWD,MPV,China,"129,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/61221.html,verified
+Wuling,Capgemini,2023 2.0L DHT 臻享型 FWD,MPV,China,"139,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/61169.html,verified
+Wuling,Capgemini,2023 280T 1.5T CVT 超越型 FWD,MPV,China,"109,800 ¥",Nov 2023,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5772.html,verified
+Wuling,Capgemini,2023 280T 1.5T CVT 卓越型 FWD,MPV,China,"119,800 ¥",Nov 2023,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5772.html,verified
+Wuling,Capgemini,2022 1.5T 6MT 精英型 FWD,MPV,China,"85,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,verified
+Wuling,Capgemini,2022 1.5T CVT 精英型 FWD,MPV,China,"95,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59561.html,verified
+Wuling,Capgemini,2022 280T 1.5T CVT 尊贵型 FWD,MPV,China,"115,800 ¥",Feb 2022,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,verified
 Wuling,Hongguang PLUS,2020 1.5L MT Standard 5-seat,MPV,China,"58,800 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45567.html,verified
 Wuling,Hongguang PLUS,2020 1.5L MT Standard 7-seat,MPV,China,"59,900 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45675.html,verified
 Wuling,Hongguang PLUS,2020 1.5L MT Standard 8-seat,MPV,China,"60,800 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45676.html,verified
@@ -293,10 +293,10 @@ Changan Qiyuan,Q07,2027 215激光尊享型 1.5L PHEV,SUV,China,"139,800 ¥",Oct 
 Changan Qiyuan,Q07,2027 215激光理享型 1.5L PHEV,SUV,China,"149,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,72,98,180,—,180,81,245,215 км (CLTC) / 166 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
 Changan Qiyuan,Q07,2027 215激光超享型 1.5T PHEV,SUV,China,"159,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,110,150,180,—,180,81,245,215 км (CLTC) / 163 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
 Changan Qiyuan,Q07,2027 215激光耀享型 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,110,150,180,—,180,81,245,215 км (CLTC) / 163 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
-Wuling,Capgemini,2023 2.0L DHT 奢享型 FWD,MPV,China,"149,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/60433.html,needs_review
-Wuling,Capgemini,2022 1.5T CVT 尊贵型 FWD,MPV,China,"106,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
-Wuling,Capgemini,2022 1.5T CVT 旗舰型 FWD,MPV,China,"116,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
-Wuling,Capgemini,2022 280T 1.5T CVT 旗舰型 FWD,MPV,China,"125,800 ¥",Feb 2022,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,needs_review
+Wuling,Capgemini,2023 2.0L DHT 奢享型 FWD,MPV,China,"149,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/60433.html,verified
+Wuling,Capgemini,2022 1.5T CVT 尊贵型 FWD,MPV,China,"106,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59562.html,verified
+Wuling,Capgemini,2022 1.5T CVT 旗舰型 FWD,MPV,China,"116,800 ¥",Sep 2022,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59563.html,verified
+Wuling,Capgemini,2022 280T 1.5T CVT 旗舰型 FWD,MPV,China,"125,800 ¥",Feb 2022,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/59560.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV Pure 448km 54.3kWh RWD,SUV,China,"149,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,448 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV PURE+ 601km 80.4kWh RWD,SUV,China,"185,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV Dark Knight PRO 601km 80.4kWh RWD,SUV,China,"207,600 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
