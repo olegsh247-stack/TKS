@@ -89,9 +89,6 @@ BYD,Yuan Up,2027 Galloping Edition 401km Navigator,SUV,China,"81,800 ¥",Sep 202
 BYD,Yuan Up,2027 Galloping Edition 401km Vitality,SUV,China,"89,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,401 km (CLTC),—,https://car.autohome.com.cn/config/spec/79188.html,verified
 BYD,Yuan Up,2027 Galloping Edition 501km Beyond,SUV,China,"94,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,501 km (CLTC),—,https://car.autohome.com.cn/config/spec/77044.html,verified
 BYD,Yuan Up,2027 Galloping Edition 501km Excellence,SUV,China,"104,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,501 km (CLTC),—,https://car.autohome.com.cn/config/spec/77045.html,verified
-Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy Edition,Седан,China,"93,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,158,—,158,71,215,145 км (CLTC) / 115 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
-Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship Edition,Седан,China,"99,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,158,—,158,71,215,145 км (CLTC) / 115 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
-Changan,Eado PHEV,2025 1.5L PHEV 70km Smart New Blue Whale Beyond Edition,Седан,China,"84,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,140,—,140,63,190,70 км (CLTC) / 53 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
 Changan Kuayue,Xingxing V3,2023 1.3L Comfort 2-seat cargo van 5MT,Микрофургон,China,"42,900 ¥",Jul 2023,ICEV,Gasoline,1.3,68,92,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,verified
 Changan Kuayue,Xingxing V3,2023 1.3L Comfort 5-seat cargo van 5MT,Микрофургон,China,"42,900 ¥",Jul 2023,ICEV,Gasoline,1.3,68,92,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,verified
 Changan Kuayue,Xingxing V3,2023 1.3L Comfort 5-seat passenger minibus 5MT,Микрофургон,China,"43,900 ¥",Jul 2023,ICEV,Gasoline,1.3,68,92,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/6489.html#pvareaid=3454437,verified
@@ -239,6 +236,9 @@ Changan Qiyuan,Q07,2027 215 Laser Premium Edition 1.5L PHEV,SUV,China,"139,800 �
 Changan Qiyuan,Q07,2027 215 Laser Radiance Edition 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,110,150,180,—,180,81,245,215 км (CLTC) / 163 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
 Changan Qiyuan,Q07,2027 215 Laser Smart Comfort Edition 1.5L PHEV,SUV,China,"149,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,72,98,180,—,180,81,245,215 км (CLTC) / 166 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
 Changan Qiyuan,Q07,2027 215 Laser Ultra Comfort Edition 1.5T PHEV,SUV,China,"159,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,110,150,180,—,180,81,245,215 км (CLTC) / 163 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
+Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy Edition,Седан,China,"93,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,158,—,158,71,215,145 км (CLTC) / 115 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
+Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship Edition,Седан,China,"99,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,158,—,158,71,215,145 км (CLTC) / 115 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
+Changan,Eado PHEV,2025 1.5L PHEV 70km Smart New Blue Whale Beyond Edition,Седан,China,"84,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,140,—,140,63,190,70 км (CLTC) / 53 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
 Chery,Domi,2025 305km Comfort Edition,Hatchback,China,"59,900 ¥",Jun 2025,BEV,Pure electric,—,—,—,40,—,40,18,54,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/72240.html,needs_review
 Chery,Domi,2025 405km Comfort Edition,Hatchback,China,"69,900 ¥",Jun 2025,BEV,Pure electric,—,—,—,40,—,40,18,54,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/72241.html,needs_review
 Chery,Fengyun T7,2026 600km Comfort Edition,SUV,China,"108,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,178,—,178,80,242,600 km (CLTC),—,https://car.autohome.com.cn/config/spec/77784.html,needs_review
@@ -278,6 +278,9 @@ Chery,QQ3 EV,2026 420km Enthusiast Edition,Hatchback,China,"68,900 ¥",Mar 2026,
 Chery,QQ3 EV,2026 420km Modern Edition,Hatchback,China,"88,900 ¥",Sep 2026,BEV,Pure electric,—,—,—,—,90,90,41,122,420 km (CLTC),—,https://qq.chery.cn/vehicles/qq3modern/config/,needs_review
 Chery,QQ3 EV,2026 420km Share Edition,Hatchback,China,"78,900 ¥",Mar 2026,BEV,Pure electric,—,—,—,—,90,90,41,122,420 km (CLTC),—,https://www.autohome.com.cn/spec/76577/,needs_review
 Chery,QQ3 EV,2026 420km Smart Driving Edition,Hatchback,China,"120,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,90,90,41,122,420 km (CLTC),—,https://car.autohome.com.cn/config/spec/79954.html,needs_review
+Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO 6MT Extreme Performance Edition FWD,Хэтчбек,China,"159,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
+Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO CVT Extreme Leap Edition FWD,Хэтчбек,China,"145,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
+Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO CVT Extreme Sharp Edition FWD,Хэтчбек,China,"153,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Max E-CVT,Седан,China,"177,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
@@ -286,9 +289,6 @@ Dongfeng Honda,Civic,2026 1.5T 129hp CVT 180TURBO Smart Fun,Седан,China,"97
 Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO 20th Anniversary Edition,Седан,China,"113,900 ¥",Apr 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Max,Седан,China,"129,900 ¥",Apr 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Plus,Седан,China,"109,900 ¥",Apr 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/135/params,verified
-Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO 6MT Extreme Performance Edition FWD,Хэтчбек,China,"159,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
-Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO CVT Extreme Leap Edition FWD,Хэтчбек,China,"145,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
-Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO CVT Extreme Sharp Edition FWD,Хэтчбек,China,"153,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
 Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT AWD Fashion Edition 5-seat,SUV,China,"171,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
 Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Dynamic Edition 5-seat,SUV,China,"137,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
 Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Fashion Edition 5-seat,SUV,China,"158,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
@@ -351,34 +351,6 @@ FAW Toyota,bZ5,2027 65.28kWh 550 PRO Intelligent Driving,SUV,China,"159,800 ¥",
 FAW Toyota,bZ5,2027 73.98kWh 630 MAX Intelligent Driving,SUV,China,"199,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
 FAW Toyota,bZ5,2027 73.98kWh 630 PRO,SUV,China,"159,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
 FAW Toyota,bZ5,2027 73.98kWh 630 PRO Intelligent Driving,SUV,China,"179,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
-FAW Toyota,Corolla,2022 1.2T S-CVT Pioneer PLUS,Sedan,China,"122,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/57267.html,needs_review
-FAW Toyota,Corolla,2022 Dual Engine 1.8L E-CVT Pioneer,Sedan,China,"135,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/spec/57283.html,needs_review
-FAW Toyota,Corolla,2022 TNGA 1.5L CVT Pioneer,Sedan,China,"119,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-17609.html,needs_review
-FAW Toyota,Corolla,2022 TNGA 1.5L Manual Pioneer,Sedan,China,"109,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-17609.html,needs_review
-FAW Toyota,Corolla,2023 1.2T Elite,Sedan,China,"128,800 ¥",May 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.2T Pioneer,Sedan,China,"122,800 ¥",May 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.5L 20th Anniversary Platinum Commemorative Edition,Sedan,China,"127,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.5L Elite,Sedan,China,"125,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.5L Flagship,Sedan,China,"132,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.5L Pioneer,Sedan,China,"116,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Elite,Sedan,China,"139,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Flagship,Sedan,China,"155,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
-FAW Toyota,Corolla,2024 1.2T Elite,Sedan,China,"128,800 ¥",Jul 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
-FAW Toyota,Corolla,2024 1.2T Pioneer,Sedan,China,"122,800 ¥",Jul 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
-FAW Toyota,Corolla,2024 1.5L Pioneer,Sedan,China,"116,800 ¥",Jul 2024,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
-FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Elite,Sedan,China,"137,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
-FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Flagship,Sedan,China,"155,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
-FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
-FAW Toyota,Corolla,2025 1.2T Elite,Sedan,China,"128,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
-FAW Toyota,Corolla,2025 1.2T Pioneer,Sedan,China,"122,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
-FAW Toyota,Corolla,2025 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
-FAW Toyota,Corolla,2026 1.2T Elite,Sedan,China,"124,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
-FAW Toyota,Corolla,2026 1.2T Pioneer,Sedan,China,"118,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
-FAW Toyota,Corolla,2026 1.8L Dual Engine Elite,Sedan,China,"136,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
-FAW Toyota,Corolla,2026 1.8L Dual Engine Flagship,Sedan,China,"146,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
-FAW Toyota,Corolla,2026 1.8L Dual Engine Pioneer,Sedan,China,"126,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
-FAW Toyota,Corolla,2026 2.0L Gasoline Elite,Sedan,China,"149,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
 FAW Toyota,Corolla Ruifang,2022 2.0L CVT Elite,SUV,China,"139,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/55094.html,needs_review
 FAW Toyota,Corolla Ruifang,2022 2.0L CVT Flagship,SUV,China,"169,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/55094.html,needs_review
 FAW Toyota,Corolla Ruifang,2022 2.0L CVT Luxury,SUV,China,"149,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/55094.html,needs_review
@@ -411,6 +383,34 @@ FAW Toyota,Corolla Ruifang,2026 2.0L CVT Pioneer,SUV,China,"126,800 ¥",Oct 2025
 FAW Toyota,Corolla Ruifang,2026 2.0L Intelligent Hybrid Twin Engine Elite,SUV,China,"149,800 ¥",Oct 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/series/6428.html,needs_review
 FAW Toyota,Corolla Ruifang,2026 2.0L Intelligent Hybrid Twin Engine Luxury,SUV,China,"159,800 ¥",Oct 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/series/6428.html,needs_review
 FAW Toyota,Corolla Ruifang,2026 2.0L Intelligent Hybrid Twin Engine Pioneer,SUV,China,"139,800 ¥",Oct 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/series/6428.html,needs_review
+FAW Toyota,Corolla,2022 1.2T S-CVT Pioneer PLUS,Sedan,China,"122,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/57267.html,needs_review
+FAW Toyota,Corolla,2022 Dual Engine 1.8L E-CVT Pioneer,Sedan,China,"135,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/spec/57283.html,needs_review
+FAW Toyota,Corolla,2022 TNGA 1.5L CVT Pioneer,Sedan,China,"119,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-17609.html,needs_review
+FAW Toyota,Corolla,2022 TNGA 1.5L Manual Pioneer,Sedan,China,"109,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-17609.html,needs_review
+FAW Toyota,Corolla,2023 1.2T Elite,Sedan,China,"128,800 ¥",May 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.2T Pioneer,Sedan,China,"122,800 ¥",May 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L 20th Anniversary Platinum Commemorative Edition,Sedan,China,"127,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L Elite,Sedan,China,"125,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L Flagship,Sedan,China,"132,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L Pioneer,Sedan,China,"116,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Elite,Sedan,China,"139,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Flagship,Sedan,China,"155,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2024 1.2T Elite,Sedan,China,"128,800 ¥",Jul 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.2T Pioneer,Sedan,China,"122,800 ¥",Jul 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.5L Pioneer,Sedan,China,"116,800 ¥",Jul 2024,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Elite,Sedan,China,"137,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Flagship,Sedan,China,"155,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2025 1.2T Elite,Sedan,China,"128,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
+FAW Toyota,Corolla,2025 1.2T Pioneer,Sedan,China,"122,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
+FAW Toyota,Corolla,2025 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
+FAW Toyota,Corolla,2026 1.2T Elite,Sedan,China,"124,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.2T Pioneer,Sedan,China,"118,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.8L Dual Engine Elite,Sedan,China,"136,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.8L Dual Engine Flagship,Sedan,China,"146,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.8L Dual Engine Pioneer,Sedan,China,"126,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 2.0L Gasoline Elite,Sedan,China,"149,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
 FAW Toyota,Prado,2024 2.4T All-Round TX 5-Seater,SUV,China,"519,800 ¥",Apr 2024,HEV,Gasoline-electric hybrid,2.4,207,282,40,—,243,18,54,—,—,https://car.autohome.com.cn/config/spec/66898.html,needs_review
 FAW Toyota,Prado,2024 2.4T All-Round TX 6-Seater,SUV,China,"519,800 ¥",Apr 2024,HEV,Gasoline-electric hybrid,2.4,207,282,40,—,243,18,54,—,—,https://car.autohome.com.cn/config/spec/66898.html,needs_review
 FAW Toyota,Prado,2024 2.4T Crossing BX 5-Seater,SUV,China,"459,800 ¥",Apr 2024,HEV,Gasoline-electric hybrid,2.4,207,282,40,—,243,18,54,—,—,https://car.autohome.com.cn/config/spec/66836.html,needs_review
@@ -638,6 +638,49 @@ GAC Toyota,Platinum 4X,2025 66.7kWh 560 AWD Max,SUV,China,"238,800 ¥",Nov 2024,
 GAC Toyota,Platinum 4X,2025 66.7kWh 615 Air,SUV,China,"179,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/70805.html,needs_review
 GAC Toyota,Platinum 4X,2025 66.7kWh 615 Max,SUV,China,"219,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/70805.html,needs_review
 GAC Toyota,Platinum 4X,2025 66.7kWh 615 Pro,SUV,China,"199,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,615 km (CLTC),—,https://car.autohome.com.cn/config/spec/70805.html,needs_review
+Geely Auto,Galaxy E5,2024 440km Explorer,SUV,China,"119,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,440 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
+Geely Auto,Galaxy E5,2024 440km Launch,SUV,China,"109,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,440 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
+Geely Auto,Galaxy E5,2024 530km Expedition,SUV,China,"125,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
+Geely Auto,Galaxy E5,2024 530km Explorer,SUV,China,"135,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
+Geely Auto,Galaxy E5,2024 530km Starship,SUV,China,"145,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
+Geely Auto,Galaxy E5,2025 530km Business Edition,SUV,China,"179,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/68999.html,needs_review
+Geely Auto,Galaxy E5,2026 530km Explorer Edition,SUV,China,"119,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
+Geely Auto,Galaxy E5,2026 530km Launch Edition,SUV,China,"109,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
+Geely Auto,Galaxy E5,2026 610km Explore+ Edition,SUV,China,"135,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,610 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
+Geely Auto,Galaxy E5,2026 610km Starship Edition,SUV,China,"145,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,610 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
+Geely Auto,Galaxy E5,2026 610km Voyage Edition,SUV,China,"125,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,610 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
+Geely Auto,Galaxy E5,2027 530km Global Classic Edition,SUV,China,"107,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
+Geely Auto,Galaxy E5,2027 550km Smart Charging Explorer Edition,SUV,China,"125,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,550 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
+Geely Auto,Galaxy E5,2027 550km Smart Charging Launch Edition,SUV,China,"117,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,550 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
+Geely Auto,Galaxy E5,2027 550km Smart Charging LiDAR Edition,SUV,China,"137,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,550 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
+Geely Auto,Galaxy E5,2027 635km Smart Charging Explore+ Edition,SUV,China,"135,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,635 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
+Geely Auto,Galaxy E5,2027 635km Smart Charging LiDAR Edition,SUV,China,"147,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
+Geely Auto,Panda,2023 Panda mini 120km Asian Games Bear,Hatchback,China,"29,900 ¥",Aug 2023,BEV,Pure electric,—,—,—,—,20,20,9,27,120 km (CLTC),—,https://car.autohome.com.cn/config/spec/61382.html,needs_review
+Geely Auto,Panda,2023 Panda mini 120km Super Cute Bear,Hatchback,China,"42,900 ¥",Aug 2023,BEV,Pure electric,—,—,—,—,20,20,9,27,120 km (CLTC),—,https://car.autohome.com.cn/config/spec/61382.html,needs_review
+Geely Auto,Panda,2023 Panda mini 200km Lingdong Bear,Hatchback,China,"53,900 ¥",Feb 2023,BEV,Pure electric,—,—,—,—,30,30,14,41,200 km (CLTC),—,https://car.autohome.com.cn/config/spec/59420.html,needs_review
+Geely Auto,Panda,2024 Panda mini 200km Endurance Bear,Hatchback,China,"49,900 ¥",Apr 2024,BEV,Pure electric,—,—,—,—,30,30,14,41,200 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
+Geely Auto,Panda,2025 Panda 210km Karting,Hatchback,China,"46,900 ¥",Nov 2024,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
+Geely Auto,Panda,2025 Panda mini 210km Vitality Bear,Hatchback,China,"49,900 ¥",Apr 2025,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
+Geely Auto,Panda,2026 Panda 210km Karting CATL Edition,Hatchback,China,"49,900 ¥",Sep 2026,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
+Geely Auto,Panda,2026 Panda 210km Warrior,Hatchback,China,"50,900 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
+Geely Auto,Star Wish,2025 310km Dream,Hatchback,China,"76,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
+Geely Auto,Star Wish,2025 310km Youth,Hatchback,China,"68,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
+Geely Auto,Star Wish,2025 410km Freedom,Hatchback,China,"81,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
+Geely Auto,Star Wish,2025 UP 410km Explore,Hatchback,China,"87,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
+Geely Auto,Star Wish,2025 UP 410km Explore+,Hatchback,China,"97,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
+Geely Auto,Star Wish,2026 310km Dream,Hatchback,China,"76,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 310km Windward,Hatchback,China,"71,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 310km Yearning,Hatchback,China,"64,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 310km Youth,Hatchback,China,"68,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 410km Ease,Hatchback,China,"76,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 410km Explore,Hatchback,China,"87,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 410km Freedom,Hatchback,China,"81,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 410km Windward,Hatchback,China,"78,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 410km Yearning,Hatchback,China,"71,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 460km STAR Ace,Hatchback,China,"91,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,460 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 480km Explore,Hatchback,China,"86,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,480 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 480km Explore+,Hatchback,China,"94,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,480 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely Auto,Star Wish,2026 480km STAR Chill,Hatchback,China,"91,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,480 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
 Geely,Binyue,2022 Binyue COOL 1.5TD DCT Battle Edition,SUV,China,"119,800 ¥",Aug 2022,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58383.html,needs_review
 Geely,Binyue,2022 Binyue COOL 1.5TD DCT Engine Edition,SUV,China,"109,800 ¥",Aug 2022,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58383.html,needs_review
 Geely,Binyue,2022 Binyue COOL 1.5TD DCT Hot Edition,SUV,China,"99,800 ¥",Aug 2022,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58383.html,needs_review
@@ -746,49 +789,35 @@ Geely,ICON,2025 Linglong Qingcheng Edition,SUV,China,"96,900 ¥",May 2024,ICEV,G
 Geely,ICON,2025 Linglong Ruyi Edition,SUV,China,"105,900 ¥",May 2024,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4813.html,needs_review
 Geely,ICON,2026 Chocolate 1.5TD Pure Elegance Edition,SUV,China,"89,800 ¥",Jul 2025,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4813.html,needs_review
 Geely,ICON,2026 Chocolate 1.5TD Pure Refinement Edition,SUV,China,"95,800 ¥",Jul 2025,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4813.html,needs_review
-Geely Auto,Galaxy E5,2024 440km Explorer,SUV,China,"119,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,440 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
-Geely Auto,Galaxy E5,2024 440km Launch,SUV,China,"109,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,440 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
-Geely Auto,Galaxy E5,2024 530km Expedition,SUV,China,"125,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
-Geely Auto,Galaxy E5,2024 530km Explorer,SUV,China,"135,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
-Geely Auto,Galaxy E5,2024 530km Starship,SUV,China,"145,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
-Geely Auto,Galaxy E5,2025 530km Business Edition,SUV,China,"179,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/68999.html,needs_review
-Geely Auto,Galaxy E5,2026 530km Explorer Edition,SUV,China,"119,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
-Geely Auto,Galaxy E5,2026 530km Launch Edition,SUV,China,"109,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
-Geely Auto,Galaxy E5,2026 610km Explore+ Edition,SUV,China,"135,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,610 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
-Geely Auto,Galaxy E5,2026 610km Starship Edition,SUV,China,"145,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,610 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
-Geely Auto,Galaxy E5,2026 610km Voyage Edition,SUV,China,"125,800 ¥",Jul 2025,BEV,Pure electric,—,—,—,160,—,160,72,218,610 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-22686.html,needs_review
-Geely Auto,Galaxy E5,2027 530km Global Classic Edition,SUV,China,"107,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
-Geely Auto,Galaxy E5,2027 550km Smart Charging Explorer Edition,SUV,China,"125,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,550 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
-Geely Auto,Galaxy E5,2027 550km Smart Charging Launch Edition,SUV,China,"117,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,550 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
-Geely Auto,Galaxy E5,2027 550km Smart Charging LiDAR Edition,SUV,China,"137,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,550 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
-Geely Auto,Galaxy E5,2027 635km Smart Charging Explore+ Edition,SUV,China,"135,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,635 km (CLTC),—,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
-Geely Auto,Galaxy E5,2027 635km Smart Charging LiDAR Edition,SUV,China,"147,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,245,—,245,110,333,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7650-24426.html,needs_review
-Geely Auto,Panda,2023 Panda mini 120km Asian Games Bear,Hatchback,China,"29,900 ¥",Aug 2023,BEV,Pure electric,—,—,—,—,20,20,9,27,120 km (CLTC),—,https://car.autohome.com.cn/config/spec/61382.html,needs_review
-Geely Auto,Panda,2023 Panda mini 120km Super Cute Bear,Hatchback,China,"42,900 ¥",Aug 2023,BEV,Pure electric,—,—,—,—,20,20,9,27,120 km (CLTC),—,https://car.autohome.com.cn/config/spec/61382.html,needs_review
-Geely Auto,Panda,2023 Panda mini 200km Lingdong Bear,Hatchback,China,"53,900 ¥",Feb 2023,BEV,Pure electric,—,—,—,—,30,30,14,41,200 km (CLTC),—,https://car.autohome.com.cn/config/spec/59420.html,needs_review
-Geely Auto,Panda,2024 Panda mini 200km Endurance Bear,Hatchback,China,"49,900 ¥",Apr 2024,BEV,Pure electric,—,—,—,—,30,30,14,41,200 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
-Geely Auto,Panda,2025 Panda 210km Karting,Hatchback,China,"46,900 ¥",Nov 2024,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
-Geely Auto,Panda,2025 Panda mini 210km Vitality Bear,Hatchback,China,"49,900 ¥",Apr 2025,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
-Geely Auto,Panda,2026 Panda 210km Karting CATL Edition,Hatchback,China,"49,900 ¥",Sep 2026,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
-Geely Auto,Panda,2026 Panda 210km Warrior,Hatchback,China,"50,900 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,30,30,14,41,210 km (CLTC),—,https://car.autohome.com.cn/config/series/6924.html,needs_review
-Geely Auto,Star Wish,2025 310km Dream,Hatchback,China,"76,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
-Geely Auto,Star Wish,2025 310km Youth,Hatchback,China,"68,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
-Geely Auto,Star Wish,2025 410km Freedom,Hatchback,China,"81,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
-Geely Auto,Star Wish,2025 UP 410km Explore,Hatchback,China,"87,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
-Geely Auto,Star Wish,2025 UP 410km Explore+,Hatchback,China,"97,800 ¥",Oct 2024,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-21600.html,needs_review
-Geely Auto,Star Wish,2026 310km Dream,Hatchback,China,"76,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 310km Windward,Hatchback,China,"71,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 310km Yearning,Hatchback,China,"64,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 310km Youth,Hatchback,China,"68,800 ¥",—,BEV,Pure electric,—,—,—,—,58,58,26,79,310 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 410km Ease,Hatchback,China,"76,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 410km Explore,Hatchback,China,"87,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 410km Freedom,Hatchback,China,"81,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 410km Windward,Hatchback,China,"78,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 410km Yearning,Hatchback,China,"71,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,410 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 460km STAR Ace,Hatchback,China,"91,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,460 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 480km Explore,Hatchback,China,"86,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,480 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 480km Explore+,Hatchback,China,"94,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,480 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
-Geely Auto,Star Wish,2026 480km STAR Chill,Hatchback,China,"91,800 ¥",—,BEV,Pure electric,—,—,—,—,85,85,38,116,480 km (CLTC),—,https://car.autohome.com.cn/config/series/7806-23041.html,needs_review
+Geely,Xingrui,2023 1.5TD Fuyao,Sedan,China,"108,700 ¥",Jun 2023,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2023 1.5TD Kunlun,Sedan,China,"114,700 ¥",Jun 2023,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2023 2.0TD Elite,Sedan,China,"113,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2023 2.0TD Luxury,Sedan,China,"125,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2023 2.0TD Only This Green,Sedan,China,"145,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58115.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2023 2.0TD Prestige,Sedan,China,"139,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2023 2.0TD Time-Space,Sedan,China,"132,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58108.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2024 1.5TD Longteng,Sedan,China,"99,700 ¥",Jun 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/67088.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2024 1.5TD Star River HEV,Sedan,China,"136,700 ¥",Dec 2023,ICEV,Gasoline,120,163,https://car.autohome.com.cn/config/spec/65702.html,—,—,—,—,—,—,—,[object Object],needs_review
+Geely,Xingrui,2024 1.5TD Starcloud HEV,Sedan,China,"126,700 ¥",Dec 2023,ICEV,Gasoline,120,163,https://car.autohome.com.cn/config/spec/65702.html,—,—,—,—,—,—,—,[object Object],needs_review
+Geely,Xingrui,2024 1.5TD Tiangong HEV,Sedan,China,"146,700 ¥",Dec 2023,ICEV,Gasoline,120,163,https://car.autohome.com.cn/config/spec/65702.html,—,—,—,—,—,—,—,[object Object],needs_review
+Geely,Xingrui,2024 2.0TD Qingyun,Sedan,China,"129,700 ¥",Mar 2024,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/67087.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2024 2.0TD Xiaohan,Sedan,China,"138,700 ¥",Mar 2024,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/67088.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Fuyao,Sedan,China,"108,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69904.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Jinghong,Sedan,China,"99,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69902.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Jinghong Plus,Sedan,China,"99,700 ¥",Mar 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69902.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Kunlun,Sedan,China,"114,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69903.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 2.0TD Jingzhao,Sedan,China,"123,700 ¥",Mar 2025,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/spec/71883.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 2.0TD Lanxing,Sedan,China,"129,700 ¥",Oct 2024,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2025 Dongfang Yao 2.0TD Wangyue,Sedan,China,"138,700 ¥",Oct 2024,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 Dongfang Yao 1.5TD Fuyao,Sedan,China,"104,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 Dongfang Yao 1.5TD Jinghong,Sedan,China,"98,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/74639.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 Dongfang Yao 1.5TD Kunlun,Sedan,China,"109,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 Dongfang Yao 2.0TD Lanxing,Sedan,China,"129,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 Dongfang Yao 2.0TD Wangyue,Sedan,China,"138,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 Dongfang Yao 2.0TD Xiaohan,Sedan,China,"118,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
+Geely,Xingrui,2026 i-HEV Lingyun,Sedan,China,"104,700 ¥",Apr 2026,ICEV,Gasoline,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,[object Object],needs_review
+Geely,Xingrui,2026 i-HEV Wangshu,Sedan,China,"116,700 ¥",Apr 2026,ICEV,Gasoline,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,[object Object],needs_review
+Geely,Xingrui,2026 i-HEV Xinghan,Sedan,China,"110,700 ¥",Apr 2026,ICEV,Gasoline,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,[object Object],needs_review
 Kia,Carnival,2021 2.0T Flagship Edition,MPV,China,"340,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52748.html,needs_review
 Kia,Carnival,2021 2.0T Luxury Edition,MPV,China,"288,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52745.html,needs_review
 Kia,Carnival,2021 2.0T Luxury Premium Edition,MPV,China,"320,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52747.html,needs_review
@@ -869,6 +898,11 @@ Kia,Seltos,2026 1.5L IVT Luxury Edition,SUV,China,"12,990 ¥",Jul 2025,ICEV,Gaso
 Kia,Seltos,2026 1.5L IVT Prestige Edition,SUV,China,"13,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73683,needs_review
 Kia,Sonet,2024 1.5L Comfort Edition,SUV,China,"91,900 ¥",Apr 2024,ICEV,Gasoline,1.5,84.7,115,—,—,—,—,—,—,—,https://www.autohome.com.cn/spec/68022,verified
 Kia,Sonet,2024 1.5L Luxury Smart Edition,SUV,China,"100,900 ¥",Apr 2024,ICEV,Gasoline,1.5,84.7,115,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/65262.html,verified
+Kia,Sportage R,2021 Ace 1.5T GT Line Fusion Edition,SUV,China,"152,800 ¥",Jul 2021,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52056.html,verified
+Kia,Sportage R,2021 Ace 1.5T GT Line Super Edition,SUV,China,"157,800 ¥",Jul 2021,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51585.html,verified
+Kia,Sportage R,2021 Ace 2.0L Brilliant Edition,SUV,China,"149,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/48887.html,verified
+Kia,Sportage R,2021 Ace 2.0L Challenge Edition,SUV,China,"144,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51750.html,verified
+Kia,Sportage R,2021 Ace 2.0L Exploration Edition,SUV,China,"139,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52055.html,verified
 Kia,Sportage,2023 1.5T 2WD Luxury Edition,SUV,China,"179,800 ¥",Nov 2022,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2023 1.5T 2WD Prestige Edition,SUV,China,"189,800 ¥",Nov 2022,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2023 2.0L HEV 2WD Flagship Edition,SUV,China,"237,800 ¥",Nov 2022,HEV,Gasoline-electric hybrid,2.0,110,150,44.2,—,147,20,60.1,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
@@ -904,11 +938,6 @@ Kia,Sportage,2026 2.0T 2WD Flagship Edition,SUV,China,"202,900 ¥",Mar 2026,ICEV
 Kia,Sportage,2026 2.0T 2WD Prestige Edition,SUV,China,"179,900 ¥",Mar 2026,ICEV,Gasoline,2.0,180,245,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2026 2.0T 4WD Flagship Edition,SUV,China,"217,900 ¥",Mar 2026,ICEV,Gasoline,2.0,180,245,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2026 2.0T 4WD Prestige Edition,SUV,China,"194,900 ¥",Mar 2026,ICEV,Gasoline,2.0,180,245,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
-Kia,Sportage R,2021 Ace 1.5T GT Line Fusion Edition,SUV,China,"152,800 ¥",Jul 2021,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52056.html,verified
-Kia,Sportage R,2021 Ace 1.5T GT Line Super Edition,SUV,China,"157,800 ¥",Jul 2021,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51585.html,verified
-Kia,Sportage R,2021 Ace 2.0L Brilliant Edition,SUV,China,"149,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/48887.html,verified
-Kia,Sportage R,2021 Ace 2.0L Challenge Edition,SUV,China,"144,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51750.html,verified
-Kia,Sportage R,2021 Ace 2.0L Exploration Edition,SUV,China,"139,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52055.html,verified
 Leapmotor,A05,405 Comfort (2027),Хэтчбек,China,"63,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,405 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,verified
 Leapmotor,A05,405 Enjoy (2027),Хэтчбек,China,"67,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,405 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,verified
 Leapmotor,A05,510 Enjoy (2027),Хэтчбек,China,"75,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,90,—,90,41,122,510 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,verified
@@ -921,6 +950,10 @@ Leapmotor,A10,505 LiDAR (2026),SUV,China,"86,800 ¥",Mar 2026,BEV,Pure electric,
 Leapmotor,A10,505S (2026),SUV,China,"92,800 ¥",Oct 2026,BEV,Pure electric,—,—,—,90,—,90,41,122,505 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/77022.html,verified
 Leapmotor,T03,310 Comfort (2025),Хэтчбек,China,"59,900 ¥",Feb 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,310 км (CLTC),—,https://car.autohome.com.cn/config/spec/71891.html,verified
 Leapmotor,T03,403 Comfort (2025),Хэтчбек,China,"69,900 ¥",Feb 2025,BEV,Pure electric,—,—,—,80,—,80,36,109,403 км (CLTC),—,https://car.autohome.com.cn/config/spec/71892.html,verified
+Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
+Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
+Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
+Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900,PHEV 1.5T 220km Halo 5-seater (2026),SUV,China,"299,800 ¥",Apr 2026,PHEV,Plug-in hybrid,1.5,140,190,160,230,—,176,—,220 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/77654.html,verified
 Lynk & Co,900,PHEV 1.5T 220km Halo 6-seater (2025),SUV,China,"309,900 ¥",Apr 2025,PHEV,Plug-in hybrid,1.5,140,190,160,230,—,176,—,220 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/72146.html,verified
 Lynk & Co,900,PHEV 1.5T 220km Ultra 5-seater (2026),SUV,China,"325,800 ¥",Apr 2026,PHEV,Plug-in hybrid,1.5,140,190,160,230,—,176,—,220 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/77654.html,verified
@@ -928,10 +961,6 @@ Lynk & Co,900,PHEV 1.5T 220km Ultra 6-seater (2025),SUV,China,"336,900 ¥",Apr 2
 Lynk & Co,900,PHEV 2.0T 210km Explore 6-seater (2025),SUV,China,"416,900 ¥",Apr 2025,PHEV,Plug-in hybrid,2.0,187,254,123,340,—,208,—,268 км (CLTC) / 210 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/72146.html,verified
 Lynk & Co,900,PHEV 2.0T 280km Ultra 5-seater (2026),SUV,China,"345,800 ¥",Apr 2026,PHEV,Plug-in hybrid,2.0,187,254,123,230,—,159,—,280 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/76744.html,verified
 Lynk & Co,900,PHEV 2.0T 280km Ultra 6-seater (2025),SUV,China,"366,900 ¥",Apr 2025,PHEV,Plug-in hybrid,2.0,187,254,123,230,—,159,—,280 км (CLTC),Lidar,https://car.autohome.com.cn/config/spec/72146.html,verified
-Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
-Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
-Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
-Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 NIO,EC6,2022 100kWh Performance Edition,SUV,China,"494,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,615 km (NEDC),—,https://car.autohome.com.cn/config/spec/57708.html,verified
 NIO,EC6,2022 100kWh Signature Edition,SUV,China,"554,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,615 km (NEDC),—,https://car.autohome.com.cn/config/spec/57710.html,verified
 NIO,EC6,2022 100kWh Sport Edition,SUV,China,"454,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,160,320,144,435,605 km (NEDC),—,https://car.autohome.com.cn/config/spec/57706.html,verified
@@ -1005,18 +1034,6 @@ NIO,ES9,2026 102kWh Executive Signature Channel Layout,SUV,China,"558,000 ¥",Ma
 NIO,ES9,2026 102kWh Executive Signature Island Layout,SUV,China,"558,000 ¥",May 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,600 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8509.html,needs_review
 NIO,ES9,2026 102kWh Horizon Special Channel Layout,SUV,China,"628,000 ¥",May 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,600 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8509.html,needs_review
 NIO,ES9,2026 102kWh Horizon Special Island Layout,SUV,China,"628,000 ¥",May 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,600 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8509.html,needs_review
-NIO,ET5,2022 100kWh,Sedan,China,"386,000 ¥",Sep 2022,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/53838.html,needs_review
-NIO,ET5,2022 75kWh,Sedan,China,"328,000 ¥",Sep 2022,BEV,Pure electric,—,—,—,150,210,360,162,490,560 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/53838.html,needs_review
-NIO,ET5,2024 100kWh,Sedan,China,"356,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66794.html,verified
-NIO,ET5,2024 75kWh,Sedan,China,"298,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,560 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66794.html,verified
-NIO,ET5,2025 100kWh,Sedan,China,"298,000 ¥",May 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
-NIO,ET5,2025 100kWh Special Edition,Sedan,China,"313,000 ¥",Dec 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,needs_review
-NIO,ET5,2025 75kWh,Sedan,China,"298,000 ¥",May 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,585 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
-NIO,ET5,2025 Champion Anniversary 100kWh,Sedan,China,"316,000 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
-NIO,ET5,2025 Champion Anniversary 75kWh,Sedan,China,"316,000 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,585 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
-NIO,ET5,2026 Champion Anniversary Edition 100kWh,Sedan,China,"313,000 ¥",Jun 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/76977.html,verified
-NIO,ET5,2026 Natural Wonderland Edition 100kWh,Sedan,China,"310,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/76977.html,verified
-NIO,ET5,2026 Standard 100kWh,Sedan,China,"298,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/76977.html,verified
 NIO,ET5T,2023 100kWh Touring,Wagon,China,"356,000 ¥",Jun 2023,BEV,Pure electric,—,—,—,150,210,360,162,490,680 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7306-19381.html,needs_review
 NIO,ET5T,2023 75kWh Touring,Wagon,China,"298,000 ¥",Jun 2023,BEV,Pure electric,—,—,—,150,210,360,162,490,530 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7306-19381.html,needs_review
 NIO,ET5T,2024 100kWh,Wagon,China,"356,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,680 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7306.html,needs_review
@@ -1030,6 +1047,18 @@ NIO,ET5T,2025 Far Sky Package Limited 100kWh Touring,Wagon,China,"316,000 ¥",De
 NIO,ET5T,2026 Champion Anniversary Edition 100kWh,Wagon,China,"313,000 ¥",Jun 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/78194.html,needs_review
 NIO,ET5T,2026 Natural Wonderland Edition 100kWh,Wagon,China,"310,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7306.html,needs_review
 NIO,ET5T,2026 Touring 100kWh,Wagon,China,"298,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7306.html,needs_review
+NIO,ET5,2022 100kWh,Sedan,China,"386,000 ¥",Sep 2022,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/53838.html,needs_review
+NIO,ET5,2022 75kWh,Sedan,China,"328,000 ¥",Sep 2022,BEV,Pure electric,—,—,—,150,210,360,162,490,560 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/53838.html,needs_review
+NIO,ET5,2024 100kWh,Sedan,China,"356,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66794.html,verified
+NIO,ET5,2024 75kWh,Sedan,China,"298,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,560 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66794.html,verified
+NIO,ET5,2025 100kWh,Sedan,China,"298,000 ¥",May 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
+NIO,ET5,2025 100kWh Special Edition,Sedan,China,"313,000 ¥",Dec 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,needs_review
+NIO,ET5,2025 75kWh,Sedan,China,"298,000 ¥",May 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,585 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
+NIO,ET5,2025 Champion Anniversary 100kWh,Sedan,China,"316,000 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
+NIO,ET5,2025 Champion Anniversary 75kWh,Sedan,China,"316,000 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,585 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/73726.html,verified
+NIO,ET5,2026 Champion Anniversary Edition 100kWh,Sedan,China,"313,000 ¥",Jun 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/76977.html,verified
+NIO,ET5,2026 Natural Wonderland Edition 100kWh,Sedan,China,"310,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/76977.html,verified
+NIO,ET5,2026 Standard 100kWh,Sedan,China,"298,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,740 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/76977.html,verified
 NIO,ET7,2022 100kWh,Sedan,China,"516,000 ¥",Jan 2021,BEV,Pure electric,—,—,—,180,300,480,216,653,675 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/49481.html,needs_review
 NIO,ET7,2022 100kWh First Edition,Sedan,China,"536,000 ¥",Jan 2021,BEV,Pure electric,—,—,—,180,300,480,216,653,675 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/49481.html,needs_review
 NIO,ET7,2022 75kWh,Sedan,China,"458,000 ¥",Jan 2021,BEV,Pure electric,—,—,—,180,300,480,216,653,530 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/49481.html,needs_review
@@ -1182,6 +1211,12 @@ Wuling,Hongguang PLUS,2021 1.5L MT Standard 7-seat (Operational),MPV,China,"67,8
 Wuling,Hongguang PLUS,2021 1.5L MT Standard 8-seat (Operational),MPV,China,"68,800 ¥",Dec 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49248.html,verified
 Wuling,Hongguang PLUS,2021 1.5T MT Standard 7-seat (Operational),MPV,China,"74,800 ¥",Dec 2020,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49246.html,verified
 Wuling,Hongguang PLUS,2021 1.5T MT Standard 8-seat (Operational),MPV,China,"75,800 ¥",Dec 2020,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49248.html,verified
+Wuling,Starlight 730 New Energy,2025 BEV 500km Luxury Edition,MPV,China,"109,800 ¥",Nov 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/spec/73562.html,verified
+Wuling,Starlight 730 New Energy,2025 BEV 500km Smart Travel Edition,MPV,China,"155,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/series/8187.html,verified
+Wuling,Starlight 730 New Energy,2025 BEV 500km Smooth Travel Edition,MPV,China,"149,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/series/8187.html,verified
+Wuling,Starlight 730 New Energy,2025 PHEV 125km Luxury Edition,MPV,China,"103,800 ¥",Nov 2025,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/73563.html,verified
+Wuling,Starlight 730 New Energy,2026 BEV 500km Premium Edition,MPV,China,"117,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/spec/77637.html,verified
+Wuling,Starlight 730 New Energy,2026 PHEV 125km Premium Edition,MPV,China,"111,800 ¥",Apr 2026,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/77636.html,verified
 Wuling,Starlight,2023 PHEV 150km Advanced 1.5L 106hp DHT FWD,Sedan,China,"105,800 ¥",Dec 2023,PHEV,Plug-in hybrid,1.5,78,106,130,—,130,59,177,150 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=64256,verified
 Wuling,Starlight,2023 PHEV 70km Standard 1.5L 106hp DHT FWD,Sedan,China,"88,800 ¥",Dec 2023,PHEV,Plug-in hybrid,1.5,78,106,130,—,130,59,177,70 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=64255,verified
 Wuling,Starlight,2024 EV 410km Co-Creation Standard 41.9kWh 100kW FWD,Sedan,China,"99,800 ¥",Apr 2024,BEV,Pure electric,—,—,—,100,—,100,45,136,410 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=64254,verified
@@ -1196,12 +1231,6 @@ Wuling,Starlight,2025 EV 610km Smart Flagship 69.2kWh 150kW FWD,Sedan,China,"125
 Wuling,Starlight,2025 PHEV 150km Smart Advanced 1.5L 106hp E-CVT FWD,Sedan,China,"92,800 ¥",May 2025,PHEV,Plug-in hybrid,1.5,78,106,150,—,150,68,204,150 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=72745,verified
 Wuling,Starlight,2025 PHEV 150km Smart Navigator 1.5L 106hp E-CVT FWD,Sedan,China,"99,800 ¥",May 2025,PHEV,Plug-in hybrid,1.5,78,106,150,—,150,68,204,150 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=72746,verified
 Wuling,Starlight,2025 PHEV 70km Smart Standard 1.5L 106hp E-CVT FWD,Sedan,China,"79,800 ¥",May 2025,PHEV,Plug-in hybrid,1.5,78,106,150,—,150,68,204,70 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=72744,verified
-Wuling,Starlight 730 New Energy,2025 BEV 500km Luxury Edition,MPV,China,"109,800 ¥",Nov 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/spec/73562.html,verified
-Wuling,Starlight 730 New Energy,2025 BEV 500km Smart Travel Edition,MPV,China,"155,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/series/8187.html,verified
-Wuling,Starlight 730 New Energy,2025 BEV 500km Smooth Travel Edition,MPV,China,"149,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/series/8187.html,verified
-Wuling,Starlight 730 New Energy,2025 PHEV 125km Luxury Edition,MPV,China,"103,800 ¥",Nov 2025,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/73563.html,verified
-Wuling,Starlight 730 New Energy,2026 BEV 500km Premium Edition,MPV,China,"117,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/spec/77637.html,verified
-Wuling,Starlight 730 New Energy,2026 PHEV 125km Premium Edition,MPV,China,"111,800 ¥",Apr 2026,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/77636.html,verified
 Wuling,Xingchen,2021 1.5T 5MT Star Dynamic Edition,SUV,China,"69,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
 Wuling,Xingchen,2021 1.5T 5MT Star Enjoy Edition,SUV,China,"76,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
 Wuling,Xingchen,2021 1.5T 5MT Star Joy Edition,SUV,China,"68,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
