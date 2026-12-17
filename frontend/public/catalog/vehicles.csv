@@ -1,7 +1,7 @@
 brand,model,modification,body_style,market_country,price_raw,sale_date_label,powertrain,engine_label,engine_displacement_l,ice_power_kw,ice_power_ps,front_motor_power_kw,rear_motor_power_kw,system_power_kw,power_30min_kw,electric_power_ps,range,lidar,source_url,verification_status
-Dongfeng Honda,HR-V,2026 1.5T Pro CVT FWD,SUV,China,"109,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,HR-V,2026 1.5T Max CVT FWD,SUV,China,"112,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
-Dongfeng Honda,HR-V,2026 1.5T 劲悦版 CVT FWD,SUV,China,"125,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.autohome.com.cn/6825/#pvareaid=104399,needs_review
+Dongfeng Honda,HR-V,2026款 1.5T Pro版,SUV,China,"109,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/77713.html,verified
+Dongfeng Honda,HR-V,2026款 1.5T Max版,SUV,China,"112,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/77714.html,verified
+Dongfeng Honda,HR-V,2026款 1.5T 劲悦版,SUV,China,"125,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/77715.html,verified
 Dongfeng Honda,XR-V,2024 1.5L CVT ReLi Edition FWD,SUV,China,"84,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
 Dongfeng Honda,XR-V,2024 1.5L CVT ReCheng Edition FWD,SUV,China,"90,900 ¥",Oct 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
 Dongfeng Honda,XR-V,2024 1.5L CVT ReChao Edition FWD,SUV,China,"97,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/3582.html#pvareaid=3454437,needs_review
