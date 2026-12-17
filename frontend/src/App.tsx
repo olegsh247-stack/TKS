@@ -22,9 +22,14 @@ type CatalogCar = {
   engine: string;
   engineDisplacement: string;
   iceKw: string;
-  electricKw: string;
-  electric30Kw: string;
+  icePs: string;
+  frontMotorKw: string;
+  rearMotorKw: string;
+  systemPowerKw: string;
+  power30MinKw: string;
+  electricPowerPs: string;
   range: string;
+  lidar: string;
   price: string;
 };
 
@@ -90,12 +95,6 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       ?? trim.match(/\b20\d{2}\b/)?.[0]
       ?? "—";
 
-    const combinedElectricPower = value(row, "electric_power_kw_30s");
-    const electricPowerParts = combinedElectricPower === "—" ? [] : combinedElectricPower.split("/").map((part) => {
-      const match = part.trim().match(/^([\d.]+)\s*\(([\d.]+)\)$/);
-      return { max: match?.[1] ?? "—", thirty: match?.[2] ?? "—" };
-    });
-
     return [{
       brand,
       model,
@@ -107,9 +106,14 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       engine: value(row, "engine_label"),
       engineDisplacement: value(row, "engine_displacement_l"),
       iceKw: value(row, "ice_power_kw"),
-      electricKw: electricPowerParts.map((part) => part.max).join(" / ") || "—",
-      electric30Kw: electricPowerParts.map((part) => part.thirty).join(" / ") || "—",
+      icePs: value(row, "ice_power_ps"),
+      frontMotorKw: value(row, "front_motor_power_kw"),
+      rearMotorKw: value(row, "rear_motor_power_kw"),
+      systemPowerKw: value(row, "system_power_kw"),
+      power30MinKw: value(row, "power_30min_kw"),
+      electricPowerPs: value(row, "electric_power_ps"),
       range: value(row, "range"),
+      lidar: value(row, "lidar"),
       price: value(row, "price_raw"),
     }];
   });
@@ -296,8 +300,12 @@ function App() {
   const visibleCars = useMemo(() => {
     const query = catalogQuery;
     const filtered = catalogCars.filter((car) => {
-      const matchesQuery = !query || [car.brand, car.model, car.trim, car.year, car.type, car.bodyType, car.engine]
-        .join(" ").toLocaleLowerCase("ru").includes(query);
+      const matchesQuery = !query || [
+        car.brand, car.model, car.trim, car.year, car.type, car.bodyType, car.country,
+        car.engine, car.engineDisplacement, car.iceKw, car.icePs, car.frontMotorKw,
+        car.rearMotorKw, car.systemPowerKw, car.power30MinKw, car.electricPowerPs,
+        car.range, car.lidar, car.price,
+      ].join(" ").toLocaleLowerCase("ru").includes(query);
       const matchesFilter = catalogFilter === "all"
         || (catalogFilter === "electric" && car.type === "BEV")
         || (catalogFilter === "ice" && car.type === "ICEV")
@@ -517,12 +525,8 @@ function App() {
             ) : visibleCars.length ? (
               <div className="catalog-cards">
                 {visibleCars.map((car, index) => {
-                  const powerParts = [
-                    car.iceKw && car.iceKw !== "—" ? `ДВС ${car.iceKw} кВт` : "",
-                    car.electricKw && car.electricKw !== "—" ? `Электро ${car.electricKw} кВт` : "",
-                    car.electric30Kw && car.electric30Kw !== "—" ? `30 сек ${car.electric30Kw} кВт` : "",
-                  ].filter(Boolean);
-                  const power = powerParts.length ? powerParts.join(" · ") : "—";
+                  const shown = (value: string, suffix = "") =>
+                    value && value !== "—" ? `${value}${suffix}` : "—";
                   const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
                   return (
                     <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
@@ -537,12 +541,17 @@ function App() {
                         </div>
                       </div>
                       <div className="car-specs">
-                        <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
-                        <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
-                        <div><span>Тип</span><strong>{car.type || "—"}</strong></div>
-                        <div><span>Двигатель</span><strong>{car.engine && car.engine !== "—" ? car.engine : "—"}{car.engineDisplacement !== "—" ? ` · ${car.engineDisplacement} л` : ""}</strong></div>
-                        <div><span>Мощность</span><strong>{power}</strong></div>
-                        <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
+                        <div><span>Год</span><strong>{shown(car.year)}</strong></div>
+                        <div><span>Тип кузова</span><strong>{shown(car.bodyType)}</strong></div>
+                        <div><span>Тип силовой установки</span><strong>{shown(car.type)}</strong></div>
+                        <div><span>Двигатель</span><strong>{shown(car.engine)}{car.engineDisplacement !== "—" ? ` · ${car.engineDisplacement} л` : ""}</strong></div>
+                        <div><span>Мощность ДВС</span><strong>{shown(car.iceKw, " kW")} / {shown(car.icePs, " PS")}</strong></div>
+                        <div><span>Передний электромотор</span><strong>{shown(car.frontMotorKw, " kW")}</strong></div>
+                        <div><span>Задний электромотор</span><strong>{shown(car.rearMotorKw, " kW")}</strong></div>
+                        <div><span>System power</span><strong>{shown(car.systemPowerKw, " kW")} / {shown(car.electricPowerPs, " PS")}</strong></div>
+                        <div><span>30 min power</span><strong>{shown(car.power30MinKw, " kW")}</strong></div>
+                        <div><span>Запас хода</span><strong>{shown(car.range)}</strong></div>
+                        <div><span>LiDAR</span><strong>{shown(car.lidar)}</strong></div>
                       </div>
                     </article>
                   );
