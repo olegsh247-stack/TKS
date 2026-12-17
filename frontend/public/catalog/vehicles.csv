@@ -1636,6 +1636,18 @@ NIO,ET9,2025 102kWh First Launch Limited Edition,Sedan,China,"818,000 ¥",Dec 20
 NIO,ET9,2025 102kWh Horizon Special Edition,Sedan,China,"818,000 ¥",Sep 2025,BEV,Pure electric,—,—,—,180,340,520,234,707,620 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/66170.html,verified
 NIO,ET9,2025 102kWh Signature Edition,Sedan,China,"788,000 ¥",Dec 2024,BEV,Pure electric,—,—,—,180,340,520,234,707,620 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/66170.html,verified
 NIO,ET9,2026 102kWh Million Anniversary Limited Edition,Sedan,China,"818,000 ¥",Jan 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,650 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/76175.html,needs_review
+SAIC,H5,2025 BEV Max 5-seat,SUV,China,"185,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,150,150,68,204,525 km (CLTC),Yes,https://price.pcauto.com.cn/s49734/config.html,needs_review
+SAIC,H5,2025 BEV Max Long Range 5-seat,SUV,China,"199,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,180,180,81,245,640 km (CLTC),Yes,https://price.pcauto.com.cn/s49734/config.html,needs_review
+SAIC,H5,2025 BEV Pro 5-seat,SUV,China,"165,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,150,150,68,204,535 km (CLTC),No,https://price.pcauto.com.cn/s49734/config.html,needs_review
+SAIC,H5,2025 BEV Pro Long Range 5-seat,SUV,China,"179,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,180,180,81,245,655 km (CLTC),No,https://price.pcauto.com.cn/s49734/config.html,needs_review
+SAIC,H5,2025 EREV Max 5-seat,SUV,China,"179,800 ¥",Sep 2025,EREV,Range-extended electric,1.5,80,109,—,150,150,68,204,235 km (CLTC),Yes,https://price.pcauto.com.cn/s49734/config.html,needs_review
+SAIC,H5,2025 EREV Pro 5-seat,SUV,China,"159,800 ¥",Sep 2025,EREV,Range-extended electric,1.5,80,109,—,150,150,68,204,235 km (CLTC),No,https://price.pcauto.com.cn/s49734/config.html,needs_review
+SAIC,H5,2026 BEV Max+ 5-seat,SUV,China,"185,800 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,150,150,68,204,525 km (CLTC),Yes,https://hima.auto/shangjie/h5/configuration/,needs_review
+SAIC,H5,2026 BEV Max+ Long Range 5-seat,SUV,China,"199,800 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,180,180,81,245,640 km (CLTC),Yes,https://hima.auto/shangjie/h5/configuration/,needs_review
+SAIC,H5,2026 BEV Pro 5-seat,SUV,China,"165,800 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,150,150,68,204,535 km (CLTC),No,https://hima.auto/shangjie/h5/configuration/,needs_review
+SAIC,H5,2026 BEV Pro Long Range 5-seat,SUV,China,"179,800 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,180,180,81,245,655 km (CLTC),No,https://hima.auto/shangjie/h5/configuration/,needs_review
+SAIC,H5,2026 EREV Max+ 5-seat,SUV,China,"179,800 ¥",Jun 2026,EREV,Range-extended electric,1.5,80,109,—,150,150,68,204,235 km (CLTC),Yes,https://hima.auto/shangjie/h5/configuration/,needs_review
+SAIC,H5,2026 EREV Pro 5-seat,SUV,China,"159,800 ¥",Jun 2026,EREV,Range-extended electric,1.5,80,109,—,150,150,68,204,235 km (CLTC),No,https://hima.auto/shangjie/h5/configuration/,needs_review
 SAIC-Volkswagen,ID. ERA 5S,2026 Max 1.5L PHEV DHT FWD,Sedan,China,"149,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
 SAIC-Volkswagen,ID. ERA 5S,2026 Neo 1.5L PHEV DHT FWD,Sedan,China,"129,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
 SAIC-Volkswagen,ID. ERA 5S,2026 Pro 1.5L PHEV DHT FWD,Sedan,China,"139,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
