@@ -12,13 +12,6 @@ BYD,Dolphin,2025 Smart Driving Edition 410KM Fashion Edition,Hatchback,China,"10
 BYD,Dolphin,2025 Smart Driving Edition 420KM Freedom Edition,Hatchback,China,"99,800 ¥",—,BEV,Pure electric,—,—,—,70,—,70,32,95,420 km (CLTC),—,https://car.autohome.com.cn/config/series/6139.html,needs_review
 BYD,Dolphin,2025 Smart Driving Edition 520KM Knight Edition,Hatchback,China,"125,800 ¥",—,BEV,Pure electric,—,—,—,150,—,150,68,204,520 km (CLTC),—,https://car.autohome.com.cn/config/series/6139.html,needs_review
 BYD,Dolphin,2026 Basic Type,Hatchback,China,—,—,BEV,Pure electric,—,—,—,100,—,100,45,136,—,—,https://car.autohome.com.cn/config/series/6139.html,needs_review
-BYD,e6,2023 Taxi Edition (BYD6470MBEV3),MPV,China,"269,800 ¥",Sep 2023,BEV,Pure electric,—,—,—,100,—,100,45,136,500 km (CLTC),—,https://car.autohome.com.cn/config/spec/70469.html,needs_review
-BYD,e7,2025 450 Smart Edition,Sedan,China,"103,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,450 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
-BYD,e7,2025 450 Smart Travel Edition,Sedan,China,"129,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,450 km (CLTC),—,https://car.autohome.com.cn/config/spec/74241.html,needs_review
-BYD,e7,2025 520 Intelligent Edition,Sedan,China,"115,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/71398.html,needs_review
-BYD,e7,2025 520 Intelligent Travel Edition,Sedan,China,"139,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74243.html,needs_review
-BYD,e7,2025 520 Smart Edition,Sedan,China,"109,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
-BYD,e7,2025 520 Smart Travel Edition,Sedan,China,"135,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74242.html,needs_review
 BYD,Qin PLUS,2023 EV 510KM Mobility Edition,Sedan,China,"175,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,100,—,100,45,136,510 km (CLTC),—,https://car.autohome.com.cn/config/series/5964.html,needs_review
 BYD,Qin PLUS,2025 EV 510KM Changxing Edition,Sedan,China,"179,800 ¥",Apr 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,510 km (CLTC),—,https://car.autohome.com.cn/config/series/5964.html,needs_review
 BYD,Qin PLUS,2025 EV 510KM Standard Edition,Sedan,China,"173,800 ¥",Mar 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,510 km (CLTC),—,https://car.autohome.com.cn/config/series/5964.html,needs_review
@@ -89,6 +82,13 @@ BYD,Yuan Up,2027 Galloping Edition 401km Navigator,SUV,China,"81,800 ¥",Sep 202
 BYD,Yuan Up,2027 Galloping Edition 401km Vitality,SUV,China,"89,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,401 km (CLTC),—,https://car.autohome.com.cn/config/spec/79188.html,verified
 BYD,Yuan Up,2027 Galloping Edition 501km Beyond,SUV,China,"94,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,501 km (CLTC),—,https://car.autohome.com.cn/config/spec/77044.html,verified
 BYD,Yuan Up,2027 Galloping Edition 501km Excellence,SUV,China,"104,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,501 km (CLTC),—,https://car.autohome.com.cn/config/spec/77045.html,verified
+BYD,e6,2023 Taxi Edition (BYD6470MBEV3),MPV,China,"269,800 ¥",Sep 2023,BEV,Pure electric,—,—,—,100,—,100,45,136,500 km (CLTC),—,https://car.autohome.com.cn/config/spec/70469.html,needs_review
+BYD,e7,2025 450 Smart Edition,Sedan,China,"103,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,450 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
+BYD,e7,2025 450 Smart Travel Edition,Sedan,China,"129,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,450 km (CLTC),—,https://car.autohome.com.cn/config/spec/74241.html,needs_review
+BYD,e7,2025 520 Intelligent Edition,Sedan,China,"115,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/71398.html,needs_review
+BYD,e7,2025 520 Intelligent Travel Edition,Sedan,China,"139,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74243.html,needs_review
+BYD,e7,2025 520 Smart Edition,Sedan,China,"109,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
+BYD,e7,2025 520 Smart Travel Edition,Sedan,China,"135,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74242.html,needs_review
 Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale High Energy Edition,Седан,China,"93,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,158,—,158,71,215,145 км (CLTC) / 115 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
 Changan,Eado PHEV,2025 1.5L PHEV 145km Smart New Blue Whale Warship Edition,Седан,China,"99,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,158,—,158,71,215,145 км (CLTC) / 115 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
 Changan,Eado PHEV,2025 1.5L PHEV 70km Smart New Blue Whale Beyond Edition,Седан,China,"84,900 ¥",Mar 2025,PHEV,Plug-in hybrid,1.5,72,98,140,—,140,63,190,70 км (CLTC) / 53 км (WLTC),—,https://car.autohome.com.cn/price/series-8062.html,verified
@@ -156,11 +156,11 @@ Changan Kuayue,Xingxing V5 EV,2025 323km Luxury passenger minibus 6-seat 41.87kW
 Changan Kuayue,Xingxing V5 EV,2025 323km Luxury passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"80,800 ¥",Feb 2025,BEV,Pure electric,—,—,—,—,60,60,27,82,323 км (CLTC),—,https://car.autohome.com.cn/config/spec/1020326.html,verified
 Changan Kuayue,Xingxing V5 EV,2025 323km Zhixiang passenger minibus 6-seat 41.87kWh 60kW,Микрофургон,China,"78,800 ¥",Feb 2025,BEV,Pure electric,—,—,—,—,60,60,27,82,323 км (CLTC),—,https://car.autohome.com.cn/config/spec/1020326.html,verified
 Changan Kuayue,Xingxing V5 EV,2025 323km Zhixiang passenger minibus 7-seat 41.87kWh 60kW,Микрофургон,China,"78,800 ¥",Feb 2025,BEV,Pure electric,—,—,—,—,60,60,27,82,323 км (CLTC),—,https://car.autohome.com.cn/config/spec/1020326.html,verified
+Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort cargo van 3-seat 41.86kWh,Микрофургон,China,"77,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,—,94,42,128,300 км (CLTC),—,https://car.autohome.com.cn/config/spec/1021523.html,verified
+Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort passenger minibus 7-seat 41.86kWh,Микрофургон,China,"79,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,—,94,42,128,300 км (CLTC),—,https://car.autohome.com.cn/config/spec/1021524.html,verified
 Changan Kuayue,Xingxingguang EV,2025 300km Comfort 3-seat,Микрофургон,China,"99,900 ¥",Sep 2025,BEV,Pure electric,—,—,—,94,—,94,42,128,300 км (CLTC),—,https://ai.autohome.com.cn/series/8233/params,verified
 Changan Kuayue,Xingxingguang EV,2025 300km Comfort 7-seat 41.86kWh,Микрофургон,China,"101,900 ¥",Sep 2025,BEV,Pure electric,—,—,—,94,—,94,42,128,300 км (CLTC),—,https://ai.autohome.com.cn/series/8233/params,verified
 Changan Kuayue,Xingxingguang EV,2025 300km Comfort 9-seat 41.86kWh,Микрофургон,China,"103,900 ¥",Sep 2025,BEV,Pure electric,—,—,—,94,—,94,42,128,300 км (CLTC),—,https://ai.autohome.com.cn/series/8233/params,verified
-Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort cargo van 3-seat 41.86kWh,Микрофургон,China,"77,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,—,94,42,128,300 км (CLTC),—,https://car.autohome.com.cn/config/spec/1021523.html,verified
-Changan Kuayue,Xingxingguang EV,2025 300KM Fast Charge Comfort passenger minibus 7-seat 41.86kWh,Микрофургон,China,"79,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,—,94,42,128,300 км (CLTC),—,https://car.autohome.com.cn/config/spec/1021524.html,verified
 Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 3-seat,Микрофургон,China,"142,900 ¥",Sep 2025,BEV,Pure electric,—,—,—,94,—,94,42,128,300 км (CLTC),—,https://ai.autohome.com.cn/series/8233/params,verified
 Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 7-seat 41.86kWh,Микрофургон,China,"144,900 ¥",Sep 2025,BEV,Pure electric,—,—,—,94,—,94,42,128,300 км (CLTC),—,https://ai.autohome.com.cn/series/8233/params,verified
 Changan Kuayue,Xingxingguang EV,2025 300km Intelligent Driving 9-seat 41.86kWh,Микрофургон,China,"146,900 ¥",Sep 2025,BEV,Pure electric,—,—,—,94,—,94,42,128,300 км (CLTC),—,https://ai.autohome.com.cn/series/8233/params,verified
@@ -261,6 +261,14 @@ Chery,Fengyun X3L,2025 205 AWD Gaoneng Edition,SUV,China,"159,900 ¥",Sep 2025,E
 Chery,Fengyun X3L,2025 215 Yuanxing Edition,SUV,China,"131,900 ¥",Sep 2025,EREV,Range-extended electric,1.5,115,156,—,185,185,83,252,215 km (CLTC),—,https://car.autohome.com.cn/config/spec/73830.html,needs_review
 Chery,Fengyun X3L,2025 215 Zhixing Edition,SUV,China,"143,900 ¥",Sep 2025,EREV,Range-extended electric,1.5,115,156,—,185,185,83,252,215 km (CLTC),—,https://car.autohome.com.cn/config/spec/73830.html,needs_review
 Chery,Fengyun X3L,2026 205 AWD Chaoneng Edition,SUV,China,"152,900 ¥",Jun 2026,EREV,Range-extended electric,1.5,115,156,130,185,315,142,428,205 km (CLTC),—,https://car.autohome.com.cn/config/spec/76890.html,needs_review
+Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT AWD Fashion Edition 5-seat,SUV,China,"171,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Dynamic Edition 5-seat,SUV,China,"137,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Fashion Edition 5-seat,SUV,China,"158,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Fashion Edition 7-seat,SUV,China,"165,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT AWD Hybrid Premium Edition,SUV,China,"186,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT FWD Hybrid Dynamic Edition,SUV,China,"156,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT FWD Hybrid Fashion Edition,SUV,China,"166,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
+Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT FWD Hybrid Premium Edition,SUV,China,"176,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Max E-CVT,Седан,China,"177,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
@@ -272,18 +280,6 @@ Dongfeng Honda,Civic,2026 1.5T 182hp CVT 240TURBO Smart Fun Plus,Седан,Chin
 Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO 6MT Extreme Performance Edition FWD,Хэтчбек,China,"159,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
 Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO CVT Extreme Leap Edition FWD,Хэтчбек,China,"145,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
 Dongfeng Honda,Civic Hatchback,2023 1.5T 240 TURBO CVT Extreme Sharp Edition FWD,Хэтчбек,China,"153,900 ¥",Dec 2022,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/civic-hatchback/js/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT AWD Fashion Edition 5-seat,SUV,China,"171,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Dynamic Edition 5-seat,SUV,China,"137,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Fashion Edition 5-seat,SUV,China,"158,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 1.5T CVT FWD Fashion Edition 7-seat,SUV,China,"165,900 ¥",Nov 2026,ICEV,Gasoline,1.5,142,193,—,—,—,—,—,—,—,https://www.dongfeng-honda.com/cr-v/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT AWD Hybrid Premium Edition,SUV,China,"186,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT FWD Hybrid Dynamic Edition,SUV,China,"156,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT FWD Hybrid Fashion Edition,SUV,China,"166,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
-Dongfeng Honda,CR-V,2027 All-Round Glory 2.0L e:HEV E-CVT FWD Hybrid Premium Edition,SUV,China,"176,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,2.0,110,150,135,—,135,61,184,—,—,https://www.dongfeng-honda.com/cr-v/HEV/js/configuration.html,verified
-Dongfeng Honda,e:NS2,2024 Dazzling Light Edition FWD 68.8kWh,SUV,China,"199,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
-Dongfeng Honda,e:NS2,2024 Light Master Edition FWD 68.8kWh,SUV,China,"209,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
-Dongfeng Honda,e:NS2,2024 Radiant Light Edition FWD 68.8kWh,SUV,China,"199,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
-Dongfeng Honda,e:NS2,2024 Sharp Light Edition FWD 68.8kWh,SUV,China,"189,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
 Dongfeng Honda,Elysion,2026 2.0L e:HEV Classic Edition E-CVT 7-seat,MPV,China,"249,800 ¥",Aug 2025,HEV,Gasoline-electric hybrid,2.0,107,146,135,—,158,61,215,—,—,https://car.autohome.com.cn/config/spec/74184.html,verified
 Dongfeng Honda,Elysion,2026 2.0L e:HEV Comfort Edition E-CVT 7-seat,MPV,China,"268,800 ¥",Aug 2025,HEV,Gasoline-electric hybrid,2.0,107,146,135,—,158,61,215,—,—,https://car.autohome.com.cn/config/spec/74396.html,verified
 Dongfeng Honda,Elysion,2026 2.0L e:HEV Luxury Black Jazz Edition E-CVT 7-seat,MPV,China,"278,800 ¥",Aug 2025,HEV,Gasoline-electric hybrid,2.0,107,146,135,—,158,61,215,—,—,https://car.autohome.com.cn/config/spec/74396.html,verified
@@ -312,6 +308,10 @@ Dongfeng Honda,XR-V,2024 1.5L CVT ReChao Edition FWD,SUV,China,"132,900 ¥",Aug 
 Dongfeng Honda,XR-V,2024 1.5L CVT ReCheng Edition FWD,SUV,China,"125,900 ¥",Oct 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/65361.html,verified
 Dongfeng Honda,XR-V,2024 1.5L CVT ReLang Edition FWD,SUV,China,"131,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64445.html,verified
 Dongfeng Honda,XR-V,2024 1.5L CVT ReLi Edition FWD,SUV,China,"119,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64444.html,verified
+Dongfeng Honda,e:NS2,2024 Dazzling Light Edition FWD 68.8kWh,SUV,China,"199,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
+Dongfeng Honda,e:NS2,2024 Light Master Edition FWD 68.8kWh,SUV,China,"209,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
+Dongfeng Honda,e:NS2,2024 Radiant Light Edition FWD 68.8kWh,SUV,China,"199,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
+Dongfeng Honda,e:NS2,2024 Sharp Light Edition FWD 68.8kWh,SUV,China,"189,800 ¥",Jun 2024,BEV,Pure electric,—,—,—,150,—,150,68,204,545 км (CLTC),—,https://car.autohome.com.cn/config/series/7244.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Flagship Edition,SUV,China,"229,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68454.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Plus Edition,SUV,China,"209,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68453.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT FWD Fashion Edition,SUV,China,"189,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68450.html,verified
@@ -345,15 +345,15 @@ FAW-Volkswagen,ID.4 CROZZ,2024 Facelift PRO 150kW RWD,SUV,China,"257,900 ¥",Apr
 FAW-Volkswagen,ID.4 CROZZ,2024 Facelift PURE+ 150kW RWD,SUV,China,"239,900 ¥",Apr 2024,BEV,Pure electric,—,—,—,—,150,150,68,204,600 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-19699.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2024 PRIME 230kW AWD,SUV,China,"293,900 ¥",Sep 2023,BEV,Pure electric,—,—,—,80,150,230,104,313,560 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-19699.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2024 PRO 150kW RWD,SUV,China,"257,900 ¥",Sep 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,600 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-19699.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2024 Pure Enjoyment Limited Edition 125kW RWD,SUV,China,"193,900 ¥",Oct 2023,BEV,Pure electric,—,—,—,—,125,125,56,170,442 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-19699.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2024 PURE+ 150kW RWD,SUV,China,"239,900 ¥",Sep 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,600 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-19699.html,verified
+FAW-Volkswagen,ID.4 CROZZ,2024 Pure Enjoyment Limited Edition 125kW RWD,SUV,China,"193,900 ¥",Oct 2023,BEV,Pure electric,—,—,—,—,125,125,56,170,442 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-19699.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2025 High Performance Dark Knight PRIME 230kW AWD,SUV,China,"243,600 ¥",Jan 2025,BEV,Pure electric,—,—,—,80,150,230,104,313,560 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-21677.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2025 Long Range Dark Knight PRO 170kW RWD,SUV,China,"207,600 ¥",Jan 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-21677.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2025 Long Range PURE+ 170kW RWD,SUV,China,"185,900 ¥",Jan 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-21677.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2025 Pure Enjoyment Edition 125kW RWD,SUV,China,"149,900 ¥",Jan 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,442 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-21677.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV Dark Knight PRO 601km 80.4kWh RWD,SUV,China,"207,600 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
-FAW-Volkswagen,ID.4 CROZZ,2026 EV Pure 448km 54.3kWh RWD,SUV,China,"149,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,448 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV PURE+ 601km 80.4kWh RWD,SUV,China,"185,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
+FAW-Volkswagen,ID.4 CROZZ,2026 EV Pure 448km 54.3kWh RWD,SUV,China,"149,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,448 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
 FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Nov 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,586 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PURE+ 150kW RWD,SUV,China,"266,800 ¥",Nov 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,586 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2021 High Performance PRIME 230kW AWD,SUV,China,"334,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,516 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
@@ -403,61 +403,6 @@ Kia,EV5,2025 720 Air,SUV,China,"184,800 ¥",Nov 2024,BEV,Pure electric,—,—,�
 Kia,EV5,2025 720 Land,SUV,China,"201,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70779.html,verified
 Kia,EV5,2025 720 Light,SUV,China,"174,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70777.html,verified
 Kia,EV5,2025 720 Wave,SUV,China,"225,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70780.html,verified
-Kia,K2,2011 1.4L 4AT GLS,Sedan,China,"85,900 ¥",Jul 2011,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/10396.html,verified
-Kia,K2,2011 1.4L 4AT Premium ECO,Sedan,China,"99,900 ¥",Jul 2011,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/10524.html,verified
-Kia,K2,2011 1.4L 4AT TOP,Sedan,China,"92,900 ¥",Jul 2011,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/10362.html,verified
-Kia,K2,2011 1.4L 5MT GL,Sedan,China,"72,900 ¥",Jul 2011,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/10522.html,verified
-Kia,K2,2011 1.4L 5MT GLS,Sedan,China,"77,900 ¥",Jul 2011,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/10361.html,verified
-Kia,K2,2011 1.4L 5MT TOP,Sedan,China,"84,900 ¥",Jul 2011,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/10523.html,verified
-Kia,K2,2011 1.6L 4AT Premium,Sedan,China,"99,900 ¥",Jul 2011,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/9892.html,verified
-Kia,K2,2012 — — Sports,Hatchback,China,—,2012,ICEV,Gasoline,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/11416.html,needs_review
-Kia,K2,2012 1.4L 4AT Cool Anniversary Edition,Hatchback,China,"87,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13549.html,verified
-Kia,K2,2012 1.4L 4AT GLS,Hatchback,China,"85,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/11946.html,verified
-Kia,K2,2012 1.4L 4AT GLS Anniversary Edition,Sedan,China,"85,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13553.html,verified
-Kia,K2,2012 1.4L 4AT GLS Anniversary Edition Hatchback,Hatchback,China,"85,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13548.html,verified
-Kia,K2,2012 1.4L 4AT Premium ECO Anniversary Edition,Sedan,China,"99,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13556.html,verified
-Kia,K2,2012 1.4L 4AT TOP Anniversary Edition,Sedan,China,"92,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13555.html,verified
-Kia,K2,2012 1.4L 5MT Cool Anniversary Edition,Hatchback,China,"79,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13547.html,verified
-Kia,K2,2012 1.4L 5MT GL,Hatchback,China,"72,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/11944.html,verified
-Kia,K2,2012 1.4L 5MT GL Anniversary Edition,Sedan,China,"72,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13551.html,verified
-Kia,K2,2012 1.4L 5MT GL Anniversary Edition Hatchback,Hatchback,China,"72,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13545.html,verified
-Kia,K2,2012 1.4L 5MT GLS,Hatchback,China,"77,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/11945.html,verified
-Kia,K2,2012 1.4L 5MT GLS Anniversary Edition,Sedan,China,"77,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13552.html,verified
-Kia,K2,2012 1.4L 5MT GLS Anniversary Edition Hatchback,Hatchback,China,"77,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13546.html,verified
-Kia,K2,2012 1.4L 5MT TOP Anniversary Edition,Sedan,China,"84,900 ¥",2012,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13554.html,verified
-Kia,K2,2012 1.6L 4AT Premium,Hatchback,China,"99,900 ¥",2012,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/11412.html,verified
-Kia,K2,2012 1.6L 4AT Premium Anniversary Edition,Sedan,China,"99,900 ¥",2012,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13557.html,verified
-Kia,K2,2012 1.6L 4AT Premium Anniversary Edition Hatchback,Hatchback,China,"99,900 ¥",2012,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13550.html,verified
-Kia,K2,2012 1.6L 4AT Premium ECO,Sedan,China,"109,900 ¥",2012,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/11900.html,verified
-Kia,K2,2012 1.6L 4AT Premium ECO Anniversary Edition,Sedan,China,"109,900 ¥",2012,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/13558.html,verified
-Kia,K2,2015 1.4L 4AT GLS,Sedan,China,"85,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20762.html,verified
-Kia,K2,2015 1.4L 4AT GLS Cool Edition,Hatchback,China,"87,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/22296.html,verified
-Kia,K2,2015 1.4L 4AT GLS Hatchback,Hatchback,China,"85,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/22294.html,verified
-Kia,K2,2015 1.4L 4AT Premium,Sedan,China,"99,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20851.html,verified
-Kia,K2,2015 1.4L 4AT TOP,Sedan,China,"92,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20850.html,verified
-Kia,K2,2015 1.4L 5MT GL,Sedan,China,"72,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20854.html,verified
-Kia,K2,2015 1.4L 5MT GL Hatchback,Hatchback,China,"72,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/22292.html,verified
-Kia,K2,2015 1.4L 5MT GLS,Sedan,China,"77,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20855.html,verified
-Kia,K2,2015 1.4L 5MT GLS Cool Edition,Hatchback,China,"79,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/22295.html,verified
-Kia,K2,2015 1.4L 5MT GLS Hatchback,Hatchback,China,"77,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/22293.html,verified
-Kia,K2,2015 1.4L 5MT TOP,Sedan,China,"84,900 ¥",2015,ICEV,Gasoline,1.4,78.7,107,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20849.html,verified
-Kia,K2,2015 1.6L 4AT Premium,Sedan,China,"101,900 ¥",2015,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/20852.html,verified
-Kia,K2,2015 1.6L 4AT Premium Hatchback,Hatchback,China,"101,900 ¥",2015,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/22297.html,verified
-Kia,K2,2017 1.4L 6AT 15th Anniversary GLS,Sedan,China,"88,900 ¥",Oct 2017,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/32335.html,verified
-Kia,K2,2017 1.4L 6AT GLS,Sedan,China,"88,900 ¥",Nov 2016,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/28284.html,verified
-Kia,K2,2017 1.4L 6MT 15th Anniversary GLS,Sedan,China,"77,900 ¥",Oct 2017,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/32334.html,verified
-Kia,K2,2017 1.4L 6MT DLX,Sedan,China,"85,900 ¥",Nov 2016,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/28296.html,verified
-Kia,K2,2017 1.4L 6MT GL,Sedan,China,"72,900 ¥",Nov 2016,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/28294.html,verified
-Kia,K2,2017 1.4L 6MT GLS,Sedan,China,"77,900 ¥",Nov 2016,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/28295.html,verified
-Kia,K2,2017 1.6L 6AT Premium,Sedan,China,"103,900 ¥",Nov 2016,ICEV,Gasoline,1.6,90.2,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/27860.html,verified
-Kia,K2,2019 1.4L 6AT 15th Anniversary GLS China V,Sedan,China,"88,900 ¥",Oct 2019,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42392.html,verified
-Kia,K2,2019 1.4L 6AT 15th Anniversary GLS China VI,Sedan,China,"88,900 ¥",Oct 2019,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42393.html,verified
-Kia,K2,2019 1.4L 6MT 15th Anniversary GLS China V,Sedan,China,"77,900 ¥",Oct 2019,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42390.html,verified
-Kia,K2,2019 1.4L 6MT 15th Anniversary GLS China VI,Sedan,China,"77,900 ¥",Oct 2019,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42389.html,verified
-Kia,K2,2019 1.4L 6MT GL China V,Sedan,China,"72,900 ¥",Oct 2019,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42382.html,verified
-Kia,K2,2019 1.4L 6MT GL China VI,Sedan,China,"72,900 ¥",Oct 2019,ICEV,Gasoline,1.4,73.3,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42383.html,verified
-Kia,K2,2019 1.6L 6AT Premium China V,Sedan,China,"103,900 ¥",Oct 2019,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42386.html,verified
-Kia,K2,2019 1.6L 6AT Premium China VI,Sedan,China,"103,900 ¥",Oct 2019,ICEV,Gasoline,1.6,90.4,123,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42387.html,verified
 Kia,K3,2023 1.4T DCT Luxury Edition,Седан,China,"130,900 ¥",Feb 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
 Kia,K3,2023 1.4T DCT Prestige Edition,Седан,China,"138,900 ¥",Feb 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
 Kia,K3,2023 1.4T DCT Prestige Luxury Edition,Седан,China,"143,900 ¥",Feb 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
@@ -506,6 +451,8 @@ Kia,Seltos,2026 1.5L IVT Fashion Edition,SUV,China,"10,990 ¥",Jul 2025,ICEV,Gas
 Kia,Seltos,2026 1.5L IVT Luxury Comfort Edition,SUV,China,"12,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73682,needs_review
 Kia,Seltos,2026 1.5L IVT Luxury Edition,SUV,China,"12,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73659,needs_review
 Kia,Seltos,2026 1.5L IVT Prestige Edition,SUV,China,"13,990 ¥",Jul 2025,ICEV,Gasoline,1.5,84.4,115,—,—,—,—,—,—,—,https://ai.autohome.com.cn/series/7201/params?spec=73683,needs_review
+Kia,Sonet,2024 1.5L Comfort Edition,SUV,China,"91,900 ¥",Apr 2024,ICEV,Gasoline,1.5,84.7,115,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68022.html,verified
+Kia,Sonet,2024 1.5L Luxury Smart Edition,SUV,China,"100,900 ¥",Apr 2024,ICEV,Gasoline,1.5,84.7,115,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/65262.html,verified
 Kia,Sportage,2023 1.5T 2WD Luxury Edition,SUV,China,"179,800 ¥",Nov 2022,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2023 1.5T 2WD Prestige Edition,SUV,China,"189,800 ¥",Nov 2022,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2023 2.0L HEV 2WD Flagship Edition,SUV,China,"237,800 ¥",Nov 2022,HEV,Gasoline-electric hybrid,2.0,110,150,44.2,—,147,20,60.1,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
