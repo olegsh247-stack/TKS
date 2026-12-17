@@ -537,6 +537,24 @@ Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,P
 Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
+NIO,EC6,2022 100kWh Performance Edition,SUV,China,"494,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,615 km (NEDC),—,https://car.autohome.com.cn/config/spec/57708.html,verified
+NIO,EC6,2022 100kWh Signature Edition,SUV,China,"554,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,615 km (NEDC),—,https://car.autohome.com.cn/config/spec/57710.html,verified
+NIO,EC6,2022 100kWh Sport Edition,SUV,China,"454,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,160,320,144,435,605 km (NEDC),—,https://car.autohome.com.cn/config/spec/57706.html,verified
+NIO,EC6,2022 75kWh Performance Edition,SUV,China,"436,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,475 km (NEDC),—,https://car.autohome.com.cn/config/spec/57708.html,verified
+NIO,EC6,2022 75kWh Signature Edition,SUV,China,"496,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,475 km (NEDC),—,https://car.autohome.com.cn/config/spec/57710.html,verified
+NIO,EC6,2022 75kWh Sport Edition,SUV,China,"396,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,160,320,144,435,465 km (NEDC),—,https://car.autohome.com.cn/config/spec/57706.html,verified
+NIO,EC6,2023 100kWh,SUV,China,"416,000 ¥",Sep 2023,BEV,Pure electric,—,—,—,150,210,360,162,490,630 km (CLTC),Lidar,https://car.autohome.com.cn/config/series/5569-18891.html,verified
+NIO,EC6,2023 75kWh,SUV,China,"358,000 ¥",Sep 2023,BEV,Pure electric,—,—,—,150,210,360,162,490,495 km (CLTC),Lidar,https://car.autohome.com.cn/config/series/5569-18891.html,verified
+NIO,EC6,2024 100kWh,SUV,China,"416,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,630 km (CLTC),Lidar,https://data.carnewschina.com/database/nio/nio-ec6/2024/params,needs_review
+NIO,EC6,2024 75kWh,SUV,China,"358,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,150,210,360,162,490,505 km (CLTC),Lidar,https://data.carnewschina.com/database/nio/nio-ec6/2024/params,needs_review
+NIO,EC6,2025 100kWh,SUV,China,"396,000 ¥",May 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,655 km (CLTC),Lidar,https://car.autohome.com.cn/config/series/5569-22418.html,needs_review
+NIO,EC6,2025 100kWh Champion Anniversary Edition,SUV,China,"408,000 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,635 km (CLTC),Lidar,https://car.autohome.com.cn/config/series/5569-22418.html,needs_review
+NIO,EC6,2025 75kWh,SUV,China,"358,000 ¥",May 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,515 km (CLTC),Lidar,https://car.autohome.com.cn/config/series/5569-22418.html,verified
+NIO,EC6,2025 75kWh Champion Anniversary Edition,SUV,China,"370,000 ¥",Jul 2025,BEV,Pure electric,—,—,—,150,210,360,162,490,495 km (CLTC),Lidar,https://car.autohome.com.cn/config/series/5569-22418.html,verified
+NIO,EC6,2026 100kWh,SUV,China,"358,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,655 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/76975.html,verified
+NIO,EC6,2026 100kWh Champion Anniversary Edition,SUV,China,"373,000 ¥",Jun 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,635 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/76975.html,verified
+NIO,EC6,2026 100kWh Natural Wonderland Edition,SUV,China,"370,000 ¥",Apr 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,635 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/76975.html,verified
+NIO,EC6,2026 100kWh Special Edition,SUV,China,"369,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,150,210,360,162,490,635 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/76975.html,verified
 NIO,ES6,2022 100kWh Performance Edition,SUV,China,"484,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,610 km (NEDC),—,https://car.autohome.com.cn/config/spec/57729.html,needs_review
 NIO,ES6,2022 100kWh Signature Edition,SUV,China,"554,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,610 km (NEDC),—,https://car.autohome.com.cn/config/spec/57729.html,needs_review
 NIO,ES6,2022 100kWh Sport Edition,SUV,China,"444,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,160,320,144,435,600 km (NEDC),—,https://car.autohome.com.cn/config/spec/57729.html,needs_review
