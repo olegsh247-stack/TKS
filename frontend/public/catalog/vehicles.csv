@@ -456,3 +456,25 @@ FAW-Volkswagen,ID.6 CROZZ,2021 Launch Edition 150kW RWD,SUV,China,"278,800 ¥",J
 FAW-Volkswagen,ID.6 CROZZ,2021 Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,565 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Nov 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,586 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2021 High Performance PRIME 230kW AWD,SUV,China,"334,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,516 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
+BYD,Seagull,2027 320km Active Edition,Hatchback,China,"65,900 ¥",Oct 2026,BEV,Pure electric,—,—,—,—,85,85,38,116,320 km (CLTC),—,https://car.autohome.com.cn/config/spec/79549.html,verified
+BYD,Seagull,2027 320km Freedom Edition,Hatchback,China,"72,900 ¥",Oct 2026,BEV,Pure electric,—,—,—,—,85,85,38,116,320 km (CLTC),—,https://car.autohome.com.cn/config/spec/79550.html,verified
+BYD,Seagull,2027 420km Ease Edition,Hatchback,China,"75,900 ¥",Oct 2026,BEV,Pure electric,—,—,—,—,95,95,43,129,420 km (CLTC),—,https://car.autohome.com.cn/config/spec/78508.html,verified
+BYD,Seagull,2027 420km Flying Edition,Hatchback,China,"82,900 ¥",Oct 2026,BEV,Pure electric,—,—,—,—,95,95,43,129,420 km (CLTC),—,https://car.autohome.com.cn/config/spec/78508.html,verified
+BYD,Seagull,2027 420km Smart Fun Edition,Hatchback,China,"99,900 ¥",Oct 2026,BEV,Pure electric,—,—,—,—,95,95,43,129,420 km (CLTC),Lidar,https://car.autohome.com.cn/config/spec/78508.html,verified
+BYD,Seagull,2026 305km Active Edition,Hatchback,China,"69,900 ¥",May 2026,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/77748.html,verified
+BYD,Seagull,2026 305km Freedom Edition,Hatchback,China,"78,900 ¥",May 2026,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/77748.html,verified
+BYD,Seagull,2026 405km Ease Edition,Hatchback,China,"78,900 ¥",May 2026,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/77749.html,verified
+BYD,Seagull,2026 405km Flying Edition,Hatchback,China,"85,900 ¥",May 2026,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/77749.html,verified
+BYD,Seagull,2025 305km Active Edition,Hatchback,China,"69,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/71690.html,verified
+BYD,Seagull,2025 305km Freedom Edition,Hatchback,China,"75,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/71690.html,verified
+BYD,Seagull,2025 405km Flying Edition,Hatchback,China,"85,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/71690.html,verified
+BYD,Seagull,2025 Smart Driving 305km Active Edition,Hatchback,China,"69,800 ¥",Feb 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/71690.html,verified
+BYD,Seagull,2025 Smart Driving 305km Freedom Edition,Hatchback,China,"78,800 ¥",Feb 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/71691.html,verified
+BYD,Seagull,2025 Smart Driving 405km Ease Edition,Hatchback,China,"78,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/73635.html,verified
+BYD,Seagull,2025 Smart Driving 405km Flying Edition,Hatchback,China,"85,800 ¥",Feb 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/71065.html,verified
+BYD,Seagull,2024 Honor Edition 305km Active Edition,Hatchback,China,"69,800 ¥",Mar 2024,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/67024.html,verified
+BYD,Seagull,2024 Honor Edition 305km Freedom Edition,Hatchback,China,"75,800 ¥",Mar 2024,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/67025.html,verified
+BYD,Seagull,2024 Honor Edition 405km Flying Edition,Hatchback,China,"85,800 ¥",Mar 2024,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/67026.html,verified
+BYD,Seagull,2023 Active Edition,Hatchback,China,"73,800 ¥",Apr 2023,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/62495.html,verified
+BYD,Seagull,2023 Freedom Edition,Hatchback,China,"78,800 ¥",Apr 2023,BEV,Pure electric,—,—,—,55,—,55,25,75,305 km (CLTC),—,https://car.autohome.com.cn/config/spec/62496.html,verified
+BYD,Seagull,2023 Flying Edition,Hatchback,China,"89,800 ¥",Apr 2023,BEV,Pure electric,—,—,—,55,—,55,25,75,405 km (CLTC),—,https://car.autohome.com.cn/config/spec/57341.html,verified
