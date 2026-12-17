@@ -1648,6 +1648,9 @@ SAIC,H5,2026 BEV Pro 5-seat,SUV,China,"165,800 ¥",Jun 2026,BEV,Pure electric,�
 SAIC,H5,2026 BEV Pro Long Range 5-seat,SUV,China,"179,800 ¥",Jun 2026,BEV,Pure electric,—,—,—,—,180,180,81,245,655 km (CLTC),No,https://hima.auto/shangjie/h5/configuration/,needs_review
 SAIC,H5,2026 EREV Max+ 5-seat,SUV,China,"179,800 ¥",Jun 2026,EREV,Range-extended electric,1.5,80,109,—,150,150,68,204,235 km (CLTC),Yes,https://hima.auto/shangjie/h5/configuration/,needs_review
 SAIC,H5,2026 EREV Pro 5-seat,SUV,China,"159,800 ¥",Jun 2026,EREV,Range-extended electric,1.5,80,109,—,150,150,68,204,235 km (CLTC),No,https://hima.auto/shangjie/h5/configuration/,needs_review
+SAIC,Z7,2026 BEV Max RWD 5-seat,Liftback,China,"219,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,—,264,264,119,359,732 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8508.html,needs_review
+SAIC,Z7,2026 BEV Max+ RWD 5-seat,Liftback,China,"249,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,—,264,264,119,359,905 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8508.html,needs_review
+SAIC,Z7,2026 BEV Ultra AWD 5-seat,Liftback,China,"299,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,—,434,434,—,590,791 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8508.html,needs_review
 SAIC-Volkswagen,ID. ERA 5S,2026 Max 1.5L PHEV DHT FWD,Sedan,China,"149,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
 SAIC-Volkswagen,ID. ERA 5S,2026 Neo 1.5L PHEV DHT FWD,Sedan,China,"129,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
 SAIC-Volkswagen,ID. ERA 5S,2026 Pro 1.5L PHEV DHT FWD,Sedan,China,"139,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
