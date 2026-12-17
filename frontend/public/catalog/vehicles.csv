@@ -351,6 +351,34 @@ FAW Toyota,bZ5,2027 65.28kWh 550 PRO Intelligent Driving,SUV,China,"159,800 ¥",
 FAW Toyota,bZ5,2027 73.98kWh 630 MAX Intelligent Driving,SUV,China,"199,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
 FAW Toyota,bZ5,2027 73.98kWh 630 PRO,SUV,China,"159,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
 FAW Toyota,bZ5,2027 73.98kWh 630 PRO Intelligent Driving,SUV,China,"179,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
+FAW Toyota,Corolla,2022 1.2T S-CVT Pioneer PLUS,Sedan,China,"122,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/57267.html,needs_review
+FAW Toyota,Corolla,2022 Dual Engine 1.8L E-CVT Pioneer,Sedan,China,"135,800 ¥",—,HEV,Gasoline-electric hybrid,1.8,72,98,53,—,90,24,72,—,—,https://car.autohome.com.cn/config/spec/57283.html,needs_review
+FAW Toyota,Corolla,2022 TNGA 1.5L CVT Pioneer,Sedan,China,"119,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-17609.html,needs_review
+FAW Toyota,Corolla,2022 TNGA 1.5L Manual Pioneer,Sedan,China,"109,800 ¥",—,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-17609.html,needs_review
+FAW Toyota,Corolla,2023 1.2T Elite,Sedan,China,"128,800 ¥",May 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.2T Pioneer,Sedan,China,"122,800 ¥",May 2023,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L 20th Anniversary Platinum Commemorative Edition,Sedan,China,"127,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L Elite,Sedan,China,"125,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L Flagship,Sedan,China,"132,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.5L Pioneer,Sedan,China,"116,800 ¥",May 2023,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Elite,Sedan,China,"139,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Flagship,Sedan,China,"155,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2023 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",May 2023,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526-18674.html,needs_review
+FAW Toyota,Corolla,2024 1.2T Elite,Sedan,China,"128,800 ¥",Jul 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.2T Pioneer,Sedan,China,"122,800 ¥",Jul 2024,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.5L Pioneer,Sedan,China,"116,800 ¥",Jul 2024,ICEV,Gasoline,1.5,89,121,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Elite,Sedan,China,"137,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Flagship,Sedan,China,"155,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2024 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/68964.html,needs_review
+FAW Toyota,Corolla,2025 1.2T Elite,Sedan,China,"128,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
+FAW Toyota,Corolla,2025 1.2T Pioneer,Sedan,China,"122,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
+FAW Toyota,Corolla,2025 1.8L Intelligent Hybrid Twin Engine Pioneer,Sedan,China,"131,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/spec/75994.html,needs_review
+FAW Toyota,Corolla,2026 1.2T Elite,Sedan,China,"124,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.2T Pioneer,Sedan,China,"118,800 ¥",Dec 2025,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.8L Dual Engine Elite,Sedan,China,"136,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.8L Dual Engine Flagship,Sedan,China,"146,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 1.8L Dual Engine Pioneer,Sedan,China,"126,800 ¥",Dec 2025,HEV,Gasoline-electric hybrid,1.8,72,98,70,—,101,32,95,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
+FAW Toyota,Corolla,2026 2.0L Gasoline Elite,Sedan,China,"149,800 ¥",Dec 2025,ICEV,Gasoline,2,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/526.html,needs_review
 FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Flagship Edition,SUV,China,"229,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68454.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Plus Edition,SUV,China,"209,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68453.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT FWD Fashion Edition,SUV,China,"189,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68450.html,verified
