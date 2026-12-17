@@ -537,6 +537,34 @@ Lynk & Co,900L,PHEV 320 Long Range Halo (2027),SUV,China,"309,800 ¥",Dec 2026,P
 Lynk & Co,900L,PHEV 320 Long Range Ultra (2027),SUV,China,"329,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,320 км (CLTC) / 245 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900L,PHEV 430 Ultra Long Range (2027),SUV,China,"349,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
 Lynk & Co,900L,PHEV 430 Ultra+ (2027),SUV,China,"369,800 ¥",Dec 2026,PHEV,Plug-in hybrid,2.0,160,218,290,280,730,257,993,430 км (CLTC) / 320 км (WLTC),Lidar,https://car.autohome.com.cn/config/spec/80068.html,verified
+NIO,ES8,2022 100kWh 6-Seat,SUV,China,"560,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,580 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 100kWh 7-Seat,SUV,China,"554,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,580 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 100kWh Pilot 6-Seat,SUV,China,"656,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,580 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 100kWh Signature 6-Seat,SUV,China,"650,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,580 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 100kWh Signature 7-Seat,SUV,China,"644,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,580 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 75kWh 6-Seat,SUV,China,"502,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,450 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 75kWh 7-Seat,SUV,China,"496,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,450 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 75kWh Pilot 6-Seat,SUV,China,"598,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,450 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 75kWh Signature 6-Seat,SUV,China,"592,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,450 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2022 75kWh Signature 7-Seat,SUV,China,"586,000 ¥",Jun 2022,BEV,Pure electric,—,—,—,160,240,400,180,544,450 km (NEDC),—,https://car.autohome.com.cn/config/spec/57720.html,needs_review
+NIO,ES8,2023 100kWh,SUV,China,"556,000 ¥",Dec 2022,BEV,Pure electric,—,—,—,180,300,480,216,653,605 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/61074.html,needs_review
+NIO,ES8,2023 100kWh Executive,SUV,China,"576,000 ¥",Jul 2023,BEV,Pure electric,—,—,—,180,300,480,216,653,605 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/61074.html,needs_review
+NIO,ES8,2023 100kWh Signature,SUV,China,"598,000 ¥",Jul 2023,BEV,Pure electric,—,—,—,180,300,480,216,653,605 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/61074.html,needs_review
+NIO,ES8,2023 75kWh,SUV,China,"498,000 ¥",Dec 2022,BEV,Pure electric,—,—,—,180,300,480,216,653,465 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/61074.html,needs_review
+NIO,ES8,2023 75kWh Executive,SUV,China,"518,000 ¥",Dec 2022,BEV,Pure electric,—,—,—,180,300,480,216,653,465 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/61074.html,needs_review
+NIO,ES8,2024 100kWh,SUV,China,"536,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,180,300,480,216,653,605 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66798.html,needs_review
+NIO,ES8,2024 100kWh Executive,SUV,China,"556,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,180,300,480,216,653,605 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66798.html,needs_review
+NIO,ES8,2024 100kWh Signature,SUV,China,"578,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,180,300,480,216,653,605 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66798.html,needs_review
+NIO,ES8,2024 75kWh,SUV,China,"498,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,180,300,480,216,653,465 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66798.html,needs_review
+NIO,ES8,2024 75kWh Executive,SUV,China,"518,000 ¥",Feb 2024,BEV,Pure electric,—,—,—,180,300,480,216,653,465 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/66798.html,needs_review
+NIO,ES8,2026 5-Seat Executive Luxury,SUV,China,"382,800 ¥",Jul 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,655 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 5-Seat Executive Signature,SUV,China,"422,800 ¥",Jul 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,655 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 5-Seat Xuanyin Lanyue Special Edition,SUV,China,"434,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,655 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 6-Seat Executive Luxury,SUV,China,"406,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,180,340,520,234,707,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 6-Seat Executive Signature,SUV,China,"446,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,180,340,520,234,707,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 6-Seat Xuanyin Lanyue Special Edition,SUV,China,"458,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 6-Seat Xuanyin Special Edition,SUV,China,"456,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,180,340,520,234,707,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
+NIO,ES8,2026 7-Seat Executive Luxury,SUV,China,"406,800 ¥",Sep 2025,BEV,Pure electric,—,—,—,180,340,520,234,707,635 km (CLTC),Yes,https://car.autohome.com.cn/config/series/4427-22808.html,needs_review
 SAIC-Volkswagen,ID. ERA 5S,2026 Max 1.5L PHEV DHT FWD,Sedan,China,"149,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
 SAIC-Volkswagen,ID. ERA 5S,2026 Neo 1.5L PHEV DHT FWD,Sedan,China,"129,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
 SAIC-Volkswagen,ID. ERA 5S,2026 Pro 1.5L PHEV DHT FWD,Sedan,China,"139,900 ¥",Aug 2026,PHEV,Plug-in hybrid,1.5,80,109,130,—,130,59,177,160 km (CLTC) / 120 km (WLTC),—,https://car.autohome.com.cn/config/spec/78804.html,verified
