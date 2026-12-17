@@ -147,6 +147,9 @@ function imagePathSegment(value: string): string {
 }
 
 function catalogImagePath(brand: string, model: string): string {
+  if (brand === "BYD" && model === "Seagull") {
+    return "https://car2.autoimg.cn/cardfs/product/g33/M0A/6D/CE/autohomecar__ChxpVWsKRRyAQQKjACwXlw2tjkw673.jpg";
+  }
   const brandPath = imagePathSegment(brand);
   const modelPath = imagePathSegment(model);
   return brandPath && modelPath
