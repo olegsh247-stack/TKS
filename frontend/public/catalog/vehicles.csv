@@ -416,6 +416,37 @@ FAW-Volkswagen,ID.7 VIZZION,2024 AIR 150kW RWD,Liftback,China,"227,777 ¥",Dec 2
 FAW-Volkswagen,ID.7 VIZZION,2024 Launch Edition 150kW RWD,Liftback,China,"230,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRIME 230kW AWD,Liftback,China,"262,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,80,150,230,104,313,570 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
 FAW-Volkswagen,ID.7 VIZZION,2024 PRO 150kW RWD,Liftback,China,"237,777 ¥",Dec 2023,BEV,Pure electric,—,—,—,—,150,150,68,204,642 km (CLTC),—,https://car.autohome.com.cn/config/spec/62621.html,verified
+GAC Toyota,Fenglanda,2022 2.0L CVT Elite,SUV,China,"125,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/54591.html,needs_review
+GAC Toyota,Fenglanda,2022 2.0L CVT Leading,SUV,China,"139,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/54591.html,needs_review
+GAC Toyota,Fenglanda,2022 2.0L CVT Luxury,SUV,China,"149,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/54591.html,needs_review
+GAC Toyota,Fenglanda,2022 2.0L CVT Luxury PLUS,SUV,China,"159,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/54591.html,needs_review
+GAC Toyota,Fenglanda,2022 2.0L CVT Premium,SUV,China,"169,800 ¥",Jan 2022,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/54591.html,needs_review
+GAC Toyota,Fenglanda,2023 2.0L CVT Elite,SUV,China,"125,800 ¥",—,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/61846.html,needs_review
+GAC Toyota,Fenglanda,2023 2.0L CVT Leading,SUV,China,"139,800 ¥",—,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/61846.html,needs_review
+GAC Toyota,Fenglanda,2023 2.0L CVT Luxury,SUV,China,"149,800 ¥",—,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/61846.html,needs_review
+GAC Toyota,Fenglanda,2023 2.0L CVT Premium,SUV,China,"169,800 ¥",—,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/61846.html,needs_review
+GAC Toyota,Fenglanda,2023 2.0L CVT Sport,SUV,China,"159,800 ¥",—,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/61846.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Elite,SUV,China,"125,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Elite PLUS,SUV,China,"128,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Leading,SUV,China,"139,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Leading PLUS,SUV,China,"142,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Luxury,SUV,China,"149,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Premium,SUV,China,"169,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L CVT Sport,SUV,China,"159,800 ¥",Jul 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L Intelligent Hybrid Twin Engine Leading,SUV,China,"149,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,2.0,112,152,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L Intelligent Hybrid Twin Engine Luxury,SUV,China,"159,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,2.0,112,152,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L Intelligent Hybrid Twin Engine Premium,SUV,China,"184,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,2.0,112,152,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2024 2.0L Intelligent Hybrid Twin Engine Sport,SUV,China,"171,800 ¥",Jul 2024,HEV,Gasoline-electric hybrid,2.0,112,152,83,—,144,37,113,—,—,https://car.autohome.com.cn/config/spec/68931.html,needs_review
+GAC Toyota,Fenglanda,2026 2.0L CVT Comfort,SUV,China,"132,800 ¥",Sep 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L CVT Comfort PLUS,SUV,China,"137,800 ¥",Sep 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L CVT Glow Edition,SUV,China,"135,800 ¥",Sep 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L CVT Luxury,SUV,China,"149,800 ¥",Sep 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L CVT Luxury PLUS,SUV,China,"155,800 ¥",Sep 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L Intelligent Hybrid Twin Engine Leading,SUV,China,"145,800 ¥",Sep 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L Intelligent Hybrid Twin Engine Leading PLUS,SUV,China,"150,800 ¥",Sep 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L Intelligent Hybrid Twin Engine Luxury,SUV,China,"159,800 ¥",Sep 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L Intelligent Hybrid Twin Engine Luxury PLUS,SUV,China,"165,800 ¥",Sep 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
+GAC Toyota,Fenglanda,2026 2.0L Intelligent Hybrid Twin Engine Premium,SUV,China,"172,800 ¥",Sep 2025,HEV,Gasoline-electric hybrid,2.0,116,158,83,—,144,37,113,—,—,https://www.gac-toyota.com.cn/download/configpdf/frontlander.pdf#page=1,needs_review
 GAC Toyota,Levin,2022 185T CVT Luxury,Sedan,China,"129,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
 GAC Toyota,Levin,2022 185T CVT Sport,Sedan,China,"135,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
 GAC Toyota,Levin,2022 185T CVT Tech,Sedan,China,"139,800 ¥",—,ICEV,Gasoline,1.2,85,116,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/3462-16656.html,needs_review
