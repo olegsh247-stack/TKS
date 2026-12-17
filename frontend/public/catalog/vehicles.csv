@@ -329,6 +329,18 @@ Dongfeng Honda,XR-V,2024 1.5L CVT ReChao Edition FWD,SUV,China,"132,900 ¥",Aug 
 Dongfeng Honda,XR-V,2024 1.5L CVT ReCheng Edition FWD,SUV,China,"125,900 ¥",Oct 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/65361.html,verified
 Dongfeng Honda,XR-V,2024 1.5L CVT ReLang Edition FWD,SUV,China,"131,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64445.html,verified
 Dongfeng Honda,XR-V,2024 1.5L CVT ReLi Edition FWD,SUV,China,"119,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64444.html,verified
+FAW Toyota,bZ5,2025 65.28kWh 550 JOY,SUV,China,"129,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,200,—,200,90,272,550 km (CLTC),—,https://car.autohome.com.cn/config/spec/72743.html,needs_review
+FAW Toyota,bZ5,2025 65.28kWh 550 PRO,SUV,China,"139,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,200,—,200,90,272,550 km (CLTC),—,https://car.autohome.com.cn/config/spec/72743.html,needs_review
+FAW Toyota,bZ5,2025 65.28kWh 550 PRO Intelligent Driving,SUV,China,"159,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,200,—,200,90,272,550 km (CLTC),—,https://car.autohome.com.cn/config/spec/72743.html,needs_review
+FAW Toyota,bZ5,2025 73.98kWh 630 MAX Intelligent Driving,SUV,China,"199,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/72884.html,needs_review
+FAW Toyota,bZ5,2025 73.98kWh 630 PRO,SUV,China,"159,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/72743.html,needs_review
+FAW Toyota,bZ5,2025 73.98kWh 630 PRO Intelligent Driving,SUV,China,"179,800 ¥",Jun 2025,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/72743.html,needs_review
+FAW Toyota,bZ5,2027 65.28kWh 550 JOY,SUV,China,"129,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,550 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
+FAW Toyota,bZ5,2027 65.28kWh 550 PRO,SUV,China,"139,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,550 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
+FAW Toyota,bZ5,2027 65.28kWh 550 PRO Intelligent Driving,SUV,China,"159,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,550 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
+FAW Toyota,bZ5,2027 73.98kWh 630 MAX Intelligent Driving,SUV,China,"199,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
+FAW Toyota,bZ5,2027 73.98kWh 630 PRO,SUV,China,"159,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
+FAW Toyota,bZ5,2027 73.98kWh 630 PRO Intelligent Driving,SUV,China,"179,800 ¥",Aug 2026,BEV,Pure electric,—,—,—,200,—,200,90,272,630 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7713-24342.html,needs_review
 FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Flagship Edition,SUV,China,"229,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68454.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Plus Edition,SUV,China,"209,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68453.html,verified
 FAW Toyota,RAV4,2024 2.0L CVT FWD Fashion Edition,SUV,China,"189,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68450.html,verified
