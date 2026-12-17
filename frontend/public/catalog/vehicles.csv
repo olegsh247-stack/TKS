@@ -1279,6 +1279,30 @@ Li Auto,MEGA,2024 Ultra,MPV,China,"559,800 ¥",Mar 2024,BEV,Pure electric,—,�
 Li Auto,MEGA,2025 Home Family Special Edition,MPV,China,"559,800 ¥",Apr 2025,BEV,Pure electric,—,—,—,155,245,400,110,544,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/72579.html,needs_review
 Li Auto,MEGA,2025 Ultra Smart Refreshed Edition,MPV,China,"529,800 ¥",Apr 2025,BEV,Pure electric,—,—,—,155,245,400,110,544,710 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/71989.html,needs_review
 Li Auto,MEGA,2026 Home,MPV,China,"509,800 ¥",Sep 2026,BEV,Pure electric,—,—,—,155,258,413,116,562,710 km (CLTC),Yes,https://www.autohome.com.cn/news/202609/1316978.html,needs_review
+LUXEED,R7,2024 BEV Max Long Range RWD 100kWh,SUV,China,319800 CNY,2024.09,BEV,Pure electric,—,—,—,—,215,215,97,292,802 km (CLTC),—,https://car.autohome.com.cn/config/series/7730-20875.html,needs_review
+LUXEED,R7,2024 BEV Max RWD 82kWh,SUV,China,299800 CNY,2024.09,BEV,Pure electric,—,—,—,—,215,215,97,292,667 km (CLTC),—,https://car.autohome.com.cn/config/series/7730-20875.html,needs_review
+LUXEED,R7,2024 BEV Pro RWD 82kWh,SUV,China,259800 CNY,2024.09,BEV,Pure electric,—,—,—,—,215,215,97,292,667 km (CLTC),—,https://car.autohome.com.cn/config/series/7730-20875.html,needs_review
+LUXEED,R7,2024 BEV Ultra AWD 100kWh,SUV,China,339800 CNY,2024.09,BEV,Pure electric,—,—,—,150,215,365,97,496,736 km (CLTC),—,https://car.autohome.com.cn/config/series/7730-20875.html,needs_review
+LUXEED,R7,2025 EREV Max 37kWh RWD,SUV,China,289800 CNY,2024.12,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,251 km (CLTC),—,https://car.autohome.com.cn/config/spec/70634.html,needs_review
+LUXEED,R7,2025 EREV Max 53.4kWh RWD,SUV,China,299800 CNY,2025.04,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,360 km (CLTC),—,https://car.autohome.com.cn/config/spec/70634.html,needs_review
+LUXEED,R7,2025 EREV Pro 37kWh RWD,SUV,China,249800 CNY,2024.12,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,251 km (CLTC),—,https://car.autohome.com.cn/config/spec/70634.html,needs_review
+LUXEED,R7,2025 EREV Ultra 53.4kWh AWD,SUV,China,319800 CNY,2025.04,EREV,Range-extended electric,1.5,115,156,155,227,382,102,520,331 km (CLTC),—,https://car.autohome.com.cn/config/spec/70634.html,needs_review
+LUXEED,R7,2026 BEV Max (192-line LiDAR),SUV,China,249800 CNY,2025.08,BEV,Pure electric,—,—,—,—,227,227,102,309,667 km (CLTC),—,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 BEV Max (896-line LiDAR),SUV,China,259800 CNY,2025.08,BEV,Pure electric,—,—,—,—,227,227,102,309,667 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 BEV Max+ (192-line LiDAR),SUV,China,269800 CNY,2025.08,BEV,Pure electric,—,—,—,—,227,227,102,309,802 km (CLTC),—,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 BEV Max+ (896-line LiDAR),SUV,China,279800 CNY,2025.08,BEV,Pure electric,—,—,—,—,227,227,102,309,802 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 BEV Ultra (192-line LiDAR),SUV,China,309800 CNY,2025.08,BEV,Pure electric,—,—,—,155,227,365,102,496,736 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 BEV Ultra (896-line LiDAR),SUV,China,319800 CNY,2025.08,BEV,Pure electric,—,—,—,155,227,365,102,496,736 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 EREV Max (192-line LiDAR),SUV,China,249800 CNY,2025.08,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,251 km (CLTC),—,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 EREV Max (896-line LiDAR),SUV,China,259800 CNY,2025.08,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,251 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 EREV Max+ (192-line LiDAR),SUV,China,269800 CNY,2025.08,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,360 km (CLTC),—,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 EREV Max+ (896-line LiDAR),SUV,China,279800 CNY,2025.08,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,360 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 EREV Ultra (192-line LiDAR),SUV,China,309800 CNY,2025.08,EREV,Range-extended electric,1.5,115,156,155,227,382,102,520,331 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2026 EREV Ultra (896-line LiDAR),SUV,China,319800 CNY,2025.08,EREV,Range-extended electric,1.5,115,156,155,227,382,102,520,331 km (CLTC),Yes,https://www.autohome.com.cn/7730/,needs_review
+LUXEED,R7,2027 BEV Max RWD,SUV,China,239800 CNY,2026.09,BEV,Pure electric,—,—,—,—,227,227,102,459,705 km (CLTC),Yes,https://hima.auto/zhijie/r7/configuration/,needs_review
+LUXEED,R7,2027 BEV Max+ Long Range RWD,SUV,China,289800 CNY,2026.09,BEV,Pure electric,—,—,—,—,227,227,102,459,855 km (CLTC),Yes,https://hima.auto/zhijie/r7/configuration/,needs_review
+LUXEED,R7,2027 BEV Max+ RWD,SUV,China,259800 CNY,2026.09,BEV,Pure electric,—,—,—,—,227,227,102,459,705 km (CLTC),Yes,https://hima.auto/zhijie/r7/configuration/,needs_review
+LUXEED,R7,2027 BEV Ultra AWD,SUV,China,319800 CNY,2026.09,BEV,Pure electric,—,—,—,150,227,377,102,512,785 km (CLTC),Yes,https://hima.auto/zhijie/r7/configuration/,needs_review
 LUXEED,S7,2024 Max Long Range Intelligent Driving RWD 705km,Sedan,China,269800 CNY,2024.04,BEV,Pure electric,—,—,—,—,215,215,97,292,705 km (CLTC),—,https://car.autohome.com.cn/config/spec/65697.html,needs_review
 LUXEED,S7,2024 Max RS AWD 630km,Sedan,China,349800 CNY,2023.11,BEV,Pure electric,—,—,—,150,215,365,97,496,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/65697.html,needs_review
 LUXEED,S7,2024 Max RS AWD Performance 630km,Sedan,China,329800 CNY,2024.04,BEV,Pure electric,—,—,—,150,215,365,97,496,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/65697.html,needs_review
