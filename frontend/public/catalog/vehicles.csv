@@ -1756,6 +1756,13 @@ STELATO,S9,2026 EREV Max RWD 53.4kWh (192-line LiDAR),Sedan,China,"329,800 ¥",�
 STELATO,S9,2026 EREV Max RWD 53.4kWh (896-line LiDAR),Sedan,China,"339,800 ¥",—,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,372 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7630.html,needs_review
 STELATO,S9,2026 EREV Ultra RWD 53.4kWh (192-line LiDAR),Sedan,China,"349,800 ¥",—,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,372 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7630.html,needs_review
 STELATO,S9,2026 EREV Ultra RWD 53.4kWh (896-line LiDAR),Sedan,China,"359,800 ¥",—,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,372 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7630.html,needs_review
+STELATO,V8,2026 BEV Max RWD 120kWh,MPV,China,"349,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,830 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
+STELATO,V8,2026 BEV Ultra RWD 120kWh,MPV,China,"389,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,830 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
+STELATO,V8,2026 BEV Ultra+ AWD 120kWh,MPV,China,"429,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,102,526,775 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
+STELATO,V8,2026 EREV Max RWD 56kWh,MPV,China,"319,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,355 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
+STELATO,V8,2026 EREV Max+ AWD 56kWh,MPV,China,"349,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,160,227,387,102,526,330 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
+STELATO,V8,2026 EREV Ultra RWD 56kWh,MPV,China,"359,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,355 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
+STELATO,V8,2026 EREV Ultra+ AWD 56kWh,MPV,China,"399,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,160,227,387,102,526,330 km (CLTC),Yes,https://hima.auto/xiangjie/v8/configuration/,needs_review
 Volvo,XC40,2022 T3 Zhixing Fashion,SUV,China,264800 ¥,Jun 2021,ICEV,Gasoline,1.5,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51855.html,needs_review
 Volvo,XC40,2022 T4 AWD Zhixing Fashion,SUV,China,286800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51856.html,needs_review
 Volvo,XC40,2022 T4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51857.html,needs_review
