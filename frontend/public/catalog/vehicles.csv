@@ -36,12 +36,15 @@ FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD Luxury (2026),SUV,China,"179,800 ¥",N
 FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD Luxury (2026),SUV,China,"189,800 ¥",Nov 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75763.html,verified
 FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD Luxury (2026),SUV,China,"212,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.5,136,185,99.4,39.3,—,62,—,—,—,https://car.autohome.com.cn/config/spec/75766.html,verified
 FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD Flagship (2026),SUV,China,"228,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.5,136,185,99.4,39.3,—,62,—,—,—,https://car.autohome.com.cn/config/spec/75766.html,verified
-FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD Elite (2025),SUV,China,"146,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.0,112,152,83,—,83,37,113,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
-FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD (2025),SUV,China,"154,800 ¥",Nov 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
-FAW Toyota,RAV4,HEV 2.0L 152hp E-CVT FWD (2025),SUV,China,"164,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.0,112,152,83,—,83,37,113,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
-FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD (2025),SUV,China,"164,800 ¥",Nov 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
-FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD (2025),SUV,China,"189,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.5,136,185,99.4,39.3,—,62,—,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
-FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD Flagship (2025),SUV,China,"205,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.5,136,185,99.4,39.3,—,62,—,—,—,https://car.autohome.com.cn/config/series/770.html,needs_review
+FAW Toyota,RAV4,2024 2.0L CVT FWD Urban Edition,SUV,China,"169,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68449.html,verified
+FAW Toyota,RAV4,2024 2.0L CVT FWD Fashion Edition,SUV,China,"189,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68450.html,verified
+FAW Toyota,RAV4,2024 2.0L CVT FWD Fashion Plus Edition,SUV,China,"199,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68451.html,verified
+FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Plus Edition,SUV,China,"209,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68453.html,verified
+FAW Toyota,RAV4,2024 2.0L CVT AWD Adventure Flagship Edition,SUV,China,"229,800 ¥",Sep 2024,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/68454.html,verified
+FAW Toyota,RAV4,2024 HEV 2.5L E-CVT FWD Elite Plus Edition,SUV,China,"225,800 ¥",Sep 2024,HEV,Gasoline-electric hybrid,2.5,131,178,88,—,160,40,218,—,—,https://car.autohome.com.cn/config/spec/68456.html,verified
+FAW Toyota,RAV4,2024 HEV 2.5L E-CVT AWD Elite Plus Edition,SUV,China,"238,800 ¥",Sep 2024,HEV,Gasoline-electric hybrid,2.5,131,178,88,40,163,58,222,—,—,https://car.autohome.com.cn/config/spec/68457.html,verified
+FAW Toyota,RAV4,2024 PHEV 2.5L E-CVT FWD Elite Pro Edition,SUV,China,"256,800 ¥",Sep 2024,PHEV,Plug-in hybrid,2.5,132,180,134,—,194,60,264,95 км (NEDC) / 78 км (WLTC),—,https://car.autohome.com.cn/config/spec/69868.html,verified
+FAW Toyota,RAV4,2024 PHEV 2.5L E-CVT AWD Flagship Pro Edition,SUV,China,"297,800 ¥",Sep 2024,PHEV,Plug-in hybrid,2.5,132,180,134,40,225,78,306,87 км (NEDC) / 73 км (WLTC),—,https://car.autohome.com.cn/config/spec/69870.html,verified
 Wuling,Starlight 730 New Energy,2026 PHEV 125km Premium Edition,MPV,China,"111,800 ¥",Apr 2026,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/77636.html,verified
 Wuling,Starlight 730 New Energy,2026 BEV 500km Premium Edition,MPV,China,"117,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/spec/77637.html,verified
 Wuling,Starlight 730 New Energy,2025 PHEV 125km Luxury Edition,MPV,China,"103,800 ¥",Nov 2025,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/73563.html,verified
