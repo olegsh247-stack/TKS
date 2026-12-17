@@ -18,6 +18,14 @@ AITO,M5,2024 EREV Max RWD High-level Driving,SUV,China,"249,800 ¥",—,EREV,Ran
 AITO,M5,2025 BEV Ultra RWD,SUV,China,"239,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
 AITO,M5,2025 EREV Ultra AWD,SUV,China,"249,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
 AITO,M5,2025 EREV Ultra RWD,SUV,China,"229,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
+AITO,M6,2026 BEV Max,SUV,China,"229,800 ¥",2026,BEV,Pure electric,—,—,—,—,227,227,102,309,602 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=78195,needs_review
+AITO,M6,2026 BEV Max+,SUV,China,"249,800 ¥",2026,BEV,Pure electric,—,—,—,—,227,227,102,309,630 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=78209,needs_review
+AITO,M6,2026 BEV Max+ Long Range,SUV,China,"279,800 ¥",2026,BEV,Pure electric,—,—,—,—,227,227,102,309,760 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=76900,needs_review
+AITO,M6,2026 BEV Ultra,SUV,China,"299,800 ¥",2026,BEV,Pure electric,—,—,—,160,180,340,81,462,705 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=76548,needs_review
+AITO,M6,2026 EREV Max,SUV,China,"239,800 ¥",2026,EREV,Range-extended electric,1.5,112,152,165,180,345,81,469,235 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=78930,needs_review
+AITO,M6,2026 EREV Max+,SUV,China,"259,800 ¥",2026,EREV,Range-extended electric,1.5,112,152,165,180,345,81,469,235 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=76430,needs_review
+AITO,M6,2026 EREV Max+ Long Range,SUV,China,"259,800 ¥",2026,EREV,Range-extended electric,1.5,112,152,—,227,227,102,309,355 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=78931,needs_review
+AITO,M6,2026 EREV Ultra,SUV,China,"279,800 ¥",2026,EREV,Range-extended electric,1.5,112,152,165,180,345,81,469,355 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=76937,needs_review
 BYD,Dolphin,2023 401KM Knight Edition,Hatchback,China,"136,800 ¥",—,BEV,Pure electric,—,—,—,130,—,130,59,177,401 km (CLTC),—,https://car.autohome.com.cn/config/series/6139.html,needs_review
 BYD,Dolphin,2023 420KM Fashion Edition,Hatchback,China,"123,800 ¥",—,BEV,Pure electric,—,—,—,70,—,70,32,95,420 km (CLTC),—,https://car.autohome.com.cn/config/series/6139-18370.html,needs_review
 BYD,Dolphin,2023 420KM Freedom Edition,Hatchback,China,"116,800 ¥",—,BEV,Pure electric,—,—,—,70,—,70,32,95,420 km (CLTC),—,https://car.autohome.com.cn/config/series/6139-18370.html,needs_review
