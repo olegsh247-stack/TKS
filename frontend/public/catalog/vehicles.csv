@@ -1,4 +1,23 @@
 brand,model,modification,body_style,market_country,price_raw,sale_date_label,powertrain,engine_label,engine_displacement_l,ice_power_kw,ice_power_ps,front_motor_power_kw,rear_motor_power_kw,system_power_kw,power_30min_kw,electric_power_ps,range,lidar,source_url,verification_status
+AITO,M5,2022 BEV AWD Performance,SUV,China,"289,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
+AITO,M5,2022 BEV RWD Standard,SUV,China,"259,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
+AITO,M5,2022 EREV AWD Flagship,SUV,China,"331,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
+AITO,M5,2022 EREV AWD Performance,SUV,China,"294,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
+AITO,M5,2022 EREV AWD Zhizhen,SUV,China,"288,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
+AITO,M5,2022 EREV RWD Standard,SUV,China,"259,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
+AITO,M5,2023 BEV AWD Intelligent Driving,SUV,China,"309,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 BEV RWD Intelligent Driving,SUV,China,"289,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 BEV RWD Standard,SUV,China,"259,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV AWD Intelligent Driving,SUV,China,"299,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV AWD Standard,SUV,China,"269,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV RWD Intelligent Driving,SUV,China,"279,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV RWD Standard,SUV,China,"259,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2024 BEV Max RWD High-level Driving,SUV,China,"269,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
+AITO,M5,2024 EREV Max RS AWD High-level Driving,SUV,China,"279,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
+AITO,M5,2024 EREV Max RWD High-level Driving,SUV,China,"249,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
+AITO,M5,2025 BEV Ultra RWD,SUV,China,"239,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
+AITO,M5,2025 EREV Ultra AWD,SUV,China,"249,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
+AITO,M5,2025 EREV Ultra RWD,SUV,China,"229,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
 BYD,Dolphin,2023 401KM Knight Edition,Hatchback,China,"136,800 ¥",—,BEV,Pure electric,—,—,—,130,—,130,59,177,401 km (CLTC),—,https://car.autohome.com.cn/config/series/6139.html,needs_review
 BYD,Dolphin,2023 420KM Fashion Edition,Hatchback,China,"123,800 ¥",—,BEV,Pure electric,—,—,—,70,—,70,32,95,420 km (CLTC),—,https://car.autohome.com.cn/config/series/6139-18370.html,needs_review
 BYD,Dolphin,2023 420KM Freedom Edition,Hatchback,China,"116,800 ¥",—,BEV,Pure electric,—,—,—,70,—,70,32,95,420 km (CLTC),—,https://car.autohome.com.cn/config/series/6139-18370.html,needs_review
