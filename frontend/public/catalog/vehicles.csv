@@ -14,11 +14,11 @@ BYD,Dolphin,2025 Smart Driving Edition 520KM Knight Edition,Hatchback,China,"125
 BYD,Dolphin,2026 Basic Type,Hatchback,China,—,—,BEV,Pure electric,—,—,—,100,—,100,45,136,—,—,https://car.autohome.com.cn/config/series/6139.html,needs_review
 BYD,e6,2023 Taxi Edition (BYD6470MBEV3),MPV,China,"269,800 ¥",Sep 2023,BEV,Pure electric,—,—,—,100,—,100,45,136,500 km (CLTC),—,https://car.autohome.com.cn/config/spec/70469.html,needs_review
 BYD,e7,2025 450 Smart Edition,Sedan,China,"103,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,450 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
-BYD,e7,2025 520 Smart Edition,Sedan,China,"109,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
-BYD,e7,2025 520 Intelligent Edition,Sedan,China,"115,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/71398.html,needs_review
 BYD,e7,2025 450 Smart Travel Edition,Sedan,China,"129,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,450 km (CLTC),—,https://car.autohome.com.cn/config/spec/74241.html,needs_review
-BYD,e7,2025 520 Smart Travel Edition,Sedan,China,"135,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74242.html,needs_review
+BYD,e7,2025 520 Intelligent Edition,Sedan,China,"115,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/71398.html,needs_review
 BYD,e7,2025 520 Intelligent Travel Edition,Sedan,China,"139,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74243.html,needs_review
+BYD,e7,2025 520 Smart Edition,Sedan,China,"109,800 ¥",May 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/series/8015.html,needs_review
+BYD,e7,2025 520 Smart Travel Edition,Sedan,China,"135,800 ¥",Aug 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,520 km (CLTC),—,https://car.autohome.com.cn/config/spec/74242.html,needs_review
 BYD,Qin PLUS,2023 EV 510KM Mobility Edition,Sedan,China,"175,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,100,—,100,45,136,510 km (CLTC),—,https://car.autohome.com.cn/config/series/5964.html,needs_review
 BYD,Qin PLUS,2025 EV 510KM Changxing Edition,Sedan,China,"179,800 ¥",Apr 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,510 km (CLTC),—,https://car.autohome.com.cn/config/series/5964.html,needs_review
 BYD,Qin PLUS,2025 EV 510KM Standard Edition,Sedan,China,"173,800 ¥",Mar 2025,BEV,Pure electric,—,—,—,100,—,100,45,136,510 km (CLTC),—,https://car.autohome.com.cn/config/series/5964.html,needs_review
@@ -239,6 +239,10 @@ Changan Qiyuan,Q07,2027 215 Laser Premium Edition 1.5L PHEV,SUV,China,"139,800 �
 Changan Qiyuan,Q07,2027 215 Laser Radiance Edition 1.5T PHEV,SUV,China,"169,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,110,150,180,—,180,81,245,215 км (CLTC) / 163 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
 Changan Qiyuan,Q07,2027 215 Laser Smart Comfort Edition 1.5L PHEV,SUV,China,"149,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,72,98,180,—,180,81,245,215 км (CLTC) / 166 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
 Changan Qiyuan,Q07,2027 215 Laser Ultra Comfort Edition 1.5T PHEV,SUV,China,"159,800 ¥",Oct 2026,PHEV,Plug-in hybrid,1.5,110,150,180,—,180,81,245,215 км (CLTC) / 163 км (WLTC),Lidar,https://www.autohome.com.cn/config/series/7975.html#pvareaid=3454437,verified
+Chery,Fengyun T7,2026 600km Comfort Edition,SUV,China,"108,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,178,—,178,80,242,600 km (CLTC),—,https://car.autohome.com.cn/config/spec/77784.html,needs_review
+Chery,Fengyun T7,2026 600km Enjoy Edition,SUV,China,"97,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,178,—,178,80,242,600 km (CLTC),—,https://car.autohome.com.cn/config/spec/77784.html,needs_review
+Chery,Fengyun T7,2026 600km Intelligent Edition,SUV,China,"129,900 ¥",Nov 2026,BEV,Pure electric,—,—,—,178,—,178,80,242,600 km (CLTC),—,https://car.autohome.com.cn/config/spec/79676.html,needs_review
+Chery,Fengyun T7,2026 600km Smart Edition,SUV,China,"118,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,178,—,178,80,242,600 km (CLTC),—,https://car.autohome.com.cn/config/spec/77784.html,needs_review
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid E-CVT,Седан,China,"139,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Max E-CVT,Седан,China,"177,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
 Dongfeng Honda,Civic,2025 2.0L e:HEV Hybrid Plus E-CVT,Седан,China,"149,900 ¥",Mar 2025,HEV,Gasoline-electric hybrid,2.0,105,143,135,—,135,61,184,—,—,https://ai.autohome.com.cn/series/135/params,verified
