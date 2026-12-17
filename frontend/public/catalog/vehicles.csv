@@ -385,6 +385,24 @@ Kia,Carnival,2026 2.0T Flagship Edition,MPV,China,"339,900 ¥",Sep 2025,ICEV,Gas
 Kia,Carnival,2026 2.0T Luxury Edition,MPV,China,"288,900 ¥",Sep 2025,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/284-22803.html,needs_review
 Kia,Carnival,2026 2.0T Luxury Premium Edition,MPV,China,"319,900 ¥",Sep 2025,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/284-22803.html,needs_review
 Kia,Carnival,2026 2.0T Luxury Technology Edition,MPV,China,"299,900 ¥",Sep 2025,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/284-22803.html,needs_review
+Kia,EV5,2024 530 Light,SUV,China,"149,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/65898.html,verified
+Kia,EV5,2024 530 Air,SUV,China,"159,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/64481.html,verified
+Kia,EV5,2024 530 Land,SUV,China,"174,800 ¥",Nov 2023,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/64203.html,verified
+Kia,EV5,2024 720 Air,SUV,China,"184,800 ¥",Feb 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/66614.html,verified
+Kia,EV5,2024 720 Land,SUV,China,"201,800 ¥",Feb 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/66615.html,verified
+Kia,EV5,2024 720 Wave,SUV,China,"225,800 ¥",Feb 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/66616.html,verified
+Kia,EV5,2025 530 Light,SUV,China,"149,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/70774.html,verified
+Kia,EV5,2025 530 Air,SUV,China,"159,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/70775.html,verified
+Kia,EV5,2025 530 Land,SUV,China,"174,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/spec/70776.html,verified
+Kia,EV5,2025 720 Light,SUV,China,"174,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70777.html,verified
+Kia,EV5,2025 720 Air,SUV,China,"184,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70778.html,verified
+Kia,EV5,2025 720 Land,SUV,China,"201,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70779.html,verified
+Kia,EV5,2025 720 Wave,SUV,China,"225,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,720 km (CLTC),—,https://car.autohome.com.cn/config/spec/70780.html,verified
+Kia,EV5,2025 630 Land AWD,SUV,China,"221,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,73,233,105,317,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/70781.html,verified
+Kia,EV5,2025 630 Wave AWD,SUV,China,"245,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,73,233,105,317,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/70782.html,verified
+Kia,EV5,2025 580 Air AWD GT-Line,SUV,China,"214,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,73,233,105,317,580 km (CLTC),—,https://car.autohome.com.cn/config/spec/67790.html,verified
+Kia,EV5,2025 580 Land AWD GT-Line,SUV,China,"231,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,73,233,105,317,580 km (CLTC),—,https://car.autohome.com.cn/config/spec/70714.html,verified
+Kia,EV5,2025 580 Wave AWD GT-Line,SUV,China,"255,800 ¥",Nov 2024,BEV,Pure electric,—,—,—,160,73,233,105,317,580 km (CLTC),—,https://car.autohome.com.cn/config/spec/70787.html,verified
 Kia,K3,2023 1.4T DCT Luxury Edition,Седан,China,"130,900 ¥",Feb 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
 Kia,K3,2023 1.4T DCT Prestige Edition,Седан,China,"138,900 ¥",Feb 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
 Kia,K3,2023 1.4T DCT Prestige Luxury Edition,Седан,China,"143,900 ¥",Feb 2023,ICEV,Gasoline,1.4,103,140,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
