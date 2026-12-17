@@ -136,6 +136,24 @@ function priceValue(value: string): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
 }
 
+function imagePathSegment(value: string): string {
+  return value
+    .normalize("NFKD")
+    .toLocaleLowerCase("en")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function catalogImagePath(brand: string, model: string): string {
+  const brandPath = imagePathSegment(brand);
+  const modelPath = imagePathSegment(model);
+  return brandPath && modelPath
+    ? `/catalog/images/${brandPath}/${modelPath}.webp`
+    : "";
+}
+
 function App() {
   const [page, setPage] = useState<Page>(() =>
     window.location.hash === "#catalog" ? "catalog" : "calculation",
@@ -532,6 +550,16 @@ function App() {
                   const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
                   return (
                     <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                      <div className="car-card-main">
+                        <img
+                          className="car-card-image"
+                          src={catalogImagePath(car.brand, car.model)}
+                          alt={`${car.brand} ${car.model}`}
+                          loading="lazy"
+                          onError={(event) => { event.currentTarget.hidden = true; }}
+                          hidden={!catalogImagePath(car.brand, car.model)}
+                        />
+                        <div className="car-card-content">
                       <div className="car-card-heading">
                         <div className="car-title-group">
                           <h2>{car.brand} {car.model}</h2>
@@ -557,6 +585,8 @@ function App() {
                         <div><span>Мощность электропривода</span><strong>{shown(car.electricPowerPs, " PS")}</strong></div>
                         <div><span>Запас хода</span><strong>{shown(car.range)}</strong></div>
                         <div><span>LiDAR</span><strong>{shown(car.lidar)}</strong></div>
+                      </div>
+                        </div>
                       </div>
                     </article>
                   );
