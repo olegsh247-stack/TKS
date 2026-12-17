@@ -2,11 +2,11 @@ brand,model,modification,body_style,market_country,price_raw,sale_date_label,pow
 Dongfeng Honda,HR-V,2026款 1.5T Pro版,SUV,China,"109,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/77713.html,verified
 Dongfeng Honda,HR-V,2026款 1.5T Max版,SUV,China,"112,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/77714.html,verified
 Dongfeng Honda,HR-V,2026款 1.5T 劲悦版,SUV,China,"125,900 ¥",Jun 2026,ICEV,Gasoline,1.5,134,182,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/77715.html,verified
-Dongfeng Honda,XR-V,2024款 1.5L CVT热力版,SUV,China,"119,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64444.html,verified
-Dongfeng Honda,XR-V,2024款 1.5L CVT热诚版,SUV,China,"125,900 ¥",Oct 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/65361.html,verified
-Dongfeng Honda,XR-V,2024款 1.5L CVT热浪版,SUV,China,"131,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64445.html,verified
-Dongfeng Honda,XR-V,2024款 1.5L CVT热潮版,SUV,China,"132,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64446.html,verified
-Dongfeng Honda,XR-V,2024款 1.5L CVT热爱版,SUV,China,"139,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64447.html,verified
+Dongfeng Honda,XR-V,2024 1.5L CVT ReLi Edition FWD,SUV,China,"119,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64444.html,verified
+Dongfeng Honda,XR-V,2024 1.5L CVT ReCheng Edition FWD,SUV,China,"125,900 ¥",Oct 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/65361.html,verified
+Dongfeng Honda,XR-V,2024 1.5L CVT ReLang Edition FWD,SUV,China,"131,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64445.html,verified
+Dongfeng Honda,XR-V,2024 1.5L CVT ReChao Edition FWD,SUV,China,"132,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64446.html,verified
+Dongfeng Honda,XR-V,2024 1.5L CVT ReAi Edition FWD,SUV,China,"139,900 ¥",Aug 2023,ICEV,Gasoline,1.5,91,124,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/64447.html,verified
 Leapmotor,T03,310 Comfort (2025),Хэтчбек,China,"59,900 ¥",Feb 2025,BEV,Pure electric,—,—,—,55,—,55,25,75,310 км (CLTC),—,https://www.autohome.com.cn/config/series/5515.html#pvareaid=3454437,needs_review
 Leapmotor,T03,403 Comfort (2025),Хэтчбек,China,"69,900 ¥",Feb 2025,BEV,Pure electric,—,—,—,80,—,80,36,109,403 км (CLTC),—,https://www.autohome.com.cn/config/series/5515.html#pvareaid=3454437,needs_review
 Leapmotor,A05,405 Comfort (2027),Хэтчбек,China,"63,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,405 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,needs_review
