@@ -545,11 +545,13 @@ function App() {
                         <div><span>Тип кузова</span><strong>{shown(car.bodyType)}</strong></div>
                         <div><span>Тип силовой установки</span><strong>{shown(car.type)}</strong></div>
                         <div><span>Двигатель</span><strong>{shown(car.engine)}{car.engineDisplacement !== "—" ? ` · ${car.engineDisplacement} л` : ""}</strong></div>
-                        <div><span>Мощность ДВС</span><strong>{shown(car.iceKw, " kW")} / {shown(car.icePs, " PS")}</strong></div>
+                        <div><span>Мощность ДВС</span><strong>{shown(car.iceKw, " kW")}</strong></div>
+                        <div><span>Мощность ДВС</span><strong>{shown(car.icePs, " PS")}</strong></div>
                         <div><span>Передний электромотор</span><strong>{shown(car.frontMotorKw, " kW")}</strong></div>
                         <div><span>Задний электромотор</span><strong>{shown(car.rearMotorKw, " kW")}</strong></div>
-                        <div><span>System power</span><strong>{shown(car.systemPowerKw, " kW")} / {shown(car.electricPowerPs, " PS")}</strong></div>
+                        <div><span>System power</span><strong>{shown(car.systemPowerKw, " kW")}</strong></div>
                         <div><span>30 min power</span><strong>{shown(car.power30MinKw, " kW")}</strong></div>
+                        <div><span>Мощность электропривода</span><strong>{shown(car.electricPowerPs, " PS")}</strong></div>
                         <div><span>Запас хода</span><strong>{shown(car.range)}</strong></div>
                         <div><span>LiDAR</span><strong>{shown(car.lidar)}</strong></div>
                       </div>
