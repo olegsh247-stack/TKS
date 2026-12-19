@@ -692,6 +692,7 @@ GAC Toyota,Highlander,2022 380T AWD Luxury 7-Seater,SUV,China,"314,800 ¥",Aug 2
 GAC Toyota,Highlander,2022 380T AWD Premium 7-Seater,SUV,China,"325,800 ¥",Aug 2022,ICEV,Gasoline,2.0,182,248,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51496.html,needs_review
 GAC Toyota,Highlander,2022 380T AWD Ultimate 7-Seater,SUV,China,"344,800 ¥",Aug 2022,ICEV,Gasoline,2.0,182,248,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51496.html,needs_review
 GAC Toyota,Highlander,2023 2.5L Hybrid AWD Elite 7-Seater,SUV,China,"285,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,2.5,139,189,134,40,181,78,237,—,—,https://car.autohome.com.cn/config/spec/61871.html,needs_review
+GAC Toyota,Highlander,2023 2.5L Hybrid AWD Elite PLUS 7-Seater,SUV,China,"299,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,2.5,139,189,134,40,181,78,237,—,—,https://car.autohome.com.cn/config/spec/63411.html,needs_review
 GAC Toyota,Highlander,2023 2.5L Hybrid AWD Knight Edition 7-Seater,SUV,China,"331,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,2.5,139,189,134,40,181,78,237,—,—,https://car.autohome.com.cn/config/spec/61871.html,needs_review
 GAC Toyota,Highlander,2023 2.5L Hybrid AWD Luxury 7-Seater,SUV,China,"314,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,2.5,139,189,134,40,181,78,237,—,—,https://car.autohome.com.cn/config/spec/61871.html,needs_review
 GAC Toyota,Highlander,2023 2.5L Hybrid AWD Premium 7-Seater,SUV,China,"329,800 ¥",Mar 2023,HEV,Gasoline-electric hybrid,2.5,139,189,134,40,181,78,237,—,—,https://car.autohome.com.cn/config/spec/61871.html,needs_review
@@ -1751,13 +1752,13 @@ Volvo,XC40,2022 T4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jun 2021,ICEV,Gasoline
 Volvo,XC40,2022 T4 AWD Zhiyuan Luxury Plus,SUV,China,354800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
 Volvo,XC40,2022 T4 AWD Zhiyuan Sport,SUV,China,318800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
 Volvo,XC40,2022 T4 AWD Zhiyuan Sport Plus,SUV,China,354800 ¥,Jun 2021,ICEV,Gasoline,2,140,190,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
-Volvo,XC40,2023 B3 Zhixing Fashion,SUV,China,269800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
-Volvo,XC40,2023 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
-Volvo,XC40,2023 B3 Zhiyuan Sport,SUV,China,286800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B3 Zhixing Fashion,SUV,China,269800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5198.html,needs_review
+Volvo,XC40,2023 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58385.html,needs_review
+Volvo,XC40,2023 B3 Zhiyuan Sport,SUV,China,286800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58386.html,needs_review
 Volvo,XC40,2023 B4 AWD Zhiyuan Luxury,SUV,China,318800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
-Volvo,XC40,2023 B4 AWD Zhiyuan Luxury Plus,SUV,China,354800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
-Volvo,XC40,2023 B4 AWD Zhiyuan Sport,SUV,China,318800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
-Volvo,XC40,2023 B4 AWD Zhiyuan Sport Plus,SUV,China,354800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58387.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Luxury Plus,SUV,China,354800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58389.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Sport,SUV,China,318800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58388.html,needs_review
+Volvo,XC40,2023 B4 AWD Zhiyuan Sport Plus,SUV,China,354800 ¥,Jul 2022,MHEV,Gasoline-electric hybrid,2,145,197,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/58390.html,needs_review
 Volvo,XC40,2024 B3 Zhixing Fashion,SUV,China,269800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63870.html,needs_review
 Volvo,XC40,2024 B3 Zhiyuan Luxury,SUV,China,286800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63870.html,needs_review
 Volvo,XC40,2024 B3 Zhiyuan Sport,SUV,China,286800 ¥,Jul 2023,MHEV,Gasoline-electric hybrid,2,120,163,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/63871.html,needs_review
