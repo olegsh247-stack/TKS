@@ -614,13 +614,6 @@ FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD Flagship (2026),SUV,China,"228,800 ¥",
 FAW Toyota,RAV4,HEV 2.5L 185hp E-CVT AWD Luxury (2026),SUV,China,"212,800 ¥",Nov 2025,HEV,Gasoline-electric hybrid,2.5,136,185,99.4,39.3,—,62,—,—,—,https://car.autohome.com.cn/config/spec/75766.html,verified
 FAW Toyota,RAV4,Petrol 2.0L 171hp CVT AWD Luxury (2026),SUV,China,"189,800 ¥",Nov 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75763.html,verified
 FAW Toyota,RAV4,Petrol 2.0L 171hp CVT FWD Luxury (2026),SUV,China,"179,800 ¥",Nov 2025,ICEV,Gasoline,2.0,126,171,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/75763.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 High Performance PRIME 230kW AWD,SUV,China,"279,900 ¥",Jan 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,513 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 High Performance PRIME Early Release 230kW AWD,SUV,China,"275,900 ¥",Nov 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,513 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 Long Range Lite PRO 150kW RWD,SUV,China,"237,400 ¥",Jan 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,550 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 Long Range PRO 150kW RWD,SUV,China,"239,900 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,550 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 Long Range PURE+ 150kW RWD,SUV,China,"219,900 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,550 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 Standard Range PURE 125kW RWD,SUV,China,"199,900 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,125,125,56,170,405 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
-FAW-Volkswagen,ID.4 CROZZ,2021 Yaoye First Edition 150kW RWD,SUV,China,"242,888 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,550 km (NEDC),—,https://car.autohome.com.cn/config/series/5785-14279.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2022 High Performance PRIME 230kW AWD,SUV,China,"293,900 ¥",Apr 2022,BEV,Pure electric,—,—,—,80,150,230,104,313,554 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-17081.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2022 Long Range Lite PRO 150kW RWD,SUV,China,"255,400 ¥",Apr 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,600 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-17081.html,verified
 FAW-Volkswagen,ID.4 CROZZ,2022 Long Range PRO 150kW RWD,SUV,China,"257,900 ¥",Apr 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,600 km (CLTC),—,https://car.autohome.com.cn/config/series/5785-17081.html,verified
@@ -641,13 +634,6 @@ FAW-Volkswagen,ID.4 CROZZ,2025 Pure Enjoyment Edition 125kW RWD,SUV,China,"149,9
 FAW-Volkswagen,ID.4 CROZZ,2026 EV Dark Knight PRO 601km 80.4kWh RWD,SUV,China,"207,600 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV Pure 448km 54.3kWh RWD,SUV,China,"149,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,448 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
 FAW-Volkswagen,ID.4 CROZZ,2026 EV PURE+ 601km 80.4kWh RWD,SUV,China,"185,900 ¥",Aug 2025,BEV,Pure electric,—,—,—,—,170,170,77,231,601 км (CLTC),—,https://ai.autohome.com.cn/series/5785/params,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Nov 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,586 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 Facelift Long Range PURE+ 150kW RWD,SUV,China,"266,800 ¥",Nov 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,586 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 High Performance PRIME 230kW AWD,SUV,China,"334,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,516 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 Launch Edition 150kW RWD,SUV,China,"278,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,565 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 Long Range PRO 150kW RWD,SUV,China,"279,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,565 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 Long Range PURE+ 150kW RWD,SUV,China,"266,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,565 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
-FAW-Volkswagen,ID.6 CROZZ,2021 Standard Range PURE 132kW RWD,SUV,China,"239,800 ¥",Jul 2021,BEV,Pure electric,—,—,—,—,132,132,59,180,439 km (NEDC),—,https://car.autohome.com.cn/config/series/6055.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2022 High Performance PRIME 230kW AWD,SUV,China,"336,900 ¥",Apr 2022,BEV,Pure electric,—,—,—,80,150,230,104,313,550 km (CLTC),—,https://car.autohome.com.cn/config/spec/56427.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2022 Long Range Lite PRO 150kW RWD,SUV,China,"288,900 ¥",Jun 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,601 km (CLTC),—,https://car.autohome.com.cn/config/spec/56427.html,verified
 FAW-Volkswagen,ID.6 CROZZ,2022 Long Range PRO 150kW RWD,SUV,China,"293,900 ¥",Apr 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,601 km (CLTC),—,https://car.autohome.com.cn/config/spec/56427.html,verified
@@ -940,35 +926,35 @@ Geely,ICON,2025 Linglong Qingcheng Edition,SUV,China,"96,900 ¥",May 2024,ICEV,G
 Geely,ICON,2025 Linglong Ruyi Edition,SUV,China,"105,900 ¥",May 2024,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4813.html,needs_review
 Geely,ICON,2026 Chocolate 1.5TD Pure Elegance Edition,SUV,China,"89,800 ¥",Jul 2025,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4813.html,needs_review
 Geely,ICON,2026 Chocolate 1.5TD Pure Refinement Edition,SUV,China,"95,800 ¥",Jul 2025,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4813.html,needs_review
-Geely,Xingrui,2023 1.5TD Fuyao,Sedan,China,"108,700 ¥",Jun 2023,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2023 1.5TD Kunlun,Sedan,China,"114,700 ¥",Jun 2023,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2023 2.0TD Elite,Sedan,China,"113,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2023 2.0TD Luxury,Sedan,China,"125,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2023 2.0TD Only This Green,Sedan,China,"145,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58115.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2023 2.0TD Prestige,Sedan,China,"139,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2023 2.0TD Time-Space,Sedan,China,"132,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58108.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2024 1.5TD Longteng,Sedan,China,"99,700 ¥",Jun 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/67088.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2024 1.5TD Star River HEV,Sedan,China,"136,700 ¥",Dec 2023,ICEV,Gasoline,120,163,https://car.autohome.com.cn/config/spec/65702.html,—,—,—,—,—,—,—,[object Object],needs_review
-Geely,Xingrui,2024 1.5TD Starcloud HEV,Sedan,China,"126,700 ¥",Dec 2023,ICEV,Gasoline,120,163,https://car.autohome.com.cn/config/spec/65702.html,—,—,—,—,—,—,—,[object Object],needs_review
-Geely,Xingrui,2024 1.5TD Tiangong HEV,Sedan,China,"146,700 ¥",Dec 2023,ICEV,Gasoline,120,163,https://car.autohome.com.cn/config/spec/65702.html,—,—,—,—,—,—,—,[object Object],needs_review
-Geely,Xingrui,2024 2.0TD Qingyun,Sedan,China,"129,700 ¥",Mar 2024,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/67087.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2024 2.0TD Xiaohan,Sedan,China,"138,700 ¥",Mar 2024,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/67088.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 1.5TD Fuyao,Sedan,China,"108,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69904.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 1.5TD Jinghong,Sedan,China,"99,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69902.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 1.5TD Jinghong Plus,Sedan,China,"99,700 ¥",Mar 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69902.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 1.5TD Kunlun,Sedan,China,"114,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69903.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 2.0TD Jingzhao,Sedan,China,"123,700 ¥",Mar 2025,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/spec/71883.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 2.0TD Lanxing,Sedan,China,"129,700 ¥",Oct 2024,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2025 Dongfang Yao 2.0TD Wangyue,Sedan,China,"138,700 ¥",Oct 2024,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 Dongfang Yao 1.5TD Fuyao,Sedan,China,"104,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 Dongfang Yao 1.5TD Jinghong,Sedan,China,"98,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/74639.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 Dongfang Yao 1.5TD Kunlun,Sedan,China,"109,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 Dongfang Yao 2.0TD Lanxing,Sedan,China,"129,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 Dongfang Yao 2.0TD Wangyue,Sedan,China,"138,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 Dongfang Yao 2.0TD Xiaohan,Sedan,China,"118,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,undefined,needs_review
-Geely,Xingrui,2026 i-HEV Lingyun,Sedan,China,"104,700 ¥",Apr 2026,ICEV,Gasoline,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,[object Object],needs_review
-Geely,Xingrui,2026 i-HEV Wangshu,Sedan,China,"116,700 ¥",Apr 2026,ICEV,Gasoline,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,[object Object],needs_review
-Geely,Xingrui,2026 i-HEV Xinghan,Sedan,China,"110,700 ¥",Apr 2026,ICEV,Gasoline,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,[object Object],needs_review
+Geely,Xingrui,2023 1.5TD Fuyao,Sedan,China,"108,700 ¥",Jun 2023,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2023 1.5TD Kunlun,Sedan,China,"114,700 ¥",Jun 2023,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2023 2.0TD Elite,Sedan,China,"113,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2023 2.0TD Luxury,Sedan,China,"125,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2023 2.0TD Only This Green,Sedan,China,"145,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58115.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2023 2.0TD Prestige,Sedan,China,"139,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58114.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2023 2.0TD Time-Space,Sedan,China,"132,700 ¥",Jul 2022,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/58108.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2024 1.5TD Longteng,Sedan,China,"99,700 ¥",Jun 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/67088.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2024 1.5TD Star River HEV,Sedan,China,"136,700 ¥",Dec 2023,HEV,Gasoline-electric hybrid,1.5,120,163,—,—,—,45,136,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2024 1.5TD Starcloud HEV,Sedan,China,"126,700 ¥",Dec 2023,HEV,Gasoline-electric hybrid,1.5,120,163,—,—,—,45,136,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2024 1.5TD Tiangong HEV,Sedan,China,"146,700 ¥",Dec 2023,HEV,Gasoline-electric hybrid,1.5,120,163,—,—,—,45,136,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2024 2.0TD Qingyun,Sedan,China,"129,700 ¥",Mar 2024,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/67087.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2024 2.0TD Xiaohan,Sedan,China,"138,700 ¥",Mar 2024,ICEV,Gasoline,140,190,https://car.autohome.com.cn/config/spec/67088.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Fuyao,Sedan,China,"108,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69904.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Jinghong,Sedan,China,"99,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69902.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Jinghong Plus,Sedan,China,"99,700 ¥",Mar 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69902.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 1.5TD Kunlun,Sedan,China,"114,700 ¥",Oct 2024,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/69903.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 2.0TD Jingzhao,Sedan,China,"123,700 ¥",Mar 2025,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/spec/71883.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 2.0TD Lanxing,Sedan,China,"129,700 ¥",Oct 2024,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2025 Dongfang Yao 2.0TD Wangyue,Sedan,China,"138,700 ¥",Oct 2024,ICEV,Gasoline,175,238,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 Dongfang Yao 1.5TD Fuyao,Sedan,China,"104,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 Dongfang Yao 1.5TD Jinghong,Sedan,China,"98,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/spec/74639.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 Dongfang Yao 1.5TD Kunlun,Sedan,China,"109,700 ¥",Sep 2025,ICEV,Gasoline,133,181,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 Dongfang Yao 2.0TD Lanxing,Sedan,China,"129,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 Dongfang Yao 2.0TD Wangyue,Sedan,China,"138,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 Dongfang Yao 2.0TD Xiaohan,Sedan,China,"118,700 ¥",Sep 2025,ICEV,Gasoline,200,272,https://car.autohome.com.cn/config/series/5273.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 i-HEV Lingyun,Sedan,China,"104,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 i-HEV Wangshu,Sedan,China,"116,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
+Geely,Xingrui,2026 i-HEV Xinghan,Sedan,China,"110,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,82,112,https://car.autohome.com.cn/config/spec/77299.html,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5273.html,needs_review
 Geely,Xingyue L,2022 1.5T Thor Hi·F Super Rui,SUV,China,"183,700 ¥",Mar 2022,HEV,Gasoline-electric hybrid,1.5,110,150,100,—,180,45,136,—,—,https://car.autohome.com.cn/config/spec/59890.html,needs_review
 Geely,Xingyue L,2022 1.5T Thor Hi·F Super Xun,SUV,China,"171,700 ¥",Mar 2022,HEV,Gasoline-electric hybrid,1.5,110,150,100,—,180,45,136,—,—,https://car.autohome.com.cn/config/spec/59890.html,needs_review
 Geely,Xingyue L,2023 2.0TD High-Power Automatic 2WD Flagship,SUV,China,"168,200 ¥",Sep 2023,ICEV,Gasoline,2,175,238,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/61179.html,needs_review
@@ -1109,10 +1095,6 @@ Great Wall Ora,Ora 5 Sport,2026 1.5T LiDAR,Hatchback,China,105800 ¥,Aug 2026,IC
 Great Wall Ora,Ora 5 Sport,2026 1.5T Max,Hatchback,China,91800 ¥,Aug 2026,ICEV,Gasoline,1.5,115,156,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/8752.html,needs_review
 Great Wall Ora,Ora 5 Sport EV,2026 580km LiDAR,Hatchback,China,135800 ¥,Aug 2026,BEV,Pure electric,—,—,—,—,150,150,68,204,580 km (CLTC),Yes,https://car.autohome.com.cn/config/series/8751.html,needs_review
 Great Wall Ora,Ora 5 Sport EV,2026 580km Max,Hatchback,China,121800 ¥,Aug 2026,BEV,Pure electric,—,—,—,—,150,150,68,204,580 km (CLTC),—,https://car.autohome.com.cn/config/series/8751.html,needs_review
-Kia,Carnival,2021 2.0T Flagship Edition,MPV,China,"340,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52748.html,needs_review
-Kia,Carnival,2021 2.0T Luxury Edition,MPV,China,"288,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52745.html,needs_review
-Kia,Carnival,2021 2.0T Luxury Premium Edition,MPV,China,"320,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52747.html,needs_review
-Kia,Carnival,2021 2.0T Luxury Technology Edition,MPV,China,"300,900 ¥",Sep 2021,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52746.html,needs_review
 Kia,Carnival,2026 2.0T Flagship Edition,MPV,China,"339,900 ¥",Sep 2025,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/284-22803.html,needs_review
 Kia,Carnival,2026 2.0T Luxury Edition,MPV,China,"288,900 ¥",Sep 2025,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/284-22803.html,needs_review
 Kia,Carnival,2026 2.0T Luxury Premium Edition,MPV,China,"319,900 ¥",Sep 2025,ICEV,Gasoline,2.0,171.4,233,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/284-22803.html,needs_review
@@ -1147,27 +1129,10 @@ Kia,K3,2023 1.5L CVT Luxury Edition,Седан,China,"122,900 ¥",Feb 2023,ICEV,
 Kia,K3,2023 1.5L CVT Prestige Edition,Седан,China,"130,900 ¥",Feb 2023,ICEV,Gasoline,1.5,84.5,115,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
 Kia,K3,2024 1.5L CVT Comfort Premium Edition,Седан,China,"114,400 ¥",Feb 2024,ICEV,Gasoline,1.5,84.5,115,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
 Kia,K3,2024 1.5L CVT Luxury Intelligent Edition,Седан,China,"124,900 ¥",Feb 2024,ICEV,Gasoline,1.5,84.5,115,—,—,—,—,—,—,—,https://www.autohome.com.cn/config/series/2886.html,needs_review
-Kia,K5,2020 270T CVVD Fashion Edition,Седан,China,"161,800 ¥",Sep 2020,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-14031.html,needs_review
-Kia,K5,2020 270T CVVD Luxury Edition,Седан,China,"171,800 ¥",Sep 2020,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-14031.html,needs_review
-Kia,K5,2020 270T CVVD Luxury Technology Edition,Седан,China,"177,800 ¥",Dec 2020,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-14031.html,needs_review
-Kia,K5,2020 380T GT-Line Flagship Edition,Седан,China,"205,800 ¥",Sep 2020,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-14031.html,needs_review
-Kia,K5,2020 380T GT-Line Prestige Edition,Седан,China,"189,800 ¥",Sep 2020,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-14031.html,needs_review
-Kia,K5,2020 380T GT-Line Prestige Technology Edition,Седан,China,"195,800 ¥",Dec 2020,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-14031.html,needs_review
-Kia,K5,2021 270T CVVD Fashion Edition,Седан,China,"161,800 ¥",Aug 2021,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-15017.html,needs_review
-Kia,K5,2021 270T CVVD Refreshed Edition,Седан,China,"177,800 ¥",Aug 2021,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-15017.html,needs_review
-Kia,K5,2021 380T GT-Line Flagship Edition,Седан,China,"205,800 ¥",Aug 2021,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-15017.html,needs_review
-Kia,K5,2021 380T GT-Line Refreshed Edition,Седан,China,"195,800 ¥",Aug 2021,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246-15017.html,needs_review
 Kia,K5,2025 1.5T Luxury Edition,Седан,China,"139,800 ¥",Sep 2024,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246.html,needs_review
 Kia,K5,2025 1.5T Prestige Edition,Седан,China,"159,800 ¥",Sep 2024,ICEV,Gasoline,1.5,125,170,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246.html,needs_review
 Kia,K5,2025 2.0T Flagship Edition,Седан,China,"189,800 ¥",Sep 2024,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246.html,needs_review
 Kia,K5,2025 2.0T Prestige Edition,Седан,China,"175,800 ¥",Sep 2024,ICEV,Gasoline,2,176.5,240,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/2246.html,needs_review
-Kia,KX1,2021 1.4L 6AT Fun Edition,SUV,China,"79,800 ¥",2021,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4824.html,needs_review
-Kia,KX1,2021 1.4L 6AT Fun Fashion Edition,SUV,China,"82,800 ¥",2021,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4824.html,needs_review
-Kia,KX1,2021 1.4L 6AT Fun Sport Edition,SUV,China,"82,800 ¥",2021,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/48317.html,needs_review
-Kia,KX1,2021 1.4L 6MT Fun Edition,SUV,China,"69,800 ¥",Oct 2020,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/48314.html,needs_review
-Kia,KX1,2021 1.4L CVT Fun Edition,SUV,China,"79,800 ¥",Jan 2021,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49569.html,needs_review
-Kia,KX1,2021 1.4L CVT Fun Sunroof Edition,SUV,China,"82,800 ¥",2021,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4824.html,needs_review
-Kia,KX1,2021 1.4L CVT Sunroof Edition,SUV,China,"83,800 ¥",Jun 2021,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51760.html,needs_review
 Kia,KX1,2023 1.4L 6MT,SUV,China,—,Feb 2023,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4824.html,needs_review
 Kia,KX1,2023 1.4L CVT,SUV,China,—,Feb 2023,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4824.html,needs_review
 Kia,KX1,2026 1.4L CVT Fun Auto Edition,SUV,China,"79,800 ¥",Nov 2025,ICEV,Gasoline,1.4,73.6,100,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/4824.html,needs_review
@@ -1224,11 +1189,6 @@ Kia,Sportage,2026 2.0T 2WD Flagship Edition,SUV,China,"202,900 ¥",Mar 2026,ICEV
 Kia,Sportage,2026 2.0T 2WD Prestige Edition,SUV,China,"179,900 ¥",Mar 2026,ICEV,Gasoline,2.0,180,245,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2026 2.0T 4WD Flagship Edition,SUV,China,"217,900 ¥",Mar 2026,ICEV,Gasoline,2.0,180,245,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
 Kia,Sportage,2026 2.0T 4WD Prestige Edition,SUV,China,"194,900 ¥",Mar 2026,ICEV,Gasoline,2.0,180,245,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6853.html,needs_review
-Kia,Sportage R,2021 Ace 1.5T GT Line Fusion Edition,SUV,China,"152,800 ¥",Jul 2021,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52056.html,verified
-Kia,Sportage R,2021 Ace 1.5T GT Line Super Edition,SUV,China,"157,800 ¥",Jul 2021,ICEV,Gasoline,1.5,147,200,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51585.html,verified
-Kia,Sportage R,2021 Ace 2.0L Brilliant Edition,SUV,China,"149,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/48887.html,verified
-Kia,Sportage R,2021 Ace 2.0L Challenge Edition,SUV,China,"144,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/51750.html,verified
-Kia,Sportage R,2021 Ace 2.0L Exploration Edition,SUV,China,"139,800 ¥",Jul 2021,ICEV,Gasoline,2.0,118,161,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/52055.html,verified
 Leapmotor,A05,405 Comfort (2027),Хэтчбек,China,"63,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,405 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,verified
 Leapmotor,A05,405 Enjoy (2027),Хэтчбек,China,"67,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,70,—,70,32,95,405 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,verified
 Leapmotor,A05,510 Enjoy (2027),Хэтчбек,China,"75,900 ¥",Aug 2026,BEV,Pure electric,—,—,—,90,—,90,41,122,510 км (CLTC),—,https://www.autohome.com.cn/config/series/8569.html#pvareaid=3454437,verified
@@ -1673,9 +1633,6 @@ SAIC-Volkswagen,ID. ERA 8X,2026 Ultra Long Range 1.5T EREV AWD,SUV,China,"289,80
 SAIC-Volkswagen,ID. ERA 9X,2026 Max AWD 1.5T EREV,SUV,China,"339,800 ¥",Apr 2026,EREV,Range-extended electric,1.5,105,143,160,220,380,171,517,406 km (CLTC) / 321 km (WLTC),Lidar,https://ai.autohome.com.cn/series/8092/params,verified
 SAIC-Volkswagen,ID. ERA 9X,2026 Pro AWD 1.5T EREV,SUV,China,"309,800 ¥",Apr 2026,EREV,Range-extended electric,1.5,105,143,150,220,370,167,503,347 km (CLTC) / 255 km (WLTC),Lidar,https://ai.autohome.com.cn/series/8092/params,verified
 SAIC-Volkswagen,ID. ERA 9X,2026 Ultra AWD 1.5T EREV,SUV,China,"359,800 ¥",Apr 2026,EREV,Range-extended electric,1.5,105,143,160,220,380,171,517,406 km (CLTC) / 321 km (WLTC),Lidar,https://ai.autohome.com.cn/series/8092/params,verified
-SAIC-Volkswagen,ID.3,2021 1st Edition ID. First Edition 125kW RWD,Hatchback,China,"173,888 ¥",Oct 2021,BEV,Pure electric,—,—,—,—,125,125,56,170,430 km (NEDC),—,https://car.autohome.com.cn/config/spec/53055.html,verified
-SAIC-Volkswagen,ID.3,2021 Pro 125kW RWD,Hatchback,China,"173,888 ¥",Oct 2021,BEV,Pure electric,—,—,—,—,125,125,56,170,430 km (NEDC),—,https://car.autohome.com.cn/config/spec/53055.html,verified
-SAIC-Volkswagen,ID.3,2021 Pure 125kW RWD,Hatchback,China,"159,888 ¥",Oct 2021,BEV,Pure electric,—,—,—,—,125,125,56,170,430 km (NEDC),—,https://car.autohome.com.cn/config/spec/53055.html,verified
 SAIC-Volkswagen,ID.3,2022 Active Pure 125kW RWD,Hatchback,China,"162,888 ¥",Jun 2022,BEV,Pure electric,—,—,—,—,125,125,56,170,450 km (CLTC),—,https://car.autohome.com.cn/config/spec/57678.html,verified
 SAIC-Volkswagen,ID.3,2022 Pro 125kW RWD,Hatchback,China,"191,888 ¥",Mar 2022,BEV,Pure electric,—,—,—,—,125,125,56,170,450 km (CLTC),—,https://car.autohome.com.cn/config/spec/56124.html,verified
 SAIC-Volkswagen,ID.3,2022 Pure 125kW RWD,Hatchback,China,"168,288 ¥",Mar 2022,BEV,Pure electric,—,—,—,—,125,125,56,170,450 km (CLTC),—,https://car.autohome.com.cn/config/spec/56123.html,verified
@@ -1699,12 +1656,6 @@ SAIC-Volkswagen,ID.3,2026 Smart Extreme Edition GTX Package 125kW RWD,Hatchback,
 SAIC-Volkswagen,ID.3,2026 Smart Outstanding Edition 125kW RWD,Hatchback,China,"138,388 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,451 km (CLTC),—,https://ai.autohome.com.cn/series/6265/params,verified
 SAIC-Volkswagen,ID.3,2026 Smart Outstanding Edition GTX Package 125kW RWD,Hatchback,China,"148,388 ¥",Jun 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,451 km (CLTC),—,https://ai.autohome.com.cn/series/6265/params,verified
 SAIC-Volkswagen,ID.3,2026 Smart Pure Enjoyment Edition 125kW RWD,Hatchback,China,"129,888 ¥",Sep 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,451 km (CLTC),—,https://ai.autohome.com.cn/series/6265/params,verified
-SAIC-Volkswagen,ID.4 X,2021 1st Edition ID. First 150kW RWD,SUV,China,"235,888 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,555 km (NEDC),—,https://car.autohome.com.cn/config/spec/46092.html,verified
-SAIC-Volkswagen,ID.4 X,2021 Performance AWD Early Release 230kW AWD,SUV,China,"268,888 ¥",Mar 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,520 km (NEDC),—,https://car.autohome.com.cn/config/spec/46092.html,verified
-SAIC-Volkswagen,ID.4 X,2021 Prime Performance AWD 230kW AWD,SUV,China,"272,888 ¥",Jan 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,520 km (NEDC),—,https://car.autohome.com.cn/config/spec/46092.html,verified
-SAIC-Volkswagen,ID.4 X,2021 Pro Long Range 150kW RWD,SUV,China,"235,888 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,555 km (NEDC),—,https://car.autohome.com.cn/config/spec/46092.html,verified
-SAIC-Volkswagen,ID.4 X,2021 Pure 125kW RWD,SUV,China,"199,888 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,125,125,56,170,402 km (NEDC),—,https://car.autohome.com.cn/config/spec/46092.html,verified
-SAIC-Volkswagen,ID.4 X,2021 Pure+ Long Range 150kW RWD,SUV,China,"219,888 ¥",Jan 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,555 km (NEDC),—,https://car.autohome.com.cn/config/spec/46092.html,verified
 SAIC-Volkswagen,ID.4 X,2022 Extreme Long Range 150kW RWD,SUV,China,"257,888 ¥",Mar 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,607 km (CLTC),—,https://car.autohome.com.cn/config/spec/56129.html,verified
 SAIC-Volkswagen,ID.4 X,2022 Performance AWD 230kW AWD,SUV,China,"292,888 ¥",Mar 2022,BEV,Pure electric,—,—,—,80,150,230,104,313,555 km (CLTC),—,https://car.autohome.com.cn/config/spec/56129.html,verified
 SAIC-Volkswagen,ID.4 X,2022 Pure 125kW RWD,SUV,China,"210,288 ¥",Mar 2022,BEV,Pure electric,—,—,—,—,125,125,56,170,425 km (CLTC),—,https://car.autohome.com.cn/config/spec/56129.html,verified
@@ -1733,13 +1684,6 @@ SAIC-Volkswagen,ID.4 X,2025 Smart Extreme Long Range Edition 170kW RWD,SUV,China
 SAIC-Volkswagen,ID.4 X,2025 Smart Outstanding Edition 125kW RWD,SUV,China,"167,388 ¥",Mar 2025,BEV,Pure electric,—,—,—,—,125,125,56,170,425 km (CLTC),—,https://car.autohome.com.cn/config/series/5511-21184.html,verified
 SAIC-Volkswagen,ID.4 X,2025 Smart Pure Enjoyment Edition 125kW RWD,SUV,China,"159,888 ¥",Jul 2024,BEV,Pure electric,—,—,—,—,125,125,56,170,425 km (CLTC),—,https://car.autohome.com.cn/config/series/5511-21184.html,verified
 SAIC-Volkswagen,ID.4 X,2025 Smart Pure Long Range Edition 170kW RWD,SUV,China,"195,888 ¥",Jul 2024,BEV,Pure electric,—,—,—,—,170,170,77,231,601 km (CLTC),—,https://car.autohome.com.cn/config/series/5511-21184.html,verified
-SAIC-Volkswagen,ID.6 X,2021 1st Edition ID. First 150kW RWD,SUV,China,"278,888 ¥",Jun 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,588 km (NEDC),—,https://car.autohome.com.cn/config/spec/51772.html,verified
-SAIC-Volkswagen,ID.6 X,2021 Facelift Pure+ Long Range 150kW RWD,SUV,China,"265,888 ¥",Nov 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,588 km (NEDC),—,https://car.autohome.com.cn/config/spec/54323.html,verified
-SAIC-Volkswagen,ID.6 X,2021 Prime Performance AWD 230kW AWD,SUV,China,"335,888 ¥",Jun 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,510 km (NEDC),—,https://car.autohome.com.cn/config/spec/51772.html,verified
-SAIC-Volkswagen,ID.6 X,2021 Prime Smart AWD 230kW AWD,SUV,China,"331,888 ¥",Sep 2021,BEV,Pure electric,—,—,—,80,150,230,104,313,510 km (NEDC),—,https://car.autohome.com.cn/config/spec/51772.html,verified
-SAIC-Volkswagen,ID.6 X,2021 Pro Extreme Long Range 150kW RWD,SUV,China,"278,888 ¥",Jun 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,588 km (NEDC),—,https://car.autohome.com.cn/config/spec/51772.html,verified
-SAIC-Volkswagen,ID.6 X,2021 Pure 132kW RWD,SUV,China,"239,888 ¥",Jun 2021,BEV,Pure electric,—,—,—,—,132,132,59,180,436 km (NEDC),—,https://car.autohome.com.cn/config/spec/51772.html,verified
-SAIC-Volkswagen,ID.6 X,2021 Pure+ Long Range 150kW RWD,SUV,China,"264,888 ¥",Jun 2021,BEV,Pure electric,—,—,—,—,150,150,68,204,588 km (NEDC),—,https://car.autohome.com.cn/config/spec/51769.html,verified
 SAIC-Volkswagen,ID.6 X,2022 Extreme Long Range Edition 150kW RWD,SUV,China,"293,888 ¥",Mar 2022,BEV,Pure electric,—,—,—,—,150,150,68,204,617 km (CLTC),—,https://car.autohome.com.cn/config/spec/56125.html,verified
 SAIC-Volkswagen,ID.6 X,2022 Performance AWD Edition 230kW AWD,SUV,China,"338,888 ¥",Mar 2022,BEV,Pure electric,—,—,—,80,150,230,104,313,540 km (CLTC),—,https://car.autohome.com.cn/config/spec/56125.html,verified
 SAIC-Volkswagen,ID.6 X,2022 Pure Edition 132kW RWD,SUV,China,"259,888 ¥",Mar 2022,BEV,Pure electric,—,—,—,—,132,132,59,180,460 km (CLTC),—,https://car.autohome.com.cn/config/spec/56125.html,verified
@@ -1855,23 +1799,6 @@ Wuling,Capgemini,2023 2.0L DHT Luxury Edition FWD,MPV,China,"149,800 ¥",Feb 202
 Wuling,Capgemini,2023 2.0L DHT Premium Edition FWD,MPV,China,"139,800 ¥",Feb 2023,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/spec/61169.html,verified
 Wuling,Capgemini,2023 280T 1.5T CVT Beyond Edition FWD,MPV,China,"109,800 ¥",Nov 2023,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5772.html,verified
 Wuling,Capgemini,2023 280T 1.5T CVT Excellence Edition FWD,MPV,China,"119,800 ¥",Nov 2023,ICEV,Gasoline,1.5,130,177,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/5772.html,verified
-Wuling,Hongguang PLUS,2019 1.5T MT Comfort 7-seat,MPV,China,"71,800 ¥",Oct 2019,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42063.html,verified
-Wuling,Hongguang PLUS,2019 1.5T MT Luxury 7-seat,MPV,China,"79,800 ¥",Oct 2019,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42178.html,verified
-Wuling,Hongguang PLUS,2019 1.5T MT Standard 5-seat,MPV,China,"64,800 ¥",Dec 2019,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42442.html,verified
-Wuling,Hongguang PLUS,2019 1.5T MT Standard 7-seat,MPV,China,"65,900 ¥",Oct 2019,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42442.html,verified
-Wuling,Hongguang PLUS,2019 1.5T MT Standard 8-seat,MPV,China,"66,800 ¥",Oct 2019,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42442.html,verified
-Wuling,Hongguang PLUS,2019 1.5T MT Wealth 2-seat,MPV,China,"66,800 ¥",Oct 2019,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/42442.html,verified
-Wuling,Hongguang PLUS,2020 1.5L MT Comfort 7-seat,MPV,China,"67,800 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45569.html,verified
-Wuling,Hongguang PLUS,2020 1.5L MT Standard 5-seat,MPV,China,"58,800 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45567.html,verified
-Wuling,Hongguang PLUS,2020 1.5L MT Standard 7-seat,MPV,China,"59,900 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45675.html,verified
-Wuling,Hongguang PLUS,2020 1.5L MT Standard 8-seat,MPV,China,"60,800 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45676.html,verified
-Wuling,Hongguang PLUS,2020 1.5L MT Wealth 2-seat,MPV,China,"60,800 ¥",May 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/45567.html,verified
-Wuling,Hongguang PLUS,2020 1.5T MT Operational 7-seat,MPV,China,"72,800 ¥",Mar 2020,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/44652.html,verified
-Wuling,Hongguang PLUS,2020 1.5T MT Operational 8-seat,MPV,China,"73,800 ¥",Mar 2020,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/44653.html,verified
-Wuling,Hongguang PLUS,2021 1.5L MT Standard 7-seat (Operational),MPV,China,"67,800 ¥",Dec 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49247.html,verified
-Wuling,Hongguang PLUS,2021 1.5L MT Standard 8-seat (Operational),MPV,China,"68,800 ¥",Dec 2020,ICEV,Gasoline,1.5,73,99,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49248.html,verified
-Wuling,Hongguang PLUS,2021 1.5T MT Standard 7-seat (Operational),MPV,China,"74,800 ¥",Dec 2020,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49246.html,verified
-Wuling,Hongguang PLUS,2021 1.5T MT Standard 8-seat (Operational),MPV,China,"75,800 ¥",Dec 2020,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/49248.html,verified
 Wuling,Starlight,2023 PHEV 150km Advanced 1.5L 106hp DHT FWD,Sedan,China,"105,800 ¥",Dec 2023,PHEV,Plug-in hybrid,1.5,78,106,130,—,130,59,177,150 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=64256,verified
 Wuling,Starlight,2023 PHEV 70km Standard 1.5L 106hp DHT FWD,Sedan,China,"88,800 ¥",Dec 2023,PHEV,Plug-in hybrid,1.5,78,106,130,—,130,59,177,70 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=64255,verified
 Wuling,Starlight,2024 EV 410km Co-Creation Standard 41.9kWh 100kW FWD,Sedan,China,"99,800 ¥",Apr 2024,BEV,Pure electric,—,—,—,100,—,100,45,136,410 км (CLTC),—,https://ai.autohome.cn/series/7349/params?spec=64254,verified
@@ -1892,12 +1819,5 @@ Wuling,Starlight 730 New Energy,2025 BEV 500km Smooth Travel Edition,MPV,China,"
 Wuling,Starlight 730 New Energy,2025 PHEV 125km Luxury Edition,MPV,China,"103,800 ¥",Nov 2025,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/73563.html,verified
 Wuling,Starlight 730 New Energy,2026 BEV 500km Premium Edition,MPV,China,"117,800 ¥",Apr 2026,BEV,Pure electric,—,—,—,100,—,100,45,136,500 км (CLTC),—,https://car.autohome.com.cn/config/spec/77637.html,verified
 Wuling,Starlight 730 New Energy,2026 PHEV 125km Premium Edition,MPV,China,"111,800 ¥",Apr 2026,PHEV,Plug-in hybrid,1.5,78,106,145,—,145,65,197,125 км (CLTC),—,https://car.autohome.com.cn/config/spec/77636.html,verified
-Wuling,Xingchen,2021 1.5T 5MT Star Dynamic Edition,SUV,China,"69,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
-Wuling,Xingchen,2021 1.5T 5MT Star Enjoy Edition,SUV,China,"76,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
-Wuling,Xingchen,2021 1.5T 5MT Star Joy Edition,SUV,China,"68,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
-Wuling,Xingchen,2021 1.5T 5MT Star Shine Edition,SUV,China,"77,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
-Wuling,Xingchen,2021 1.5T CVT Star Glow Edition,SUV,China,"79,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
-Wuling,Xingchen,2021 1.5T CVT Star Radiance Edition,SUV,China,"89,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
-Wuling,Xingchen,2021 1.5T CVT Starry Edition,SUV,China,"99,800 ¥",Sep 2021,ICEV,Gasoline,1.5,108,147,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
 Wuling,Xingchen,2022 2.0L DHT Electric Power Edition,SUV,China,"99,800 ¥",Aug 2022,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
 Wuling,Xingchen,2022 2.0L DHT Electric Speed Edition,SUV,China,"109,800 ¥",Aug 2022,HEV,Gasoline-electric hybrid,2.0,100,136,130,—,130,59,177,—,—,https://car.autohome.com.cn/config/series/6117.html,verified
