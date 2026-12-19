@@ -112,21 +112,21 @@ AITO,M8,2025 EREV Ultra 5-seat 53.4kWh AWD (192-line LiDAR),SUV,China,"429,800 �
 AITO,M8,2025 EREV Ultra 5-seat 53.4kWh AWD (896-line LiDAR),SUV,China,"439,800 ¥",Aug 2025,EREV,Range-extended electric,1.5,112,152,—,227,392,102,533,310 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/71238.html,needs_review
 AITO,M8,2025 EREV Ultra 6-seat 53.4kWh AWD (192-line LiDAR),SUV,China,"449,800 ¥",Apr 2025,EREV,Range-extended electric,1.5,112,152,—,227,392,102,533,310 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/71238.html,needs_review
 AITO,M8,2025 EREV Ultra 6-seat 53.4kWh AWD (896-line LiDAR),SUV,China,"459,800 ¥",Aug 2025,EREV,Range-extended electric,1.5,112,152,—,227,392,102,533,310 km (CLTC),Yes,https://car.autohome.com.cn/config/spec/71238.html,needs_review
-AITO,M8,2027 BEV AWD Max+ 5-seat,SUV,China,"419,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,387,102,652 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV AWD Max+ 6-seat,SUV,China,"439,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,387,102,652 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV AWD Ultra 5-seat,SUV,China,"469,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,387,102,735 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV AWD Ultra 6-seat,SUV,China,"489,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,387,102,735 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV RWD Classic 6-seat,SUV,China,"389,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,227,102,675 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV RWD Max+ 5-seat,SUV,China,"399,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,227,102,708 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV RWD Max+ 6-seat,SUV,China,"419,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,227,102,675 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV RWD Ultra 5-seat,SUV,China,"449,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,227,102,800 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 BEV RWD Ultra 6-seat,SUV,China,"469,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,227,102,800 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 EREV AWD Max+ 5-seat,SUV,China,"399,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,397,102,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 EREV AWD Max+ 6-seat,SUV,China,"419,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,397,102,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 EREV AWD Ultra 5-seat,SUV,China,"449,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,397,102,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 EREV AWD Ultra 6-seat,SUV,China,"469,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,397,102,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 EREV RWD Max 5-seat,SUV,China,"379,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,—,227,227,227,102,340 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
-AITO,M8,2027 EREV RWD Max 6-seat,SUV,China,"389,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,—,227,227,227,102,340 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV AWD Max+ 5-seat,SUV,China,"419,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,102,526,652 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV AWD Max+ 6-seat,SUV,China,"439,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,102,526,652 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV AWD Ultra 5-seat,SUV,China,"469,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,102,526,735 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV AWD Ultra 6-seat,SUV,China,"489,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,160,227,387,102,526,735 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV RWD Classic 6-seat,SUV,China,"389,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,675 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV RWD Max+ 5-seat,SUV,China,"399,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,708 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV RWD Max+ 6-seat,SUV,China,"419,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,675 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV RWD Ultra 5-seat,SUV,China,"449,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,800 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 BEV RWD Ultra 6-seat,SUV,China,"469,800 ¥",Nov 2026,BEV,Pure electric,—,—,—,—,227,227,102,309,800 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 EREV AWD Max+ 5-seat,SUV,China,"399,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,102,540,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 EREV AWD Max+ 6-seat,SUV,China,"419,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,102,540,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 EREV AWD Ultra 5-seat,SUV,China,"449,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,102,540,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 EREV AWD Ultra 6-seat,SUV,China,"469,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,170,227,397,102,540,320 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 EREV RWD Max 5-seat,SUV,China,"379,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,340 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
+AITO,M8,2027 EREV RWD Max 6-seat,SUV,China,"389,800 ¥",Nov 2026,EREV,Range-extended electric,1.5,118,160,—,227,227,102,309,340 km (CLTC),Yes,https://ai.autohome.com.cn/series/8003/params,needs_review
 AITO,M9,2024 BEV Max 100kWh 6-seat,SUV,China,509800 ¥,2023.12,BEV,Pure electric,—,—,—,160,230,390,104,530,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/69835.html,needs_review
 AITO,M9,2024 BEV Ultra 100kWh 5-seat,SUV,China,569800 ¥,2023.12,BEV,Pure electric,—,—,—,160,230,390,104,530,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/69835.html,needs_review
 AITO,M9,2024 BEV Ultra 100kWh 6-seat,SUV,China,569800 ¥,2023.12,BEV,Pure electric,—,—,—,160,230,390,104,530,630 km (CLTC),—,https://car.autohome.com.cn/config/spec/69835.html,needs_review
@@ -1289,10 +1289,10 @@ LUXEED,S7,2026 Max+ RWD 855km 192-line LiDAR,Sedan,China,249800 CNY,2025.08,BEV,
 LUXEED,S7,2026 Max+ RWD 855km 896-line LiDAR,Sedan,China,259800 CNY,2025.08,BEV,Pure electric,—,—,—,—,215,215,97,292,855 km (CLTC),Yes,https://hima.auto/zhijie/s7/configuration/,needs_review
 LUXEED,S7,2026 Ultra AWD 785km 192-line LiDAR,Sedan,China,289800 CNY,2025.08,BEV,Pure electric,—,—,—,150,215,365,97,496,785 km (CLTC),Yes,https://hima.auto/zhijie/s7/configuration/,needs_review
 LUXEED,S7,2026 Ultra AWD 785km 896-line LiDAR,Sedan,China,299800 CNY,2025.08,BEV,Pure electric,—,—,—,150,215,365,97,496,785 km (CLTC),Yes,https://hima.auto/zhijie/s7/configuration/,needs_review
-LUXEED,V9,2026 EREV Max RWD 7-seat,MPV,China,"389,800 ¥",May 2026,EREV,Range-extended electric,1.5,—,—,—,227,227,102,309,305 km (CLTC),Yes,https://hima.auto/zhijie/v9/configuration/,needs_review
-LUXEED,V9,2026 EREV Max+ AWD 7-seat,MPV,China,"429,800 ¥",May 2026,EREV,Range-extended electric,1.5,—,—,155,227,382,102,519,285 km (CLTC),Yes,https://hima.auto/zhijie/v9/configuration/,needs_review
-LUXEED,V9,2026 EREV Ultra AWD 7-seat,MPV,China,"459,800 ¥",May 2026,EREV,Range-extended electric,1.5,—,—,155,227,382,102,519,285 km (CLTC),Yes,https://hima.auto/zhijie/v9/configuration/,needs_review
-LUXEED,V9,2026 EREV Ultra+ AWD 7-seat,MPV,China,"519,800 ¥",May 2026,EREV,Range-extended electric,1.5,—,—,155,227,382,102,519,285 km (CLTC),Yes,https://hima.auto/zhijie/v9/configuration/,needs_review
+LUXEED,V9,2026 EREV Max RWD 7-seat,MPV,China,"389,800 ¥",May 2026,EREV,Range-extended electric,1.5,115,156,—,227,227,102,309,305 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7824.html,needs_review
+LUXEED,V9,2026 EREV Max+ AWD 7-seat,MPV,China,"429,800 ¥",May 2026,EREV,Range-extended electric,1.5,115,156,155,227,382,102,520,285 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7824.html,needs_review
+LUXEED,V9,2026 EREV Ultra AWD 7-seat,MPV,China,"459,800 ¥",May 2026,EREV,Range-extended electric,1.5,115,156,155,227,382,102,520,285 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7824.html,needs_review
+LUXEED,V9,2026 EREV Ultra+ AWD 7-seat,MPV,China,"519,800 ¥",May 2026,EREV,Range-extended electric,1.5,115,156,155,227,382,102,520,285 km (CLTC),Yes,https://car.autohome.com.cn/config/series/7824.html,needs_review
 Lynk & Co,01,2023 1.5TD EM-F AM,SUV,China,"181,800 ¥",Jul 2022,HEV,Gasoline-electric hybrid,1.5,110,150,100,—,180,45,136,—,—,https://car.autohome.com.cn/config/series/4221.html,needs_review
 Lynk & Co,01,2023 1.5TD EM-F Dawn,SUV,China,"203,800 ¥",Jul 2022,HEV,Gasoline-electric hybrid,1.5,110,150,100,—,180,45,136,—,—,https://car.autohome.com.cn/config/series/4221.html,needs_review
 Lynk & Co,01,2023 1.5TD EM-F PM,SUV,China,"191,800 ¥",Jul 2022,HEV,Gasoline-electric hybrid,1.5,110,150,100,—,180,45,136,—,—,https://car.autohome.com.cn/config/series/4221.html,needs_review
