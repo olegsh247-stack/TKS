@@ -5,19 +5,19 @@ AITO,M5,2022 EREV AWD Flagship,SUV,China,"331,800 ¥",—,EREV,Range-extended el
 AITO,M5,2022 EREV AWD Performance,SUV,China,"294,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
 AITO,M5,2022 EREV AWD Zhizhen,SUV,China,"288,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
 AITO,M5,2022 EREV RWD Standard,SUV,China,"259,800 ¥",—,EREV,Range-extended electric,1.5,92,125,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/53200.html,needs_review
-AITO,M5,2023 BEV AWD Intelligent Driving,SUV,China,"309,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2023 BEV RWD Intelligent Driving,SUV,China,"289,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2023 BEV RWD Standard,SUV,China,"259,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2023 EREV AWD Intelligent Driving,SUV,China,"299,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2023 EREV AWD Standard,SUV,China,"269,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2023 EREV RWD Intelligent Driving,SUV,China,"279,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2023 EREV RWD Standard,SUV,China,"259,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
-AITO,M5,2024 BEV Max RWD High-level Driving,SUV,China,"269,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
-AITO,M5,2024 EREV Max RS AWD High-level Driving,SUV,China,"279,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
-AITO,M5,2024 EREV Max RWD High-level Driving,SUV,China,"249,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
-AITO,M5,2025 BEV Ultra RWD,SUV,China,"239,800 ¥",—,BEV,Pure electric,—,—,—,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
-AITO,M5,2025 EREV Ultra AWD,SUV,China,"249,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
-AITO,M5,2025 EREV Ultra RWD,SUV,China,"229,800 ¥",—,EREV,Range-extended electric,1.5,112,152,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
+AITO,M5,2023 BEV AWD Intelligent Driving,SUV,China,"309,800 ¥",2023.04,BEV,Pure electric,—,—,—,165,200,365,164,496,534 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 BEV RWD Intelligent Driving,SUV,China,"289,800 ¥",2023.04,BEV,Pure electric,—,—,—,—,200,200,90,272,602 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 BEV RWD Standard,SUV,China,"259,800 ¥",2023.08,BEV,Pure electric,—,—,—,—,200,200,90,272,620 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV AWD Intelligent Driving,SUV,China,"299,800 ¥",2023.04,EREV,Range-extended electric,1.5,112,152,165,200,365,164,496,230 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV AWD Standard,SUV,China,"269,800 ¥",2023.07,EREV,Range-extended electric,1.5,112,152,165,200,365,164,496,235 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV RWD Intelligent Driving,SUV,China,"279,800 ¥",2023.04,EREV,Range-extended electric,1.5,112,152,—,200,200,90,272,255 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2023 EREV RWD Standard,SUV,China,"259,800 ¥",2023.07,EREV,Range-extended electric,1.5,112,152,—,200,200,90,272,260 km (CLTC),—,https://car.autohome.com.cn/config/spec/62497.html,needs_review
+AITO,M5,2024 BEV Max RWD High-level Driving,SUV,China,"269,800 ¥",2024.04,BEV,Pure electric,—,—,—,—,200,200,90,272,602 km (CLTC),—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
+AITO,M5,2024 EREV Max RS AWD High-level Driving,SUV,China,"279,800 ¥",2024.04,EREV,Range-extended electric,1.5,112,152,165,200,365,164,496,230 km (CLTC),—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
+AITO,M5,2024 EREV Max RWD High-level Driving,SUV,China,"249,800 ¥",2024.04,EREV,Range-extended electric,1.5,112,152,—,200,200,90,272,255 km (CLTC),—,https://car.autohome.com.cn/config/spec/67787.html,needs_review
+AITO,M5,2025 BEV Ultra RWD,SUV,China,"239,800 ¥",2025.03,BEV,Pure electric,—,—,—,—,200,200,90,272,602 km (CLTC),—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
+AITO,M5,2025 EREV Ultra AWD,SUV,China,"249,800 ¥",2025.03,EREV,Range-extended electric,1.5,112,152,165,200,365,164,496,230 km (CLTC),—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
+AITO,M5,2025 EREV Ultra RWD,SUV,China,"229,800 ¥",2025.03,EREV,Range-extended electric,1.5,112,152,—,200,200,90,272,255 km (CLTC),—,https://car.autohome.com.cn/config/spec/72006.html,needs_review
 AITO,M6,2026 BEV Max,SUV,China,"229,800 ¥",2026,BEV,Pure electric,—,—,—,—,227,227,102,309,602 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=78195,needs_review
 AITO,M6,2026 BEV Max+,SUV,China,"249,800 ¥",2026,BEV,Pure electric,—,—,—,—,227,227,102,309,630 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=78209,needs_review
 AITO,M6,2026 BEV Max+ Long Range,SUV,China,"279,800 ¥",2026,BEV,Pure electric,—,—,—,—,227,227,102,309,760 km (CLTC),Yes,https://ai.autohome.com.cn/series/8529/params?spec=76900,needs_review
