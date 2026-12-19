@@ -853,10 +853,10 @@ Geely,Boyue L,2025 4th Gen 1.5TD DCT Set Sail,SUV,China,"99,900 ¥",May 2025,ICE
 Geely,Boyue L,2025 4th Gen 1.5TD DCT Splendid,SUV,China,"126,900 ¥",May 2025,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72738.html,needs_review
 Geely,Boyue L,2025 4th Gen 2.0TD DCT Passion,SUV,China,"126,900 ¥",May 2025,ICEV,Gasoline,2,160,218,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/spec/72738.html,needs_review
 Geely,Boyue L,2026 4th Gen 1.5TD DCT Blue Light Edition,SUV,China,"129,900 ¥",Sep 2025,ICEV,Gasoline,1.5,133,181,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
-Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Qi Xing,SUV,China,"106,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
-Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Steady Ride,SUV,China,"112,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
-Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Thousand-Mile Far Journey,SUV,China,"136,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
-Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Zhihang,SUV,China,"122,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
+Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Qi Xing,SUV,China,"106,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6814/params?spec=79332,needs_review
+Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Steady Ride,SUV,China,"112,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6814/params?spec=77663,needs_review
+Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Thousand-Mile Far Journey,SUV,China,"136,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6814/params?spec=79068,needs_review
+Geely,Boyue L,2027 4th Gen 1.5TD i-HEV Zhixing,SUV,China,"122,900 ¥",Nov 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6814/params?spec=79019,needs_review
 Geely,Boyue L,2027 4th Gen 1.5TD Pro DCT Mountains and Rivers,SUV,China,"116,900 ¥",Nov 2026,ICEV,Gasoline,1.5,148,201,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
 Geely,Boyue L,2027 4th Gen 1.5TD Pro DCT Set Sail,SUV,China,"106,900 ¥",Nov 2026,ICEV,Gasoline,1.5,148,201,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
 Geely,Boyue L,2027 4th Gen 1.5TD Pro DCT Set Sail (Yangfan),SUV,China,"99,900 ¥",Nov 2026,ICEV,Gasoline,1.5,148,201,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6814.html,needs_review
@@ -973,9 +973,9 @@ Geely,Xingyue L,2026 2.0TD DCT Changfeng Yueshan,SUV,China,"139,700 ¥",Mar 2026
 Geely,Xingyue L,2026 Dongfang Yao 2.0TD Automatic Lanxing,SUV,China,"168,700 ¥",Mar 2026,ICEV,Gasoline,2,200,272,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6004.html,needs_review
 Geely,Xingyue L,2026 Dongfang Yao 2.0TD Automatic Wangyue,SUV,China,"179,700 ¥",Mar 2026,ICEV,Gasoline,2,200,272,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6004.html,needs_review
 Geely,Xingyue L,2026 Dongfang Yao 2.0TD Automatic Xiaohan,SUV,China,"158,700 ¥",Mar 2026,ICEV,Gasoline,2,200,272,—,—,—,—,—,—,—,https://car.autohome.com.cn/config/series/6004.html,needs_review
-Geely,Xingyue L,2026 i-HEV 1.5TD Lingyun,SUV,China,"145,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/spec/77300.html,needs_review
-Geely,Xingyue L,2026 i-HEV 1.5TD Wangshu,SUV,China,"159,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/series/6004.html,needs_review
-Geely,Xingyue L,2026 i-HEV 1.5TD Xinghan,SUV,China,"153,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://car.autohome.com.cn/config/series/6004.html,needs_review
+Geely,Xingyue L,2026 i-HEV 1.5TD Lingyun,SUV,China,"145,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6004/params?spec=77300,needs_review
+Geely,Xingyue L,2026 i-HEV 1.5TD Wangshu,SUV,China,"159,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6004/params?spec=77410,needs_review
+Geely,Xingyue L,2026 i-HEV 1.5TD Xinghan,SUV,China,"153,700 ¥",Apr 2026,HEV,Gasoline-electric hybrid,1.5,120,163,175,—,—,79,238,—,—,https://ai.autohome.com.cn/series/6004/params?spec=77409,needs_review
 Geely Auto,Galaxy E5,2024 440km Explorer,SUV,China,"119,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,440 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
 Geely Auto,Galaxy E5,2024 440km Launch,SUV,China,"109,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,440 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
 Geely Auto,Galaxy E5,2024 530km Expedition,SUV,China,"125,800 ¥",Aug 2024,BEV,Pure electric,—,—,—,160,—,160,72,218,530 km (CLTC),—,https://car.autohome.com.cn/config/series/7650.html,needs_review
