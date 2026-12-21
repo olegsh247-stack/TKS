@@ -167,6 +167,8 @@ function App() {
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
+  const [calculatorMatches, setCalculatorMatches] = useState<Array<{ car: CatalogCar; index: number }>>([]);
+  const [selectedCalculatorIndex, setSelectedCalculatorIndex] = useState<number | null>(null);
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
   const [rateDate, setRateDate] = useState("");
@@ -260,11 +262,19 @@ function App() {
 
   function handleFind(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!brand.trim() || !model.trim() || !year.trim()) {
-      setNotice("Заполни марку, модель и год выпуска.");
+    if (!brand || !model || !year) {
+      setNotice("Выбери марку, модель и год выпуска.");
+      setCalculatorMatches([]);
+      setSelectedCalculatorIndex(null);
       return;
     }
-    setNotice("Поиск модификаций пока не подключён.");
+    const matches = catalogCars
+      .map((car, index) => ({ car, index }))
+      .filter(({ car }) => car.brand === brand && car.model === model && car.year === year)
+      .sort((a, b) => a.car.trim.localeCompare(b.car.trim, "ru"));
+    setCalculatorMatches(matches);
+    setSelectedCalculatorIndex(null);
+    setNotice(matches.length ? `В каталоге найдено модификаций: ${matches.length}. Выбери нужную версию.` : "Для выбранных параметров модификации не найдены.");
   }
 
   function handleCatalogSearch(event: FormEvent<HTMLFormElement>) {
@@ -318,6 +328,11 @@ function App() {
       lastQuickAutofill.current = null;
     }
   }, [quickSearchMatches]);
+
+  const calculatorBrands = useMemo(() => [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")), [catalogCars]);
+  const calculatorModels = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand).map((car) => car.model))].sort((a, b) => a.localeCompare(b, "ru")), [catalogCars, brand]);
+  const calculatorYears = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand && car.model === model).map((car) => car.year).filter((value) => value !== "—"))].sort((a, b) => Number(b) - Number(a)), [catalogCars, brand, model]);
+  const selectedCalculatorCar = selectedCalculatorIndex === null ? null : catalogCars[selectedCalculatorIndex] ?? null;
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -437,15 +452,24 @@ function App() {
             <form className="section-block vehicle-form" onSubmit={handleFind}>
               <label className="field">
                 <span>Марка</span>
-                <input value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="Например, Toyota" autoComplete="off" />
+                <select value={brand} onChange={(event) => { setBrand(event.target.value); setModel(""); setYear(""); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={catalogLoading || catalogError}>
+                  <option value="">Выбери марку</option>
+                  {calculatorBrands.map((name) => <option value={name} key={name}>{name}</option>)}
+                </select>
               </label>
               <label className="field">
                 <span>Модель</span>
-                <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="Например, RAV4" autoComplete="off" />
+                <select value={model} onChange={(event) => { setModel(event.target.value); setYear(""); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={!brand || catalogLoading || catalogError}>
+                  <option value="">Выбери модель</option>
+                  {calculatorModels.map((name) => <option value={name} key={name}>{name}</option>)}
+                </select>
               </label>
               <label className="field">
                 <span>Год</span>
-                <input value={year} onChange={(event) => setYear(event.target.value)} placeholder="Год выпуска" inputMode="numeric" maxLength={4} autoComplete="off" />
+                <select value={year} onChange={(event) => { setYear(event.target.value); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={!model || catalogLoading || catalogError}>
+                  <option value="">Выбери год</option>
+                  {calculatorYears.map((value) => <option value={value} key={value}>{value}</option>)}
+                </select>
               </label>
               <button className="find-button" type="submit">Найти</button>
             </form>
@@ -481,9 +505,37 @@ function App() {
                   )}
                 </div>
               )}
+              {!catalogLoading && !catalogError && calculatorMatches.length > 0 && (
+                <div className="calculator-modifications">
+                  <h3>Модификации из каталога</h3>
+                  {calculatorMatches.map(({ car, index }) => (
+                    <button className={`calculator-modification${selectedCalculatorIndex === index ? " is-selected" : ""}`} type="button" key={`${car.brand}-${car.model}-${car.trim}-${index}`} onClick={() => setSelectedCalculatorIndex(index)}>
+                      <span><strong>{car.trim}</strong><small>{car.engine} · {car.iceKw !== "—" ? `${car.iceKw} kW` : car.systemPowerKw !== "—" ? `${car.systemPowerKw} kW` : "Мощность не указана"}</small></span>
+                      <span className="modification-action">{selectedCalculatorIndex === index ? "Выбрано" : "Выбрать"}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </section>
             <section className="section-block calculation-block" aria-labelledby="calculation-title">
               <h2 id="calculation-title">ИТОГО:</h2>
+              {selectedCalculatorCar && (
+                <div className="calculator-selected-car">
+                  <h3>{selectedCalculatorCar.brand} {selectedCalculatorCar.model}</h3>
+                  <p>{selectedCalculatorCar.trim}</p>
+                  <dl>
+                    <div><dt>Год</dt><dd>{selectedCalculatorCar.year}</dd></div>
+                    <div><dt>Тип установки</dt><dd>{selectedCalculatorCar.type}</dd></div>
+                    <div><dt>Объём ДВС</dt><dd>{selectedCalculatorCar.engineDisplacement === "—" ? "—" : `${selectedCalculatorCar.engineDisplacement} л`}</dd></div>
+                    <div><dt>Мощность ДВС</dt><dd>{selectedCalculatorCar.iceKw === "—" ? "—" : `${selectedCalculatorCar.iceKw} kW`}</dd></div>
+                    <div><dt>Электромоторы</dt><dd>{selectedCalculatorCar.frontMotorKw !== "—" || selectedCalculatorCar.rearMotorKw !== "—" ? `${selectedCalculatorCar.frontMotorKw} / ${selectedCalculatorCar.rearMotorKw} kW` : "—"}</dd></div>
+                    <div><dt>System power</dt><dd>{selectedCalculatorCar.systemPowerKw === "—" ? "—" : `${selectedCalculatorCar.systemPowerKw} kW`}</dd></div>
+                    <div><dt>30 min power</dt><dd>{selectedCalculatorCar.power30MinKw === "—" ? "—" : `${selectedCalculatorCar.power30MinKw} kW`}</dd></div>
+                  </dl>
+                  <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Это справочное значение; перед расчётом цену нужно подтвердить.</p>
+                  {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
+                </div>
+              )}
             </section>
           </section>
         </>
