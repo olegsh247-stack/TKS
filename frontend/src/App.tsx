@@ -177,6 +177,8 @@ function App() {
   const [catalogSearchInput, setCatalogSearchInput] = useState("");
   const [catalogQuery, setCatalogQuery] = useState("");
   const [catalogFilter, setCatalogFilter] = useState("all");
+  const [catalogBrandSelection, setCatalogBrandSelection] = useState("all");
+  const [catalogModelSelection, setCatalogModelSelection] = useState("all");
   const [catalogSort, setCatalogSort] = useState("default");
   const [quickSearchInput, setQuickSearchInput] = useState("");
   const [catalogQuickSearchInput, setCatalogQuickSearchInput] = useState("");
@@ -322,6 +324,12 @@ function App() {
     [catalogCars],
   );
 
+  const catalogModels = useMemo(() => [...new Set(
+    catalogCars
+      .filter((car) => catalogBrandSelection === "all" || car.brand === catalogBrandSelection)
+      .map((car) => car.model),
+  )].sort((a, b) => a.localeCompare(b, "ru")), [catalogCars, catalogBrandSelection]);
+
   const visibleCars = useMemo(() => {
     const query = catalogQuery;
     const filtered = catalogCars.filter((car) => {
@@ -334,9 +342,10 @@ function App() {
       const matchesFilter = catalogFilter === "all"
         || (catalogFilter === "electric" && car.type === "BEV")
         || (catalogFilter === "ice" && car.type === "ICEV")
-        || (catalogFilter === "hybrid" && ["EREV", "HEV", "MHEV", "PHEV"].includes(car.type))
-        || car.brand === catalogFilter;
-      return matchesQuery && matchesFilter;
+        || (catalogFilter === "hybrid" && ["EREV", "HEV", "MHEV", "PHEV"].includes(car.type));
+      const matchesBrand = catalogBrandSelection === "all" || car.brand === catalogBrandSelection;
+      const matchesModel = catalogModelSelection === "all" || car.model === catalogModelSelection;
+      return matchesQuery && matchesFilter && matchesBrand && matchesModel;
     });
 
     return filtered.sort((a, b) => {
@@ -354,7 +363,7 @@ function App() {
       }
       return a.brand.localeCompare(b.brand, "ru") || a.model.localeCompare(b.model, "ru") || a.trim.localeCompare(b.trim, "ru");
     });
-  }, [catalogCars, catalogFilter, catalogQuery, catalogSort]);
+  }, [catalogCars, catalogFilter, catalogBrandSelection, catalogModelSelection, catalogQuery, catalogSort]);
 
   const formatRate = (value: number) =>
     value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -528,7 +537,20 @@ function App() {
                 <option value="electric">Электромобили</option>
                 <option value="ice">Бензиновые</option>
                 <option value="hybrid">Гибриды</option>
+              </select>
+            </label>
+            <label className="catalog-control">
+              <span>Марка</span>
+              <select value={catalogBrandSelection} onChange={(event) => { setCatalogBrandSelection(event.target.value); setCatalogModelSelection("all"); }} aria-label="Выбор марки автомобиля">
+                <option value="all">Все марки</option>
                 {catalogBrands.map((name) => <option value={name} key={name}>{name}</option>)}
+              </select>
+            </label>
+            <label className="catalog-control">
+              <span>Модель</span>
+              <select value={catalogModelSelection} onChange={(event) => setCatalogModelSelection(event.target.value)} aria-label="Выбор модели автомобиля" disabled={catalogBrandSelection === "all"}>
+                <option value="all">Все модели</option>
+                {catalogModels.map((name) => <option value={name} key={name}>{name}</option>)}
               </select>
             </label>
             <label className="catalog-control">
