@@ -51,6 +51,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .vehicle-form > .find-button { grid-column: span 3; width: 100%; }
 .field { display: grid; gap: 8px; min-width: 0; color: var(--muted); font-size: 14px; font-weight: 500; }
 .field input { width: 100%; height: 54px; padding: 0 15px; border: 1px solid #405675; border-radius: 9px; color: var(--text); background: #0d1b2c; font-size: 15px; outline: none; transition: border-color .16s ease, box-shadow .16s ease; }
+.field select { width: 100%; height: 54px; padding: 0 15px; border: 1px solid #405675; border-radius: 9px; color: var(--text); background: #0d1b2c; font-size: 15px; outline: none; transition: border-color .16s ease, box-shadow .16s ease; }
+.field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240, 184, 68, .11); }
+.field select:disabled { opacity: .55; cursor: not-allowed; }
 .field input::placeholder { color: #73849b; opacity: 1; }
 .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240, 184, 68, .11); }
 .find-button { min-height: 54px; padding: 0 22px; border: 1px solid var(--accent); border-radius: 9px; color: #172438; background: var(--accent); font-size: 16px; font-weight: 700; cursor: pointer; transition: filter .16s ease, transform .16s ease; }
@@ -64,6 +67,23 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .quick-search-field input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #405675; border-radius: 9px; color: var(--text); background: #0d1b2c; font: inherit; font-size: 14px; font-weight: 400; outline: none; transition: border-color .16s ease, box-shadow .16s ease; }
 .quick-search-field input::placeholder { color: #73849b; opacity: 1; }
 .quick-search-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(240, 184, 68, .11); }
+
+.calculator-modifications { display: grid; gap: 9px; margin-top: 22px; }
+.calculator-modifications h3, .calculator-selected-car h3 { margin: 0; color: var(--text); font-size: 15px; }
+.calculator-modification { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: #0d1b2c; text-align: left; cursor: pointer; }
+.calculator-modification.is-selected { border-color: var(--accent); background: #172a40; }
+.calculator-modification > span:first-child { display: grid; gap: 5px; min-width: 0; }
+.calculator-modification strong { font-size: 13px; line-height: 1.4; }
+.calculator-modification small, .modification-action { color: var(--muted); font-size: 11px; }
+.modification-action { flex: 0 0 auto; color: var(--accent); font-weight: 700; }
+.calculator-selected-car { display: grid; gap: 12px; margin-top: 20px; }
+.calculator-selected-car > p { margin: -7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.calculator-selected-car dl { display: grid; gap: 8px; margin: 0; }
+.calculator-selected-car dl > div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.calculator-selected-car dt { color: var(--muted); font-size: 12px; }
+.calculator-selected-car dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; }
+.calculator-price-note { margin: 2px 0 0 !important; padding: 10px 12px; border-radius: 8px; background: var(--block-bg-soft); }
+
 .quick-search-results { display: grid; gap: 12px; margin-top: 18px; }
 .quick-results-count { margin: 0; color: var(--muted); font-size: 12px; }
 .quick-results-list { display: grid; gap: 8px; }
