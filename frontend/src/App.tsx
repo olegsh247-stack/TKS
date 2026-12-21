@@ -32,6 +32,7 @@ type CatalogCar = {
   range: string;
   lidar: string;
   price: string;
+  sourceUrl: string;
 };
 
 function parseCsvRows(input: string): string[][] {
@@ -117,6 +118,7 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       range: value(row, "range"),
       lidar: value(row, "lidar"),
       price: value(row, "price_raw"),
+      sourceUrl: value(row, "source_url"),
     }];
   });
 }
@@ -332,6 +334,7 @@ function App() {
       const matchesFilter = catalogFilter === "all"
         || (catalogFilter === "electric" && car.type === "BEV")
         || (catalogFilter === "ice" && car.type === "ICEV")
+        || (catalogFilter === "hybrid" && ["EREV", "HEV", "MHEV", "PHEV"].includes(car.type))
         || car.brand === catalogFilter;
       return matchesQuery && matchesFilter;
     });
@@ -524,6 +527,7 @@ function App() {
                 <option value="all">Все автомобили</option>
                 <option value="electric">Электромобили</option>
                 <option value="ice">Бензиновые</option>
+                <option value="hybrid">Гибриды</option>
                 {catalogBrands.map((name) => <option value={name} key={name}>{name}</option>)}
               </select>
             </label>
@@ -589,6 +593,9 @@ function App() {
                         <div><span>Запас хода</span><strong>{shown(car.range)}</strong></div>
                         <div><span>LiDAR</span><strong>{shown(car.lidar)}</strong></div>
                       </div>
+                      {car.sourceUrl !== "—" && /^https?:\/\//i.test(car.sourceUrl) && (
+                        <a className="car-source-link" href={car.sourceUrl} target="_blank" rel="noreferrer">Источник: Autohome</a>
+                      )}
                         </div>
                       </div>
                     </article>
