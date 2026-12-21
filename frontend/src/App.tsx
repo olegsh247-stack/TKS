@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import * as XLSX from "xlsx";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -17,63 +16,111 @@ type CatalogCar = {
   model: string;
   trim: string;
   year: string;
+  saleDate: string;
   type: string;
   bodyType: string;
   country: string;
   engine: string;
+  engineDisplacement: string;
   iceKw: string;
-  electricKw: string;
-  electric30Kw: string;
+  icePs: string;
+  frontMotorKw: string;
+  rearMotorKw: string;
+  systemPowerKw: string;
+  power30MinKw: string;
+  electricPowerPs: string;
   range: string;
+  lidar: string;
   price: string;
+  sourceUrl: string;
 };
 
-function parseCatalogWorkbook(buffer: ArrayBuffer): CatalogCar[] {
-  const workbook = XLSX.read(buffer, { type: "array", cellDates: false });
-  const serviceSheets = new Set(["пояснения", "источник"]);
-  const dataSheets = workbook.SheetNames.filter((name) => !serviceSheets.has(name.trim().toLocaleLowerCase("ru")));
-  const cars: CatalogCar[] = [];
+function parseCsvRows(input: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
 
-  const value = (row: Record<string, unknown>, ...names: string[]) => {
-    for (const name of names) {
-      const found = row[name];
-      if (found !== undefined && found !== null && String(found).trim() !== "") return String(found).trim();
+  for (let i = 0; i < input.length; i += 1) {
+    const char = input[i];
+    if (quoted) {
+      if (char === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          quoted = false;
+        }
+      } else {
+        field += char;
+      }
+      continue;
     }
-    return "—";
-  };
-
-  for (const sheetName of dataSheets) {
-    const sheet = workbook.Sheets[sheetName];
-    if (!sheet) continue;
-    const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: "—", raw: false });
-    for (const row of rows) {
-      const brand = value(row, "Марка");
-      const model = value(row, "Модель");
-      const trim = value(row, "Модификация");
-      if ([brand, model, trim].some((item) => item === "—")) continue;
-
-      const saleDate = value(row, "Дата продаж");
-      const yearValue = value(row, "Год");
-      const year = yearValue !== "—"
-        ? yearValue
-        : (saleDate.match(/\b20\d{2}\b/)?.[0] ?? trim.match(/\b20\d{2}\b/)?.[0] ?? "—");
-
-      cars.push({
-        brand, model, trim, year,
-        type: value(row, "Тип", "Тип двигателя"),
-        bodyType: value(row, "Тип кузова"),
-        country: value(row, "Страна продажи"),
-        engine: value(row, "Двигатель"),
-        iceKw: value(row, "ДВС, kW", "Мощность ДВС, kW"),
-        electricKw: value(row, "Электро, kW"),
-        electric30Kw: value(row, "Электро, kW (30 сек)", "Мощность электро, kW (30 сек)", "Мощность электро, kW (30сек)"),
-        range: value(row, "Запас хода"),
-        price: value(row, "Цена", "Цена от"),
-      });
+    if (char === '"') {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n") {
+      row.push(field);
+      field = "";
+      if (row.some((value) => value.trim() !== "")) rows.push(row);
+      row = [];
+    } else if (char !== "\r") {
+      field += char;
     }
   }
 
-  return cars;
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some((value) => value.trim() !== "")) rows.push(row);
+  }
+  return rows;
+}
+
+function parseCatalogCsv(input: string): CatalogCar[] {
+  const [headers = [], ...rows] = parseCsvRows(input);
+  const indexes = new Map(headers.map((header, index) => [header, index]));
+  const value = (row: string[], key: string) => {
+    const index = indexes.get(key);
+    return index === undefined ? "—" : (row[index]?.trim() || "—");
+  };
+
+  return rows.flatMap((row) => {
+    const brand = value(row, "brand");
+    const model = value(row, "model");
+    const trim = value(row, "modification");
+    if ([brand, model, trim].some((item) => item === "—")) return [];
+
+    const saleDate = value(row, "sale_date_label");
+    const year = saleDate.match(/\b20\d{2}\b/)?.[0]
+      ?? trim.match(/\b20\d{2}\b/)?.[0]
+      ?? "—";
+
+    return [{
+      brand,
+      model,
+      trim,
+      year,
+      saleDate: saleDate,
+      type: value(row, "powertrain"),
+      bodyType: value(row, "body_style"),
+      country: value(row, "market_country"),
+      engine: value(row, "engine_label"),
+      engineDisplacement: value(row, "engine_displacement_l"),
+      iceKw: value(row, "ice_power_kw"),
+      icePs: value(row, "ice_power_ps"),
+      frontMotorKw: value(row, "front_motor_power_kw"),
+      rearMotorKw: value(row, "rear_motor_power_kw"),
+      systemPowerKw: value(row, "system_power_kw"),
+      power30MinKw: value(row, "power_30min_kw"),
+      electricPowerPs: value(row, "electric_power_ps"),
+      range: value(row, "range"),
+      lidar: value(row, "lidar"),
+      price: value(row, "price_raw"),
+      sourceUrl: value(row, "source_url"),
+    }];
+  });
 }
 
 function normalizeSearchText(value: string): string {
@@ -89,6 +136,27 @@ function normalizeSearchText(value: string): string {
 function priceValue(value: string): number {
   const parsed = Number(value.replace(/[^0-9]/g, ""));
   return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
+}
+
+function imagePathSegment(value: string): string {
+  return value
+    .normalize("NFKD")
+    .toLocaleLowerCase("en")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function catalogImagePath(brand: string, model: string): string {
+  if (brand === "BYD" && model === "Seagull") {
+    return "https://car2.autoimg.cn/cardfs/product/g33/M0A/6D/CE/autohomecar__ChxpVWsKRRyAQQKjACwXlw2tjkw673.jpg";
+  }
+  const brandPath = imagePathSegment(brand);
+  const modelPath = imagePathSegment(model);
+  return brandPath && modelPath
+    ? `/catalog/images/${brandPath}/${modelPath}.webp`
+    : "";
 }
 
 function App() {
@@ -164,15 +232,15 @@ function App() {
     const controller = new AbortController();
     async function loadCatalog() {
       try {
-        const catalogUrl = new URL("https://raw.githubusercontent.com/olegsh247-stack/TKS/main/Catalog/All_Cars_Chat_Summary.xlsx");
+        const catalogUrl = new URL("catalog/vehicles.csv", window.location.href);
         catalogUrl.searchParams.set("v", String(Date.now()));
         const response = await fetch(catalogUrl.toString(), {
           signal: controller.signal,
           cache: "no-store",
         });
-        if (!response.ok) throw new Error("Не удалось загрузить Excel-файл каталога");
-        const workbookBuffer = await response.arrayBuffer();
-        const cars = parseCatalogWorkbook(workbookBuffer);
+        if (!response.ok) throw new Error("Не удалось загрузить файл каталога");
+        const catalogText = await response.text();
+        const cars = parseCatalogCsv(catalogText);
         if (!cars.length) throw new Error("В файле нет автомобилей");
         if (!controller.signal.aborted) {
           setCatalogCars(cars);
@@ -257,11 +325,16 @@ function App() {
   const visibleCars = useMemo(() => {
     const query = catalogQuery;
     const filtered = catalogCars.filter((car) => {
-      const matchesQuery = !query || [car.brand, car.model, car.trim, car.year, car.type, car.bodyType, car.engine]
-        .join(" ").toLocaleLowerCase("ru").includes(query);
+      const matchesQuery = !query || [
+        car.brand, car.model, car.trim, car.year, car.type, car.bodyType, car.country,
+        car.engine, car.engineDisplacement, car.iceKw, car.icePs, car.frontMotorKw,
+        car.rearMotorKw, car.systemPowerKw, car.power30MinKw, car.electricPowerPs,
+        car.range, car.lidar, car.price,
+      ].join(" ").toLocaleLowerCase("ru").includes(query);
       const matchesFilter = catalogFilter === "all"
         || (catalogFilter === "electric" && car.type === "BEV")
         || (catalogFilter === "ice" && car.type === "ICEV")
+        || (catalogFilter === "hybrid" && ["EREV", "HEV", "MHEV", "PHEV"].includes(car.type))
         || car.brand === catalogFilter;
       return matchesQuery && matchesFilter;
     });
@@ -454,6 +527,7 @@ function App() {
                 <option value="all">Все автомобили</option>
                 <option value="electric">Электромобили</option>
                 <option value="ice">Бензиновые</option>
+                <option value="hybrid">Гибриды</option>
                 {catalogBrands.map((name) => <option value={name} key={name}>{name}</option>)}
               </select>
             </label>
@@ -478,15 +552,21 @@ function App() {
             ) : visibleCars.length ? (
               <div className="catalog-cards">
                 {visibleCars.map((car, index) => {
-                  const powerParts = [
-                    car.iceKw && car.iceKw !== "—" ? `ДВС ${car.iceKw} кВт` : "",
-                    car.electricKw && car.electricKw !== "—" ? `Электро ${car.electricKw} кВт` : "",
-                    car.electric30Kw && car.electric30Kw !== "—" ? `30 сек ${car.electric30Kw} кВт` : "",
-                  ].filter(Boolean);
-                  const power = powerParts.length ? powerParts.join(" · ") : "—";
+                  const shown = (value: string, suffix = "") =>
+                    value && value !== "—" ? `${value}${suffix}` : "—";
                   const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
                   return (
                     <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
+                      <div className="car-card-main">
+                        <img
+                          className="car-card-image"
+                          src={catalogImagePath(car.brand, car.model)}
+                          alt={`${car.brand} ${car.model}`}
+                          loading="lazy"
+                          onError={(event) => { event.currentTarget.hidden = true; }}
+                          hidden={!catalogImagePath(car.brand, car.model)}
+                        />
+                        <div className="car-card-content">
                       <div className="car-card-heading">
                         <div className="car-title-group">
                           <h2>{car.brand} {car.model}</h2>
@@ -498,12 +578,25 @@ function App() {
                         </div>
                       </div>
                       <div className="car-specs">
-                        <div><span>Год</span><strong>{car.year && car.year !== "—" ? car.year : "—"}</strong></div>
-                        <div><span>Тип кузова</span><strong>{car.bodyType || "—"}</strong></div>
-                        <div><span>Тип</span><strong>{car.type || "—"}</strong></div>
-                        <div><span>Двигатель</span><strong>{car.engine || "—"}</strong></div>
-                        <div><span>Мощность</span><strong>{power}</strong></div>
-                        <div><span>Запас хода</span><strong>{car.range && car.range !== "—" ? car.range : "—"}</strong></div>
+                        <div><span>Дата продаж</span><strong>{shown(car.saleDate)}</strong></div>
+                        <div><span>Страна рынка</span><strong>{shown(car.country)}</strong></div>
+                        <div><span>Тип кузова</span><strong>{shown(car.bodyType)}</strong></div>
+                        <div><span>Тип силовой установки</span><strong>{shown(car.type)}</strong></div>
+                        <div><span>Двигатель</span><strong>{shown(car.engine)}{car.engineDisplacement !== "—" ? ` · ${car.engineDisplacement} л` : ""}</strong></div>
+                        <div><span>ДВС, kW</span><strong>{shown(car.iceKw, " kW")}</strong></div>
+                        <div><span>ДВС, PS</span><strong>{shown(car.icePs, " PS")}</strong></div>
+                        <div><span>Передний электромотор</span><strong>{shown(car.frontMotorKw, " kW")}</strong></div>
+                        <div><span>Задний электромотор</span><strong>{shown(car.rearMotorKw, " kW")}</strong></div>
+                        <div><span>System power</span><strong>{shown(car.systemPowerKw, " kW")}</strong></div>
+                        <div><span>30 min power</span><strong>{shown(car.power30MinKw, " kW")}</strong></div>
+                        <div><span>Мощность электропривода</span><strong>{shown(car.electricPowerPs, " PS")}</strong></div>
+                        <div><span>Запас хода</span><strong>{shown(car.range)}</strong></div>
+                        <div><span>LiDAR</span><strong>{shown(car.lidar)}</strong></div>
+                      </div>
+                      {car.sourceUrl !== "—" && /^https?:\/\//i.test(car.sourceUrl) && (
+                        <a className="car-source-link" href={car.sourceUrl} target="_blank" rel="noreferrer">Источник: Autohome</a>
+                      )}
+                        </div>
                       </div>
                     </article>
                   );
