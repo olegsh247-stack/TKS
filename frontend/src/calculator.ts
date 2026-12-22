@@ -4,7 +4,7 @@ const SCALE = 100_000_000n;
 const POWER_TO_PS = 1.35962;
 
 export type CalculatorInput = {
-  category: "M1" | "N1";
+  category: "M1" | "N1" | "";
   powertrain: string;
   price: string;
   currency: string;
@@ -195,6 +195,12 @@ function exciseRate(powerKw: number): number {
 }
 
 export function calculateCustoms(input: CalculatorInput): CalculatorResult {
+  if (!input.category) {
+    return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
+  }
+  if (!input.customsDate.startsWith("2026-")) {
+    return { status: "blocked", message: "В этом модуле подтверждены ставки на 2026 год. Для другой даты нужен актуальный нормативный реестр." };
+  }
   if (input.category === "N1") {
     return {
       status: "blocked",
