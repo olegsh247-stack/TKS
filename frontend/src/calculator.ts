@@ -190,13 +190,13 @@ function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, mo
   return percentage > minimum ? percentage : minimum;
 }
 
-function exciseRate(powerKw: number): number {
-  if (powerKw <= 67.5) return 0;
-  if (powerKw <= 112.5) return 64;
-  if (powerKw <= 150) return 613;
-  if (powerKw <= 225) return 1004;
-  if (powerKw <= 300) return 1711;
-  if (powerKw <= 375) return 1771;
+function exciseRate(powerPs: number): number {
+  if (powerPs <= 90) return 0;
+  if (powerPs <= 150) return 64;
+  if (powerPs <= 200) return 613;
+  if (powerPs <= 300) return 1004;
+  if (powerPs <= 400) return 1711;
+  if (powerPs <= 500) return 1771;
   return 1829;
 }
 
@@ -204,21 +204,17 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (!input.category) {
     return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
   }
+  if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "Укажи дату выпуска автомобиля и дату таможенного оформления." };
   if (!input.customsDate.startsWith("2026-")) {
     return { status: "blocked", message: "В этом модуле подтверждены ставки на 2026 год. Для другой даты нужен актуальный нормативный реестр." };
   }
+  if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
-  const euroRate = decimal(input.rates.EUR ?? "");
   if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
-  if (!currencyRate || !euroRate) return { status: "needs-input", message: "Не удалось получить актуальные курсы ЦБ РФ для выбранной валюты и EUR." };
-  if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "Укажи дату выпуска автомобиля и дату таможенного оформления." };
-  if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
+  if (!currencyRate) return { status: "needs-input", message: "Не удалось получить официальный курс ЦБ РФ для выбранной валюты." };
 
   const priceRub = multiply(price, currencyRate);
-  const priceEuro = divide(priceRub, euroRate);
-  if (priceEuro === null) return { status: "needs-input", message: "Не удалось пересчитать стоимость в евро." };
-
   const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, input.customsDate);
 
   if (input.category === "N1") {
@@ -255,6 +251,11 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const isBev = input.powertrain === "BEV";
   const isErev = input.powertrain === "EREV";
   const isElectricRoute = isBev || (isErev && input.erevSeriesConfirmed);
+  const euroRate = isElectricRoute ? null : decimal(input.rates.EUR ?? "");
+  const priceEuro = isElectricRoute || !euroRate ? null : divide(priceRub, euroRate);
+  if (!isElectricRoute && (!euroRate || priceEuro === null)) {
+    return { status: "needs-input", message: "Для единой ставки нужен официальный курс EUR ЦБ РФ на дату оформления." };
+  }
   if (isErev && !input.erevSeriesConfirmed) {
     return { status: "blocked", message: "Для EREV нужно подтвердить, что ДВС работает только как генератор и механически не приводит колёса. Иначе нельзя выбрать таможенную ветку." };
   }
@@ -299,9 +300,10 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
 
   if (isElectricRoute) {
     const importDuty = multiply(priceRub, decimal(0.15)!);
-    const powerPs = decimal(calculatedPowerKw * POWER_TO_PS);
+    const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
+    const powerPs = decimal(calculatedPowerPs);
     if (!powerPs) return { status: "blocked", message: "Не удалось рассчитать мощность для акциза." };
-    const rate = exciseRate(calculatedPowerKw);
+    const rate = exciseRate(calculatedPowerPs);
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
     const vat = multiply(vatBase, decimal(0.22)!);
@@ -323,7 +325,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     };
   }
 
-  const unifiedEuro = unifiedRate(priceEuro, engineCc ?? 0, moreThan3, moreThan5);
+  const unifiedEuro = unifiedRate(priceEuro ?? 0n, engineCc ?? 0, moreThan3, moreThan5);
   if (unifiedEuro === null) return { status: "blocked", message: "Не удалось выбрать диапазон единой ставки." };
   const unifiedPayment = multiply(unifiedEuro, euroRate);
   const totalPayments = customsFee + unifiedPayment + recyclingFee;
