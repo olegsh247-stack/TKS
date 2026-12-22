@@ -1,6 +1,6 @@
 import utilizationCsv from "./generated/utilization-m1-2026-general.csv?raw";
 
-const SCALE = 100_000_000n;
+const SCALE = 1_000_000_000_000n;
 const POWER_TO_PS = 1.35962;
 
 export type CalculatorInput = {
@@ -42,7 +42,7 @@ function decimal(value: string | number): bigint | null {
   const normalized = String(value).trim().replace(/\s/g, "").replace(",", ".");
   const match = normalized.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
   if (!match) return null;
-  const fraction = (match[3] ?? "").padEnd(8, "0").slice(0, 8);
+  const fraction = (match[3] ?? "").padEnd(12, "0").slice(0, 12);
   const magnitude = BigInt(match[2]) * SCALE + BigInt(fraction || "0");
   return match[1] === "-" ? -magnitude : magnitude;
 }
@@ -298,8 +298,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (isElectricRoute) {
     const importDuty = multiply(priceRub, decimal(0.15)!);
     const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
-    const powerPs = decimal(calculatedPowerPs);
-    if (!powerPs) return { status: "blocked", message: "Не удалось рассчитать мощность для акциза." };
+    const powerPs = multiply(decimal(calculatedPowerKw)!, decimal(POWER_TO_PS)!);
     const rate = exciseRate(calculatedPowerPs);
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
