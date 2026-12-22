@@ -495,7 +495,7 @@ function App() {
               )}
             </section>
             <section className="section-block calculation-block" aria-labelledby="calculation-title">
-              <h2 id="calculation-title">ИТОГО:</h2>
+              <h2 id="calculation-title">Исходные</h2>
               {selectedCalculatorCar && (
                 <div className="calculator-selected-car">
                   <h3>{selectedCalculatorCar.brand} {selectedCalculatorCar.model}</h3>
