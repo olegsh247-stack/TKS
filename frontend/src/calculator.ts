@@ -220,6 +220,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
   if (!currencyRate || !euroRate) return { status: "needs-input", message: "Не удалось получить актуальные курсы ЦБ РФ для выбранной валюты и EUR." };
   if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "Укажи дату выпуска автомобиля и дату таможенного оформления." };
+  if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
 
   const priceRub = multiply(price, currencyRate);
   const priceEuro = divide(priceRub, euroRate);
@@ -265,7 +266,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
 
   const customsFee = getCustomsFee(priceRub);
   const baseRate = decimal(20000)!;
-  const coefficient = recyclingCoefficient(isElectricRoute, engineCc, calculatedPowerKw, moreThan3);
+  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3);
   if (coefficient === null) {
     return { status: "blocked", message: "Для технических параметров автомобиля не найдена строка коэффициента утильсбора M1 в нормативной матрице." };
   }
