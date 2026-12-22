@@ -256,10 +256,6 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (isErev && !input.erevSeriesConfirmed) {
     return { status: "blocked", message: "Для EREV нужно подтвердить, что ДВС работает только как генератор и механически не приводит колёса. Иначе нельзя выбрать таможенную ветку." };
   }
-  if (isElectricRoute && !/^8703 80 000 [3458]$/.test(input.tariffCode)) {
-    return { status: "needs-input", message: "Для электрической таможенной ветки выбери подтверждённый код 8703 80 000 3, 4, 5 или 8." };
-  }
-
   const frontPower = parseNumber(input.frontMotorKw);
   const rearPower = parseNumber(input.rearMotorKw);
   const electricPowerPs = parseNumber(input.electricPowerPs);
