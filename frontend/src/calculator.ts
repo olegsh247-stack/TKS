@@ -15,8 +15,8 @@ export type CalculatorInput = {
   iceKw: string;
   frontMotorKw: string;
   rearMotorKw: string;
-  systemPowerKw: string;
   electricPowerPs: string;
+  vehicleMassKg: string;
   tariffCode: string;
   erevSeriesConfirmed: boolean;
 };
@@ -24,7 +24,7 @@ export type CalculatorInput = {
 export type CalculatorResult = {
   status: "ready" | "needs-input" | "blocked";
   message: string;
-  method?: "unified" | "electric";
+  method?: "unified" | "electric" | "n1-pending";
   priceRub?: bigint;
   customsFee?: bigint;
   unifiedPayment?: bigint;
@@ -207,13 +207,6 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (!input.customsDate.startsWith("2026-")) {
     return { status: "blocked", message: "В этом модуле подтверждены ставки на 2026 год. Для другой даты нужен актуальный нормативный реестр." };
   }
-  if (input.category === "N1") {
-    return {
-      status: "blocked",
-      message: "Для N1 требуется отдельный подтверждённый расчёт СТП. Нельзя подставлять ставки M1 или выдавать непроверенную сумму.",
-    };
-  }
-
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
   const euroRate = decimal(input.rates.EUR ?? "");
@@ -227,6 +220,38 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (priceEuro === null) return { status: "needs-input", message: "Не удалось пересчитать стоимость в евро." };
 
   const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, input.customsDate);
+
+  if (input.category === "N1") {
+    const code = input.tariffCode.replace(/\\s/g, "");
+    if (code === "8704600000") {
+      return {
+        status: "blocked",
+        message: "Код 8704 60 000 0 пока нельзя провести по личному маршруту: Решение № 141 зависит от вступления в силу Решения Совета ЕЭК № 140. На 22.12.2026 это условие ещё не выполнено.",
+      };
+    }
+    if (!["870421", "870431", "870441", "870451"].includes(code)) {
+      return { status: "needs-input", message: "Для N1 укажи подтверждённый код 8704 21, 8704 31, 8704 41 или 8704 51." };
+    }
+    const mass = parseNumber(input.vehicleMassKg);
+    if (mass === null || mass <= 0) return { status: "needs-input", message: "Для N1 нужна технически допустимая максимальная масса по документам, в килограммах." };
+    if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
+    const coefficient = mass <= 2500
+      ? moreThan3 ? 8.91 : 6.13
+      : mass <= 3500
+        ? moreThan3 ? 9.61 : 6.60
+        : moreThan3 ? 10.29 : 6.91;
+    const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
+    const customsFee = getCustomsFee(priceRub);
+    return {
+      status: "blocked",
+      message: `N1: таможенный сбор и утиль рассчитаны. Утиль ${formatRub(recyclingFee)} показан по наиболее вероятному толкованию раздела II Постановления № 1291; альтернативное прочтение сноски 6 не устанавливает сумму, поэтому статус — «рекомендуется уточнение». Сумма СТП не рассчитана: в доступных канонических материалах нет подтверждённой числовой методики её исчисления. Общий итог не выводится.`,
+      method: "n1-pending",
+      priceRub,
+      customsFee,
+      recyclingFee,
+      requiresReview: true,
+    };
+  }
   const isBev = input.powertrain === "BEV";
   const isErev = input.powertrain === "EREV";
   const isElectricRoute = isBev || (isErev && input.erevSeriesConfirmed);
