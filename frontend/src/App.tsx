@@ -245,34 +245,56 @@ function App() {
           return;
         }
         const [year, month, day] = customsDate.split("-");
-        const requestedDate = `${day}/${month}/${year}`;
-        const response = await fetch(`https://www.cbr.ru/scripts/XML_daily.asp?date_req=${requestedDate}`, {
-          signal: controller.signal,
-          cache: "no-store",
-        });
-        if (!response.ok) throw new Error("Не удалось получить курсы");
-        const xmlText = await response.text();
-        const xml = new DOMParser().parseFromString(xmlText, "application/xml");
-        if (xml.querySelector("parsererror")) throw new Error("Ошибка формата курсов");
+        const requestedDate = \`\${day}/\${month}/\${year}\`;
+        const cbrUrl = new URL("https://www.cbr.ru/scripts/XML_daily.asp");
+        cbrUrl.searchParams.set("date_req", requestedDate);
+        const requestUrls = [
+          cbrUrl.toString(),
+          \`https://api.allorigins.win/raw?url=\${encodeURIComponent(cbrUrl.toString())}\`,
+        ];
+        let lastError: unknown;
 
-        const date = xml.documentElement.getAttribute("Date") ?? "";
-        const parsed = currencyCodes.map((code) => {
-          const item = Array.from(xml.querySelectorAll("Valute")).find(
-            (node) => node.querySelector("CharCode")?.textContent?.trim() === code,
-          );
-          if (!item) throw new Error(`Нет курса ${code}`);
-          const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
-          const rawValue = item.querySelector("Value")?.textContent?.trim() ?? "";
-          if (!nominal || !/^\d+(?:[,.]\d+)?$/.test(rawValue)) throw new Error(`Некорректный курс ${code}`);
-          const normalizedRate = normalizeCbrRate(rawValue, nominal);
-          return { code, value: Number(normalizedRate), rawValue: normalizedRate };
-        });
+        for (const requestUrl of requestUrls) {
+          try {
+            const response = await fetch(requestUrl, {
+              signal: controller.signal,
+              cache: "no-store",
+            });
+            if (!response.ok) throw new Error("Не удалось получить курсы ЦБ РФ");
+            const bytes = await response.arrayBuffer();
+            const xmlText = new TextDecoder("windows-1251").decode(bytes);
+            const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+            if (xml.querySelector("parsererror") || xml.documentElement.tagName !== "ValCurs") {
+              throw new Error("Некорректный ответ сервиса курсов ЦБ РФ");
+            }
 
-        if (!controller.signal.aborted) {
-          setRates(parsed);
-          setRateDate(date);
-          setRatesUnavailable(false);
+            const date = xml.documentElement.getAttribute("Date") ?? "";
+            const parsed = currencyCodes.map((code) => {
+              const item = Array.from(xml.querySelectorAll("Valute")).find(
+                (node) => node.querySelector("CharCode")?.textContent?.trim() === code,
+              );
+              if (!item) throw new Error(\`В ответе ЦБ РФ отсутствует курс \${code}\`);
+              const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
+              const rawValue = item.querySelector("Value")?.textContent?.trim() ?? "";
+              if (!nominal || !/^\\d+(?:[,.]\\d+)?$/.test(rawValue)) throw new Error(\`Некорректный курс \${code}\`);
+              const normalizedRate = normalizeCbrRate(rawValue, nominal);
+              const numericRate = Number(normalizedRate);
+              if (!Number.isFinite(numericRate) || numericRate <= 0) throw new Error(\`Некорректный курс \${code}\`);
+              return { code, value: numericRate, rawValue: normalizedRate };
+            });
+
+            if (!controller.signal.aborted) {
+              setRates(parsed);
+              setRateDate(date);
+              setRatesUnavailable(false);
+            }
+            return;
+          } catch (error) {
+            if (controller.signal.aborted) return;
+            lastError = error;
+          }
         }
+        throw lastError ?? new Error("Не удалось получить официальный курс ЦБ РФ");
       } catch {
         if (!controller.signal.aborted) setRatesUnavailable(true);
       }
