@@ -513,6 +513,19 @@ function App() {
                   {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
                 </div>
               )}
+              <section className="calculator-payments" aria-labelledby="calculator-payments-title">
+                <h3 id="calculator-payments-title">Таможенные платежи</h3>
+                <dl>
+                  <div><dt>Таможенный сбор</dt><dd>—</dd></div>
+                  <div><dt>Ввозная пошлина</dt><dd>—</dd></div>
+                  <div><dt>Акциз</dt><dd>—</dd></div>
+                  <div><dt>НДС</dt><dd>—</dd></div>
+                </dl>
+                <h3>Утилизационный сбор</h3>
+                <dl>
+                  <div><dt>Утилизационный сбор</dt><dd>—</dd></div>
+                </dl>
+              </section>
             </section>
           </section>
         </>
