@@ -245,6 +245,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (isElectricRoute && aggregateElectricPower === null) {
     return { status: "needs-input", message: "В каталоге нет подтверждённой агрегатной мощности электропривода." };
   }
+  if (["HEV", "PHEV", "MHEV"].includes(input.powertrain) && aggregateElectricPower === null) {
+    return { status: "needs-input", message: "Для гибрида не подтверждена мощность тягового электромотора." };
+  }
 
   const icePower = parseNumber(input.iceKw);
   const engineCc = parseNumber(input.engineDisplacementCc);
