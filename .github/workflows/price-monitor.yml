@@ -1,0 +1,50 @@
+name: TKS Price Monitor
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      max_urls:
+        description: "0 = all unique Autohome pages; use a small number for a smoke test"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tks-price-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test parser
+        run: python -m unittest discover -s scripts/price-monitor -p "test_*.py" -v
+      - name: Monitor Autohome prices
+        id: monitor
+        continue-on-error: true
+        run: |
+          python scripts/price-monitor/monitor.py --max-urls "${{ inputs.max_urls || '0' }}" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Persist state and event history
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/price-monitor/state.json data/price-monitor/changes.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Autohome price monitor state"
+            git push
+          else
+            echo "No monitoring state changes to commit."
+          fi
