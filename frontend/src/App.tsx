@@ -47,17 +47,19 @@ function parseCatalogPrice(raw: string): { amount: string; currency: CurrencyCod
   const value = raw.trim();
   if (!value || value === "—" || value === "-") return null;
   let currency: CurrencyCode = "CNY";
-  if (/\\bUSD\\b|\\$/i.test(value)) currency = "USD";
-  else if (/\\bEUR\\b|€/i.test(value)) currency = "EUR";
-  else if (/\\bJPY\\b|円/i.test(value)) currency = "JPY";
-  else if (/\\bKRW\\b|₩/i.test(value)) currency = "KRW";
-  else if (/\\bCNY\\b|元|¥/i.test(value)) currency = "CNY";
+  const upper = value.toUpperCase();
+  if (upper.includes("USD") || value.includes("$")) currency = "USD";
+  else if (upper.includes("EUR") || value.includes("€")) currency = "EUR";
+  else if (upper.includes("JPY") || value.includes("円")) currency = "JPY";
+  else if (upper.includes("KRW") || value.includes("₩")) currency = "KRW";
+  else if (upper.includes("CNY") || value.includes("元") || value.includes("¥")) currency = "CNY";
   const numeric = value.replace(/[^0-9.,]/g, "");
-  const normalized = /^\\d{1,3}(,\\d{3})+(\\.\\d+)?$/.test(numeric) ? numeric.replace(/,/g, "") : numeric.replace(",", ".");
+  const groups = numeric.split(",");
+  const commaIsThousands = groups.length > 1 && groups.slice(1).every((group) => group.length === 3);
+  const normalized = commaIsThousands ? numeric.replace(/,/g, "") : numeric.replace(",", ".");
   const amount = Number(normalized);
   return Number.isFinite(amount) && amount > 0 ? { amount: String(amount), currency } : null;
 }
-
 function getInformationalTariffCode(car: CatalogCar, erevSeriesConfirmed: boolean): string {
   const engine = car.engine.toLocaleLowerCase("ru");
   const diesel = /diesel|дизел/.test(engine);
