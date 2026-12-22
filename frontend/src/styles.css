@@ -257,3 +257,62 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .catalog-square-button { width: 44px; height: 44px; border-radius: 8px; }
   .catalog-popup-menu { min-width: 174px; }
 }
+
+
+.calculator-inputs {
+  display: grid;
+  gap: 13px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--block-bg-soft);
+}
+.calculator-input-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.calculator-inputs .field select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid #405675;
+  border-radius: 9px;
+  color: var(--text);
+  background: #0d1b2c;
+  font: inherit;
+  font-size: 14px;
+}
+.calculator-inputs .field select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(240, 184, 68, .11);
+}
+.calculator-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.calculator-confirmation input { margin-top: 2px; accent-color: #3ba66b; }
+.calculator-input-note, .calculator-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.calculator-status {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0d1b2c;
+}
+.calculator-status.is-ready { color: #b7d9c4; border-color: #35664a; }
+@media (max-width: 560px) {
+  .calculator-inputs { padding: 13px; }
+  .calculator-input-row { grid-template-columns: 1fr; }
+}
