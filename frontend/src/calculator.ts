@@ -211,7 +211,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
-  if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
+  if (!price || price <= 0n) return { status: "needs-input", message: "В каталоге для выбранной модификации не указана цена." };
   if (!currencyRate) return { status: "needs-input", message: "Не удалось получить официальный курс ЦБ РФ для выбранной валюты." };
 
   const priceRub = multiply(price, currencyRate);
@@ -256,10 +256,6 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (isErev && !input.erevSeriesConfirmed) {
     return { status: "blocked", message: "Для EREV нужно подтвердить, что ДВС работает только как генератор и механически не приводит колёса. Иначе нельзя выбрать таможенную ветку." };
   }
-  if (isElectricRoute && !/^8703 80 000 [3458]$/.test(input.tariffCode)) {
-    return { status: "needs-input", message: "Для электрической таможенной ветки выбери подтверждённый код 8703 80 000 3, 4, 5 или 8." };
-  }
-
   const frontPower = parseNumber(input.frontMotorKw);
   const rearPower = parseNumber(input.rearMotorKw);
   const electricPowerPs = parseNumber(input.electricPowerPs);
