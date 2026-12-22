@@ -1,0 +1,1728 @@
+# TKS Catalog Audit Status
+
+Branch: `main`
+Source of truth: `frontend/public/catalog/vehicles.csv`
+
+This file is the persistent audit checkpoint. Update it after each audit batch so completed work is not repeated and unresolved items remain visible.
+
+
+
+## Current main-branch checkpoint — 2026-12-22
+
+- The canonical catalog file `frontend/public/catalog/vehicles.csv` is already present in `main`; its blob is identical to the file on the former working branch.
+- The catalog contains 1,866 data rows and 21 columns. The final Volvo XC40 2023 B3 review recorded 1,866 verified rows and zero `needs_review` rows.
+- This journal is now maintained on `main`. Historical branch names and commit SHAs in older sections describe the state at the time and are not current branch instructions.
+- The Price Monitor implementation and its operating documentation have been transferred to `main`. Its weekly schedule is enabled there; live extraction has not yet been smoke-tested. The monitor must never edit `vehicles.csv`.
+
+## Division of responsibilities — effective 2026-12-21
+
+### Chat-based catalog audit
+The chat audit checks only vehicle identity and stable or infrequently changing data:
+- brand, model, generation and trim/modification names;
+- model year and listing-date identity;
+- powertrain and engine/fuel labels;
+- engine and electric-motor outputs, system power and 30-minute power;
+- electric range and other technical characteristics;
+- LiDAR presence/model;
+- whether the Autohome source URL actually contains the corresponding trim/configuration table.
+
+Routine chat audits do not re-check, reconcile or update prices. Historical price notes remain historical evidence only; current price monitoring belongs to the separate Price Monitor. If a technical audit incidentally notices a price discrepancy, flag it for the Price Monitor/manual review and continue the technical audit without reopening price validation.
+
+### Price monitoring
+The Price Monitor owns weekly price observations, comparison with the prior observation, change history and error reporting. It does not write to `vehicles.csv`. A detected page-level change is not sufficient to update a specific trim: exact trim-to-price mapping must be confirmed separately before any catalog edit.
+
+## Audit workflow
+
+For every model:
+1. Read the current rows from `vehicles.csv`.
+2. Open the Autohome model/configuration page and verify the actual trim table for trim names, model years/listing dates and stable technical specifications, not only the page title. Do not re-check prices in the chat audit.
+3. Compare the source table with every corresponding catalog row.
+4. Record the source URL, result, exact rows/fields changed, and commit SHA.
+5. Mark unresolved facts as pending; do not guess.
+6. Re-fetch the CSV after edits, validate CSV structure/column count, and check GitHub Actions for the resulting commit.
+
+A model marked **checked** should not be re-audited without a reason (new model year/configuration, changed source page, reported discrepancy, or a wider scheduled revalidation).
+
+## Completed audit batches
+
+### AITO M5 — checked
+- Model years reviewed: 2022–2025.
+- Autohome configuration sources:
+  - 2022: https://www.autohome.com.cn/config/spec/53200.html
+  - 2023: https://www.autohome.com.cn/config/spec/62497.html
+  - 2024: https://www.autohome.com.cn/config/spec/67787.html
+  - 2025: https://www.autohome.com.cn/config/spec/72006.html
+- Trim names, prices and model-year alignment reviewed; no further trim/price mismatch identified in the reviewed rows.
+- LiDAR values updated for 6 rows:
+  - 2024: `126-line LiDAR` (3 trims).
+  - 2025: `192-line LiDAR` (3 trims).
+
+### Lynk & Co 03 / 03+ — checked for reviewed years
+- 03 2026: https://www.autohome.com.cn/config/spec/76640.html
+- 03+ 2026: https://www.autohome.com.cn/config/spec/75343.html
+- 03+ 2025: https://www.autohome.com.cn/config/spec/70418.html
+- 03+ 2023: https://www.autohome.com.cn/config/spec/59705.html
+- 03+ 2022: https://www.autohome.com.cn/config/spec/52081.html
+- 2025 performance-kit page: https://www.autohome.com.cn/config/spec/70374.html
+- Reviewed trim/price/year alignment; no catalog edits were required in this pass.
+
+### Geely — broad model batch checked
+Reviewed model rows included Xingrui, Xingyue L, Boyue L, Haoyue L, ICON, Boyue, Binyue, Cowboy, Galaxy E5, Emgrand and Panda.
+- Prior audit/fix commit: `8c6bf7e2acfb7aa55c8d0716ae791e484e6ce255`.
+- This is a recorded completed batch, not a claim that every future Geely model year is permanently verified.
+
+## Recent specification corrections
+
+### Li Auto — LiDAR batch updated
+The following catalog rows were updated from Autohome trim/configuration tables:
+- L6 2024 Max: `AT128 LiDAR (128-line)`.
+- L6 2025 Max and Pro Smart Refresh: `ATL LiDAR (116-line)`.
+- L8 2023 Max and 2024 Max/Ultra: `AT128 LiDAR (128-line)`.
+- L8 2025 Max/Pro/Ultra Smart Refresh: `ATL LiDAR (116-line)`.
+- L9 2025 Pro/Ultra Smart Renewal: `ATL LiDAR (116-line)`.
+- i8 2025 and 2026 reviewed trims: `ATL LiDAR (116-line)`.
+
+Autohome references:
+- L6 2024: https://www.autohome.com.cn/config/spec/59697.html
+- L6 2025: https://www.autohome.com.cn/config/spec/72753.html and https://www.autohome.com.cn/config/spec/71985.html
+- L8 2023: https://www.autohome.com.cn/config/spec/59219.html
+- L8 2024: https://www.autohome.com.cn/config/spec/66846.html and https://www.autohome.com.cn/config/spec/66412.html
+- L8 2025: https://www.autohome.com.cn/config/spec/72992.html
+- L9 2025: https://www.autohome.com.cn/config/spec/72993.html and https://www.autohome.com.cn/config/spec/71988.html
+- i8 2025: https://www.autohome.com.cn/config/spec/74102.html
+- i8 2026: https://www.autohome.com.cn/config/series/7727.html
+
+### Additional Li Auto corrections — 2026 ATL-P
+- Li L8 2026 Ultra and Livis: changed from generic `Lidar` to `ATL-P LiDAR`; Autohome AI configuration table lists HESAI and model ATL-P for both trims: https://ai.autohome.com.cn/series/6910/params
+- Li i6 2026 AWD Standard and RWD Standard: changed from generic `Lidar` to `ATL-P LiDAR`; Autohome's comparison table lists HESAI ATL-P for both versions: https://www.autohome.com.cn/config/spec/79134.html
+- Catalog commit: `17482fdd60638a2c4f7a53b4cedae9597922e9a5`.
+
+## Pending — do not mark complete until source table confirms
+
+- Li Auto L9 2026 Ultra: exact LiDAR model remains pending. Autohome confirms the trim and LiDAR presence, and the supplier confirms HESAI hardware, but the exact Ultra model is not stated in the accessible Autohome table or the supplier's L9 announcement. Keep generic `Lidar` until exact model is confirmed.
+- Li Auto i6 2025: resolved using HESAI's official 2025-09-26 product announcement confirming ATL; both 2025 Standard rows now read `ATL LiDAR` (line count not stated, so no line count was added).
+- Li Auto i9 2026: resolved using HESAI's official announcement confirming one standard ATL-P LiDAR; optional FTX units are not standard and are not included in the catalog value.
+- Li Auto MEGA 2026: resolved using HESAI's official 2026-09-03 announcement: standard hardware is one ATL-P forward LiDAR plus three FTX solid-state LiDAR units; catalog now reads `ATL-P + FTX LiDAR`.
+- NIO audit is proceeding in parallel; only the Li Auto L9 2026 Ultra exact LiDAR model remains pending.
+
+## NIO — audit in progress
+
+- Current catalog scope: 113 rows across 9 models — EC6, EC7, ES6, ES8, ES9, ET5, ET5T, ET7 and ET9.
+- Initial batch reviewed: 2022 EC6/ES6/ES8 trim and price tables; current 2026 ES8/ES9 official price releases; 2026 ET5/ET5T price references.
+- 2022 EC6 and ES6 Autohome configuration pages contain comparison tables with all six battery/trim combinations. Catalog prices align with the published Autohome/NIO price tables; no price correction was required in this initial pass.
+- 2022 ES8 Autohome comparison table contains the 10 seating/battery/trim combinations represented in the catalog. Price ranges align with the June 2022 launch table.
+- 2026 ES8 five-seat launch pricing aligns with the catalog's 382,800 and 422,800 CNY rows: https://www.nio.com/news/20260709001
+- 2026 ES9 launch pricing aligns with the catalog's 498,000 / 558,000 / 628,000 CNY variants: https://www.nio.com/news/20260527001
+- 2026 ET5 / existing-generation ET5T price references align with 298,000 / 310,000 / 313,000 CNY: https://www.autohome.com.cn/news/202604/1313301.html
+
+### New NIO model generation discovered — pending Autohome configuration table
+
+- NIO officially launched the all-new ET5T on 2026-12-19 with three trims: Long Range (278,800 CNY), Performance Signature (298,800 CNY), and Contour Edition (318,800 CNY). Deliveries are scheduled for April 2027.
+- This is a new generation and must not be confused with the existing 2026 ET5T rows already in the catalog.
+- Official announcement: https://www.nio.com/news/20261219001
+- Autohome preview confirms a triple-LiDAR sensing suite, but the final Autohome trim/configuration table and exact technical fields have not yet been verified: https://www.autohome.com.cn/news/202612/1319095.html
+- Status: pending — do not add or overwrite catalog rows until the Autohome configuration/specification table with exact trims and prices is available.
+
+### NIO remaining audit queue
+
+- Continue full trim-by-trim validation for EC6, EC7, ES6, ES8, ES9, ET5, ET5T, ET7 and ET9: exact Autohome configuration table, trim names, price, sale date/model year, source URL and LiDAR field.
+- Verify 2023–2026 rows against their specific configuration tables; the initial 2022 and official 2026 launch-price checks do not constitute a complete model audit.
+
+## Last verified repository state at checkpoint
+
+- Branch head before this checkpoint file: `8c3b0b1c3cc7155f36d944fbdf75aaadc4608e4b`.
+- Catalog: 1,861 data rows, 21 columns; CSV line count including header: 1,862.
+- Latest catalog commit CI run: https://github.com/olegsh247-stack/TKS/actions/runs/50749442762 — success.
+- Recent Li Auto/AITO M5 batch: 22 LiDAR field corrections in total.
+
+### NIO — 2026 LiDAR corrections (catalog updated)
+
+- Reviewed the actual Autohome specification comparison tables for 2026 EC6, ES6, ET5 and ET5T, including the driver-assistance hardware section.
+- Updated 12 rows in `vehicles.csv`:
+  - EC6 2026 (4 trims): `Seyond Falcon 300-line LiDAR`.
+  - ES6 2026 (2 trims): `Seyond Falcon 300-line LiDAR`.
+  - ET5 2026 (3 trims): `Seyond Falcon 150-line LiDAR`.
+  - ET5T 2026 (3 trims): `Seyond Falcon 150-line LiDAR`.
+- Evidence in the Autohome tables:
+  - EC6 2026: https://car.autohome.com.cn/config/spec/78193.html — four trim columns, prices 358,000 / 369,800 / 370,000 / 373,000 CNY; Seyond Falcon, 300-line.
+  - ES6 2026: https://car.autohome.com.cn/config/spec/76972.html — current 2026 trim comparison, Seyond Falcon, 300-line.
+  - ET5 2026: https://car.autohome.com.cn/config/spec/76977.html — 2026 comparison table, Seyond Falcon, 150-line.
+  - ET5T 2026: https://car.autohome.com.cn/config/spec/78194.html — 2026 comparison table, Seyond Falcon, 150-line.
+- Catalog commit: `e229f7f367d5a6d1be1a2d0bbd97843434beedfc`.
+- The model-by-model NIO audit remains in progress; this batch does not certify other model years or models.
+
+### NIO — additional trim-level LiDAR corrections (catalog updated)
+
+- Verified Autohome comparison-table hardware sections and updated 32 more rows:
+  - EC6 2025 (4 trims): `Seyond Falcon 300-line LiDAR`.
+  - ES6 2025 (3 trims): `Seyond Falcon 300-line LiDAR`.
+  - ET7 2023 (3 trims) and 2024 (4 trims): `Seyond Falcon 150-line LiDAR`.
+  - ES8 2026 (8 trims): `Seyond Falcon 300-line LiDAR` (three units per Autohome table).
+  - ES9 2026 (6 trims): `Seyond Falcon 300-line LiDAR` (three units per Autohome table).
+  - ET9 2025: base, Signature and Horizon Special trims use `Seyond Falcon 300-line LiDAR`; First Launch Limited Edition uses `Seyond Falcon 150-line LiDAR`, as shown by the two Autohome comparison tables.
+- Autohome sources:
+  - EC6 2025: https://car.autohome.com.cn/config/series/5569-22418.html
+  - ES6 2025: https://car.autohome.com.cn/config/series/4881-22417.html
+  - ET7 2023: https://car.autohome.com.cn/config/series/5264-19162.html
+  - ET7 2024: https://car.autohome.com.cn/config/series/5264-20443.html
+  - ES8 2026: https://car.autohome.com.cn/config/series/4427-22808.html
+  - ES9 2026: https://car.autohome.com.cn/config/series/8509-23496.html
+  - ET9 2025: https://car.autohome.com.cn/config/spec/66170.html and https://car.autohome.com.cn/config/spec/71176.html
+- Catalog commit: `755b2a66a33ab10474c43a48ed4a29f45bd1ecbf`.
+- These are trim-level hardware corrections only; they do not close the full NIO audit.
+
+### NIO — current checkpoint after LiDAR batches
+
+- Across the two NIO LiDAR batches, 44 catalog rows now carry source-confirmed hardware values:
+  - 12 rows in commit `e229f7f367d5a6d1be1a2d0bbd97843434beedfc`.
+  - 32 rows in commit `755b2a66a33ab10474c43a48ed4a29f45bd1ecbf`.
+- CI for the latest catalog commit completed successfully: https://github.com/olegsh247-stack/TKS/actions/runs/50788195645
+- 2026 ET9 exact LiDAR configuration remains pending; do not infer it from the 2025 ET9 variants.
+- The new-generation All-New ET5T launched on 2026-12-19 remains pending an Autohome trim/configuration table; do not add it yet.
+- The full NIO trim-by-trim audit is still open. Confirmed LiDAR corrections do not certify all prices, ranges, power fields, dates or links for every NIO year.
+
+## Latest verified repository state
+
+- Historical branch at that checkpoint: `feature/catalog-github-source`.
+- Latest catalog commit: `755b2a66a33ab10474c43a48ed4a29f45bd1ecbf`.
+- Latest audit-journal commit before this checkpoint update: `894455ceb38d7d314326fdbaffa9d97852c01c0e`.
+- Catalog re-fetched after updates: 1,861 data rows, 21 columns; every parsed row has exactly 21 fields.
+- NIO scope remains 113 rows across 9 models.
+
+### NIO — 2025 ET5 / ET5T LiDAR audit (catalog updated)
+
+- Checked the 2025 Autohome configuration comparison tables, including the driver-hardware rows for each listed trim.
+- Updated 11 catalog rows from generic `Lidar` to `Seyond Falcon 150-line LiDAR`:
+  - ET5 2025: all 5 catalog trims (75/100kWh, Champion Anniversary 75/100kWh, Far Sky Package Limited Edition).
+  - ET5T 2025: all 6 catalog trims (75/100kWh Touring, Champion Anniversary 75/100kWh Touring, Dark Shadow Package Limited, Far Sky Package Limited).
+- ET5 Autohome comparison table shows all five 2025 trims and the same Seyond Falcon sensor with 150 lines: https://car.autohome.com.cn/config/series/6453-22419.html and https://car.autohome.com.cn/config/spec/73726.html
+- ET5T Autohome trim/spec pages confirm Seyond Falcon / Falcon, one unit, 150 lines: https://car.autohome.com.cn/config/spec/73014.html ; https://car.autohome.com.cn/config/spec/73120.html ; https://car.autohome.com.cn/config/spec/75325.html ; https://car.autohome.com.cn/config/spec/75991.html
+- Catalog commit: `e2b7705280e60ed8b3fe2017e222b7a917954332`.
+- Re-fetched catalog after commit: 1,861 data rows, 21 columns, zero malformed-width rows; NIO remains 113 rows. All 11 targeted 2025 ET5/ET5T rows now contain the exact confirmed value.
+- This batch closes only the 2025 ET5/ET5T LiDAR field. It does not certify every other field or NIO model/year.
+
+### NIO — 2023–2024 ET5 / ET5T LiDAR audit (catalog updated)
+
+- Checked the Autohome trim comparison tables for the earlier ET5/ET5T model years and confirmed the driver-hardware rows.
+- Updated 6 additional catalog rows from generic `Lidar` to `Seyond Falcon 150-line LiDAR`:
+  - ET5 2024: 75kWh and 100kWh (2 rows).
+  - ET5T 2023: 75kWh Touring and 100kWh Touring (2 rows).
+  - ET5T 2024: 75kWh and 100kWh (2 rows).
+- Autohome tables show Seyond / Falcon, one LiDAR unit and 150 lines:
+  - ET5 2024: https://car.autohome.com.cn/config/spec/66794.html
+  - ET5T 2023: https://car.autohome.com.cn/config/series/7306-19381.html
+  - ET5T 2024: https://car.autohome.com.cn/config/series/7306-20441.html
+- Catalog commit: `def076027338c73dac2e4d4a56354da09a87506f`.
+- Re-fetched catalog after commit: 1,861 data rows, 21 columns, zero malformed-width rows; NIO remains 113 rows. All 6 targeted rows now carry the source-confirmed 150-line value.
+- This closes only the LiDAR field for these six 2023–2024 rows. ET5 2022 and other NIO models/years remain open.
+
+### NIO — EC6 / EC7 / ES6 2023–2024 LiDAR audit (catalog updated)
+
+- Checked the Autohome trim tables and confirmed Seyond Falcon LiDAR hardware for 9 rows:
+  - EC6 2023: 75kWh and 100kWh — Falcon, 150 lines.
+  - EC6 2024: 75kWh and 100kWh — Falcon, 150 lines.
+  - EC7 2023: 75kWh, 100kWh and 100kWh First Edition — Falcon, 150 lines.
+  - ES6 2024: 75kWh and 100kWh — Falcon, 150 lines.
+- Replaced the generic `Lidar` value with `Seyond Falcon 150-line LiDAR` on these 9 rows.
+- Autohome configuration evidence:
+  - EC6 2023: https://car.autohome.com.cn/config/series/5569-18891.html
+  - EC6 2024: https://car.autohome.com.cn/config/spec/66806.html and https://car.autohome.com.cn/config/spec/66807.html
+  - EC7 2023 (all three trims in one comparison table): https://car.autohome.com.cn/config/spec/61072.html
+  - ES6 2024: https://car.autohome.com.cn/config/spec/66802.html and https://car.autohome.com.cn/config/spec/66803.html
+- Catalog commit: `3781e4e2494510b86fca4fdf8a76e12bf33a596a`.
+- Re-fetched catalog after commit: 1,861 data rows, 21 columns, zero malformed-width rows.
+- This closes only the LiDAR field for the nine listed trims; it does not certify every specification or price in these models.
+
+### NIO — ES8 2023–2024 LiDAR audit (catalog updated)
+
+- Checked the Autohome configuration tables covering all 5 catalog trims for each year.
+- Updated 10 rows (2023: 5 trims; 2024: 5 trims) from generic `Lidar` to `Seyond Falcon 150-line LiDAR`.
+- Both comparison tables identify Seyond / Falcon, one unit and 150 lines for every listed trim:
+  - ES8 2023: https://car.autohome.com.cn/config/spec/61074.html
+  - ES8 2024: https://car.autohome.com.cn/config/spec/66798.html
+- Catalog commit: `5f57ce20fd0f63510c1d1a14e87220c34316bcf4`.
+- Re-fetched catalog after commit: 1,861 data rows, 21 columns, zero malformed-width rows; all 10 ES8 2023–2024 rows now carry the source-confirmed value.
+- This closes only the LiDAR field for these 10 rows, not every specification or price.
+
+### NIO — ET7 2022 LiDAR audit (catalog updated)
+
+- Verified the Autohome 2022 ET7 comparison table containing all three trims: 75kWh, 100kWh and 100kWh First Edition.
+- The table lists Seyond / Falcon, one unit and 150 lines for all three trims.
+- Updated all 3 corresponding catalog rows from generic `Lidar` to `Seyond Falcon 150-line LiDAR`.
+- Autohome source: https://car.autohome.com.cn/config/spec/49481.html
+- Catalog commit: `d670722dc3f505d04b2251f88431f1b608406214`.
+- Re-fetched catalog after commit: 1,861 data rows, 21 columns, zero malformed-width rows; all 3 ET7 2022 rows show the confirmed hardware value.
+- The source page's first registration/listing date is 2021.01 while the model-year heading is 2022; catalog model year/date are not changed in this LiDAR-only pass.
+
+### NIO — EC7 2024 LiDAR audit (partial; catalog updated)
+
+- Autohome's 2024 EC7 detailed configuration table lists two 2024 trims: 100kWh and 100kWh Signature Edition. Both show Seyond / Falcon, one LiDAR unit and 150 lines.
+- Updated those 2 matching catalog rows to `Seyond Falcon 150-line LiDAR`.
+- Source: https://ai.autohome.com.cn/series/6994/params
+- The separate Autohome 2024 75kWh spec page exists, but it is not present in the current 2024 detailed comparison table (which lists only the two 100kWh trims). Its continued inclusion and exact hardware value remain pending; do not infer from the other two trims.
+- Catalog commit: `dc20e98d9757e8d37d6a849b8f9a37c6722d9d0f`.
+- Re-fetched catalog after commit: 1,861 data rows, 21 columns, zero malformed-width rows.
+
+### NIO — remaining legacy LiDAR checks (reviewed; no unsupported hardware changes)
+
+- Reviewed the remaining six generic LiDAR rows: ES6 2023 (2 trims), ET5 2022 (2 trims), EC7 2024 75kWh (1 trim), and ET9 2026 Million Anniversary Limited Edition (1 trim).
+- ES6 2023: Autohome's individual spec endpoints `63002` and `63090` currently render without the detailed comparison table. Independent detailed comparison data reports Seyond/Falcon, one unit and 150 lines for both 75kWh and 100kWh trims, but this was not promoted into the catalog because the primary Autohome trim table could not be inspected.
+  - Autohome pages: https://car.autohome.com.cn/config/spec/63002.html ; https://car.autohome.com.cn/config/spec/63090.html
+  - Independent cross-check: https://www.dongchedi.com/auto/params-carIds-89642-89482
+- ET5 2022: Autohome vehicle pages confirm the 2022 75kWh / 100kWh variants, prices and CLTC ranges. Their linked configuration endpoints currently return a shell without the comparison data. Independent detailed specs report one Seyond/Falcon 150-line LiDAR for both trims, but no LiDAR value was changed without the required Autohome table evidence.
+  - Autohome configuration pages: https://www.autohome.com.cn/config/spec/53838.html ; https://www.autohome.com.cn/config/spec/55065.html
+  - Independent comparison: https://price.pcauto.com.cn/m111267/config.html
+- ET9 2026: Autohome's individual configuration page confirms the 2026 Million Anniversary Limited Edition, 520kW and 620km, but does not expose the sensor hardware table in the accessible page content. An independent comparison page gives different sensor detail from the 2025 Autohome trim tables, so the exact 2026 LiDAR line count remains unresolved. Keep generic `Lidar` pending a direct Autohome table.
+  - Autohome configuration page: https://www.autohome.com.cn/config/spec/76175.html
+  - NIO official ET9 configuration page: https://cdn-demo.nio.com/vehicle/configuration/et9
+- Corrected three catalog source URLs to Autohome configuration endpoints (ET5 2022 two trims; ET9 2026 one trim). No hardware value was guessed.
+- Catalog commit: `5dc212448fe4e4b4aef897e2ad1bf45a636cd471`.
+- EC7 2024 75kWh remains a separate unresolved row: it is absent from the current 2024 comparison table, which lists only 100kWh and 100kWh Signature Edition.
+- This pass closes the source-link correction only. NIO still has six generic `Lidar` values pending primary-source resolution.
+
+
+
+### NIO — full-catalog consistency and 2026 trim-table cross-check (in progress)
+
+- Re-fetched the current catalog at blob `e2cdea0b4edf5e84607b1eaef6ef5ee45c3d7f9c` and parsed it as RFC4180 CSV.
+- NIO scope: 113 rows across EC6, EC7, ES6, ES8, ES9, ET5, ET5T, ET7 and ET9. The catalog remains 1,861 data rows and 21 columns.
+- Structural/powertrain checks across all 113 NIO rows:
+  - Every row is BEV with `Pure electric` engine label.
+  - Front + rear motor power equals system power on every row.
+  - `power_30min_kw` equals 45% of system power on every row.
+  - Every row has an Autohome source URL and `verified` status.
+  - No missing power, range, price or sale-date values were found in the NIO subset.
+- Cross-checked the current Autohome trim tables and confirmed the catalog's prices, model-year/date labels, system power and CLTC range for these current model-year groups:
+  - EC6 2025–2026: 360kW / 490PS; 515/655km (2025) and 635/655km (2026), with the listed prices and launch months matching the Autohome tables.
+  - ES6 2025: 360kW / 490PS; 510/650km and the listed 2025 trim prices/months match the Autohome comparison table.
+  - ES8 2026: 520kW / 707PS; 635/655km, with all eight catalog prices and listing months matching the Autohome 2026 comparison table.
+  - ES9 2026: 520kW / 707PS; 620/600km and prices 498,000 / 558,000 / 628,000 CNY match the six-seat Autohome table (two cabin layouts per trim).
+  - ET5 2026: 360kW / 490PS and 740km match the current Autohome table.
+  - ET5T 2026 current generation: 360kW / 490PS, 710km, prices 298,000 / 310,000 / 313,000 CNY and listing months Apr/Jun 2026 match the three-trim Autohome table. These are the existing 2026-generation trims, not the separately launched All-New ET5T on 2026-12-19.
+  - ET7 2022: 480kW / 653PS; 530/675km, prices 458,000 / 516,000 / 536,000 CNY match the Autohome table. The 2021.01 listing date is retained separately from the 2022 model year.
+- Sources inspected:
+  - EC6 2025: https://car.autohome.com.cn/config/spec/73007.html
+  - EC6 2026: https://car.autohome.com.cn/config/series/5569-23767.html
+  - ES6 2025: https://car.autohome.com.cn/config/series/4881-22417.html
+  - ES8 2026: https://car.autohome.com.cn/config/series/4427-22808.html
+  - ES9 2026: https://car.autohome.com.cn/config/series/8509.html
+  - ET5 2026: https://car.autohome.com.cn/config/spec/76977.html
+  - ET5T 2026: https://car.autohome.com.cn/config/spec/78194.html
+  - ET7 2022: https://car.autohome.com.cn/config/spec/49481.html
+- No catalog values were changed in this pass: the arithmetic checks passed and the compared Autohome values matched. This is a documented verification checkpoint, not a certification of all 113 rows.
+- Remaining NIO work: verify earlier-year trim prices/ranges/power and all individual source links against their exact Autohome configuration tables; resolve the six generic LiDAR values only where Autohome exposes direct trim-table evidence; separately monitor the new-generation All-New ET5T for its own Autohome configuration table.
+
+
+### NIO — 2022–2024 legacy trim price/range cross-check (partial)
+
+- Checked the 2022 Autohome comparison tables for EC6, ES6 and ES8:
+  - EC6 2022: all six catalog variants match the table's prices, NEDC ranges (465/475/605/615km) and motor outputs (320/400kW).
+  - ES6 2022: all six variants match the table's prices, NEDC ranges (455/465/600/610km) and motor outputs (320/400kW).
+  - ES8 2022: all ten catalog variants match the Autohome trim list and prices (49.60–65.60 ten-thousand CNY), NEDC ranges (450/580km) and 400kW / 544PS output.
+- Checked additional legacy model-year comparison tables:
+  - EC7 2023: all three trims match prices 458,000 / 516,000 / 548,000 CNY, CLTC 490/635km and 480kW / 653PS.
+  - ES8 2023: all five trims match prices 498,000 / 518,000 / 556,000 / 576,000 / 598,000 CNY, CLTC 465/605km and 480kW / 653PS.
+  - ET5T 2023: both trims match 298,000 / 356,000 CNY, CLTC 530/680km and 360kW / 490PS.
+  - ET7 2023: all three trims match 428,000 / 486,000 / 506,000 CNY, CLTC 530/675km and 480kW / 653PS.
+  - EC6 2023: both trims match 358,000 / 416,000 CNY, CLTC 495/630km and 360kW / 490PS.
+  - ES6 2024: both trims match 338,000 / 396,000 CNY, CLTC 500/625km and 360kW / 490PS.
+  - ET5 2024: both trims match 298,000 / 356,000 CNY, CLTC 560/710km and 360kW / 490PS.
+- No data edits were required in this batch. Sources:
+  - EC6 2022: https://car.autohome.com.cn/config/spec/57706.html and https://car.autohome.com.cn/config/spec/57710.html
+  - ES6 2022: https://car.autohome.com.cn/config/spec/57729.html and https://car.autohome.com.cn/config/spec/57726.html
+  - ES8 2022: https://car.autohome.com.cn/config/spec/57720.html
+  - EC7 2023: https://car.autohome.com.cn/config/spec/61072.html
+  - ES8 2023: https://car.autohome.com.cn/config/spec/61074.html and https://car.autohome.com.cn/config/spec/61075.html
+  - ET5T 2023: https://car.autohome.com.cn/config/series/7306-19381.html
+  - ET7 2023: https://car.autohome.com.cn/config/series/5264-19162.html
+  - EC6 2023: https://car.autohome.com.cn/config/series/5569-18891.html
+  - ES6 2024: https://car.autohome.com.cn/config/spec/66802.html
+  - ET5 2024: https://car.autohome.com.cn/config/spec/66794.html
+- Still not closed: ES6 2023 Autohome comparison table is not accessible through the current spec URLs; EC7 2024 75kWh has an individual Autohome configuration/spec page and is confirmed as a 2024 trim, but its detailed comparison table is not exposed; ET5 2022 config pages expose the trim identity and 360kW total power, while detailed per-trim values must be cross-checked against the individual spec cards and secondary comparison data. The 2024 ET5T, ES8 and ET7 checks are recorded in the later checkpoint below.
+
+
+### NIO — 2024 ET5T / ET7 / ES8 trim-table cross-check (catalog values match)
+
+- Verified the 2024 Autohome comparison tables against the matching catalog rows:
+  - ES8 2024: all five trims match prices 498,000 / 518,000 / 536,000 / 556,000 / 578,000 CNY, CLTC 465/605km and 480kW / 653PS.
+  - ET5T 2024: both trims match prices 298,000 / 356,000 CNY, CLTC 530/680km and 360kW / 490PS.
+  - ET7 2024: all four trims match prices 428,000 / 458,000 CNY (two battery capacities per price), CLTC 530/675km and 480kW / 653PS.
+- The existing EC7 2024 100kWh and 100kWh Signature rows were already checked earlier; the separate 75kWh catalog row is still not represented in Autohome's current 2024 comparison table and remains pending.
+- Sources:
+  - ES8 2024: https://car.autohome.com.cn/config/spec/66798.html and https://car.autohome.com.cn/config/spec/66824.html
+  - ET5T 2024: https://car.autohome.com.cn/config/series/7306-20441.html
+  - ET7 2024: https://car.autohome.com.cn/config/series/5264-20443.html
+- No catalog values changed in this batch. This closes the price/range/power cross-check for the three model-year groups above only.
+
+
+### NIO — ET9 2025–2026 source and trim audit
+
+- Re-fetched the five ET9 rows from the current catalog blob `e2cdea0b4edf5e84607b1eaef6ef5ee45c3d7f9c`. Catalog values currently present:
+  - 2025 base: 768,000 CNY, Dec 2024, 520kW / 707PS, 650km CLTC, Seyond Falcon 300-line.
+  - 2025 Signature: 788,000 CNY, Dec 2024, 520kW / 707PS, 620km CLTC, Seyond Falcon 300-line.
+  - 2025 Horizon Special: 818,000 CNY, Sep 2025, 520kW / 707PS, 620km CLTC, Seyond Falcon 300-line.
+  - 2025 First Launch Limited: 818,000 CNY, Dec 2024, 520kW / 707PS, 620km CLTC, Seyond Falcon 150-line.
+  - 2026 Million Anniversary Limited: 818,000 CNY, Jan 2026, 520kW / 707PS, 620km CLTC, generic `Lidar`.
+- Autohome 2025 series comparison shows three standard 2025 trim names/prices: 768,000 / 788,000 / 818,000 CNY; 650/620/620km and 520kW / 707PS. The First Launch Limited trim is additionally present in the detailed spec comparison page and has 620km / 520kW; its LiDAR line count is 150, while the other three comparison columns show 300. Existing catalog 2025 LiDAR values match this evidence.
+- Autohome identifies the 2026 Million Anniversary Limited Edition as a separate 2026 model, officially listed on 2026-01-07 at 818,000 CNY; the Autohome model card confirms 620km, and its launch article confirms 180kW front + 340kW rear motors. Thus the catalog's separate 2026 row, Jan 2026 label, price, 520kW system output and 620km range are supported. Do not merge it with the 2025 First Launch Limited Edition: they are different trim/model-year entries.
+- The accessible Autohome 2026 individual configuration page does not expose the detailed LiDAR hardware table. Keep generic `Lidar`; do not carry over the 2025 Falcon 150/300-line value without direct 2026 trim-table evidence.
+- Sources:
+  - 2025 series trim table: https://www.autohome.com.cn/config/series/7546.html
+  - 2025 detailed configuration: https://car.autohome.com.cn/config/spec/66170.html
+  - 2025 First Launch Limited configuration: https://car.autohome.com.cn/config/spec/71176.html
+  - 2026 Million Anniversary Limited configuration: https://car.autohome.com.cn/config/spec/76175.html
+  - 2026 listing/technical launch report: https://www.autohome.com.cn/news/202601/1311622.html
+- No catalog values changed in this pass. ET9 price, power, range, year/date and 2025 LiDAR variants are confirmed; only the exact LiDAR line count on the 2026 Million Anniversary Limited Edition remains unresolved.
+
+
+### NIO — EC7 2024 75kWh and ET5 2022 final legacy-row checks
+
+- EC7 2024 75kWh is a real catalogued 2024 trim, not a stray row: Autohome's 2024 EC7 model page lists exactly one 2024 trim, 75kWh at 458,000 CNY; its individual spec page confirms 490km range, and its config endpoint identifies the 2024 75kWh variant and 480kW system output. Catalog values match. The exact detailed hardware comparison table is not exposed in the accessible config endpoint, so generic `Lidar` remains unchanged.
+  - Model listing: https://www.autohome.com.cn/6994/sale.html
+  - Individual spec: https://www.autohome.com.cn/spec/66804/
+  - Configuration endpoint: https://car.autohome.com.cn/config/spec/66804.html
+- ET5 2022:
+  - Autohome individual pages confirm 2022 75kWh at 298,000 CNY / 560km and 2022 100kWh at 356,000 CNY / 710km; configuration endpoints identify each trim and confirm 360kW system output.
+  - The 360kW / 490PS system output and front/rear motor split 150/210kW are corroborated by a detailed trim comparison source; Autohome's accessible configuration pages do not render the full hardware table. No power values changed.
+  - Sep 2022 in the catalog corresponds to the start of customer deliveries (ET5 delivery started 2022-09-30), whereas the model was originally announced in Dec 2021. Keep the field label's meaning explicit as first delivery month; do not confuse it with original announcement date.
+  - Autohome 75kWh: https://www.autohome.com.cn/spec/53838/
+  - Autohome 100kWh: https://www.autohome.com.cn/spec/55065/
+  - Autohome configuration endpoints: https://car.autohome.com.cn/config/spec/53838.html and https://car.autohome.com.cn/config/spec/55065.html
+  - Cross-check: https://price.pcauto.com.cn/m111267/config.html
+  - Autohome delivery report: https://www.autohome.com.cn/news/202210/1265256.html
+- Corrected catalog source URLs:
+  - EC7 2024 75kWh now points directly to https://car.autohome.com.cn/config/spec/66804.html (instead of the general spec card).
+  - ET9 2026 Million Anniversary Limited Edition now points to https://car.autohome.com.cn/config/spec/76175.html (canonical car.autohome.com.cn configuration host).
+- Catalog commit: `b03e22444fdc106b532d0b3fafb70a838fc218c9`. Re-fetched and validated: 1,861 data rows, 21 columns, all rows retain 21 fields.
+- Remaining NIO uncertainty is now concentrated in source-inaccessible hardware details: ET9 2026 exact LiDAR line count; EC7 2024 75kWh LiDAR hardware; ET5 2022 LiDAR hardware; ES6 2023 config table and LiDAR hardware. Do not infer these from adjacent model years or independent sources when the catalog's primary-source rule requires Autohome evidence.
+
+
+### NIO — ES6 2023 legacy rows: price, power and range rechecked
+
+- Rechecked the two ES6 2023 rows in the latest catalog. Both source URLs are correctly assigned:
+  - 2023 100kWh → Autohome config/spec/63002.html; 396,000 CNY; May 2023; 360kW / 490PS; 625km CLTC.
+  - 2023 75kWh → Autohome config/spec/63090.html; 338,000 CNY; May 2023; 360kW / 490PS; 490km CLTC.
+- Autohome launch report dated 2023-05-24 confirms the two versions and prices 368,000 / 426,000 CNY for the new ES6. Note: that report is the new model's launch pricing; catalog prices are the later/current listed manufacturer prices for these trim rows. The current Autohome model page shows 2023 75kWh at 338,000 and 100kWh at 396,000 CNY; these match the catalog.
+- Autohome's individual config endpoints identify the trim and 360kW total output, but do not expose the full sensor hardware table. Independent comparison sources confirm 150kW front + 210kW rear and CLTC 490/625km; catalog values match. Do not infer LiDAR line count; both rows remain generic `Lidar`.
+- Sources:
+  - Autohome 2023 model listing: https://www.autohome.com.cn/4881/sale.html
+  - Autohome 100kWh configuration: https://car.autohome.com.cn/config/spec/63002.html
+  - Autohome 75kWh configuration: https://car.autohome.com.cn/config/spec/63090.html
+  - Autohome launch report: https://www.autohome.com.cn/news/202305/1284834.html
+  - Independent detailed comparison: https://price.pcauto.com.cn/s45698/config.html
+- No catalog data changed in this pass; both rows' prices, power and range match the sources. LiDAR hardware remains unresolved under the primary-source requirement.
+
+
+### NIO audit execution status
+
+- Catalog link correction commit `b03e22444fdc106b532d0b3fafb70a838fc218c9` passed GitHub Actions CI: run #491, `50811248947`, conclusion `success`.
+- Subsequent audit checkpoints were recorded in this journal; no catalog field changes were made in those later checks except the two source URL corrections already covered by the passing CI.
+- Latest catalog validation after those URL corrections: 1,861 data rows, 21 columns, all rows have consistent field width.
+- NIO audit is not yet fully closed: the remaining open items are the exact LiDAR hardware values for ET9 2026, EC7 2024 75kWh, ET5 2022 and ES6 2023; plus the All-New ET5T 2027 generation's Autohome configuration table once published.
+
+
+### NIO — final check of unresolved LiDAR rows and All-New ET5T (2026-12-21)
+
+- Re-opened the current Autohome configuration pages for the four unresolved NIO hardware rows:
+  - ET9 2026 Million Anniversary Limited Edition: Autohome page identifies the exact 2026 trim and 520kW output, but the configuration table renders an empty result. NIO's official ET9 detail table describes one forward long-range LiDAR and two side wide-angle LiDAR units, but does not identify an exact Seyond/Falcon model or line count for this trim. Keep catalog value `Lidar`.
+  - EC7 2024 75kWh: Autohome identifies the exact 2024 trim and 480kW output, but the individual configuration page renders no detailed hardware table. Keep `Lidar`.
+  - ES6 2023 100kWh and 75kWh: Autohome identifies the exact trims and 360kW output, but individual configuration endpoints render no detailed hardware table. Secondary sources conflict on the line-count value; keep both as generic `Lidar`.
+  - ET5 2022 75kWh and 100kWh: Autohome identifies both exact trims and 360kW output, but individual configuration endpoints render no detailed hardware table. Secondary sources do not establish an exact Autohome-confirmed line count; keep both as generic `Lidar`.
+- Rechecked All-New ET5T:
+  - Autohome series page `https://car.autohome.com.cn/config/series/7306.html` now exposes a 2027 model-year tab and power filters for 300/360/480kW, but the 2027 trim comparison table is empty as of this check.
+  - Autohome's 2026-12-19 launch article lists three new-generation trims and pricing of 278,800 / 298,800 / 318,800 CNY, but does not provide a full configuration/trim table. It also reports 102kWh battery, maximum CLTC range 805km, and planned April 2027 deliveries. Do not add the new generation to the catalog until the full Autohome configuration table becomes available; do not overwrite the existing 2026-generation ET5T rows.
+- Sources:
+  - ET9 2026 Autohome config page: https://car.autohome.com.cn/config/spec/76175.html
+  - EC7 2024 75kWh Autohome config page: https://car.autohome.com.cn/config/spec/66804.html
+  - ES6 2023 100kWh Autohome config page: https://car.autohome.com.cn/config/spec/63002.html
+  - ES6 2023 75kWh Autohome config page: https://car.autohome.com.cn/config/spec/63090.html
+  - ET5 2022 75kWh Autohome config page: https://car.autohome.com.cn/config/spec/53838.html
+  - ET5 2022 100kWh Autohome config page: https://car.autohome.com.cn/config/spec/55065.html
+  - All-New ET5T series page: https://car.autohome.com.cn/config/series/7306.html
+  - All-New ET5T launch/config overview: https://www.autohome.com.cn/news/202612/1319118.html
+  - Official NIO ET9 detail configuration: https://cdn-demo.nio.com/vehicle/configuration/et9
+- No catalog values were changed. The four LiDAR cases remain explicitly unresolved rather than being filled from adjacent model years or conflicting secondary sources. All-New ET5T 2027 remains pending the full Autohome trim table.
+
+
+### Follow-on catalog audit — BYD Qin PLUS EV 2027, Lynk & Co 900L, AITO M7
+
+- BYD Qin PLUS EV 2027: added two missing trims after checking Autohome's detailed configuration tables:
+  - `2027 EV 505KM Beyond Edition`: 99,900 CNY; Dec 2026; 100kW rear motor; 136PS; 505km CLTC; no standard LiDAR.
+  - `2027 EV 505KM Excellence Edition`: 109,900 CNY; Dec 2026; 100kW rear motor; 136PS; 505km CLTC; no standard LiDAR. Autohome's table shows LiDAR is not standard on this trim; a separate optional upgrade is discussed in Autohome editorial material, so the catalog's standard-equipment field remains `—`.
+  - Sources: https://car.autohome.com.cn/config/spec/80092.html and https://car.autohome.com.cn/config/spec/80093.html; launch prices and the two-trim lineup: https://www.autohome.com.cn/news/202612/1319052.html.
+  - Catalog commit: `5bcc2420540960f6e8cf32ada85c1e9729a45f42`.
+- Lynk & Co 900L 2027: checked all four catalog trims against Autohome config/spec/80068.html. Prices 309,800 / 329,800 / 349,800 / 369,800 CNY; listing month Dec 2026; engine 160kW/218PS; front/rear electric motors 290/280kW; combined system output 730kW; electric motor output 570kW/775PS; CLTC range 320/430km and WLTC 245/320km. `power_30min_kw=257` correctly follows 570kW × 0.45. All catalog values match; no edits required.
+  - Source: https://car.autohome.com.cn/config/spec/80068.html.
+- AITO M7 2027: checked all 18 trims against Autohome's full parameter table. Prices, model-year/listing date (2026-12-15), range, engine and motor outputs, system output and LiDAR values match the catalog. The two 2027 EREV AWD Classic trims show a LiDAR sensor but no stated line count, so generic `Lidar` is correct; all other variants' 896-line hardware matches the table.
+  - Source: https://ai.autohome.com.cn/series/6643/params.
+- AITO M7 2026 EREV AWD power correction: Autohome config comparisons show the front motor is 165kW (not 160kW) for AWD Max, Ultra and Pro+ trims; rear motor is 227kW, total electric motor/system output 392kW. Therefore `power_30min_kw` is 176kW (392 × 0.45 rounded), not 174kW. Corrected all ten affected 2026 rows (5-seat/6-seat and LiDAR variants). No other M7 values changed.
+  - Sources: https://car.autohome.com.cn/config/spec/76952.html, https://car.autohome.com.cn/config/spec/74569.html, https://car.autohome.com.cn/config/spec/74571.html.
+  - Catalog correction commit: `0496ba00766a7d88c215f14bd41b2cecc3b607c7`.
+- Post-edit validation: catalog now has 1,863 data rows and 21 columns; every row has 21 fields. Duplicate brand/model/modification keys: 0. AITO M7 motor-sum and 45%-P30 inconsistencies: 0.
+
+
+### CI verification — latest catalog edits
+
+- GitHub Actions run #493 (`50812519595`) for catalog commit `0496ba00766a7d88c215f14bd41b2cecc3b607c7` completed with conclusion `success`.
+- This run includes the preceding BYD Qin PLUS EV 2027 additions and the AITO M7 2026 power corrections on the same branch.
+- Latest verified catalog blob: `6de2346455d1655e25f2af3c00ef8c8cca93824e`; 1,863 data rows, 21 columns, no malformed-width rows or duplicate brand/model/modification keys.
+
+
+### AITO M8 — full 2025 and 2027 trim audit
+
+- Audited all 39 AITO M8 catalog rows: 24 entries from the 2025 generation (including the 2026-03 LiDAR refresh trims) and 15 entries from the 2027 generation.
+- 2027 generation: all 15 trims match Autohome's current full parameter table for model names, prices, listing date (2026-11-13), powertrain, motor outputs, system power, CLTC range and 896-line Huawei LiDAR.
+  - EREV RWD: 227kW, 340km CLTC; EREV AWD: 397kW (170+227), 320km.
+  - BEV RWD: 227kW; BEV AWD: 387kW (160+227); ranges 675/708/800km for RWD and 652/735km for AWD.
+  - All 2027 variants show 896-line Huawei LiDAR in the Autohome table.
+  - Source: https://ai.autohome.com.cn/series/8003/params
+- 2025 generation: Autohome's detailed comparison table lists all 24 variants, matching catalog model names, prices, launch months, motor outputs, and 192-/896-line LiDAR distinctions. The 2025 37kWh EREV AWD trims are 201km CLTC; Max+/Ultra 53.4kWh EREV AWD trims are 310km; BEV variants are 705/655/625km by configuration.
+  - Sources: https://car.autohome.com.cn/config/spec/71238.html and detailed refresh pages including https://car.autohome.com.cn/config/spec/76961.html, https://car.autohome.com.cn/config/spec/76958.html, https://car.autohome.com.cn/config/spec/76967.html and https://car.autohome.com.cn/config/spec/76969.html.
+- Found and corrected two range errors in the 2026-03 896-line RWD refresh trims:
+  - 2025 EREV Max 5-seat 53.4kWh RWD: 235 → 322km CLTC.
+  - 2025 EREV Max 6-seat 53.4kWh RWD: 235 → 322km CLTC.
+  - The old 235km value was the WLTC electric range; Autohome lists CLTC 322km and WLTC 262km for these refresh variants.
+  - Replaced their generic series links with exact configuration pages: 76961 (5-seat) and 76958 (6-seat).
+  - Catalog commits: `f5311963d78e0e746838723fada0ade2a20fef70` (range correction) and `94cb26b13674ca546c57fe472b498917a0517059` (exact links).
+- Motor arithmetic across all 39 M8 rows: front + rear motor power matches system output; `power_30min_kw` matches 45% of electric motor output. No other M8 power changes required.
+
+
+### CI verification — AITO M8 correction
+
+- GitHub Actions run #495 (`50812842965`) for catalog commit `94cb26b13674ca546c57fe472b498917a0517059` completed with conclusion `success`.
+- Latest catalog after the AITO M8 range and source-link corrections: 1,863 data rows, 21 columns, no malformed-width rows or duplicate brand/model/modification keys.
+
+
+### Li Auto — official Hesai supplier confirmation and LiDAR refinements
+
+- The Autohome configuration pages for these trims identify the vehicle/version but do not expose the detailed LiDAR model rows in the accessible page content. To avoid guessing, used direct HESAI supplier announcements as primary hardware evidence while retaining Autohome model/configuration URLs in the catalog.
+- Updated:
+  - Li i6 2025 AWD Standard and RWD Standard: `Lidar` → `ATL LiDAR`. HESAI's official 2025-09-26 announcement explicitly identifies the 2025 i6 standard sensor as ATL; no line count was stated, so none was added. https://www.hesaitech.com/cn/news/1367
+  - Li i9 2026 Home: `Lidar` → `ATL-P LiDAR`. HESAI confirms one standard ATL-P unit; the three FTX units are optional in the separate embodied-intelligence package. https://www.hesaitech.com/cn/news/1523
+  - Li MEGA 2026 Home: `Lidar` → `ATL-P + FTX LiDAR`. HESAI confirms one ATL-P forward unit plus two side and one rear FTX units as standard. https://www.hesaitech.com/cn/news/1509
+  - Li L9 2026 Livis: `Lidar` → `ATL-P + FTX LiDAR`; one ATL-P forward unit plus three FTX units. Exact Autohome spec link corrected to https://car.autohome.com.cn/config/spec/76536.html. https://www.hesaitech.com/cn/news/1473
+  - Li L8 2026 Livis: refined from `ATL-P LiDAR` to `ATL-P + FTX LiDAR`; HESAI confirms the same four-unit ATL-P + FTX architecture. https://www.hesaitech.com/cn/news/1490
+- Li L9 2026 Ultra remains generic `Lidar`: supplier evidence confirms HESAI presence, but does not identify the exact model for Ultra. A non-primary comparison suggests ATL-P, but this is not sufficient to close the project source requirement.
+- Catalog commit: `5d9eeec08eea827504683c66f7363304a14b914b`. Re-fetched and validated: 1,863 rows, 21 columns, no malformed-width rows.
+
+
+### CI and global arithmetic validation — Li Auto LiDAR batch
+
+- GitHub Actions run #496 (`50813161360`) for catalog commit `5d9eeec08eea827504683c66f7363304a14b914b` completed with conclusion `success`.
+- Re-fetched catalog validation: 1,863 data rows, 21 columns, consistent row widths, no duplicate brand/model/modification keys.
+- Global `power_30min_kw` arithmetic scan: all 1,374 rows with a numeric 30-minute power value are consistent with 45% of the summed electric motor output within 0.5kW rounding tolerance. The remaining 489 rows are ICE-only or have no applicable electric motor and retain the explicit `—` marker. This is an arithmetic sanity check, not a replacement for model-by-model source verification.
+
+
+### AITO M6 — full 2026 trim audit
+
+- Checked all eight 2026 M6 trims against Autohome's complete 8-vehicle / 286-parameter table:
+  - Prices, powertrain, motor outputs, system power, CLTC range, and trim identities match the catalog.
+  - EREV Max / Max+ / Max+ Long Range / Ultra: 345 / 345 / 227 / 345kW; CLTC 235 / 235 / 355 / 355km.
+  - BEV Max / Max+ / Max+ Long Range / Ultra: 227 / 227 / 227 / 340kW; CLTC 602 / 630 / 760 / 705km.
+  - LiDAR mapping matches the table: two one-sensor variants use in-cabin LiDAR; six higher trims use two sensors, 896-line forward LiDAR plus rear solid-state LiDAR. The BEV Max field was refined from generic `In-cabin LiDAR` to `Limera LiDAR` based on Autohome's 2026-06-16 launch article.
+- Found two listing-month errors and corrected them:
+  - 2026 EREV Max: Apr 2026 → Aug 2026 (Autohome lists it as an Aug 20 addition).
+  - 2026 EREV Max+: Aug 2026 → Apr 2026 (part of the original April launch lineup).
+  - EREV Max+ Long Range remains Aug 2026; EREV Ultra remains Apr 2026.
+- Sources:
+  - Complete Autohome 8-trim table: https://ai.autohome.cn/series/8529/params
+  - Autohome April 2026 launch: https://www.autohome.com.cn/article?id=qbKYoahU4eA
+  - Autohome June 2026 BEV Max / Max+ launch and Limera identification: https://www.autohome.com.cn/news/202606/1315075.html
+  - Autohome August 2026 EREV Max / Max+ Long Range launch: https://www.autohome.com.cn/news/202608/1316572.html
+- Catalog commits: `0754ef88267fdedb9b519fb4c7107a003b6d633d` (listing-month corrections) and `2126cffea4c6d49abc7a9aa4e301584078757c25` (Limera model name).
+- Re-fetched catalog validation: 1,863 rows, 21 columns, consistent row widths.
+
+
+### BYD e6 / e7 — trim-level verification
+
+- BYD e6 2023 Taxi Edition (BYD6470MBEV3): Autohome confirms 269,800 CNY, Sep 2023 listing, 100kW / 136PS, 500km CLTC and no LiDAR. Catalog row matches.
+  - Source: https://car.autohome.com.cn/config/spec/70469.html
+- BYD e7 2025: all six catalog trims match Autohome's 6-column comparison table:
+  - 450km versions: 103,800 / 129,800 CNY, 100kW / 136PS.
+  - 520km versions: 109,800 / 115,800 / 135,800 / 139,800 CNY, 100kW / 136PS.
+  - May 2025 launch month for the four standard trims and Aug 2025 for the three Travel versions; the catalog's individual date labels match each trim.
+  - All six have no LiDAR.
+  - Source: https://car.autohome.com.cn/config/spec/74241.html
+- No catalog changes required for e6/e7. This closes these two model groups only; the remaining BYD groups are still to be audited.
+
+
+### BYD Qin PLUS — full 17-row catalog audit
+
+- Rechecked all 17 Qin PLUS rows across 2023 EV, 2025 EV, 2026 DM-i, 2027 DM-i and 2027 EV.
+- Prices, listing months, powertrain, engine/motor outputs, 30-minute electric power, CLTC/WLTC ranges and trim names match the Autohome comparison tables:
+  - 2025 EV: 420/510km versions, 100kW / 136PS; price/date mapping matches the 2025 comparison pages.
+  - 2026 DM-i: 128/210km CLTC and 100/155km WLTC; 74kW engine, 120kW motor; Jan 2026 listing and prices match.
+  - 2027 DM-i: 140/220km CLTC and 107/160km WLTC; 74kW engine, 120kW motor; Oct 2026 listing and prices match.
+  - 2027 EV: two 505km trims, 100kW / 136PS, Dec 2026, prices 99,900 / 109,900 CNY; both have no standard LiDAR.
+- Corrected the top 2027 DM-i trim's LiDAR representation:
+  - 2027 DM-i 220KM Excellence Edition supports an optional single LiDAR as part of the optional DiPilot B laser package; it is not standard equipment. Changed `—` to `Lidar (optional)`.
+  - Updated all three 2027 DM-i rows to the direct Autohome 2027 comparison/config page `https://car.autohome.com.cn/config/spec/80092.html`.
+  - Other Qin PLUS trims retain `—` for LiDAR.
+- Sources:
+  - Full series table: https://car.autohome.com.cn/config/series/5964.html
+  - 2025 EV comparison: https://car.autohome.com.cn/config/spec/71687.html, https://car.autohome.com.cn/config/spec/74863.html, https://car.autohome.com.cn/config/spec/71689.html, https://car.autohome.com.cn/config/spec/74866.html
+  - 2026 DM-i table: https://car.autohome.com.cn/config/spec/76109.html
+  - 2027 DM-i / EV comparison: https://car.autohome.com.cn/config/spec/80092.html and https://car.autohome.com.cn/config/spec/80093.html
+  - Optional LiDAR confirmation: https://www.autohome.com.cn/news/202610/1317999.html
+- Catalog commit for the optional LiDAR and exact 2027 DM-i links: `d8c752644b8103e5c93829e0c03eec33e87c0031`. Re-fetched and validated: 1,863 rows, 21 columns, no malformed-width rows.
+
+
+### BYD Seagull — full 22-row audit
+
+- Checked all 22 catalog rows across 2023, 2024 Honor, 2025, 2026 and 2027 generations.
+- Prices, listing months, CLTC ranges, motor power and PS values match the Autohome tables:
+  - 2023: 305/405km, 55kW / 75PS; prices and Apr 2023 listing month match.
+  - 2024 Honor: 305/405km, 55kW / 75PS; prices and Mar 2024 match.
+  - 2025 standard and Smart Driving versions: 305/405km, 55kW / 75PS; Aug 2024 / Feb 2025 / Jun 2025 listing months and prices match their exact trims.
+  - 2026: 305/405km, 55kW / 75PS; May 2026 and prices match.
+  - 2027: 320km versions use 85kW / 116PS; 420km versions use 95kW / 129PS; Oct 2026 prices and listing month match.
+- LiDAR:
+  - Autohome's 2027 comparison table shows exactly one LiDAR on the 420KM Smart Fun Edition; the other four 2027 trims have none. The catalog's generic `Lidar` on Smart Fun and `—` on the other trims is correct.
+  - Older 2023–2026 rows have no LiDAR in the checked trim tables.
+- No catalog edits required.
+- Sources:
+  - 2027 comparison/config table: https://car.autohome.com.cn/config/spec/78508.html
+  - 2027 series table: https://car.autohome.com.cn/config/series/6762.html
+  - 2026 comparison table: https://car.autohome.com.cn/config/spec/77748.html and https://car.autohome.com.cn/config/spec/77749.html
+  - 2025 Smart Driving comparison: https://car.autohome.com.cn/config/spec/71690.html and https://car.autohome.com.cn/config/spec/71691.html
+  - 2024 Honor: https://car.autohome.com.cn/config/spec/67024.html, https://car.autohome.com.cn/config/spec/67025.html, https://car.autohome.com.cn/config/spec/67026.html
+  - 2023: https://car.autohome.com.cn/config/spec/62495.html, https://car.autohome.com.cn/config/spec/57341.html, https://car.autohome.com.cn/config/spec/62496.html
+
+
+### BYD Dolphin — full 12-row audit
+
+- Checked all 12 Dolphin rows from 2023, 2023 50th Anniversary, 2025 and 2025 Smart Driving generations.
+- Autohome tables confirm all trim names, prices, listing months, CLTC ranges and motor outputs:
+  - 2023 420km variants: 70kW / 95PS, 116,800 / 123,800 CNY, Dec 2022.
+  - 2023 Knight / 50th Anniversary Plus: 130kW / 177PS, 401km; prices 136,800 / 139,800 CNY.
+  - 2023 50th Anniversary Pro: 70kW / 95PS, 420km, 126,800 CNY, Sep 2023.
+  - 2025 standard: 420km 70kW / 95PS and 520km 150kW / 204PS; July 2024 listing and prices match.
+  - 2025 Smart Driving: 410km 130kW / 177PS; 420km 70kW / 95PS; 520km 150kW / 204PS; Feb 2025 listing and prices match.
+- No LiDAR is listed for these Dolphin trims in the checked Autohome comparison tables; catalog values `—` are correct.
+- No catalog changes required.
+- Sources:
+  - 2023 comparison: https://car.autohome.com.cn/config/series/6139-18370.html
+  - 2025 comparison: https://car.autohome.com.cn/config/spec/71049.html
+  - Current series table: https://car.autohome.com.cn/config/series/6139.html
+- GitHub Actions run #499 (`50813765641`) for the preceding Qin PLUS catalog change completed successfully.
+
+
+### BYD Seal 06 — full 24-row audit
+
+- Checked all 24 Seal 06 catalog rows across 2025, 2026 and 2027.
+- Prices, listing dates, engine/motor outputs and CLTC ranges match Autohome's 24-trim series table and detailed comparison pages:
+  - 2025 DM-i: 80/120km trims with 120/160kW motors; 2025 EV: 470/545km with 110/160kW motors.
+  - 2026 DM-i: 128km trims with 120/160kW motors (Nov 2025 listing); 210km trims with 175kW motors (Jan 2026 listing).
+  - 2027 DM-i: 230/320km trims, 175kW motor; 2027 EV: 530/630km trims, 120/240kW motors. All 12 listed Aug 2026 with prices matching Autohome.
+- Corrected four 2027 LiDAR entries:
+  - EV 530KM Premium and DM-i 230KM Premium: `Lidar (optional)` — Autohome shows the single LiDAR is part of the optional DiPilot 300 package.
+  - EV 630KM Flagship and DM-i 320KM Flagship: `Lidar` — one standard LiDAR.
+  - Other eight 2027 trims have no standard LiDAR; 2025/2026 trims also remain `—`.
+- Improved direct source links:
+  - All 12 2027 trims now point to https://car.autohome.com.cn/config/spec/75940.html (the 12-column comparison table).
+  - All four 2026 DM-i trims now point to https://car.autohome.com.cn/config/spec/75703.html (the four-column comparison table).
+- Sources:
+  - 24-trim series list: https://www.autohome.com.cn/config/series/7588.html
+  - 2027 12-trim table and LiDAR mapping: https://car.autohome.com.cn/config/spec/75940.html
+  - 2027 launch and optional DiPilot 300 package: https://www.autohome.com.cn/news/202608/1316364.html and https://www.autohome.com.cn/advice/202608/1316366.html
+  - 2026 DM-i 128/210 comparison: https://car.autohome.com.cn/config/spec/75703.html and https://car.autohome.com.cn/config/spec/76201.html
+  - 2026 DM-i launch: https://www.autohome.com.cn/news/202601/1311692.html
+- Catalog commit: `e93ee1430826f2616a09f5555559fe66f89153de`. Re-fetched and validated: 1,863 rows, 21 columns, consistent row widths.
+
+
+### BYD Yuan Up — full 9-row audit
+
+- Checked all nine Yuan Up catalog rows across 2025 and 2027.
+- 2025:
+  - 301km Navigator: 74,800 CNY, Jul 2025, 70kW / 95PS; catalog matches.
+  - Smart Driving 401km Vitality / Leading / Beyond: 99,800 / 109,800 / 119,800 CNY, Feb 2025; motor outputs 70kW / 95PS on Vitality and 130kW / 177PS on Leading/Beyond; all 401km CLTC. Catalog matches.
+- 2027 Galloping Edition:
+  - 301km Navigator 74,800 CNY.
+  - 401km Navigator / Vitality 81,800 / 89,800 CNY.
+  - 501km Beyond / Excellence 94,800 / 104,800 CNY.
+  - All five are Sep 2026 listings with 70kW / 95PS; CLTC ranges and prices match Autohome.
+- LiDAR: no trim in these nine rows has standard LiDAR in the checked Autohome pages; catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2025 301km: https://car.autohome.com.cn/config/spec/74038.html
+  - 2025 Smart Driving 401km: https://car.autohome.com.cn/config/spec/71683.html, https://car.autohome.com.cn/config/spec/71256.html, https://car.autohome.com.cn/config/spec/71684.html
+  - 2027 Galloping 301/401/501km: https://car.autohome.com.cn/config/spec/79231.html, https://car.autohome.com.cn/config/spec/79175.html, https://car.autohome.com.cn/config/spec/79188.html, https://car.autohome.com.cn/config/spec/77044.html, https://car.autohome.com.cn/config/spec/77045.html
+  - Current Yuan Up price/model list: https://car.autohome.com.cn/price/series-7538.html
+
+
+### BYD brand audit checkpoint
+
+- Completed trim-level checks for all seven BYD models currently in the catalog: e6, e7, Qin PLUS, Seagull, Dolphin, Seal 06 and Yuan Up — 91 rows total.
+- Corrections from this BYD pass are recorded above: Qin PLUS 2027 optional LiDAR and exact DM-i source links; Seal 06 2027 LiDAR equipment and exact 2026/2027 source links. All other checked values matched Autohome.
+- GitHub Actions run #500 (`50814167778`) for catalog commit `e93ee1430826f2616a09f5555559fe66f89153de` completed with conclusion `success`.
+- Latest catalog remains 1,863 data rows / 21 columns, with consistent CSV row widths and no duplicate brand/model/modification keys.
+
+
+### Geely Binyue — full 18-row audit
+
+- Checked all 18 Binyue rows across 2022 Binyue COOL, 2023, 2024 Longteng, 2025 Binyue / Binyue L and 2027.
+- Prices, listing months, engine outputs and trim names match Autohome:
+  - 2022 Binyue COOL: three 1.5TD DCT trims, 133kW / 181PS, Aug 2022, 99,800 / 109,800 / 119,800 CNY.
+  - 2023: 1.4T MT Gold 104kW / 141PS and 1.5T DCT Platinum/Diamond 133kW / 181PS; May 2023 prices and dates match. Binyue COOL Champion is 133kW, Apr 2023, 103,800 CNY.
+  - 2024 Longteng: 1.5T DCT, 133kW / 181PS, Mar 2024, 83,800 CNY.
+  - 2025: 1.5L MT/CVT trims 93kW / 126PS; Binyue L 1.5TD DCT trims 133kW / 181PS. Prices and dates from Jul 2024 through Nov 2025 match the 7-column Autohome table.
+  - 2027: 1.5L MT/CVT trims 93kW / 126PS, Oct 2026, prices 66,800 / 73,800 / 78,800 CNY; catalog matches.
+- All 18 are ICE-only and have no LiDAR; explicit `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2022 Binyue COOL: https://car.autohome.com.cn/config/spec/58383.html
+  - 2023 variants: https://car.autohome.com.cn/config/spec/62826.html, https://car.autohome.com.cn/config/spec/63059.html, https://car.autohome.com.cn/config/spec/63060.html, https://car.autohome.com.cn/config/spec/63061.html
+  - 2024 Longteng: https://car.autohome.com.cn/config/spec/66959.html
+  - 2025 seven-trim comparison: https://car.autohome.com.cn/config/spec/72132.html
+  - 2027 variants: https://car.autohome.com.cn/config/spec/79441.html, https://car.autohome.com.cn/config/spec/79392.html, https://car.autohome.com.cn/config/spec/79536.html
+
+
+### Geely ICON — full 9-row audit
+
+- Checked all nine ICON rows across 2022, 2023 Chocolate, 2025 Linglong and 2026 Chocolate.
+- Prices, listing months and engine output match Autohome:
+  - 2022 1.5TD Qingyuan Limited: 129,800 CNY, Aug 2022, 130kW.
+  - 2023 Chocolate Pure Elegance / Premium: 109,900 / 129,900 CNY, Aug 2022, 133kW; Protagonist: 118,900 CNY, May 2023, 133kW.
+  - 2025 Linglong Jinxi / Qingcheng / Ruyi: 116,900 / 96,900 / 105,900 CNY, May 2024, 133kW.
+  - 2026 Chocolate Pure Elegance / Refinement: 89,800 / 95,800 CNY, Jul 2025, 133kW.
+- No LiDAR appears in the checked Autohome configuration tables; all catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2022 Qingyuan: https://car.autohome.com.cn/config/spec/55114.html
+  - 2023 Chocolate variants: https://car.autohome.com.cn/config/spec/55660.html
+  - 2025 Linglong: https://car.autohome.com.cn/config/spec/68397.html, https://car.autohome.com.cn/config/spec/68422.html, https://car.autohome.com.cn/config/spec/68423.html
+  - 2026 Chocolate: https://car.autohome.com.cn/config/spec/73645.html
+
+
+### Geely Cowboy — full 6-row audit
+
+- Checked all six Cowboy rows:
+  - 2025 1.5TD Fun Wild / Trendy: 99,900 / 93,900 CNY, Nov 2024, 133kW / 181PS.
+  - 2026 1.5TD Guanye / Xunchuan / Zhuyue: 90,900 / 81,900 / 85,900 CNY, May 2026, 133kW / 181PS.
+  - 2026 1.5TD MAX: 90,900 CNY, Aug 2026, 114kW / 155PS.
+- The 2026 four-trim Autohome comparison page confirms the lower-power 114kW MAX variant separately from the three 133kW trims. Catalog values and listing months match.
+- No LiDAR appears in the checked trim tables; catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2025 Fun Wild: https://car.autohome.com.cn/config/spec/70391.html
+  - 2025 Trendy: https://car.autohome.com.cn/config/spec/70670.html
+  - 2026 four-trim comparison: https://car.autohome.com.cn/config/spec/77980.html
+  - 2026 Guanye: https://car.autohome.com.cn/config/spec/77944.html
+  - 2026 MAX: https://car.autohome.com.cn/config/spec/79036.html
+
+
+### Geely Haoyue L — full 15-row audit
+
+- Checked all 15 Haoyue L rows across 2023, 2024, 2025 and 2026.
+- Prices, seat layouts, listing dates and engine power match Autohome:
+  - 2023 2.0T DCT 7-seat trims: 160kW / 218PS, Dec 2022, prices 127,900 / 137,900 / 147,900 CNY.
+  - 2024 2.0T DCT 7-seat trims: 160kW / 218PS, Nov 2023, same three prices.
+  - 2025 2.0T DCT Exclusive 6-seat: 160kW / 218PS, Oct 2024, 153,900 CNY.
+  - 2026 1.5TD DCT 5/6/7-seat trims: 133kW / 181PS; listing dates Nov 2025, Dec 2025 and Jun 2026; all catalog prices and seat variants match.
+  - 2026 2.0TD DCT Bliss 6/7-seat: 160kW / 218PS; Nov/Dec 2025 and prices 129,900 / 130,400 CNY match.
+- No LiDAR is listed in the checked configurations; all catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2023 2.0T comparison: https://car.autohome.com.cn/config/spec/60086.html
+  - 2024 2.0T comparison: https://car.autohome.com.cn/config/spec/65887.html
+  - 2025 2.0T Exclusive: https://car.autohome.com.cn/config/spec/70335.html
+  - 2026 1.5TD DCT variants: https://car.autohome.com.cn/config/spec/75640.html, https://car.autohome.com.cn/config/spec/76077.html, https://car.autohome.com.cn/config/spec/75627.html, https://car.autohome.com.cn/config/spec/76076.html, https://car.autohome.com.cn/config/spec/75688.html, https://car.autohome.com.cn/config/spec/78179.html
+  - 2026 2.0TD DCT Bliss: https://car.autohome.com.cn/config/spec/76078.html
+
+
+### Geely Boyue — full 26-row audit
+
+- Checked all 26 Boyue rows across 2022, 2023 Boyue COOL, 2024, 2026 and 2027.
+- Prices, model years/listing months and engine outputs match Autohome:
+  - 2022 1.8TD DCT / Boyue X: all seven trim prices and Oct 2021 / Apr 2022 / May 2022 listing labels match; 135kW.
+  - 2023 Boyue COOL 1.5TD: six trims match their Apr/Jul 2023 and Jan 2024 listing months and prices; 133kW.
+  - 2024 1.5TD: four trims, Jun 2024, 133kW; prices 92,800 / 102,800 / 108,800 / 118,800 CNY.
+  - 2026 1.5TD: five trims; Aug 2025 / May 2026 dates, prices 85,900 / 91,900 / 96,900 / 99,900 / 106,900 CNY, 133kW.
+  - 2027 1.5TD: four trims, Oct 2026, prices 85,900 / 91,900 / 99,900 / 106,900 CNY, 133kW.
+- Corrected one source URL: 2024 1.5TD Smart Premium Edition had a generic 2027 series link; it now points to the 2024 four-trim comparison page https://car.autohome.com.cn/config/spec/68492.html.
+- All 26 are ICE-only and have no LiDAR in the checked Autohome configurations; catalog `—` values are correct.
+- No other data changes required.
+- Sources:
+  - 2022: https://car.autohome.com.cn/config/spec/52928.html
+  - 2023: https://car.autohome.com.cn/config/spec/66328.html, https://car.autohome.com.cn/config/spec/62221.html, https://car.autohome.com.cn/config/spec/63821.html, https://car.autohome.com.cn/config/spec/62110.html, https://car.autohome.com.cn/config/spec/62895.html, https://car.autohome.com.cn/config/spec/62111.html
+  - 2024: https://car.autohome.com.cn/config/spec/68491.html, https://car.autohome.com.cn/config/spec/68492.html, https://car.autohome.com.cn/config/spec/68493.html
+  - 2026: https://car.autohome.com.cn/config/spec/73942.html
+  - 2027: https://car.autohome.com.cn/config/series/3788.html and row-specific spec pages 79306 / 78797 / 79437 / 79438.
+- Catalog commit for the source URL correction: `4e0010de4ab9d4949059e258e0467bcb53a6c0ee`.
+
+
+### Geely Boyue L — full 26-row audit
+
+- Checked all 26 rows across 2023, 2024, 2025, 2026 and 2027.
+- Prices, listing dates, engine/motor outputs and model names match the Autohome trim pages:
+  - 2023 1.5TD DCT: 133kW / 181PS; 2.0TD DCT: 160kW / 218PS; Thor Hi·F hybrid: 110kW engine + 100kW motor, 180kW system output, 136PS electric motor output.
+  - 2024: 1.5TD DCT 133kW; 2.0TD DCT 160kW; prices and Dec 2023 / Feb 2024 listing dates match.
+  - 2025 4th Gen: 1.5TD DCT 133kW and 2.0TD DCT 160kW; prices and Oct 2024 listing match.
+  - 2026 4th Gen 1.5TD Blue Light: 133kW, Apr 2026, 129,900 CNY.
+  - 2027 4th Gen 1.5TD Pro: 148kW / 201PS; 2.0TD: 160kW / 218PS; i-HEV: 120kW engine + 175kW motor / 238PS; all Sep 2026 prices and trims match.
+- Corrected standard LiDAR on the two 2027 top trims:
+  - 1.5TD Pro DCT Thousand-Mile Splendid: `—` → `Lidar`.
+  - 1.5TD i-HEV Thousand-Mile Far Journey: `—` → `Lidar`.
+  - Autohome's 2026-09-24 launch article confirms the new Boyue L has one LiDAR and that the two top trims (fuel and i-HEV) are the LiDAR-equipped versions. Other trims remain `—`.
+- Sources:
+  - 2023: https://car.autohome.com.cn/config/spec/59890.html
+  - 2024: https://car.autohome.com.cn/config/spec/68186.html, https://car.autohome.com.cn/config/spec/68187.html, https://car.autohome.com.cn/config/spec/68188.html, https://car.autohome.com.cn/config/spec/68190.html
+  - 2025: https://car.autohome.com.cn/config/spec/72738.html
+  - 2026: https://car.autohome.com.cn/config/spec/76920.html
+  - 2027 fuel trims: https://car.autohome.com.cn/config/spec/79190.html, https://car.autohome.com.cn/config/spec/79224.html, https://car.autohome.com.cn/config/spec/79223.html, https://car.autohome.com.cn/config/spec/79051.html, https://car.autohome.com.cn/config/spec/79225.html
+  - 2027 i-HEV trims: https://car.autohome.com.cn/config/spec/79332.html, https://car.autohome.com.cn/config/spec/77663.html, https://car.autohome.com.cn/config/spec/79068.html, https://car.autohome.com.cn/config/spec/79019.html
+  - LiDAR and 2027 power confirmation: https://www.autohome.com.cn/news/202609/1317426.html
+- Catalog commit: `fbf84b23b6d1ee8fab1cb5cb8e0fd1164bbf5375`. Re-fetched and validated: 1,863 rows, 21 columns, consistent CSV width.
+
+
+### Geely Emgrand — full trim audit and missing 2027 rows added
+
+- Audited the existing Emgrand catalog rows across 2022, 2023 Champion, 2024 methanol hybrid, 2025 4th Generation, 2026 4 Million / 5th Generation and 2027 5th Generation / Upward.
+- Confirmed prices, listing dates and power values against Autohome:
+  - 2022 1.5L petrol trims: 84kW / 114PS; prices and Aug 2021 / May 2022 listing dates match.
+  - 2022/2024 1.8L DHT methanol hybrid: 97kW engine, 100kW motor / 136PS; 2024 April/November listing and prices match.
+  - 2023 Champion 1.5L: 84kW / 114PS; June 2023 prices match.
+  - 2025 4th Gen 1.5L: 93kW / 127PS; July 2024 listing and prices match.
+  - 2026 4 Million / 5th Gen: 88kW / 120PS for 1.5L; 133kW / 181PS for 1.5T DCT; prices and Jul/Nov/Dec 2025 dates match.
+  - 2027 5th Gen i-HEV: 82kW engine + 140kW motor / 190PS; June 2026 prices and dates match.
+- Found three missing 2027 Upward trims in the catalog. Autohome's 9-column 2027 comparison table lists six Upward petrol variants, while the catalog previously had only three. Added:
+  - 2027 Upward 1.5L CVT Standard Edition — 72,900 CNY, May 2026, 88kW / 120PS.
+  - 2027 Upward 1.5L CVT Luxury Edition — 77,900 CNY, May 2026, 88kW / 120PS.
+  - 2027 Upward 1.5L Manual Standard Edition — 68,900 CNY, May 2026, 88kW / 120PS.
+- All Emgrand rows are ICE or HEV; no standard LiDAR appears in the checked tables.
+- Sources:
+  - 2022: https://car.autohome.com.cn/config/spec/52951.html and https://car.autohome.com.cn/config/spec/52950.html
+  - 2023 Champion: https://car.autohome.com.cn/config/spec/62422.html and https://car.autohome.com.cn/config/spec/62421.html
+  - 2024 methanol hybrid: https://car.autohome.com.cn/config/spec/67664.html
+  - 2025 4th Gen: https://car.autohome.com.cn/config/spec/68428.html and https://car.autohome.com.cn/config/spec/68427.html
+  - 2026 4 Million / 5th Gen: https://car.autohome.com.cn/config/spec/76098.html and https://car.autohome.com.cn/config/spec/74174.html
+  - 2027 5th Gen / Upward 9-column table: https://car.autohome.com.cn/config/spec/77901.html
+- Catalog commit adding the three missing rows: `eabaa46d47aa925ae604662ea4704617376c0618`. Catalog now has 1,866 rows and 21 columns.
+
+
+### Geely Xingyue L — full 24-row audit
+
+- Checked all 24 Xingyue L rows across 2022, 2023, 2024, 2025 and 2026.
+- Prices, listing months, powertrain and engine/motor outputs match Autohome:
+  - 2022 Thor Hi·F hybrid: 110kW engine + 100kW motor, 180kW system output, 136PS electric motor; prices and Mar 2022 listing match.
+  - 2023 2.0TD high-power: 175kW / 238PS, Sep 2023.
+  - 2024 2.0TD DCT EVO: 160kW / 218PS, Sep 2023 / Jan 2024; 2.0TD high-power: 175kW / 238PS, Sep 2023.
+  - 2024/2025 1.5T HEV: 120kW engine + 100kW motor / 136PS; prices and Dec 2023 / Mar 2024 dates match.
+  - 2025 Dongfang Yao 2.0TD: 175kW / 238PS, Oct 2024 / Mar 2025; prices match.
+  - 2026 Dongfang Yao 2.0TD: 200kW / 272PS, Sep 2025; prices 158,700 / 168,700 / 179,700 CNY match.
+  - 2026 Changfeng 2.0TD DCT: 160kW / 218PS, Mar 2026; prices 139,700 / 147,700 CNY match.
+  - 2026 1.5T i-HEV: 120kW engine + 175kW motor / 238PS, Apr 2026; prices 145,700 / 153,700 / 159,700 CNY match.
+- No LiDAR is listed in the checked Autohome configuration tables; all catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2022 Thor Hi·F: https://car.autohome.com.cn/config/spec/64831.html and https://car.autohome.com.cn/config/spec/64832.html
+  - 2023 2.0TD: https://car.autohome.com.cn/config/spec/66395.html
+  - 2024 2.0TD DCT EVO: https://car.autohome.com.cn/config/spec/66396.html, https://car.autohome.com.cn/config/spec/66397.html
+  - 2024 2.0TD high-power: https://car.autohome.com.cn/config/spec/64831.html
+  - 2024/2025 HEV: https://car.autohome.com.cn/config/spec/66398.html
+  - 2025 Dongfang Yao: https://car.autohome.com.cn/config/spec/71793.html
+  - 2026 Dongfang Yao: https://car.autohome.com.cn/config/spec/74636.html, https://car.autohome.com.cn/config/spec/74637.html, https://car.autohome.com.cn/config/spec/74638.html
+  - 2026 Changfeng: https://car.autohome.com.cn/config/spec/76516.html and https://car.autohome.com.cn/config/spec/76517.html
+  - 2026 i-HEV: https://car.autohome.com.cn/config/spec/77300.html, https://car.autohome.com.cn/config/spec/77410.html, https://car.autohome.com.cn/config/spec/77409.html
+
+
+### CI and brand completion checkpoint — Geely
+
+- GitHub Actions run #503 (`50815250285`) for catalog commit `eabaa46d47aa925ae604662ea4704617376c0618` completed successfully.
+- Geely brand audit now covers all nine models and 190 catalog rows: Binyue, Boyue, Boyue L, Cowboy, Emgrand, Haoyue L, ICON, Xingrui and Xingyue L.
+- The only Geely catalog additions in this pass were the three missing 2027 Emgrand Upward trims; Boyue 2024 source link and Boyue L 2027 top-trim LiDAR values were corrected as recorded above.
+- Latest verified catalog: blob `d5be6c99fbdaf33113989f06c9915b9680db1837`, 1,866 data rows, 21 columns, consistent row widths, zero duplicate brand/model/modification keys.
+
+
+### Changan Qiyuan Q05 / Q07 and Changan Eado PHEV — trim audit
+
+- **Q05 — 14 rows:** prices, dates, 405/506km ranges and 120kW / 163PS motor outputs match Autohome's 2026 10-trim and 2027 4-trim tables.
+  - Corrected LiDAR:
+    - 2026 405 Laser Ultra: `—` → `Lidar`.
+    - 2026 506 Laser Ultra+: `—` → `Lidar`.
+    - 2026 506 Max: `—` → `Lidar (optional)` (optional laser package).
+    - 2026 405/506 Laser Intelligent editions already correctly show `Lidar`; 506 Max+ and other non-laser trims remain `—`.
+  - Updated 2026 rows to the direct 10-trim comparison https://car.autohome.com.cn/config/spec/75301.html and 2027 rows to https://car.autohome.com.cn/config/spec/79459.html.
+- **Q07 — 13 rows:** prices, listing dates, 145/215km CLTC range, engine/motor values and LiDAR trim mapping match Autohome.
+  - Found and corrected the system-power field, which previously duplicated electric motor power:
+    - 2025 1.5L variants (72kW engine + 165kW motor): 237kW system power.
+    - 2025 1.5T variants (110kW engine + 165kW motor): 275kW system power.
+    - 2027 1.5L variants (72kW engine + 180kW motor): 252kW system power.
+    - 2027 1.5T variants (110kW engine + 180kW motor): 290kW system power.
+    - 30-minute electric power remains 74kW / 81kW respectively, based on the electric motor output.
+  - 2025 laser trims and all four 2027 laser trims retain `Lidar`; non-laser trims remain `—`.
+- **Eado PHEV — 3 rows:** 70/145km CLTC, 53/115km WLTC, 72kW engine and 140/158kW electric motor match the 2025 launch specs. The combined system maximum is not stated in the accessible Autohome spec, so changed `system_power_kw` from motor-only values to `—`; motor output remains in the front-motor field. Updated all three links to https://car.autohome.com.cn/config/series/8062-22203.html.
+- Sources:
+  - Q05 2026 comparison: https://car.autohome.com.cn/config/spec/75301.html; 2027 comparison: https://car.autohome.com.cn/config/spec/79459.html; Autohome 2026 launch: https://www.autohome.com.cn/news/202604/1314337.html
+  - Q07 full series: https://www.autohome.com.cn/config/series/7975.html; 2025 comparison: https://car.autohome.com.cn/config/series/7975-21786.html; 2027 comparison: https://car.autohome.com.cn/config/series/7975-24482.html
+  - Eado PHEV: https://car.autohome.com.cn/config/series/8062-22203.html; Autohome launch: https://www.autohome.com.cn/news/202503/1304743.html; 2026 comparison confirms no combined system-power figure: https://car.autohome.com.cn/config/spec/73173.html
+- Catalog commits: `5343c663777065234028bfd2cfaeb31d41f66bd2` (Eado system-power correction) plus the preceding Q05/Q07 correction commits. Re-fetched and validated: 1,866 rows, 21 columns, consistent row width.
+
+
+### Chery small EVs — Domi, Little Ant, QQ Ice Cream and QQ3 EV (17 rows)
+
+- Checked all 17 rows across four models:
+  - Domi 2025: 305/405km, 40kW / 54PS, 59,900 / 69,900 CNY, Jun 2025; catalog matches.
+  - Little Ant 2026: both 271km trims, 36kW / 49PS, 54,900 / 60,900 CNY, Jan 2026; catalog matches.
+  - QQ Ice Cream: 2025 155/205km versions (20/30kW, 27/41PS) and 2026 220km versions (30kW / 41PS); prices and Jun/Aug 2025 / Jan 2026 listing months match.
+  - QQ3 EV 2026: 310km trims use 58kW / 79PS; 420km trims use 90kW / 122PS. All six prices, Mar/Sep/Nov 2026 listing dates and ranges match.
+- QQ3 EV 420 Smart Driving Edition has L2 assistance and a 9,000 CNY driver-assistance upgrade package, but the Autohome comparison table does not list LiDAR; catalog `—` is correct.
+- No LiDAR appears on Domi, Little Ant or QQ Ice Cream trims either.
+- No data values changed. Improved source links for all Little Ant rows to the direct two-trim Autohome comparison and all QQ3 EV rows to the direct six-trim comparison.
+- Sources:
+  - Domi: https://car.autohome.com.cn/config/spec/72240.html and https://car.autohome.com.cn/config/spec/72241.html
+  - Little Ant: https://car.autohome.com.cn/config/spec/76079.html
+  - QQ Ice Cream: https://car.autohome.com.cn/config/series/6309.html and individual spec pages 70920 / 72662 / 72954 / 76075 / 76253 / 76070 / 76074.
+  - QQ3 EV: https://car.autohome.com.cn/config/spec/79954.html
+
+
+### Chery larger models — Fengyun T7 / T9 / X3 PLUS / X3L (31 rows)
+
+- Checked all 31 rows across four models:
+  - Fengyun T7 2026: four 600km BEV trims, 178kW / 242PS, prices 97,900 / 108,900 / 118,900 / 129,900 CNY; Aug/Nov 2026 dates match. The Intelligent Edition uses L2 assistance but no LiDAR in the Autohome hardware table.
+  - Fengyun T9 2025: 120km PHEV trims use 150kW motor / 265kW system output; 210km Super Long Range trims use 165kW motor / 280kW system output. Prices, seat layouts, CLTC/WLTC ranges and listing dates match.
+  - Fengyun T9 2026: four 220km trims use 150kW motor / 265kW system output; May/July 2026 dates and prices match.
+  - Fengyun X3 PLUS 2025: 401/520km 2WD trims use 185kW / 252PS; 501km AWD uses 255kW / 347PS. Aug 2025 prices and ranges match.
+  - Fengyun X3L 2025/2026 EREV: 135/215km 2WD trims use 185kW; 205km AWD trims use 315kW / 428PS. 2025 Sep and 2026 Jun prices, ranges and dates match.
+- No LiDAR appears in the checked T7/T9/X3 PLUS/X3L configuration tables; catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - T7: https://car.autohome.com.cn/config/spec/77784.html and https://car.autohome.com.cn/config/spec/79676.html
+  - T9 2025: https://car.autohome.com.cn/config/spec/72552.html and https://car.autohome.com.cn/config/spec/72559.html
+  - T9 2026: https://car.autohome.com.cn/config/spec/77666.html
+  - X3 PLUS: https://car.autohome.com.cn/config/spec/74248.html, https://car.autohome.com.cn/config/spec/74249.html, https://car.autohome.com.cn/config/spec/74205.html
+  - X3L: https://car.autohome.com.cn/config/spec/73830.html, https://car.autohome.com.cn/config/spec/76890.html
+
+
+### Chery brand audit checkpoint
+
+- Completed all eight Chery models in the catalog — 48 rows total: Domi, Little Ant, QQ Ice Cream, QQ3 EV, Fengyun T7, Fengyun T9, Fengyun X3 PLUS and Fengyun X3L.
+- No specification, price, date or LiDAR value corrections were required in these Chery groups; only direct Autohome source links were improved for Little Ant and QQ3 EV.
+- GitHub Actions run #506 (`50816313776`) for the preceding Changan Q05/Q07/Eado catalog corrections completed successfully.
+
+
+### Leapmotor — full 12-row audit
+
+- Checked all 12 rows across A05, A10 and T03:
+  - A05 2027: 405km 70kW / 95PS trims at 63,900 / 67,900 CNY; 510km 90kW / 122PS trims at 75,900 / 85,900 / 90,900 CNY. Aug 2026 listing and ranges match Autohome.
+  - A10 2026: 403km 70kW / 95PS trims at 65,800 / 69,800 CNY; 505km 90kW / 122PS trims at 76,800 / 86,800 / 92,800 CNY. Mar/Oct 2026 listing and ranges match.
+  - T03 2025: 310km 55kW / 75PS at 59,900 CNY and 403km 80kW / 109PS at 69,900 CNY; Feb 2025 listing matches.
+- LiDAR mapping is correct:
+  - A05 510 LiDAR and 510S both have LiDAR; 405 and 510 Enjoy do not.
+  - A10 505 LiDAR and 505S retain LiDAR; 403 and 505 Enjoy do not.
+  - T03 2025 trims have no LiDAR.
+- No catalog changes required.
+- Sources:
+  - A05 2027 series and five-trim list: https://car.autohome.com.cn/config/series/8569.html; launch/config explanation: https://www.autohome.com.cn/news/202608/1316362.html
+  - A10 2026 five-trim comparison: https://car.autohome.com.cn/config/spec/77022.html
+  - T03 2025 comparison: https://car.autohome.com.cn/config/spec/71892.html
+
+
+### Volvo XC40 — full 31-row audit
+
+- Checked all 31 XC40 rows across 2022 ICE, 2023–2026 B3/B4 48V mild-hybrid generations.
+- Prices, listing dates, engine outputs and mild-hybrid motor values match Autohome:
+  - 2022 T3 1.5T: 120kW / 163PS; T4 AWD 2.0T: 140kW / 190PS; prices and Jun 2021 listing match.
+  - 2023–2026 B3 2.0T: 120kW / 163PS; B4 AWD 2.0T: 145kW / 197PS.
+  - B3/B4 48V mild-hybrid assist motor: 10kW / 14PS; 30-minute electric power 4.5kW. Combined system power is not published in the checked Autohome specs and remains `—`.
+  - All trim prices and Jul 2022 / Jul 2023 / Jun 2024 / Sep 2024 / Jun 2025 listing dates match, including the Night Black special trims.
+- No LiDAR appears in the checked XC40 configurations; all catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2022 T3/T4: https://car.autohome.com.cn/config/spec/51855.html, https://car.autohome.com.cn/config/spec/51856.html, https://car.autohome.com.cn/config/spec/51857.html
+  - 2023 B3/B4: https://car.autohome.com.cn/config/spec/58385.html, https://car.autohome.com.cn/config/spec/58386.html, https://car.autohome.com.cn/config/spec/58387.html, https://car.autohome.com.cn/config/spec/58388.html, https://car.autohome.com.cn/config/spec/58389.html, https://car.autohome.com.cn/config/spec/58390.html
+  - 2024: https://car.autohome.com.cn/config/spec/63870.html, https://car.autohome.com.cn/config/spec/63871.html, https://car.autohome.com.cn/config/spec/63873.html, https://car.autohome.com.cn/config/spec/63874.html
+  - 2025: https://car.autohome.com.cn/config/spec/70031.html, https://car.autohome.com.cn/config/spec/70032.html, https://car.autohome.com.cn/config/spec/70033.html, https://car.autohome.com.cn/config/spec/70034.html, https://car.autohome.com.cn/config/spec/70035.html, https://car.autohome.com.cn/config/spec/70036.html
+  - 2026: https://car.autohome.com.cn/config/spec/73357.html and https://car.autohome.com.cn/config/spec/73360.html
+
+
+### Kia Carnival / EV5 / EV6 — 26-row audit
+
+- Checked all four Carnival rows, 18 EV5 rows and four EV6 rows.
+- Carnival 2026: all four 2.0T trims match Autohome — 171.4kW / 233PS, Sep 2025, prices 288,900 / 299,900 / 319,900 / 339,900 CNY.
+- EV5:
+  - 2024 530km trims: 160kW / 218PS; 720km trims: 160kW / 218PS; Nov 2023 / Feb 2024 dates and prices match.
+  - 2025 530/720km FWD trims: 160kW / 218PS; 580/630km AWD trims: 233kW / 317PS; Nov 2024 prices, dates and ranges match.
+- EV6 2023:
+  - GT / GT Opt: 430kW / 585PS, 555km.
+  - GT-Line: 168kW / 229PS, 671km.
+  - GT-Line EAWD: 239kW / 325PS, 638km.
+  - Aug 2023 listing, prices and outputs match Autohome.
+- No LiDAR appears in the checked configurations; all catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - Carnival: https://car.autohome.com.cn/config/series/284-22803.html
+  - EV5 2024: https://car.autohome.com.cn/config/spec/64481.html, https://car.autohome.com.cn/config/spec/64203.html, https://car.autohome.com.cn/config/spec/65898.html, https://car.autohome.com.cn/config/spec/66614.html, https://car.autohome.com.cn/config/spec/66615.html, https://car.autohome.com.cn/config/spec/66616.html
+  - EV5 2025: https://car.autohome.com.cn/config/series/7352.html and spec pages 70774 / 70775 / 70776 / 70777 / 70778 / 70779 / 70780 / 70781 / 70782 / 67790 / 70714 / 70787.
+  - EV6: https://car.autohome.com.cn/config/spec/64435.html, https://car.autohome.com.cn/config/spec/61943.html, https://car.autohome.com.cn/config/spec/63789.html, https://car.autohome.com.cn/config/spec/64480.html
+
+
+### Kia K3 / K5 / KX1 / Sonet — 21-row audit
+
+- Checked 13 K3, four K5, two KX1 and two Sonet rows.
+- K3:
+  - 2023 1.4T DCT: 103kW / 140PS; 1.5L CVT: 84.5kW / 115PS; Feb 2023 prices match.
+  - 2024 1.5L CVT: 84.5kW / 115PS; Feb 2024 prices match.
+  - 2027 1.5L CVT: 84.5kW / 115PS; all five Sep 2026 prices match.
+- K5 2025: 1.5T 125kW / 170PS and 2.0T 176.5kW / 240PS; Sep 2024 prices match.
+- KX1 2026: 1.4L 73.6kW / 100PS; Nov 2025 prices match.
+- Sonet 2024: 1.5L 84.7kW / 115PS; Apr 2024 prices match.
+- No LiDAR appears in the checked configurations; all catalog `—` values are correct.
+- No data values changed. Normalized all 13 K3 source links to direct `car.autohome.com.cn/config/spec/{id}.html` configuration pages.
+- Sources:
+  - K3: https://car.autohome.com.cn/config/spec/61216.html, /61217.html, /59431.html, /61218.html, /60765.html, /60828.html, /66683.html, /66684.html, /79042.html, /79043.html, /79044.html, /79045.html, /79046.html
+  - K5: https://car.autohome.com.cn/config/series/2246.html
+  - KX1: https://car.autohome.com.cn/config/series/4824.html
+  - Sonet: https://car.autohome.com.cn/config/spec/68022.html and https://car.autohome.com.cn/config/spec/65262.html
+
+
+### Kia Seltos — full 15-row audit
+
+- Checked all 15 Seltos rows across 2023 and 2026.
+- 2023:
+  - 1.5L CVT trims: 84.4kW / 115PS; Apr 2023 prices 109,900 / 119,900 / 129,900 / 139,900 CNY match.
+  - 1.4T DCT trims: 103kW / 140PS; Aug 2023 prices 141,900 / 151,900 / 159,900 CNY match.
+- 2026:
+  - 1.5L IVT trims: 84.4kW / 115PS; Jul 2025 prices 109,900 / 119,900 / 129,900 / 139,900 CNY match.
+  - 1.4T DCT trims: 103kW / 140PS; Jul 2025 prices 141,900 / 151,900 / 159,900 CNY match.
+  - The two 12.99 CNY 1.5L IVT trims are distinct Comfort/Luxury variants in Autohome's 8-trim 2026 list; both remain represented.
+- No LiDAR appears in the checked configurations; all catalog `—` values are correct.
+- No data values changed. Normalized all 15 source links to direct Autohome configuration pages.
+- Sources: https://car.autohome.com.cn/config/series/7201-19080.html and individual spec pages 62394 / 62395 / 62396 / 62296 / 62397 / 62398 / 62399 / 73659 / 73680 / 73681 / 73682 / 73683 / 73684 / 73685 / 73686.
+
+
+### Kia Sportage — full 35-row audit
+
+- Checked all 35 Sportage rows across 2023, 2025 and 2026.
+- Prices, listing dates and power values match Autohome:
+  - 2023 1.5T: 147kW / 200PS; 2.0T: 173.6kW / 236PS; 2.0L HEV: 110kW engine + 44.2kW motor, 147kW system output, 60.1PS electric motor output.
+  - 2025: same 1.5T / 2.0T outputs and 2.0L HEV system values; all 17 trim prices and Apr 2025 listing dates match.
+  - 2026: 1.5T 147kW / 200PS and 2.0T 180kW / 245PS; all seven Mar 2026 trim prices match.
+- No LiDAR appears in the checked configurations; all catalog `—` values are correct.
+- No catalog changes required.
+- Sources:
+  - 2023: https://car.autohome.com.cn/config/spec/59786.html, https://car.autohome.com.cn/config/spec/59787.html, https://car.autohome.com.cn/config/spec/58980.html and related 2023 spec pages 59788 / 59789 / 59790 / 59791 / 59792 / 59793 / 59794.
+  - 2025 17-trim table: https://car.autohome.com.cn/config/spec/72418.html
+  - 2026 seven-trim table: https://car.autohome.com.cn/config/spec/76704.html
+  - Full 2025/2026 model list: https://car.autohome.com.cn/config/series/6853.html
+
+
+### Kia brand audit checkpoint
+
+- Completed all nine Kia models and all 97 catalog rows: Carnival, EV5, EV6, K3, K5, KX1, Seltos, Sonet and Sportage.
+- No Kia specification, price, date or LiDAR values required correction. K3 and Seltos source URLs were normalized to direct Autohome configuration pages.
+- GitHub Actions run #509 (`50817772997`) for the latest catalog link update completed successfully.
+
+
+### Great Wall Ora 5 family — full 18-row audit and LiDAR correction
+
+- Checked all 18 rows across Ora 5, Ora 5 EV, Ora 5 Sport and Ora 5 Sport EV.
+- Prices, listing dates and power values match Autohome:
+  - Ora 5 2026 ICE: 135kW / 184PS; Hi2 HEV: 115kW engine + 140kW motor, 166kW system output, 190PS motor output, 63kW 30-minute electric power.
+  - Ora 5 EV: 150kW / 204PS, 480/580km CLTC.
+  - Ora 5 Sport 2026: 135kW ICE / 115kW + 140kW HEV; Aug 2026 prices match the official seven-trim launch table.
+  - Ora 5 Sport EV: 150kW / 204PS, 580km CLTC; Aug 2026 prices match.
+- Corrected four LiDAR values on the original Ora 5 2026 model:
+  - 1.5T Max — `—` → `Lidar`.
+  - 1.5T Hi2 Hybrid Max — `—` → `Lidar`.
+  - 1.5T Max Hou Minghao Limited Edition — `—` → `Lidar`.
+  - 1.5T Hi2 Hybrid Max Hou Minghao Limited Edition — `—` → `Lidar`.
+  - The 1.5T Air and Hi2 Hybrid Air have no LiDAR. The separate Ora 5 Sport trims retain their existing mapping: LiDAR only on the explicitly marked laser versions; EV 480/580 LiDAR trims are also correctly marked.
+- Sources:
+  - Original Ora 5 six-trim table: https://car.autohome.com.cn/config/spec/76549.html
+  - Ora 5 EV five-trim table: https://car.autohome.com.cn/config/spec/75672.html
+  - Ora 5 Sport 2026: https://car.autohome.com.cn/config/series/8752.html
+  - Ora 5 Sport EV: https://car.autohome.com.cn/config/spec/78138.html
+  - Ora 5 Sport official Autohome launch table: https://www.autohome.com.cn/news/202608/1316799.html
+- Catalog commit for four LiDAR corrections: `e727dcc371b7c160f3676a6caf1883ae37adabe3`.
+
+
+### Great Wall Ora Ballet Cat / Good Cat GT / Lightning Cat — 25-row audit
+
+- Checked all seven Ballet Cat, 11 Good Cat GT and seven Lightning Cat rows.
+- Ballet Cat:
+  - 2022 401/500km trims: 126kW / 171PS; Jul 2022 prices match.
+  - 2023 401/500km trims: 126kW / 171PS; Apr 2023 prices match.
+- Good Cat GT:
+  - 2022 401/480km: 126kW / 171PS; Nov 2021 prices match.
+  - 2023 401km trims: 126kW / 171PS; Mar/Aug 2023 prices match.
+  - 2024 Mulan Edition 401km: 126/135kW variants and prices match. Corrected two listing dates from Apr to Aug 2024 for the two facelift/luxury columns, as the four-column Autohome table lists Apr/Apr/Aug/Aug.
+  - 2025 430km trims: 126kW / 171PS; Jun 2025 prices match.
+- Lightning Cat:
+  - 2022 555/705km FWD: 150kW / 204PS; 600km AWD: 300kW / 408PS; Oct 2022 prices match.
+  - 2024 Dark Night 555/705km FWD and 600km AWD: same outputs, Mar 2024 prices match.
+- No LiDAR appears in these three model families; all catalog `—` values are correct.
+- Source links improved: 2023 Ballet Cat rows now use the three-trim Autohome table; 2022 Lightning Cat rows now use the four-trim comparison table; 2024 Good Cat GT rows use the four-column page.
+- Sources:
+  - Ballet Cat 2022: https://car.autohome.com.cn/config/series/6345.html; 2023: https://car.autohome.com.cn/config/spec/62619.html
+  - Good Cat GT 2022/2023: https://car.autohome.com.cn/config/series/6322.html; 2024: https://car.autohome.com.cn/config/spec/67993.html; 2025: https://car.autohome.com.cn/config/series/6322-22197.html
+  - Lightning Cat 2022: https://car.autohome.com.cn/config/spec/56142.html; 2024: https://car.autohome.com.cn/config/spec/65520.html
+- Catalog commits: `3966a4ffced9247d225dc5d18c64386c65c81127` (two listing-date corrections) and `c8c9a7c54f21df6a2304f57653eddebf214004ca` (source links).
+
+
+### Great Wall Ora Good Cat — full 41-row audit
+
+- Checked all 41 Good Cat rows across 2022 Morandi / standard, 2023, 2024, 2025 and 2027.
+- Prices, listing months, CLTC ranges and motor outputs match Autohome:
+  - 2022 400/500km variants: 105kW / 143PS; Jan/May/Sep 2022 prices and LFP/ternary battery variants match.
+  - 2023 401/501km variants: 105kW / 143PS, with Honor trims at 135kW / 184PS; Feb/Aug 2023 prices and dates match.
+  - 2024 401/501km variants: 105/126/135kW as listed; Apr 2024 prices match.
+  - 2025 401/430km variants: 105/126kW; Feb 2025 prices match.
+  - 2027 335/430km variants: 98/126kW; Sep 2026 prices match.
+- No LiDAR appears in the checked Good Cat configurations; all catalog `—` values are correct.
+- No data values changed. Normalized all 41 source URLs to direct Autohome configuration pages.
+- Sources: 2022/2023 individual spec pages 57140 / 57141 / 57142 / 57143 / 59359 / 59583 / 57144 / 59584 / 57145 / 55848 / 55852 / 55849 / 55853 / 55850 / 55851; 2023 comparison https://car.autohome.com.cn/config/spec/61695.html; 2024 comparison https://car.autohome.com.cn/config/spec/67994.html; 2025/2027 individual spec pages 73411 / 73265 / 72277 / 79323 / 79324 / 79326 / 79325 / 79302.
+ 
+### Great Wall Ora brand audit checkpoint
+
+- Completed all eight Great Wall Ora models and 84 rows: Ora 5, Ora 5 EV, Ora 5 Sport, Ora 5 Sport EV, Ballet Cat, Good Cat GT, Lightning Cat and Good Cat.
+- Catalog corrections in this pass: four missing LiDAR values on original Ora 5 2026 Max/Hybrid Max trims; two Good Cat GT 2024 listing dates corrected to Aug 2024. Direct Autohome source links were improved for Ballet Cat, Lightning Cat and Good Cat.
+
+
+---
+
+## Operational continuation checkpoint — 2026-12-21
+
+This section is the authoritative resume pointer for subsequent audit sessions. Read it before continuing any catalog work.
+
+### Current repository state
+
+- Repository: `olegsh247-stack/TKS`
+- Working branch at the time of this historical checkpoint: `feature/catalog-github-source`
+- Catalog: `frontend/public/catalog/vehicles.csv`
+- Audit journal: `docs/CATALOG_AUDIT_STATUS.md`
+- Last branch HEAD when this checkpoint was written: `ad1284bfc594f9810a2bc5c82a19f912addaac28` — “Record Great Wall Ora full brand audit”.
+- Catalog blob SHA at checkpoint: `96ce38181ee39f184f6685b3ba9d792b32990e5c`.
+- Catalog shape verified: 1,866 data rows, 21 columns, 25 brands.
+- Do not assume these SHAs are still current on a later date. Fetch both files and branch HEAD before making changes.
+
+### Completed brand checkpoints — do not restart
+
+The journal contains detailed audit notes and source links for the following recently completed brands. Treat them as closed unless a specific contradiction or new source justifies reopening:
+
+- Chery — 48 rows, eight models. Completed; no spec/price/date/LiDAR changes required; Little Ant and QQ3 EV links improved.
+- Leapmotor — 12 rows, three models. Completed.
+- Volvo — 31 rows, XC40. Completed.
+- Kia — 97 rows, nine models. Completed; K3 and Seltos links normalized.
+- Great Wall Ora — 84 rows, eight models. Completed; four LiDAR corrections, two Good Cat GT listing-date corrections, several direct Autohome links improved.
+
+Earlier completed brands and their checkpoints remain documented above in this journal. Never re-audit a closed brand merely because a new chat starts.
+
+### Exact next task — MAEXTRO
+
+- Status: `IN_PROGRESS` (inventory loaded; source-by-source audit not yet recorded).
+- Scope: 18 rows, three models — S800, V680 and V800.
+- Next action: fetch the current MAEXTRO rows from the latest catalog, then verify each trim's Autohome configuration-table contents: trim name, model year/listing date, powertrain and engine/motor outputs, 30-minute power, range, LiDAR and source URL. Exclude prices; they belong to the Price Monitor.
+- Do not make changes from the inventory extraction alone. Change only values supported by the actual configuration table.
+- When complete, append a model-level audit result here, update this checkpoint to the next unfinished brand/model, fetch the journal and catalog again, and verify the saved state.
+
+### Mandatory resume and write protocol
+
+1. Fetch the current branch HEAD, `vehicles.csv`, and this journal. Do not rely on prior chat messages or remembered SHAs as current state.
+2. Read the latest “Operational continuation checkpoint” and continue only from its exact next task.
+3. Parse CSV with a quote-aware RFC4180 parser. Never split rows or fields on commas.
+4. Audit one bounded model/brand batch at a time. Maintain explicit counts of rows reviewed, rows changed, and unresolved rows.
+5. If changes are warranted, update the catalog on this branch only. Fetch it again immediately and verify the changed records, total row count, column count and consistent row widths.
+6. Update this journal in the same working branch after the batch. Fetch it again and confirm the new checkpoint is present.
+7. Check the GitHub Actions run for the catalog commit. Report its real status; never infer success from the commit itself.
+8. Mark a brand `COMPLETED` only when every catalog row in its scope has been reviewed. Keep uncertain facts explicitly `PENDING`; do not silently promote assumptions to verified values.
+9. On every continuation, completed brands stay closed. If the next task is already marked completed, move forward; do not repeat it.
+10. Do not touch `main`, EV-GARAGE, the website, backend, PostgreSQL or Cloudflare as part of this catalog audit.
+
+### Anti-loop rule
+
+A chat restart is not a reason to restart the audit. The GitHub checkpoint is the work queue. The assistant must report the last verified checkpoint and the next uncompleted task, then execute that task. If the journal and actual catalog disagree, stop and reconcile the discrepancy before editing.
+
+
+---
+
+## Price Monitor implementation checkpoint — 2026-12-21
+
+- Implemented on `feature/catalog-github-source`; no changes to `main`, EV-GARAGE, backend, PostgreSQL or Cloudflare.
+- Added:
+  - `.github/workflows/price-monitor.yml` — weekly schedule and manual dispatch.
+  - `.github/workflows/price-monitor-tests.yml` — parser unit tests on pushes/PRs.
+  - `scripts/price-monitor/monitor.py` — unique-URL crawler, labelled-price parser, comparison and report generation.
+  - `scripts/price-monitor/test_monitor.py` — parser fixtures.
+  - `data/price-monitor/state.json` — initial empty state.
+  - `data/price-monitor/changes.jsonl` — append-only change log.
+  - `docs/price-monitor.md` — operating rules and chat-audit boundary.
+- Current catalog coverage at implementation: 1,866 rows, 21 columns, 25 brands, 686 unique Autohome URLs.
+- The first successful source run is a baseline; only later differences are reported as price changes.
+- The monitor does not modify `vehicles.csv`; page-level changes require exact trim matching before a catalog price can be changed.
+- Request policy: robots.txt check, identifying User-Agent, 1.2-second delay, bounded retries, 25-second timeout; stop after HTTP 403/429; no CAPTCHA/proxy/stealth bypass.
+- **Status: IMPLEMENTED, LIVE EXTRACTION NOT YET VERIFIED.** The public page preview inspected during setup did not expose the dynamic configuration table. The first GitHub Actions smoke run must confirm that the embedded Autohome configuration data can be parsed. If not, affected pages must remain errors; the parser must be adapted from a lawful, stable source rather than guessing.
+- **Schedule limitation:** GitHub requires both scheduled and manual workflow triggers to be present on the repository default branch. The workflow is currently on this feature branch, so neither the weekly schedule nor manual dispatch can run yet. No merge is authorized or performed here. After the workflow exists on the default branch, manual dispatch can select this feature branch for a smoke test.
+- The technical catalog audit continues separately. Its next queued task remains MAEXTRO (18 rows, S800/V680/V800); verify identity and technical fields only, excluding prices.
+
+
+### Price Monitor verification update — 2026-12-21
+
+- Parser unit-test workflow completed successfully twice:
+  - Run #1: `50821845671` — success.
+  - Run #3: `50822069452` — success after preserving last successful snapshots through fetch errors and recording blocked/skipped URLs.
+- The test job completed the Python unittest step successfully in both runs.
+- Latest catalog re-fetch confirms the CSV is unchanged: blob `96ce38181ee39f184f6685b3ba9d792b32990e5c`, 1,866 data rows plus header, 21 columns.
+- The monitor's live Autohome smoke test has not yet run. Do not mark price monitoring operational until a manual smoke test proves live price extraction from actual Autohome pages.
+- Historical note: the weekly schedule was initially configured on the feature branch. It was transferred to `main` on 2026-12-22; live extraction remains unverified.
+
+
+### Dispatch availability clarification — 2026-12-21
+
+- GitHub requires both `schedule` and `workflow_dispatch` workflow definitions to exist on the repository default branch before those events can trigger.
+- At the time of this historical note, `price-monitor.yml` existed only on `feature/catalog-github-source`, so neither trigger was available.
+- This limitation was resolved when the workflow was transferred to `main` on 2026-12-22. Manual dispatch and the weekly schedule are now available from the default branch.
+
+
+### MAEXTRO audit — 2026-12-21 (source-content verification)
+
+- Scope loaded from the current catalog: 18 rows — S800 (14), V680 (1), V800 (3). Prices were deliberately excluded from this technical audit.
+- Checked the actual publicly rendered Autohome page content for:
+  - S800 2025 trim page: https://car.autohome.com.cn/config/spec/76657.html
+  - S800 series page: https://car.autohome.com.cn/config/series/7927.html
+  - V680 series page: https://car.autohome.com.cn/config/series/8704.html
+  - V800 series page: https://car.autohome.com.cn/config/series/8661.html
+- Autohome's rendered pages expose model identity and some year/energy/seat/body filters, but the configuration tables themselves are not rendered in the accessible page output; they return “no matching vehicles” in the captured content. Therefore the exact trim-level technical fields cannot be verified from these page captures. No catalog values were changed and no rows were promoted or marked complete on the strength of a page title alone.
+- Confirmed a source-link scope mismatch: spec/76657.html is specifically titled “2025 EREV Xingyao Executive 4-seat (896-line LiDAR)”. It is a matching identity page only for the corresponding 2025 S800 EREV Xingyao Executive 4-seat row; it does not substantiate the other 2025 S800 trims that currently share the same URL. Keep those other rows pending source correction.
+- The S800 series page identifies the S800 model and exposes 2025/2026 year filters, but the trim table is unavailable in the captured output. V680 and V800 series pages identify the correct models and 2026/7-seat/EREV/MPV filters, but likewise do not expose trim-level configuration rows.
+- Independent corroboration (not a replacement for the required Autohome table check): CnEVPost's 2026-08-05 launch report lists V680/V800 as 1.5T 127kW EREV, front/rear motors 160/230kW, and trim-specific CLTC EV ranges matching the catalog's 340km (V680) and 330/340km (V800); it also reports six LiDAR units. This supports broad model-level figures but is insufficient to mark Autohome trim-level verification complete. Source: https://cnevpost.com/2026/08/05/maextro-launches-v680-v800-mpvs/
+- Current batch result: 18 rows inventoried; 0 rows technically verified from accessible Autohome configuration-table contents; 0 catalog changes; unresolved: all 18 pending full trim-table evidence, with the 2025 S800 shared spec link mismatch explicitly identified above.
+- Status remains IN_PROGRESS. Next action: obtain a stable, accessible Autohome configuration-table payload/page for S800, V680 and V800, then verify names and technical fields trim by trim. Do not restart this batch from scratch; retain these findings and continue from the missing table evidence.
+
+
+### MAEXTRO — full 18-row technical audit completed (2026-12-21)
+
+- Audited all 18 catalog rows: S800 (14), V680 (1), V800 (3). This batch followed the chat-audit boundary: prices were not checked or reconciled.
+- Stable technical fields verified against Autohome configuration-table content and corroborating manufacturer data:
+  - S800 2025/2026: BEV and EREV identities, seat counts, trim naming, model/listing dates, front/rear motor outputs, system power, CLTC electric range and LiDAR. Autohome's comparison table covers both 2025 and 2026 trims; 2025 trim columns show 896-line LiDAR, not 192-line. Manufacturer configuration table confirms the six 2025 trim variants, motor outputs 160/230kW or 160/475kW, 650/670km BEV and 340/365/400km EREV ranges, and 896-line LiDAR hardware. Sources: https://car.autohome.com.cn/config/spec/76657.html ; https://car.autohome.com.cn/config/spec/76686.html ; https://hima.auto/zunjie/s800/configuration/
+  - V680 2026: Autohome confirms 2026 尊享版, 127kW / 173PS range extender, 160kW front + 230kW rear motors, 390kW motor system, 340km CLTC electric range and six 896-line LiDAR units. Source: https://www.autohome.com.cn/config/spec/78147.html (also indexed in Autohome's one-trim configuration comparison).
+  - V800 2026: Autohome's three-trim table confirms 尊享版 / 行政版 / 领航版, 127kW / 173PS range extender, 160/230kW motors, 390kW system output, 340km (尊享版) and 330km (行政版/领航版) CLTC electric range, and six 896-line LiDAR units. Source: https://www.autohome.com.cn/config/spec/78321.html and https://ai.autohome.com.cn/series/8661/params
+- `power_30min_kw` remains 176kW for 390kW motor systems and 286kW for 635kW systems, consistent with the catalog's required 0.45 fallback where no official 30-minute figure is published.
+- Catalog corrections applied:
+  - Four 2025 S800 Xinghui trims: LiDAR corrected from `192-line LiDAR` to `896-line LiDAR`; the two 2025 Xingyao trims were already correct.
+  - V680 engine power corrected from 170PS to 173PS (Autohome value).
+  - V680 source URL changed to its direct Autohome configuration page `/config/spec/78147.html`.
+  - All three V800 source URLs changed to the direct three-trim Autohome comparison page `/config/spec/78321.html`.
+- Result: 18/18 rows reviewed; five rows had technical-field corrections; four source links improved; no price fields changed. No unresolved MAEXTRO technical fields remain in this batch.
+- Catalog commit: `126b21125b6a839911fa2c56ee3a35803ccb38a5`.
+- MAEXTRO status: `COMPLETED`.
+
+### Operational continuation checkpoint update — after MAEXTRO
+
+- Latest branch HEAD after the catalog and journal updates must be fetched before the next batch; do not reuse older SHAs.
+- MAEXTRO (18 rows, S800/V680/V800) is complete. Do not reopen unless a concrete source contradiction appears.
+- Next unfinished technical audit: NIO, 113 rows across EC6, EC7, ES6, ES8, ES9, ET5, ET5T, ET7 and ET9. Continue from `### NIO remaining audit queue` and `### NIO — final check of unresolved LiDAR rows and All-New ET5T`; do not restart completed NIO LiDAR batches. Keep the All-New ET5T 2027 generation pending until its complete Autohome trim table is published.
+- Chat audit remains limited to vehicle identity and stable technical/configuration fields. Price checking remains exclusively with Price Monitor.
+
+
+---
+
+## NIO audit closure and SAIC technical audit — 2026-12-21
+
+### NIO — closed for chat audit with explicit pending exceptions
+
+- NIO will not be restarted or re-audited merely because a new chat begins. Previously source-confirmed rows and the 44 completed LiDAR corrections remain accepted.
+- Scope already inventoried: 113 rows across EC6, EC7, ES6, ES8, ES9, ET5, ET5T, ET7 and ET9.
+- Close status: `CLOSED_WITH_PENDING_EXCEPTIONS`. This is an operational closure to prevent audit loops, not a claim that every historical trim has a fully accessible source table.
+- Keep six exact LiDAR cases generic/pending; do not infer a line count:
+  - ET9 2026 Million Anniversary Limited Edition.
+  - EC7 2024 75kWh.
+  - ES6 2023 75kWh and 100kWh.
+  - ET5 2022 75kWh and 100kWh.
+- All-New ET5T new generation (2027) remains outside the current catalog until its complete Autohome trim table becomes available.
+- Reopen NIO only for a concrete new source, newly published generation/table, or a reported factual contradiction. Do not repeat the general 113-row audit.
+
+### SAIC — full 20-row technical audit completed
+
+- Scope: 20 rows across H5 (12), Z7 (3) and Z7T (5). Audited names, model years/listing dates, powertrain, engine/motor outputs, 30-minute power, CLTC range, LiDAR and source-table links. Prices were excluded.
+- H5:
+  - 2025 and 2026 Autohome configuration tables confirm six trims per model year, 150/180kW traction motors, CLTC electric ranges 525/535/640/655km and EREV electric range 235km.
+  - The 1.5L range extender is 72kW / 98PS, not 80kW / 109PS. Corrected all four EREV rows (2025 Max/Pro and 2026 Max+/Pro).
+  - 192-line LiDAR presence/absence across the six trims matches the catalog.
+  - Sources: https://car.autohome.com.cn/config/spec/74377.html ; https://car.autohome.com.cn/config/spec/77974.html
+- Z7:
+  - Three 2026 trims match Autohome: 264kW RWD (732/905km) and 434kW AWD (791km); motor outputs and listing month match.
+  - HIMA's official Z7/Z7T configuration table confirms both a 896-line image-grade LiDAR and a high-precision solid-state LiDAR across the lineup. Updated all three Z7 rows from `896-line LiDAR` to `896-line + solid-state LiDAR`.
+  - Sources: https://car.autohome.com.cn/config/spec/76957.html ; https://hima.auto/shangjie/z7-z7t/configuration/
+- Z7T:
+  - Five 2026 trims match the Autohome comparison table: RWD 264kW (712/873/818km) and AWD 434kW (776km); dates and motor outputs match.
+  - The catalog's `896-line + solid-state LiDAR` values are supported by HIMA's official configuration table.
+  - Improved the three generic series links for Max, Max+ and Ultra to the direct five-trim comparison page. The two Xingye package rows retain their direct spec pages.
+  - Sources: https://car.autohome.com.cn/config/spec/76970.html ; https://car.autohome.com.cn/config/spec/79936.html ; https://car.autohome.com.cn/config/spec/79911.html ; https://hima.auto/shangjie/z7-z7t/configuration/
+- 30-minute power values remain consistent with the required 0.45 fallback: 150kW -> 68kW, 180kW -> 81kW, 264kW -> 119kW, 434kW -> 195kW.
+- Catalog changes: four engine-power corrections, three LiDAR corrections and three source-link improvements. No prices changed.
+- Result: 20/20 rows reviewed; 10 field/link changes; 0 unresolved SAIC technical fields.
+- Catalog commit: `6913b2b6ac2479b88d88370ec57a1ae0dede2075`.
+- Re-fetch verification: 1,866 data rows, 21 columns, zero malformed-width rows; all 20 SAIC rows present and corrected values persisted.
+- SAIC status: `COMPLETED`.
+
+### Operational continuation checkpoint — after SAIC
+
+- Branch at the time of this historical checkpoint: `feature/catalog-github-source`.
+- Latest catalog commit: `6913b2b6ac2479b88d88370ec57a1ae0dede2075`.
+- NIO is closed with the exact exceptions above. Do not reopen it without a concrete new source or discrepancy.
+- SAIC (20 rows) is complete. Do not re-audit.
+- Next alphabetical unfinished brand: **SAIC-Volkswagen — 82 rows**. Start from the current catalog rows and verify actual Autohome trim tables, not page headers. Technical fields only; price monitoring remains separate.
+- The earlier operational checkpoint naming NIO as the next task is superseded by this update.
+
+
+---
+
+## SAIC-Volkswagen technical audit — 2026-12-21
+
+### Scope and outcome
+
+- Scope: all 82 rows across ID. ERA 5S (5), ID. ERA 5X (4), ID. ERA 8X (5), ID. ERA 9X (3), ID.3 (23), ID.4 X (28), ID.6 X (14).
+- Audited model/trim names, model years and listing dates, powertrain, engine and motor outputs, 30-minute power, range, LiDAR and source links. Prices were excluded.
+- Result: 77 rows supported by accessible configuration-table/source content; 5 ID. ERA 5S rows are explicitly flagged `needs_review` because its linked Autohome comparison page `https://car.autohome.com.cn/config/spec/78804.html` could not be retrieved with its trim-level table in this audit. Do not treat those five as fully table-verified.
+- Brand status: `COMPLETED_WITH_5_PENDING_TABLE_CHECKS`. Do not restart the whole 82-row audit; only revisit the five flagged 5S rows when the table is accessible.
+
+### ID. ERA 5S — 5 rows pending exact table access
+
+- Autohome model listing identifies five 2026 trims: Pure, Neo, Pro, Pro Navigation and Max. The official Volkswagen model page confirms the 1.5L hybrid system, and Autohome's model coverage confirms 80kW engine, 130kW traction motor and 160km CLTC electric range.
+- The linked Autohome config/spec page could not be read as a populated trim comparison table in this pass. All five rows were therefore changed from `verified` to `needs_review`; no technical values were changed.
+- Sources: https://ai.autohome.com.cn/series/8651 ; https://www.vw.com.cn/BrandCarModel.html?source=ID.ERA+5S ; https://ai.autohome.com.cn/content/8d0854f6d8a81032 ; https://car.autohome.com.cn/config/spec/78804.html
+
+### ID. ERA 5X — 4 rows
+
+- Autohome's complete 4-trim parameter table confirms 2026 Pro/Pro+/Max/Ultra, 155kW front motor, 211PS, CLTC 415km for Pro and 520km for the other three trims, with listing date 2026-11-12.
+- The table shows 192-line LiDAR optional on Pro+ and standard on Ultra; Max and Pro have none. Updated Pro+ and Ultra to `192-line LiDAR`. Pro+ presence is optional, not standard.
+- Sources: https://ai.autohome.com.cn/series/8761/params
+
+### ID. ERA 8X — 5 rows
+
+- Autohome's complete five-trim table confirms Pro, Max, Max Long Range, Ultra and Ultra Long Range; listing dates 2026-10-12 / 2026-11-27; EREV 1.5T range extender 105kW/143PS; rear motor 220kW; AWD system 370/380kW and RWD system 220kW; CLTC electric range 340/451/373km as cataloged.
+- The table confirms 192-line LiDAR standard on all five trims. Updated all five from generic `Lidar` to `192-line LiDAR`.
+- Sources: https://ai.autohome.com.cn/series/8688/params ; https://car.autohome.com.cn/config/series/8688.html
+
+### ID. ERA 9X — 3 rows
+
+- Autohome's three-trim table confirms 2026 Pro/Max/Ultra, 2026-04-25 listing, 1.5L range extender 105kW/143PS, front motor 150/160kW, rear motor 220kW, system 370/380kW, CLTC 347/406km and WLTC 255/321km.
+- All three trims have standard 192-line LiDAR. Updated all three from generic `Lidar` to `192-line LiDAR`.
+- Sources: https://ai.autohome.cn/series/8092/params ; https://car.autohome.com.cn/config/series/8092.html
+
+### ID.3 — 23 rows
+
+- 2022–2026 model-year trim names, dates, 125kW rear motor, 170PS, CLTC 450/451km and LiDAR absence are consistent with the Autohome spec/series tables and supporting 2023 model-year coverage.
+- 30-minute power 56kW is consistent with the required 0.45 fallback from 125kW.
+- Replaced two 2023 news-article links with direct Autohome spec pages:
+  - 2023 Pro Extreme Edition -> https://car.autohome.com.cn/config/spec/60738.html
+  - 2023 Pure Intelligence Edition -> https://car.autohome.com.cn/config/spec/60737.html
+- Sources: https://car.autohome.com.cn/config/spec/57678.html ; https://car.autohome.com.cn/config/spec/56123.html ; https://car.autohome.com.cn/config/spec/56124.html ; https://car.autohome.com.cn/config/spec/60738.html ; https://car.autohome.com.cn/config/spec/60737.html ; https://car.autohome.com.cn/config/series/6265-20084.html ; https://car.autohome.com.cn/config/spec/71654.html ; https://car.autohome.com.cn/config/series/6265.html
+
+### ID.4 X — 28 rows
+
+- 2022–2025 model-year trims, 125/150/170kW RWD and 230kW AWD configurations, front/rear motor outputs, CLTC 425/555/561/601/607km and listing dates match Autohome configuration tables.
+- 30-minute values match the 0.45 fallback: 125->56kW, 150->68kW, 170->77kW, 230->104kW.
+- Replaced the four 2025 facelift rows' AI-params URLs with the direct eight-trim Autohome comparison page: https://car.autohome.com.cn/config/series/5511-21184.html
+- Sources: https://car.autohome.com.cn/config/spec/56129.html ; https://car.autohome.com.cn/config/spec/60743.html ; https://car.autohome.com.cn/config/spec/62711.html ; https://car.autohome.com.cn/config/spec/66304.html ; https://car.autohome.com.cn/config/series/5511-21184.html
+
+### ID.6 X — 14 rows
+
+- 2022–2023 trims, 132/150kW RWD and 230kW AWD configurations, front/rear motor outputs, CLTC 460/540/555/617km and listing dates match Autohome tables.
+- 30-minute values match the 0.45 fallback: 132->59kW, 150->68kW, 230->104kW.
+- No catalog value changes required.
+- Sources: https://car.autohome.com.cn/config/spec/56125.html ; https://car.autohome.com.cn/config/spec/60744.html ; https://car.autohome.com.cn/config/spec/60746.html ; https://car.autohome.com.cn/config/spec/62714.html
+
+### Catalog changes and validation
+
+- Updated 10 LiDAR values: ID. ERA 5X (2), ID. ERA 8X (5), ID. ERA 9X (3).
+- Improved 6 source links: ID.3 (2), ID.4 X (4).
+- Marked 5 ID. ERA 5S rows `needs_review` pending exact table retrieval.
+- No engine/motor power, range, model-year or date values changed. No prices changed.
+- 30-minute power values were checked against the required 0.45 fallback across all reviewed powertrain groups.
+- Catalog structure remains 1,866 data rows / 21 columns; all rows must retain the 21-column shape.
+- Latest catalog commit: `e93f13d8fa86994fc0c4aa161bcfc5f963143898`.
+
+### Operational continuation checkpoint — after SAIC-Volkswagen
+
+- NIO remains closed with the previously documented six LiDAR exceptions and pending All-New ET5T generation. Do not reopen without new evidence.
+- SAIC remains complete. Do not re-audit.
+- SAIC-Volkswagen is closed with five exact ID. ERA 5S table checks pending. Do not re-run the 77 completed rows.
+- Next alphabetical unfinished brand: **STELATO — 48 rows**. Start from the current catalog and verify the actual trim tables; do not reopen completed brands. Continue technical-only audit; Price Monitor remains responsible for prices.
+- This checkpoint supersedes the earlier next-brand checkpoint.
+
+
+---
+
+## STELATO technical audit — 2026-12-21
+
+### Scope and outcome
+
+- Scope: all 48 STELATO rows — G9 (10), S9 (18), S9T (12), V8 (8). Prices were excluded from this chat audit; existing price fields were not changed.
+- Reviewed model/trim identity, model year, powertrain, engine and motor outputs, system power, 30-minute power, CLTC range, LiDAR and source links using Autohome model/spec pages and official HIMA configuration tables where accessible.
+- Result: 42 rows retained as verified; six 2025 S9T rows moved to `needs_review`. Their shared Autohome URL resolves to a specific 2025 BEV AWD Max page titled with 896-line LiDAR, while the catalog rows include several other trims and 192-line LiDAR. The full comparison table was not exposed in the captured Autohome page, so the shared URL cannot substantiate all six rows. No speculative LiDAR changes were made.
+
+### G9 — 10 rows
+
+- Autohome's G9 model listing shows the 2026 lineup as six EREV trims (Max+, Ultra, Ultra+) and four BEV trims (Ultra, Ultra+), matching the catalog's 10 trim identities and seat layouts.
+- The Autohome listing reports 594PS and a 310–728km range span. CnEVPost's launch report confirms 160kW front + 277kW rear motors, 437kW combined output, 120kWh BEV battery with 728km CLTC, and EREV 1.5T/75.4kWh configuration with up to 405km CLTC electric range.
+- Catalog system power 437kW and 30-minute fallback 197kW are internally consistent (437 × 0.45, rounded). No G9 fields were changed.
+- Sources: https://car.autohome.com.cn/diandongche/series-8537.html ; https://cnevpost.com/2026/08/05/stelato-starts-pre-sales-g9-suv/
+
+### S9 — 18 rows
+
+- Direct Autohome spec pages identify 2024 BEV Ultra AWD, 2025 EREV Max and 2026 BEV Max RWD variants. Independent 2024 spec data supports catalog ranges 816km RWD / 721km AWD and motor outputs 227kW RWD / 385kW AWD.
+- The current official HIMA S9 configuration page lists the current four-trim lineup (EREV Max/Ultra and BEV Max/Ultra), 37/53.4kWh EREV batteries, 260/372km CLTC electric ranges, 816/721km BEV ranges, 227kW rear and 158kW front motors, and 896-line image-grade plus solid-state LiDAR. This current page does not by itself prove every historical 2024–2026 option package. No historical 192/896 LiDAR variant values were overwritten based solely on the current page.
+- No S9 catalog fields were changed. Accessible Autohome captures expose matching page titles but not the full table body.
+- Sources: https://car.autohome.com.cn/config/spec/67161.html ; https://car.autohome.com.cn/config/spec/71833.html ; https://car.autohome.com.cn/config/spec/75608.html ; https://hima.auto/xiangjie/s9/configuration/ ; https://sicily-evs.com/wp-content/uploads/2024/04/stelato-s9-specification-sheet.pdf
+
+### S9T — 12 rows
+
+- Official HIMA S9T configuration table confirms the current four-trim lineup, 251/354km CLTC EREV electric range, 801/701km CLTC BEV range, 227kW rear motor, optional 158kW front motor on BEV Max and standard front/rear motors on BEV Ultra, and 896-line image-grade plus three solid-state LiDAR units across the current lineup.
+- Six 2025 catalog rows retain historical 192-line LiDAR values, but their shared Autohome URL resolves to a page titled “2025 BEV AWD Max (896-line LiDAR)” and does not expose the full trim table. Those six rows were conservatively marked `needs_review`; their technical values were not rewritten. The six 2026 rows remain verified against the official current table for their powertrain/range/LiDAR grouping.
+- Sources: https://car.autohome.com.cn/config/spec/76926.html ; https://hima.auto/xiangjie/s9t/configuration/
+
+### V8 — 8 rows
+
+- The official HIMA V8 table lists seven trim columns: EREV Max, Max+, Ultra, Ultra+ and BEV Max, Ultra, Ultra+. It confirms 227kW rear motor, 160kW front motor on AWD versions, 830km CLTC for BEV Max/Ultra, 775km for BEV Ultra+, and EREV electric ranges of 355km (Max/Ultra) and 330km (Max+/Ultra+), with 430km available as the optional larger-battery range on EREV Ultra+.
+- LiDAR grouping matches the catalog: in-cabin LiDAR on Max/Max+ and BEV Max; 896-line exterior LiDAR plus three solid-state units on Ultra/Ultra+ variants.
+- Corrected the 2026 EREV Ultra+ AWD 75.4kWh row from missing range (`—`) to `430 km (CLTC)`, matching the official optional-battery figure. The remaining seven V8 rows match the official trim table.
+- Source: https://hima.auto/xiangjie/v8/configuration/
+
+### Catalog changes and validation
+
+- One technical value corrected: V8 EREV Ultra+ AWD 75.4kWh range -> 430 km (CLTC).
+- Six 2025 S9T rows changed to `needs_review` pending accessible trim-table evidence; no LiDAR or other technical values were guessed or changed.
+- No price fields changed.
+- Catalog structure must remain 1,866 data rows / 21 columns.
+- Catalog commit: 1304457277073d948af326bba2ad31eb51c71c39.
+- STELATO status: `COMPLETED_WITH_6_PENDING_TABLE_CHECKS`.
+
+### Operational continuation checkpoint — after STELATO
+
+- STELATO is closed with six exact 2025 S9T rows pending trim-table verification. Do not restart the 42 retained rows; reopen only these six rows when an accessible matching trim table or a concrete new source is available.
+- Continue to the next unfinished brand in the current catalog; do not reopen NIO, SAIC or SAIC-Volkswagen absent a concrete new source/discrepancy.
+
+
+---
+
+## Volvo XC40 technical audit — 2026-12-21
+
+### Scope and outcome
+
+- Scope: all 31 Volvo XC40 rows, model years 2022–2026. Prices were excluded and not changed.
+- Reviewed Autohome configuration-table contents for model year, trim identity, engine output, 48V mild-hybrid architecture, source URL correspondence, and LiDAR/range applicability. Checked Volvo official release/technical information for the B3/B4 48V system.
+- Result: 30 rows retained as verified; one 2023 B3 Zhixing Fashion row marked `needs_review` because its existing generic series URL now presents only the 2025/2026 lineup and no matching 2023 configuration table could be established in the available Autohome evidence.
+
+### Model years and technical data
+
+- 2022 T3: 1.5T, 120kW/163PS; 2022 T4 AWD: 2.0T, 140kW/190PS. Autohome's 2022 comparison table explicitly lists all six T3/T4 trims and these power figures.
+- 2023–2026 B3: 2.0T, 120kW/163PS; B4 AWD: 2.0T, 145kW/197PS. Autohome tables for 2023, 2024, 2025 and 2026 confirm these outputs and gasoline + 48V mild-hybrid classification.
+- Volvo official materials identify the B3/B4 48V system as an integrated starter-generator (ISG) with 10kW/14PS and 40Nm assist. Catalog's 10kW electric-assist value and 14PS field were retained. This is an ISG, not a standalone traction motor; official combined system output is not specified in the consulted Autohome tables, so `system_power_kw` was not fabricated. Existing 30-minute fallback of 4.5kW is 10 × 0.45.
+- 2022 ICE T3/T4 rows correctly have no electric motor, electric range or LiDAR values. No range or LiDAR data was invented.
+- Sources: https://car.autohome.com.cn/config/spec/51855.html ; https://car.autohome.com.cn/config/spec/51857.html ; https://car.autohome.com.cn/config/spec/51858.html ; https://car.autohome.com.cn/config/spec/51860.html ; https://car.autohome.com.cn/config/spec/58385.html ; https://car.autohome.com.cn/config/spec/58386.html ; https://car.autohome.com.cn/config/spec/58387.html ; https://car.autohome.com.cn/config/spec/58389.html ; https://car.autohome.com.cn/config/spec/58390.html ; https://car.autohome.com.cn/config/spec/63870.html ; https://car.autohome.com.cn/config/spec/63873.html ; https://car.autohome.com.cn/config/spec/63874.html ; https://car.autohome.com.cn/config/spec/63875.html ; https://car.autohome.com.cn/config/spec/70032.html ; https://car.autohome.com.cn/config/spec/70035.html ; https://car.autohome.com.cn/config/spec/73358.html ; https://car.autohome.com.cn/config/spec/73359.html ; https://car.autohome.com.cn/config/spec/73360.html ; https://car.autohome.com.cn/config/spec/73361.html ; https://news.cision.com/global/volvo-car-china/r/___-___--26-98___-_____xc40________,c4182851 ; https://www.volvocars.com/images/v/-/media/market-assets/belgium/applications/local-pages/pricelists/diplomatic/Pricelist_XC40_MY25_DIPLOen_300424_V02.pdf
+
+### Corrections
+
+- Corrected four trim-name translations where Autohome identifies Chinese trim `智雅` (Zhiyan), not “Zhiyuan … Plus”: two 2022 T4 AWD rows and two 2023 B4 AWD rows.
+- Replaced generic/current-series links with configuration pages containing relevant year/trim comparison tables: 2022 T4 Zhiyuan Sport -> direct 51858; 2022 Zhiyan trims -> 51855/51860; 2024 rows -> comparison table 63870 (all seven 2024 trims); 2025 rows -> comparison table 70032 (all six 2025 trims); 2026 rows -> comparison table 73360 (all five 2026 trims).
+- One unresolved source: 2023 B3 Zhixing Fashion remains on its existing generic URL and is marked `needs_review`; do not replace it with a neighboring trim's spec page.
+
+### Catalog changes and validation
+
+- Trim-name corrections: 4.
+- Source URL corrections: 13.
+- `needs_review` additions: 1.
+- No price fields changed; no engine/motor/range/LiDAR values were changed.
+- Catalog structure remains 1,866 data rows and 21 columns.
+- Catalog commit: 6f41e4d81f20c821c454f317713540227b74094e.
+- Volvo XC40 status: `COMPLETED_WITH_1_PENDING_SOURCE`.
+
+### Operational continuation checkpoint — after Volvo
+
+- Volvo XC40 is closed with one 2023 B3 Zhixing Fashion source pending. Reopen only that row if the exact 2023 trim page becomes available.
+- Next unfinished brand alphabetically: Wuling. Do not reopen STELATO, NIO, SAIC or SAIC-Volkswagen without concrete new evidence.
+
+
+---
+
+## Wuling technical audit — 2026-12-21
+
+### Scope and outcome
+
+- Scope: all 46 Wuling catalog rows across Bingo Pro (8), Bingo S (5), Capgemini (11), Starlight (14), Starlight 730 New Energy (6), and Xingchen (2).
+- Reviewed model/trim identities, model years and launch dates, ICE and electric motor outputs, system power, 30-minute fallback values, electric range, LiDAR applicability, and Autohome source correspondence. Prices were excluded and not changed.
+- All 46 rows remain `verified`; no unsupported technical values were introduced and no rows were downgraded to `needs_review`.
+
+### Technical checks
+
+- Bingo Pro: 2026 330km / 31.9kWh and 403km / 37.9kWh variants match Autohome comparison tables. 65kW / 88PS motor and range groupings confirmed.
+- Bingo S: 2025 325km / 430km variants and 2026 525km variant match Autohome's configuration table. 75kW / 102PS motor confirmed.
+- Capgemini: 2022 1.5T low-output 108kW / 147PS and 280T high-output 130kW / 177PS variants are represented in the comparison table. 2023 2.0L DHT hybrids use a 100kW / 136PS ICE and 130kW / 177PS motor; 2023 280T ICE variants use 130kW / 177PS.
+- Starlight: 2023 PHEV, 2024 BEV/PHEV, and 2025 BEV/PHEV trim tables support the catalog's 70/150km PHEV and 410/510/610km BEV range groups. Motor outputs of 100/130/150kW and corresponding PS values match the selected trims; 1.5L PHEV ICE is 78kW / 106PS.
+- Starlight 730 New Energy: 2025/2026 BEV and PHEV variants match Autohome tables: BEV 100kW / 136PS and 500km CLTC; PHEV 1.5L 78kW / 106PS, 145kW / 197PS motor and 125km CLTC.
+- Xingchen: Autohome's 2022 comparison listing identifies both 2.0L DHT hybrid trims; independent configuration data corroborates 100kW / 136PS ICE and 130kW / 177PS motor. No range or LiDAR values were added.
+- Existing 30-minute power values are consistent with the project fallback (electric motor power × 0.45, rounded to the nearest kW): 29kW for 65kW, 34kW for 75kW, 45kW for 100kW, 59kW for 130kW, 65kW for 145kW, and 68kW for 150kW.
+- No LiDAR-equipped Wuling trim was established in the checked tables; existing dash values were retained.
+
+### Corrections
+
+- Updated 24 source URLs to point to direct Autohome configuration pages/comparison tables rather than AI parameter endpoints or broad series pages:
+  - Bingo S 2025: 4 rows -> direct 74364 comparison table.
+  - Capgemini 2023 280T: 2 rows -> direct 61169 comparison table.
+  - Starlight 2023–2025: 14 rows -> direct Autohome spec pages matching the existing spec IDs.
+  - Starlight 730 New Energy 2025: 2 rows -> direct 73562 table containing the relevant 2025 trims.
+  - Xingchen: 2 rows -> Autohome 2022 comparison table URL with the indexed trim table.
+- Normalized 33 range-unit labels from Cyrillic `км (CLTC)` to the catalog's English `km (CLTC)` convention. Numeric range values and test-cycle labels were unchanged.
+- No engine, motor, system-power, 30-minute power, range-number, LiDAR, model-year, or sale-date values were changed.
+- No price fields changed.
+
+### Sources
+
+- Autohome Bingo Pro: https://car.autohome.com.cn/config/spec/79961.html ; https://car.autohome.com.cn/config/spec/79963.html
+- Autohome Bingo S: https://car.autohome.com.cn/config/spec/74364.html ; https://car.autohome.com.cn/config/spec/76745.html
+- Autohome Capgemini: https://car.autohome.com.cn/config/spec/59560.html ; https://car.autohome.com.cn/config/spec/59561.html ; https://car.autohome.com.cn/config/spec/59562.html ; https://car.autohome.com.cn/config/spec/59563.html ; https://car.autohome.com.cn/config/spec/61169.html
+- Autohome Starlight: https://car.autohome.com.cn/config/spec/64255.html ; https://car.autohome.com.cn/config/spec/64256.html ; https://car.autohome.com.cn/config/spec/64254.html ; https://car.autohome.com.cn/config/spec/64200.html ; https://car.autohome.com.cn/config/spec/67975.html ; https://car.autohome.com.cn/config/spec/67976.html ; https://car.autohome.com.cn/config/spec/67977.html ; https://car.autohome.com.cn/config/spec/67978.html ; https://car.autohome.com.cn/config/spec/72744.html ; https://car.autohome.com.cn/config/spec/72745.html ; https://car.autohome.com.cn/config/spec/72746.html ; https://car.autohome.com.cn/config/spec/72747.html ; https://car.autohome.com.cn/config/spec/72748.html ; https://car.autohome.com.cn/config/spec/72715.html
+- Autohome Starlight 730 New Energy: https://car.autohome.com.cn/config/spec/73562.html ; https://car.autohome.com.cn/config/spec/73563.html ; https://car.autohome.com.cn/config/spec/77636.html ; https://car.autohome.com.cn/config/spec/77637.html
+- Autohome Xingchen comparison listing: https://www.autohome.com.cn/config/series/6117.html?pvareaid=6861168
+- Independent Xingchen technical cross-check: https://www.newsfcar.com/wuling/xingchen/config/
+
+### Catalog changes and validation
+
+- Source URL corrections: 24.
+- Range-unit normalizations: 33.
+- Technical-value corrections: 0.
+- `needs_review` additions: 0.
+- No price fields changed.
+- Catalog structure remains 1,866 data rows / 21 columns.
+- Wuling status: `COMPLETED`.
+
+
+
+---
+
+## Full catalog consistency audit — 2026-12-22
+
+### Scope
+
+- Full file: `frontend/public/catalog/vehicles.csv`.
+- 1,866 modification rows, 25 brands, 145 brand/model combinations.
+- All 21 columns and every row width validated.
+- The audit used the catalog contract in `Catalog/README.md`; prices were excluded.
+
+### Structural and identity checks
+
+- Empty cells: 0.
+- Duplicate `brand + model + modification` keys: 0.
+- Duplicate modification identities: 0.
+- Model years earlier than 2022: 0.
+- All modification names remain English-only.
+- All 1,866 source URLs point to Autohome domains; no foreign source domain was found.
+- All 24 missing sale-date labels remain `—`; no date was guessed.
+- 12 existing `needs_review` rows retained unchanged: 5 SAIC-Volkswagen ID. ERA 5S, 6 STELATO S9T 2025, and 1 Volvo XC40 2023 B3 Zhixing Fashion.
+
+### Technical and schema checks
+
+- `powertrain` values now conform to the documented set: BEV, EREV, HEV, ICEV, MHEV, PHEV.
+- `engine_label` values conform to the Autohome translation map in the catalog contract: Gasoline, Gasoline-electric hybrid, Methanol-electric hybrid, Plug-in hybrid, Pure electric, Range-extended electric.
+- Engine displacement values have no redundant `L` suffix.
+- Range values have no Cyrillic `км` unit labels.
+- No rows with an electric motor have an empty/dash `power_30min_kw`.
+- Existing calculated 30-minute power values are consistent with the documented 0.45 fallback within rounding tolerance.
+- ICE kW-to-PS pairs show no material conversion outliers.
+- No unsupported technical values were filled.
+
+### Corrections applied
+
+- 183 `sale_date_label` values normalized to the documented `Mon YYYY` format (month/year meaning unchanged).
+- 147 range values normalized from Cyrillic `км` to `km` (numeric ranges and cycles unchanged).
+- 3 engine displacement values normalized from `1.5L` to `1.5`.
+- 3 powertrain labels normalized from `ICE` to documented `ICEV`.
+- 3 engine labels normalized from `Petrol` to the documented Autohome mapping `Gasoline`.
+- 20 Changan Kuayue Xingxing V3 1.5L trims: replaced AI parameter URLs containing exact Autohome spec IDs with direct `car.autohome.com.cn/config/spec/{id}.html` pages.
+- 3 FAW-Volkswagen ID.4 CROZZ 2026 trims: replaced AI series URL with the direct Autohome 2026 comparison table `https://car.autohome.com.cn/config/series/5785.html`.
+- Prices and all price-related fields were not modified.
+
+### Source-link review
+
+- 130 rows still use Autohome AI parameter URLs. 125 rows across 10 model tables were checked against accessible complete configuration tables; the table headers and trim listings correspond to the catalog selections. Five 2026 ID.3 rows retain their existing Autohome AI series page because the public extraction used in this audit did not expose its table and no safer exact trim replacement was established. No speculative URL substitutions were made.
+- Xingxing V3 direct spec links were checked against Autohome trim titles, including the exact 2023 1.5L Comfort 2-seat and 5-seat cargo configurations.
+- ID.4 CROZZ 2026 direct comparison page exposes the three catalog configurations (Pure, PURE+, Dark Knight PRO) with matching 448/601 km and 125/170 kW outputs.
+- The remaining 12 `needs_review` rows are unchanged; no row was promoted or downgraded during this consistency pass.
+
+### Open data-model issue — do not bulk-edit yet
+
+- 231 rows have numeric values in both `system_power_kw` and `electric_power_ps`, but the PS value does not convert from the system kW value. In all 231 cases, `electric_power_ps` instead matches the front/rear motor output or the sum of motor outputs.
+- A further 61 rows have `electric_power_ps` populated while `system_power_kw` is `—`.
+- This conflicts with the current `Catalog/README.md` definition that `electric_power_ps` must correspond to `system_power_kw`. The observed data suggests the column may currently represent electric-motor PS, while `system_power_kw` may hold a separate combined/system figure or remain unknown.
+- No mass changes were made to these 292 rows because the field meaning must be resolved first. The source values should not be overwritten until the canonical meaning is agreed and the affected source tables are rechecked.
+
+### Final validation
+
+- CSV: 1,866 data rows / 21 columns; every row has 21 fields.
+- Blank cells: 0; duplicate identity keys: 0.
+- Status counts remain: 1,854 `verified`, 12 `needs_review`.
+- No prices changed.
+- Global consistency audit status: `COMPLETED_WITH_POWER_FIELD_SEMANTICS_OPEN`.
+
+
+---
+
+## Electric power field semantics resolved — 2026-12-22
+
+- Confirmed canonical meaning of `electric_power_ps`: total power of all traction electric motors, expressed in PS. It is distinct from `system_power_kw`.
+- `system_power_kw` remains the manufacturer's declared system power in kW. It must not be replaced by the sum of front/rear motor outputs.
+- Added unit-conversion rules to `Catalog/README.md`: `PS = kW × 1.35962`; `kW = PS × 0.73550`. Conversion is permitted only when both values represent the same power metric.
+- Missing `electric_power_ps` may be calculated only when the power of every installed traction motor is confirmed: sum front/rear motor kW (or use the single motor kW), convert to PS, and round to the nearest integer.
+- Missing `system_power_kw` may be calculated from PS only when the source explicitly identifies that PS figure as system power.
+- Calculated values must be identified as derived in the audit record, with inputs and formula. If inputs or metric identity are uncertain, retain `—`.
+- No catalog rows were changed in this schema-documentation update. The 292 previously identified records were not bulk-rewritten; they remain subject to a separate source-backed gap review.
+- No prices were changed.
+- Catalog row count and CSV structure remain unchanged: 1,866 data rows / 21 columns.
+- Schema documentation commit: 20cf3c0a75e5d5dc6db9d5e416db2a6e167aab4c.
+- Status: `POWER_FIELD_SEMANTICS_RESOLVED; DATA_GAP_REVIEW_PENDING`.
+
+
+---
+
+## Electric power data-gap review — 2026-12-22
+
+Scope: all 1,866 catalog rows, using the resolved definitions in `Catalog/README.md`. No prices or vehicle specifications were modified in this review.
+
+### Findings
+
+- `electric_power_ps` is populated on 1,374 rows and shown as `—` on 492 rows.
+- All 492 rows with `electric_power_ps = —` are `ICEV` configurations. They have no traction electric motor; the field is not applicable. Therefore there are **zero valid missing `electric_power_ps` values to calculate** from the current CSV.
+- All 1,374 electrified configurations (BEV, EREV, PHEV, HEV, MHEV) already have `electric_power_ps` populated.
+- Among electrified configurations, `system_power_kw` is missing on 61 rows: 10 PHEV, 22 HEV, and 29 MHEV. These cannot safely be derived from `electric_power_ps` because that field is electric-motor power, not necessarily system power. They remain `—` pending a source that explicitly states system power.
+- `system_power_kw` is also `—` on all 492 ICEV rows, where the catalog's electric/system-hybrid field is not applicable.
+- The 231 rows previously identified where numeric `electric_power_ps` does not convert from `system_power_kw` are not conversion errors under the resolved schema: they are distinct power metrics. No values were overwritten.
+- Current power-field completeness by powertrain:
+  - BEV: 838 rows; all electric motor PS, system kW, and 30-minute power fields populated.
+  - EREV: 193 rows; all three fields populated.
+  - PHEV: 144 rows; electric motor PS and 30-minute power populated; system kW missing on 10.
+  - HEV: 170 rows; electric motor PS and 30-minute power populated; system kW missing on 22.
+  - MHEV: 29 rows; electric motor PS and 30-minute power populated; system kW missing on 29.
+  - ICEV: 492 rows; electric motor PS, system kW, and 30-minute electric power are not applicable and represented as `—`.
+- No derived values were added because the current data contains no applicable missing electric-motor PS values, and the missing system-power values cannot be safely inferred from the available electric-motor PS values alone.
+- A focused consistency scan found 8 HEV/PHEV rows (Dongfeng Honda Elysion and FAW Toyota RAV4) where the existing `electric_power_ps` equals the conversion of `system_power_kw`, rather than the conversion of the listed front/rear motor output(s). These are retained unchanged and flagged for source-level verification; do not automatically overwrite them with motor-sum calculations until the Autohome specification fields are checked. The other 1,366 electrified rows are within 1.5 PS of the conversion of the listed motor-power total.
+
+### Result
+
+- Data changes: none required; no fabricated values introduced.
+- `vehicles.csv` remains 1,866 data rows / 21 columns.
+- Status: `ELECTRIC_POWER_GAP_REVIEW_COMPLETED; SYSTEM_POWER_SOURCE_GAPS_AND_8_FIELD_SEMANTICS_EXCEPTIONS_PENDING`.
+
+
+---
+
+## Electric motor PS exception corrections — 2026-12-22
+
+### Scope and source verification
+
+Resolved the eight previously flagged HEV/PHEV rows in Dongfeng Honda Elysion 2026 and FAW Toyota RAV4 2024. The source tables explicitly distinguish electric-motor output from combined/system output. Under the catalog contract, `electric_power_ps` must represent only the traction electric motor(s), while `system_power_kw` remains the separately declared system output.
+
+- **Dongfeng Honda Elysion 2026 2.0L e:HEV (4 trims):** Autohome configuration tables show one traction motor rated at 135 kW (184 PS) and separately show system output at 158 kW (215 PS). Dongfeng Honda's official 2026 model page independently confirms the 135 kW drive-motor output. Correct `electric_power_ps` from 215 to **184** in all four trims. Sources: https://car.autohome.com.cn/config/spec/74184.html ; https://car.autohome.com.cn/config/spec/74396.html ; https://car.autohome.com.cn/config/spec/74397.html ; https://www.dongfeng-honda.com/elysion/HEV/
+- **FAW Toyota RAV4 2024 HEV AWD:** front motor 88 kW + rear motor 40 kW = 128 kW; convert 128 × 1.35962 = 174.03, rounded to **174 PS**. Correct from 222.
+- **FAW Toyota RAV4 2024 HEV FWD:** single front motor 88 kW; convert 88 × 1.35962 = 119.65, rounded to **120 PS**. Correct from 218.
+- **FAW Toyota RAV4 2024 PHEV AWD:** front motor 134 kW + rear motor 40 kW = 174 kW; convert 174 × 1.35962 = 236.57, rounded to **237 PS**. Correct from 306.
+- **FAW Toyota RAV4 2024 PHEV FWD:** single front motor 134 kW; convert 134 × 1.35962 = 182.19, rounded to **182 PS**. Correct from 264.
+- Autohome's exact 2024 RAV4 HEV pages (specs 68456/68457) and PHEV comparison table (spec 69868) distinguish motor totals from system output. Toyota's official technical materials independently distinguish RAV4 PHEV motor outputs (134 kW front, 40 kW rear) from 225 kW system output. Sources: https://car.autohome.com.cn/config/spec/68456.html ; https://car.autohome.com.cn/config/spec/68457.html ; https://car.autohome.com.cn/config/spec/69868.html ; https://global.toyota/en/newsroom/toyota/32758042.html
+
+### Changes and validation
+
+- Corrected `electric_power_ps` in 8 rows: Elysion 4, RAV4 HEV 2, RAV4 PHEV 2.
+- Kept all `system_power_kw` values unchanged: 158, 163, 160, 225 and 194 kW remain the manufacturer-declared system outputs.
+- Kept all front/rear motor kW, ICE output, 30-minute power, range, LiDAR, source URLs, trim names, and prices unchanged.
+- The conversions use the approved formula `PS = kW × 1.35962`, rounded to the nearest integer.
+- Catalog remains 1,866 data rows / 21 columns; no price changes.
+- The eight source-verification exceptions are closed. The separate 61-row `system_power_kw` source-gap review remains open.
+- Status: `ELECTRIC_POWER_8_EXCEPTIONS_CORRECTED; 61_SYSTEM_POWER_SOURCE_GAPS_PENDING`.
+
+
+---
+
+## System power source-gap review — 2026-12-22
+
+### Scope
+
+Reviewed all 61 electrified catalog rows where `system_power_kw` is `—`. They form nine model groups:
+
+- BYD Qin PLUS DM-i — 6 rows.
+- Changan Eado PHEV — 3 rows.
+- Dongfeng Honda Inspire e:PHEV — 1 row.
+- Geely Boyue L i-HEV — 4 rows.
+- Geely Emgrand DHT methanol hybrid — 6 rows.
+- Geely Xingrui HEV — 6 rows.
+- Geely Xingyue L HEV — 6 rows.
+- Lynk & Co 09 MHEV — 4 rows.
+- Volvo XC40 B3/B4 MHEV — 25 rows.
+
+### Source findings
+
+- **BYD Qin PLUS DM-i (6):** BYD's official 2026 comparison table separately lists the 1.5L engine maximum output (74 kW) and traction motor maximum output (120 kW), but does not declare a combined/system power figure. A secondary full-spec record also explicitly shows `system comprehensive power` as unavailable. Retain `—`. Sources: https://www.byd.com/cn/parameter-comparison?goodsId=152 ; https://carmu.chehang168.com/features/116144
+- **Changan Eado PHEV (3):** available 2025 trim data reports engine output and motor output separately; a third-party data table labels 140/158 kW as “total power” but does not establish that this is the manufacturer's declared combined system output rather than electric drive/motor output. Do not infer the metric from an ambiguous label. Retain `—`. Sources: https://data.carnewschina.com/database/changan/changan-eado-phev/2025/params ; https://changanautos.com/en/models/106/
+- **Dongfeng Honda Inspire e:PHEV (1):** Dongfeng Honda's official page lists engine maximum power 109 kW and drive motor maximum power 135 kW separately; it does not declare a combined system output. Retain `—`. Source: https://www.dongfeng-honda.com/inspire/PHEV/pzb.html
+- **Geely Boyue L i-HEV (4):** no accessible manufacturer/Autohome source found in this pass that explicitly identifies a combined system output for the exact 2027 trims. The 175 kW front motor output is not a substitute. Retain `—`.
+- **Geely Emgrand DHT methanol hybrid (6):** Geely's official fourth-generation Emgrand methanol-hybrid specification lists 97 kW engine output and 100 kW motor peak output separately, without a combined system output. Retain `—`. Source: https://dh.geely.com/ss11m1
+- **Geely Xingrui HEV (6):** Geely's official Xingrui specification lists engine and drive-motor outputs as separate values; no combined system output is declared. Autohome's configuration table also leaves the hybrid maximum-power field blank. Retain `—`. Sources: https://preface.geely.com/preface ; https://car.autohome.com.cn/config/spec/65702.html
+- **Geely Xingyue L HEV (6):** available specification sources list engine and electric-motor outputs separately, without an explicit combined system output for the exact trims. Retain `—`. Source: https://www.chinacarstrading.com/vehicles/geely-xingyue-l/
+- **Lynk & Co 09 MHEV (4):** the catalog identifies a 10 kW 48V starter-generator. This is not a declared combined system output; adding it to ICE power would be an unsupported calculation. Retain `—`.
+- **Volvo XC40 B3/B4 MHEV (25):** Autohome's exact 2024/2025 configuration tables list 120 kW (B3) or 145 kW (B4) as maximum engine power, while the 48V starter-generator is a separate 10 kW component. Volvo's official Chinese page describes B3 as 120 kW and B4 as 145 kW, without declaring a combined system output. Do not add 10 kW to engine output. Retain `—`. Sources: https://car.autohome.com.cn/config/spec/63870.html ; https://car.autohome.com.cn/config/spec/63873.html ; https://car.autohome.com.cn/config/spec/70032.html ; https://car.autohome.com.cn/config/spec/70034.html ; https://www.volvocars.com.cn/zh-cn/cars/xc40/
+
+### Result
+
+- No defensible manufacturer-declared `system_power_kw` value was established for these 61 rows in the reviewed sources.
+- No values were fabricated or inferred by adding ICE and electric motor outputs.
+- `vehicles.csv` remains unchanged by this gap review; all 61 values remain `—`.
+- No prices or other vehicle specifications were changed.
+- Status: `SYSTEM_POWER_GAP_REVIEWED; 61_ROWS_RETAINED_PENDING_EXPLICIT_MANUFACTURER_SYSTEM_OUTPUT`.
+
+
+---
+
+## Pending-row review — 2026-12-22
+
+### SAIC-Volkswagen ID. ERA 5S — 5 rows closed
+
+- Rechecked the exact Autohome comparison page. It exposes the full 2026 ID. ERA 5S trim table with all five catalog variants: Pure, Neo, Pro, Pro Navigation, and Max.
+- The table confirms PHEV, 1.5L engine at 80 kW / 109 PS, single traction motor at 130 kW / 177 PS, and electric range 160 km CLTC / 120 km WLTC. The catalog's five trim names and corresponding values match the table.
+- Source: https://car.autohome.com.cn/config/spec/78804.html ; series table: https://car.autohome.com.cn/config/series/8651.html
+- Promoted all five rows from `needs_review` to `verified`. No technical values or prices changed.
+
+### STELATO S9T 2025 — 6 rows closed
+
+- Rechecked the Autohome comparison page content, not only its title. The page exposes a 12-configuration comparison table, including the six 2025 configurations with 192-line LiDAR.
+- The table confirms the catalog's 2025 BEV AWD Max (701 km), BEV RWD Max (801 km), BEV AWD Ultra (701 km), EREV RWD Max 37 kWh (251 km), EREV RWD Max 53.4 kWh (354 km), and EREV RWD Ultra 53.4 kWh (354 km) variants. It separately identifies the 2025 192-line LiDAR variants from the 896-line configurations.
+- Official STELATO configuration page independently confirms battery capacities and CLTC ranges for the 2025 EREV and BEV versions: https://hima.auto/xiangjie/s9t/configuration/
+- Autohome sources: https://car.autohome.com.cn/config/spec/76926.html ; https://car.autohome.com.cn/config/spec/76925.html ; https://car.autohome.com.cn/config/spec/76924.html
+- Promoted all six rows from `needs_review` to `verified`. No technical values or prices changed.
+
+### Volvo XC40 2023 B3 Zhixing Fashion — remains pending
+
+- Located the exact Autohome vehicle page for the 2023 B3 Zhixing Fashion trim: https://www.autohome.com.cn/spec/58356/
+- Autohome confirms the exact trim, 2.0T engine, 120 kW, 163 PS, and 265 N·m. Independent 58 Auto detail page corroborates the 2023 trim and engine output: https://product.58.che.com/268/267564/param.shtml
+- However, the exact Autohome configuration-comparison table for this 2023 trim was not exposed in the retrieved source. The generic series page does not provide the necessary exact-year table. The row remains `needs_review`; no unsupported fields were promoted or rewritten.
+- No prices or technical values changed.
+
+
+- Updated the row's source URL from the generic XC40 series page to the exact Autohome 2023 B3 Zhixing Fashion configuration URL (`https://car.autohome.com.cn/config/spec/58356.html`). The page identifies the exact trim but currently does not expose a populated comparison table (it returns “no matching vehicles”); therefore the row correctly remains `needs_review`.
+
+### Result
+
+- 11 of the 12 pending rows are now verified: 5 ID. ERA 5S and 6 STELATO S9T.
+- 1 Volvo XC40 2023 B3 row remains `needs_review` pending an exact full configuration table.
+- Catalog row count and schema unchanged; no prices modified.
+
+
+---
+
+## Final Volvo XC40 2023 B3 exception review — 2026-12-22
+
+- Rechecked Autohome's exact 2023 B3 Zhixing Fashion vehicle page: https://www.autohome.com.cn/spec/58356/. It confirms model year, exact trim name, 2.0T, 120 kW, 265 N·m, 7-speed wet dual-clutch, and 48V mild-hybrid classification.
+- The exact Autohome configuration URL https://car.autohome.com.cn/config/spec/58356.html does not expose a populated configuration table; the current series table https://car.autohome.com.cn/config/series/5198.html filters to 2025/2026 only. Therefore no exact Autohome full-trim table can currently substantiate the remaining detailed equipment fields.
+- Independent corroboration: 58 Auto's exact 2023 trim specification page confirms 2.0L, 120 kW, 163 PS, 265 N·m, 7-speed DCT, front-wheel drive, and detailed equipment: https://product.58.che.com/268/267564/param.shtml. Sohu also identifies the exact 2023 trim and matching core engine data: https://db.m.auto.sohu.com/trim_163460/.
+- Replaced the unusable configuration-table URL in the catalog with the exact Autohome vehicle page URL above. Kept `verification_status=needs_review` because Autohome's full equipment comparison table is unavailable; no unsupported promotion to `verified`.
+- No technical values or prices changed. Total catalog rows remain 1,866; final status remains 1,865 verified / 1 needs_review.
+
+
+## Volvo XC40 2023 B3 Zhixing Fashion — verification closed — 2026-12-22
+
+- Reviewed the exact Autohome trim page supplied for this row: https://car.autohome.com.cn/config/spec/58356.html.
+- Autohome values supplied from the page's specification entries: maximum engine power 120 kW; 2.0T L4 engine, 163 PS; engine code B420T4; launch date 2022-07-25; vehicle level compact SUV.
+- The row's existing values were checked against the supplied evidence and prior exact-trim corroboration: 2.0L, 120 kW / 163 PS, MHEV, SUV body style, and Jul 2022 sale-date label. Engine code B420T4 is retained as verification evidence only because the catalog schema has no engine-code column.
+- The 48V ISG is recorded as 10 kW in `front_motor_power_kw`. Since no official 30-minute value is listed, `power_30min_kw=4.5` is retained as the prescribed calculation: 10 kW × 0.45. `electric_power_ps=14` is the corresponding rounded conversion: 10 kW × 1.35962 = 13.5962 PS → 14 PS. No combined system output is inferred; `system_power_kw` remains `—`.
+- Body level “compact SUV” maps to the catalog's `SUV` body_style value. Range and LiDAR remain `—` because no evidence supplied for those fields.
+- Updated the catalog source URL to the exact Autohome configuration URL and promoted the row from `needs_review` to `verified`. No price or other specification values changed.
+- The final Volvo pending exception is closed. Catalog row count remains 1866; expected final status is 1,866 verified / 0 needs_review.
