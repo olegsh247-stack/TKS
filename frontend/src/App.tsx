@@ -187,7 +187,7 @@ function App() {
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
   const [manufactureDate, setManufactureDate] = useState("");
   const [customsDate, setCustomsDate] = useState(todayLocal);
-  const [vehicleCategory, setVehicleCategory] = useState<"M1" | "N1">("M1");
+  const [vehicleCategory, setVehicleCategory] = useState<"M1" | "N1" | "">("");
   const [tariffCode, setTariffCode] = useState("");
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
@@ -540,7 +540,7 @@ function App() {
                       setPriceInput("");
                       setPriceCurrency("CNY");
                       setManufactureDate(car.year !== "—" ? `${car.year}-07-01` : "");
-                      setVehicleCategory("M1");
+                      setVehicleCategory("");
                       setTariffCode("");
                       setErevSeriesConfirmed(false);
                     }}>
@@ -585,7 +585,8 @@ function App() {
                     </label>
                     <label className="field">
                       <span>Категория по документам</span>
-                      <select value={vehicleCategory} onChange={(event) => setVehicleCategory(event.target.value as "M1" | "N1")}>
+                      <select value={vehicleCategory} onChange={(event) => setVehicleCategory(event.target.value as "M1" | "N1" | "")}>
+                        <option value="">Выбери категорию</option>
                         <option value="M1">M1 — легковой</option>
                         <option value="N1">N1 — грузовой</option>
                       </select>
