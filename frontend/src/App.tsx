@@ -217,6 +217,9 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController();
+    setRates([]);
+    setRateDate("");
+    setRatesUnavailable(false);
 
     async function loadRates() {
       try {
