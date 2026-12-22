@@ -325,7 +325,10 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     };
   }
 
-  const unifiedEuro = unifiedRate(priceEuro ?? 0n, engineCc ?? 0, moreThan3, moreThan5);
+  if (!euroRate || priceEuro === null) {
+    return { status: "needs-input", message: "Для единой ставки нужен официальный курс EUR ЦБ РФ на дату оформления." };
+  }
+  const unifiedEuro = unifiedRate(priceEuro, engineCc ?? 0, moreThan3, moreThan5);
   if (unifiedEuro === null) return { status: "blocked", message: "Не удалось выбрать диапазон единой ставки." };
   const unifiedPayment = multiply(unifiedEuro, euroRate);
   const totalPayments = customsFee + unifiedPayment + recyclingFee;
