@@ -7,8 +7,10 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "mkdir -p src/generated && cp ../docs/normative-rates/utilization-m1-2026-general.csv src/generated/utilization-m1-2026-general.csv",
     "dev": "vite --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
+    "prebuild": "mkdir -p src/generated && cp ../docs/normative-rates/utilization-m1-2026-general.csv src/generated/utilization-m1-2026-general.csv",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
