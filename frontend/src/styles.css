@@ -93,6 +93,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-payments dl > div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
 .calculator-payments dt { color: var(--muted); font-size: 12px; }
 .calculator-payments dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; }
+.calculator-customs-total { padding-top: 6px; border-top: 1px solid var(--line); }
+.calculator-customs-total dt { color: var(--text); font-weight: 700; }
+.calculator-customs-total dd { font-weight: 700; }
 .calculator-payments-total { padding-top: 6px; border-top: 1px solid var(--line); }
 .calculator-payments-total dt { color: var(--text); font-weight: 700; }
 .calculator-payments-total dd { font-weight: 700; }
