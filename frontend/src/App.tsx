@@ -133,11 +133,6 @@ function normalizeSearchText(value: string): string {
     .replace(/\s+/g, " ");
 }
 
-function priceValue(value: string): number {
-  const parsed = Number(value.replace(/[^0-9]/g, ""));
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
-}
-
 function imagePathSegment(value: string): string {
   return value
     .normalize("NFKD")
