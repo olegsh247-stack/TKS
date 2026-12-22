@@ -229,7 +229,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
       return { status: "needs-input", message: "Для N1 укажи подтверждённый код 8704 21, 8704 31, 8704 41 или 8704 51." };
     }
     const mass = parseNumber(input.vehicleMassKg);
-    if (mass === null || mass <= 0) return { status: "needs-input", message: "Для N1 нужна технически допустимая максимальная масса по документам, в килограммах." };
+    if (mass === null || mass <= 0 || !Number.isInteger(mass)) return { status: "needs-input", message: "Для N1 нужна целая технически допустимая максимальная масса по документам, в килограммах." };
     if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
     const coefficient = mass <= 2500
       ? moreThan3 ? 8.91 : 6.13
@@ -253,9 +253,6 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const isElectricRoute = isBev || (isErev && input.erevSeriesConfirmed);
   const euroRate = isElectricRoute ? null : decimal(input.rates.EUR ?? "");
   const priceEuro = isElectricRoute || !euroRate ? null : divide(priceRub, euroRate);
-  if (!isElectricRoute && (!euroRate || priceEuro === null)) {
-    return { status: "needs-input", message: "Для единой ставки нужен официальный курс EUR ЦБ РФ на дату оформления." };
-  }
   if (isErev && !input.erevSeriesConfirmed) {
     return { status: "blocked", message: "Для EREV нужно подтвердить, что ДВС работает только как генератор и механически не приводит колёса. Иначе нельзя выбрать таможенную ветку." };
   }
@@ -269,16 +266,16 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const aggregateElectricPower = electricPowerPs !== null
     ? electricPowerPs * 0.7355
     : frontPower !== null && rearPower !== null ? frontPower + rearPower : null;
-  if (isElectricRoute && aggregateElectricPower === null) {
+  if (isElectricRoute && (aggregateElectricPower === null || aggregateElectricPower <= 0)) {
     return { status: "needs-input", message: "В каталоге нет подтверждённой агрегатной мощности электропривода." };
   }
-  if (["HEV", "PHEV", "MHEV"].includes(input.powertrain) && aggregateElectricPower === null) {
+  if (["HEV", "PHEV", "MHEV"].includes(input.powertrain) && (aggregateElectricPower === null || aggregateElectricPower <= 0)) {
     return { status: "needs-input", message: "Для гибрида не подтверждена мощность тягового электромотора." };
   }
 
   const icePower = parseNumber(input.iceKw);
   const engineCc = parseNumber(input.engineDisplacementCc);
-  if (!isElectricRoute && (icePower === null || engineCc === null || !Number.isInteger(engineCc))) {
+  if (!isElectricRoute && (icePower === null || icePower <= 0 || engineCc === null || engineCc <= 0 || !Number.isInteger(engineCc))) {
     return { status: "needs-input", message: "Для единой ставки и утильсбора нужны подтверждённые мощность ДВС и точный объём двигателя в см³." };
   }
 
@@ -286,7 +283,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const calculatedPowerKw = isElectricRoute
     ? electricEstimate
     : (icePower ?? 0) + electricEstimate;
-  if (!Number.isFinite(calculatedPowerKw) || calculatedPowerKw < 0) {
+  if (!Number.isFinite(calculatedPowerKw) || calculatedPowerKw <= 0) {
     return { status: "needs-input", message: "Не удалось определить расчётную мощность TKS." };
   }
 
