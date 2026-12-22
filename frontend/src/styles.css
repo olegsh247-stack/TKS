@@ -87,6 +87,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-selected-car dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; }
 .calculator-price-note { margin: 2px 0 0 !important; padding: 10px 12px; border-radius: 8px; background: var(--block-bg-soft); }
 
+.calculator-payments { display: grid; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.calculator-payments h3 { margin: 0; color: var(--text); font-size: 14px; }
+.calculator-payments dl { display: grid; gap: 8px; margin: 0; }
+.calculator-payments dl > div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.calculator-payments dt { color: var(--muted); font-size: 12px; }
+.calculator-payments dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; }
+
+
 .quick-search-results { display: grid; gap: 12px; margin-top: 18px; }
 .quick-results-count { margin: 0; color: var(--muted); font-size: 12px; }
 .quick-results-list { display: grid; gap: 8px; }
