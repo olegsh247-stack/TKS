@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { calculateCustoms, formatRub } from "./calculator";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -7,9 +8,9 @@ const countries = [
   { id: "japan", label: "Япония", available: false },
 ] as const;
 
-const currencyCodes = ["USD", "EUR", "CNY", "JPY"] as const;
+const currencyCodes = ["USD", "EUR", "CNY", "JPY", "KRW"] as const;
 type CurrencyCode = (typeof currencyCodes)[number];
-type CurrencyRate = { code: CurrencyCode; value: number };
+type CurrencyRate = { code: CurrencyCode; value: number; rawValue: string };
 type Page = "calculation" | "catalog";
 type CatalogCar = {
   brand: string;
@@ -34,6 +35,24 @@ type CatalogCar = {
   price: string;
   sourceUrl: string;
 };
+
+function todayLocal(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function normalizeCbrRate(rawValue: string, nominal: number): string {
+  const [whole, fraction = ""] = rawValue.replace(",", ".").split(".");
+  const sourceScale = 10n ** BigInt(fraction.length);
+  const sourceUnits = BigInt(whole) * sourceScale + BigInt(fraction || "0");
+  const normalized = (sourceUnits * 100000000n) / (sourceScale * BigInt(nominal));
+  const integer = normalized / 100000000n;
+  const decimalPart = (normalized % 100000000n).toString().padStart(8, "0").replace(/0+$/, "");
+  return decimalPart ? `${integer}.${decimalPart}` : String(integer);
+}
 
 function parseCsvRows(input: string): string[][] {
   const rows: string[][] = [];
@@ -164,6 +183,13 @@ function App() {
   const [year, setYear] = useState("");
   const [calculatorMatches, setCalculatorMatches] = useState<Array<{ car: CatalogCar; index: number }>>([]);
   const [selectedCalculatorIndex, setSelectedCalculatorIndex] = useState<number | null>(null);
+  const [priceInput, setPriceInput] = useState("");
+  const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
+  const [manufactureDate, setManufactureDate] = useState("");
+  const [customsDate, setCustomsDate] = useState(todayLocal);
+  const [vehicleCategory, setVehicleCategory] = useState<"M1" | "N1">("M1");
+  const [tariffCode, setTariffCode] = useState("");
+  const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
   const [rateDate, setRateDate] = useState("");
@@ -192,7 +218,9 @@ function App() {
 
     async function loadRates() {
       try {
-        const response = await fetch("https://www.cbr.ru/scripts/XML_daily.asp", {
+        const [year, month, day] = customsDate.split("-");
+        const requestedDate = `${day}/${month}/${year}`;
+        const response = await fetch(`https://www.cbr.ru/scripts/XML_daily.asp?date_req=${requestedDate}`, {
           signal: controller.signal,
           cache: "no-store",
         });
@@ -208,9 +236,10 @@ function App() {
           );
           if (!item) throw new Error(`Нет курса ${code}`);
           const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
-          const value = Number(item.querySelector("Value")?.textContent?.trim().replace(",", "."));
-          if (!nominal || !Number.isFinite(value)) throw new Error(`Некорректный курс ${code}`);
-          return { code, value: value / nominal };
+          const rawValue = item.querySelector("Value")?.textContent?.trim() ?? "";
+          if (!nominal || !/^\d+(?:[,.]\d+)?$/.test(rawValue)) throw new Error(`Некорректный курс ${code}`);
+          const normalizedRate = normalizeCbrRate(rawValue, nominal);
+          return { code, value: Number(normalizedRate), rawValue: normalizedRate };
         });
 
         if (!controller.signal.aborted) {
@@ -225,7 +254,7 @@ function App() {
 
     loadRates();
     return () => controller.abort();
-  }, []);
+  }, [customsDate]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -324,6 +353,26 @@ function App() {
   const calculatorModels = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand).map((car) => car.model))].sort((a, b) => a.localeCompare(b, "ru")), [catalogCars, brand]);
   const calculatorYears = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand && car.model === model).map((car) => car.year).filter((value) => value !== "—"))].sort((a, b) => Number(b) - Number(a)), [catalogCars, brand, model]);
   const selectedCalculatorCar = selectedCalculatorIndex === null ? null : catalogCars[selectedCalculatorIndex] ?? null;
+  const calculatorResult = useMemo(() => {
+    if (!selectedCalculatorCar) return null;
+    return calculateCustoms({
+      category: vehicleCategory,
+      powertrain: selectedCalculatorCar.type,
+      price: priceInput,
+      currency: priceCurrency,
+      rates: Object.fromEntries(rates.map((rate) => [rate.code, rate.rawValue])),
+      manufactureDate,
+      customsDate,
+      engineDisplacementL: selectedCalculatorCar.engineDisplacement,
+      iceKw: selectedCalculatorCar.iceKw,
+      frontMotorKw: selectedCalculatorCar.frontMotorKw,
+      rearMotorKw: selectedCalculatorCar.rearMotorKw,
+      systemPowerKw: selectedCalculatorCar.systemPowerKw,
+      electricPowerPs: selectedCalculatorCar.electricPowerPs,
+      tariffCode,
+      erevSeriesConfirmed,
+    });
+  }, [selectedCalculatorCar, vehicleCategory, priceInput, priceCurrency, rates, manufactureDate, customsDate, tariffCode, erevSeriesConfirmed]);
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -486,7 +535,15 @@ function App() {
                 <div className="calculator-modifications">
                   <h3>Модификации из каталога</h3>
                   {calculatorMatches.map(({ car, index }) => (
-                    <button className={`calculator-modification${selectedCalculatorIndex === index ? " is-selected" : ""}`} type="button" key={`${car.brand}-${car.model}-${car.trim}-${index}`} onClick={() => setSelectedCalculatorIndex(index)}>
+                    <button className={`calculator-modification${selectedCalculatorIndex === index ? " is-selected" : ""}`} type="button" key={`${car.brand}-${car.model}-${car.trim}-${index}`} onClick={() => {
+                      setSelectedCalculatorIndex(index);
+                      setPriceInput("");
+                      setPriceCurrency("CNY");
+                      setManufactureDate(car.year !== "—" ? `${car.year}-07-01` : "");
+                      setVehicleCategory("M1");
+                      setTariffCode("");
+                      setErevSeriesConfirmed(false);
+                    }}>
                       <span><strong>{car.trim}</strong><small>{car.engine} · {car.iceKw !== "—" ? `${car.iceKw} kW` : car.systemPowerKw !== "—" ? `${car.systemPowerKw} kW` : "Мощность не указана"}</small></span>
                       <span className="modification-action">{selectedCalculatorIndex === index ? "Выбрано" : "Выбрать"}</span>
                     </button>
@@ -509,24 +566,85 @@ function App() {
                     <div><dt>System power</dt><dd>{selectedCalculatorCar.systemPowerKw === "—" ? "—" : `${selectedCalculatorCar.systemPowerKw} kW`}</dd></div>
                     <div><dt>30 min power</dt><dd>{selectedCalculatorCar.power30MinKw === "—" ? "—" : `${selectedCalculatorCar.power30MinKw} kW`}</dd></div>
                   </dl>
-                  <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Это справочное значение; перед расчётом цену нужно подтвердить.</p>
+                  <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Это справочная цена, не используемая автоматически в расчёте.</p>
                   {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
                 </div>
+              )}
+              {selectedCalculatorCar && (
+                <section className="calculator-inputs" aria-label="Исходные данные расчёта">
+                  <label className="field">
+                    <span>Цена автомобиля — введи подтверждённую цену</span>
+                    <input value={priceInput} onChange={(event) => setPriceInput(event.target.value)} inputMode="decimal" placeholder="Например, 120000" />
+                  </label>
+                  <div className="calculator-input-row">
+                    <label className="field">
+                      <span>Валюта</span>
+                      <select value={priceCurrency} onChange={(event) => setPriceCurrency(event.target.value as CurrencyCode)}>
+                        {currencyCodes.map((code) => <option key={code} value={code}>{code}</option>)}
+                      </select>
+                    </label>
+                    <label className="field">
+                      <span>Категория по документам</span>
+                      <select value={vehicleCategory} onChange={(event) => setVehicleCategory(event.target.value as "M1" | "N1")}>
+                        <option value="M1">M1 — легковой</option>
+                        <option value="N1">N1 — грузовой</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div className="calculator-input-row">
+                    <label className="field">
+                      <span>Дата выпуска</span>
+                      <input type="date" value={manufactureDate} onChange={(event) => setManufactureDate(event.target.value)} />
+                    </label>
+                    <label className="field">
+                      <span>Дата оформления</span>
+                      <input type="date" value={customsDate} onChange={(event) => setCustomsDate(event.target.value)} />
+                    </label>
+                  </div>
+                  {(selectedCalculatorCar.type === "BEV" || selectedCalculatorCar.type === "EREV") && (
+                    <label className="field">
+                      <span>Код ТН ВЭД для электрической ветки</span>
+                      <select value={tariffCode} onChange={(event) => setTariffCode(event.target.value)}>
+                        <option value="">Выбери подтверждённый код</option>
+                        {["8703 80 000 3", "8703 80 000 4", "8703 80 000 5", "8703 80 000 8"].map((code) => <option key={code} value={code}>{code}</option>)}
+                      </select>
+                    </label>
+                  )}
+                  {selectedCalculatorCar.type === "EREV" && (
+                    <label className="calculator-confirmation">
+                      <input type="checkbox" checked={erevSeriesConfirmed} onChange={(event) => setErevSeriesConfirmed(event.target.checked)} />
+                      <span>ДВС работает только как генератор и механически не приводит колёса</span>
+                    </label>
+                  )}
+                  <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию M1/N1 и код ТН ВЭД сверяй с документами автомобиля.</p>
+                  {calculatorResult && <p className={calculatorResult.status === "ready" ? "calculator-status is-ready" : "calculator-status"} role="status">{calculatorResult.message}</p>}
+                  {calculatorResult?.status === "ready" && calculatorResult.priceRub !== undefined && (
+                    <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)} · расчётная мощность TKS: {calculatorResult.calculatedPowerKw?.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW</p>
+                  )}
+                </section>
               )}
               <section className="calculator-payments" aria-labelledby="calculator-payments-title">
                 <h3 id="calculator-payments-title">Таможенные платежи</h3>
                 <dl>
-                  <div><dt>Таможенный сбор</dt><dd>—</dd></div>
-                  <div><dt>Ввозная пошлина</dt><dd>—</dd></div>
-                  <div><dt>Акциз</dt><dd>—</dd></div>
-                  <div><dt>НДС</dt><dd>—</dd></div>
+                  <div><dt>Таможенный сбор</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.customsFee) : "—"}</dd></div>
+                  {calculatorResult?.method === "electric" ? (
+                    <>
+                      <div><dt>Ввозная пошлина</dt><dd>{formatRub(calculatorResult.importDuty)}</dd></div>
+                      <div><dt>Акциз</dt><dd>{formatRub(calculatorResult.excise)}</dd></div>
+                      <div><dt>НДС</dt><dd>{formatRub(calculatorResult.vat)}</dd></div>
+                    </>
+                  ) : calculatorResult?.method === "unified" ? (
+                    <div><dt>Единая ставка (пошлина и налоги)</dt><dd>{formatRub(calculatorResult.unifiedPayment)}</dd></div>
+                  ) : (
+                    <div><dt>Таможенный платёж</dt><dd>—</dd></div>
+                  )}
                 </dl>
                 <h3>Утилизационный сбор</h3>
                 <dl>
-                  <div><dt>Утилизационный сбор</dt><dd>—</dd></div>
+                  <div><dt>Утилизационный сбор</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.recyclingFee) : "—"}</dd></div>
                 </dl>
                 <dl className="calculator-payments-total">
-                  <div><dt>ИТОГО:</dt><dd>—</dd></div>
+                  <div><dt>ИТОГО:</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.totalPayments) : "—"}</dd></div>
                 </dl>
               </section>
             </section>
