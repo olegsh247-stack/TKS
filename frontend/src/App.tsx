@@ -465,7 +465,7 @@ function App() {
               })}
             </div>
             <span className="ticker-caption">
-              {ratesUnavailable ? "Курсы временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate}` : "Загрузка курсов ЦБ РФ"}
+              {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · для расчёта` : "Загрузка курсов ЦБ РФ"}
             </span>
           </a>
         )}
@@ -569,7 +569,7 @@ function App() {
                       setTariffCode("");
                       setErevSeriesConfirmed(false);
                     }}>
-                      <span><strong>{car.trim}</strong><small>{car.engine} · {car.iceKw !== "—" ? `${car.iceKw} kW` : car.systemPowerKw !== "—" ? `${car.systemPowerKw} kW` : "Мощность не указана"}</small></span>
+                      <span><strong>{car.trim}</strong><small>{car.engine} · {car.iceKw !== "—" ? formatPowerPair(car.iceKw, car.icePs) : car.systemPowerKw !== "—" ? formatPowerPair(car.systemPowerKw) : "Мощность не указана"}</small></span>
                       <span className="modification-action">{selectedCalculatorIndex === index ? "Выбрано" : "Выбрать"}</span>
                     </button>
                   ))}
@@ -586,10 +586,11 @@ function App() {
                     <div><dt>Год</dt><dd>{selectedCalculatorCar.year}</dd></div>
                     <div><dt>Тип установки</dt><dd>{selectedCalculatorCar.type}</dd></div>
                     <div><dt>Объём ДВС</dt><dd>{selectedCalculatorCar.engineDisplacement === "—" ? "—" : `${selectedCalculatorCar.engineDisplacement} л`}</dd></div>
-                    <div><dt>Мощность ДВС</dt><dd>{selectedCalculatorCar.iceKw === "—" ? "—" : `${selectedCalculatorCar.iceKw} kW`}</dd></div>
-                    <div><dt>Электромоторы</dt><dd>{selectedCalculatorCar.frontMotorKw !== "—" || selectedCalculatorCar.rearMotorKw !== "—" ? `${selectedCalculatorCar.frontMotorKw} / ${selectedCalculatorCar.rearMotorKw} kW` : "—"}</dd></div>
-                    <div><dt>System power</dt><dd>{selectedCalculatorCar.systemPowerKw === "—" ? "—" : `${selectedCalculatorCar.systemPowerKw} kW`}</dd></div>
-                    <div><dt>30 min power</dt><dd>{selectedCalculatorCar.power30MinKw === "—" ? "—" : `${selectedCalculatorCar.power30MinKw} kW`}</dd></div>
+                    <div><dt>Мощность ДВС</dt><dd>{formatPowerPair(selectedCalculatorCar.iceKw, selectedCalculatorCar.icePs)}</dd></div>
+                    <div><dt>Передний электромотор</dt><dd>{formatPowerPair(selectedCalculatorCar.frontMotorKw)}</dd></div>
+                    <div><dt>Задний электромотор</dt><dd>{formatPowerPair(selectedCalculatorCar.rearMotorKw)}</dd></div>
+                    <div><dt>System power</dt><dd>{formatPowerPair(selectedCalculatorCar.systemPowerKw)}</dd></div>
+                    <div><dt>30 min power</dt><dd>{formatPowerPair(selectedCalculatorCar.power30MinKw, selectedCalculatorCar.electricPowerPs)}</dd></div>
                   </dl>
                   <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Это справочная цена, не используемая автоматически в расчёте.</p>
                   {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
@@ -608,20 +609,8 @@ function App() {
                         {currencyCodes.map((code) => <option key={code} value={code}>{code}</option>)}
                       </select>
                     </label>
-                    <label className="field">
-                      <span>Категория по документам</span>
-                      <select value={vehicleCategory} onChange={(event) => {
-                        setVehicleCategory(event.target.value as "M1" | "N1" | "");
-                        setTariffCode("");
-                        setVehicleMassKg("");
-                      }}>
-                        <option value="">Выбери категорию</option>
-                        <option value="M1">M1 — легковой</option>
-                        <option value="N1">N1 — грузовой</option>
-                      </select>
-                    </label>
                   </div>
-                  {vehicleCategory !== "N1" && !["BEV", "EREV"].includes(selectedCalculatorCar.type) && (
+                  {!["BEV", "EREV"].includes(selectedCalculatorCar.type) && (
                     <label className="field">
                       <span>Точный объём ДВС, см³</span>
                       <input type="number" min="1" step="1" value={engineDisplacementCc} onChange={(event) => setEngineDisplacementCc(event.target.value)} placeholder="Например, 1498" />
@@ -637,22 +626,7 @@ function App() {
                       <input type="date" value={customsDate} onChange={(event) => setCustomsDate(event.target.value)} />
                     </label>
                   </div>
-                  {vehicleCategory === "N1" && (
-                    <>
-                      <label className="field">
-                        <span>Код ТН ВЭД по документам</span>
-                        <select value={tariffCode} onChange={(event) => setTariffCode(event.target.value)}>
-                          <option value="">Выбери подтверждённый код</option>
-                          {["8704 21", "8704 31", "8704 41", "8704 51", "8704 60 000 0"].map((code) => <option key={code} value={code}>{code}</option>)}
-                        </select>
-                      </label>
-                      <label className="field">
-                        <span>Технически допустимая максимальная масса, кг</span>
-                        <input type="number" min="1" step="1" value={vehicleMassKg} onChange={(event) => setVehicleMassKg(event.target.value)} placeholder="Например, 2500" />
-                      </label>
-                    </>
-                  )}
-                  {vehicleCategory !== "N1" && (selectedCalculatorCar.type === "BEV" || selectedCalculatorCar.type === "EREV") && (
+                  {(selectedCalculatorCar.type === "BEV" || selectedCalculatorCar.type === "EREV") && (
                     <label className="field">
                       <span>Код ТН ВЭД для электрической ветки</span>
                       <select value={tariffCode} onChange={(event) => setTariffCode(event.target.value)}>
@@ -661,13 +635,13 @@ function App() {
                       </select>
                     </label>
                   )}
-                  {vehicleCategory !== "N1" && selectedCalculatorCar.type === "EREV" && (
+                  {selectedCalculatorCar.type === "EREV" && (
                     <label className="calculator-confirmation">
                       <input type="checkbox" checked={erevSeriesConfirmed} onChange={(event) => setErevSeriesConfirmed(event.target.checked)} />
                       <span>ДВС работает только как генератор и механически не приводит колёса</span>
                     </label>
                   )}
-                  <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию, код ТН ВЭД и технически допустимую максимальную массу N1 сверяй с документами автомобиля.</p>
+                  <p className="calculator-input-note">Страница рассчитывает легковые автомобили категории M1. Для года без подтверждённых месяца и дня предварительно используется 1 июля. Код ТН ВЭД для электрической ветки сверяй с документами автомобиля.</p>
                   {calculatorResult && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
                   {calculatorResult?.priceRub !== undefined && (
                     <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
