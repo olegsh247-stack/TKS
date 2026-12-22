@@ -54,6 +54,24 @@ function normalizeCbrRate(rawValue: string, nominal: number): string {
   return decimalPart ? `${integer}.${decimalPart}` : String(integer);
 }
 
+function formatPowerPair(kwRaw: string, psRaw = ""): string {
+  const parse = (value: string) => {
+    const normalized = value.trim().replace(",", ".");
+    if (!normalized || normalized === "—") return undefined;
+    const parsed = Number(normalized);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
+  };
+  const kw = parse(kwRaw);
+  const ps = parse(psRaw);
+  const resolvedKw = kw ?? (ps !== undefined ? ps * 0.735499 : undefined);
+  const resolvedPs = ps ?? (kw !== undefined ? kw * 1.35962 : undefined);
+  const format = (value: number) => value.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+  if (resolvedKw === undefined && resolvedPs === undefined) return "—";
+  const kwLabel = resolvedKw === undefined ? "—" : format(resolvedKw) + " kW";
+  const psLabel = resolvedPs === undefined ? "—" : format(resolvedPs) + " PS";
+  return kwLabel + " / " + psLabel;
+}
+
 function parseCsvRows(input: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
@@ -187,9 +205,7 @@ function App() {
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
   const [manufactureDate, setManufactureDate] = useState("");
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
-  const [vehicleMassKg, setVehicleMassKg] = useState("");
   const [customsDate, setCustomsDate] = useState(todayLocal);
-  const [vehicleCategory, setVehicleCategory] = useState<"M1" | "N1" | "">("");
   const [tariffCode, setTariffCode] = useState("");
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
@@ -366,7 +382,7 @@ function App() {
   const calculatorResult = useMemo(() => {
     if (!selectedCalculatorCar) return null;
     return calculateCustoms({
-      category: vehicleCategory,
+      category: "M1",
       powertrain: selectedCalculatorCar.type,
       price: priceInput,
       currency: priceCurrency,
@@ -378,11 +394,10 @@ function App() {
       frontMotorKw: selectedCalculatorCar.frontMotorKw,
       rearMotorKw: selectedCalculatorCar.rearMotorKw,
       electricPowerPs: selectedCalculatorCar.electricPowerPs,
-      vehicleMassKg,
       tariffCode,
       erevSeriesConfirmed,
     });
-  }, [selectedCalculatorCar, vehicleCategory, priceInput, priceCurrency, rates, manufactureDate, engineDisplacementCc, vehicleMassKg, customsDate, tariffCode, erevSeriesConfirmed]);
+  }, [selectedCalculatorCar, priceInput, priceCurrency, rates, manufactureDate, engineDisplacementCc, customsDate, tariffCode, erevSeriesConfirmed]);
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -551,8 +566,6 @@ function App() {
                       setPriceCurrency("CNY");
                       setManufactureDate(car.year !== "—" ? `${car.year}-07-01` : "");
                       setEngineDisplacementCc("");
-                      setVehicleMassKg("");
-                      setVehicleCategory("");
                       setTariffCode("");
                       setErevSeriesConfirmed(false);
                     }}>
