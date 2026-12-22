@@ -589,7 +589,11 @@ function App() {
                     </label>
                     <label className="field">
                       <span>Категория по документам</span>
-                      <select value={vehicleCategory} onChange={(event) => setVehicleCategory(event.target.value as "M1" | "N1" | "")}>
+                      <select value={vehicleCategory} onChange={(event) => {
+                        setVehicleCategory(event.target.value as "M1" | "N1" | "");
+                        setTariffCode("");
+                        setVehicleMassKg("");
+                      }}>
                         <option value="">Выбери категорию</option>
                         <option value="M1">M1 — легковой</option>
                         <option value="N1">N1 — грузовой</option>
@@ -636,7 +640,7 @@ function App() {
                       </select>
                     </label>
                   )}
-                  {selectedCalculatorCar.type === "EREV" && (
+                  {vehicleCategory !== "N1" && selectedCalculatorCar.type === "EREV" && (
                     <label className="calculator-confirmation">
                       <input type="checkbox" checked={erevSeriesConfirmed} onChange={(event) => setErevSeriesConfirmed(event.target.checked)} />
                       <span>ДВС работает только как генератор и механически не приводит колёса</span>
@@ -644,7 +648,7 @@ function App() {
                   )}
                   <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию, код ТН ВЭД и технически допустимую максимальную массу N1 сверяй с документами автомобиля.</p>
                   {calculatorResult && <p className={calculatorResult.status === "ready" ? "calculator-status is-ready" : "calculator-status"} role="status">{calculatorResult.message}</p>}
-                  {calculatorResult?.status === "ready" && calculatorResult.priceRub !== undefined && (
+                  {calculatorResult?.priceRub !== undefined && (
                     <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)} · расчётная мощность TKS: {calculatorResult.calculatedPowerKw?.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW</p>
                   )}
                 </section>
