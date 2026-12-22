@@ -1,4 +1,4 @@
-import utilizationCsv from "../../docs/normative-rates/utilization-m1-2026-general.csv?raw";
+import utilizationCsv from "./generated/utilization-m1-2026-general.csv?raw";
 
 const SCALE = 100_000_000n;
 const POWER_TO_PS = 1.35962;
