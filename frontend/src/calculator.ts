@@ -240,9 +240,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const frontPower = parseNumber(input.frontMotorKw);
   const rearPower = parseNumber(input.rearMotorKw);
   const electricPowerPs = parseNumber(input.electricPowerPs);
-  const aggregateElectricPower = frontPower !== null || rearPower !== null
-    ? (frontPower ?? 0) + (rearPower ?? 0)
-    : electricPowerPs !== null ? electricPowerPs * 0.7355 : null;
+  const aggregateElectricPower = electricPowerPs !== null
+    ? electricPowerPs * 0.7355
+    : frontPower !== null && rearPower !== null ? frontPower + rearPower : null;
   if (isElectricRoute && aggregateElectricPower === null) {
     return { status: "needs-input", message: "В каталоге нет подтверждённой агрегатной мощности электропривода." };
   }
