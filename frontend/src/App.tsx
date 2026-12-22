@@ -525,6 +525,9 @@ function App() {
                 <dl>
                   <div><dt>Утилизационный сбор</dt><dd>—</dd></div>
                 </dl>
+                <dl className="calculator-payments-total">
+                  <div><dt>Всего таможенных платежей и утильсбор</dt><dd>—</dd></div>
+                </dl>
               </section>
             </section>
           </section>
