@@ -48,9 +48,9 @@ function normalizeCbrRate(rawValue: string, nominal: number): string {
   const [whole, fraction = ""] = rawValue.replace(",", ".").split(".");
   const sourceScale = 10n ** BigInt(fraction.length);
   const sourceUnits = BigInt(whole) * sourceScale + BigInt(fraction || "0");
-  const normalized = (sourceUnits * 100000000n) / (sourceScale * BigInt(nominal));
-  const integer = normalized / 100000000n;
-  const decimalPart = (normalized % 100000000n).toString().padStart(8, "0").replace(/0+$/, "");
+  const normalized = (sourceUnits * 1000000000000n) / (sourceScale * BigInt(nominal));
+  const integer = normalized / 1000000000000n;
+  const decimalPart = (normalized % 1000000000000n).toString().padStart(12, "0").replace(/0+$/, "");
   return decimalPart ? `${integer}.${decimalPart}` : String(integer);
 }
 
