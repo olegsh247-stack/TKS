@@ -22,7 +22,7 @@ export type CalculatorInput = {
 };
 
 export type CalculatorResult = {
-  status: "ready" | "needs-input" | "blocked";
+  status: "ready" | "needs-input" | "blocked" | "needs-review";
   message: string;
   method?: "unified" | "electric" | "n1-pending";
   priceRub?: bigint;
@@ -307,8 +307,8 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const vat = multiply(vatBase, decimal(0.22)!);
     const totalPayments = customsFee + importDuty + excise + vat + recyclingFee;
     return {
-      status: "ready",
-      message: "Предварительный расчёт M1. Суммы показаны с высокой внутренней точностью; нормативный порядок округления начислений требует отдельного подтверждения.",
+      status: "needs-review",
+      message: "Предварительный расчёт M1. Суммы показаны с высокой внутренней точностью; до подтверждения нормативного порядка округления расчёт не имеет статуса completed.",
       method: "electric",
       priceRub,
       customsFee,
@@ -328,8 +328,8 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const unifiedPayment = multiply(unifiedEuro, euroRate);
   const totalPayments = customsFee + unifiedPayment + recyclingFee;
   return {
-    status: "ready",
-    message: "Предварительный расчёт M1. Для ICE/гибридов единая ставка включает пошлины и налоги: отдельные акциз и НДС поверх неё не начисляются. Нормативный порядок округления начислений требует отдельного подтверждения.",
+    status: "needs-review",
+    message: "Предварительный расчёт M1. Для ICE/гибридов единая ставка включает пошлины и налоги: отдельные акциз и НДС поверх неё не начисляются. До подтверждения нормативного порядка округления расчёт не имеет статуса completed.",
     method: "unified",
     priceRub,
     customsFee,
