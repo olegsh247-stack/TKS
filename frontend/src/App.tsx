@@ -220,6 +220,11 @@ function App() {
 
     async function loadRates() {
       try {
+        if (!customsDate) {
+          setRateDate("");
+          setRatesUnavailable(true);
+          return;
+        }
         const [year, month, day] = customsDate.split("-");
         const requestedDate = `${day}/${month}/${year}`;
         const response = await fetch(`https://www.cbr.ru/scripts/XML_daily.asp?date_req=${requestedDate}`, {
@@ -649,7 +654,7 @@ function App() {
                   <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию, код ТН ВЭД и технически допустимую максимальную массу N1 сверяй с документами автомобиля.</p>
                   {calculatorResult && <p className={calculatorResult.status === "ready" ? "calculator-status is-ready" : "calculator-status"} role="status">{calculatorResult.message}</p>}
                   {calculatorResult?.priceRub !== undefined && (
-                    <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)} · расчётная мощность TKS: {calculatorResult.calculatedPowerKw?.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW</p>
+                    <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
                   )}
                 </section>
               )}
