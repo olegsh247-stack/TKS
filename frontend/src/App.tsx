@@ -186,6 +186,7 @@ function App() {
   const [priceInput, setPriceInput] = useState("");
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
   const [manufactureDate, setManufactureDate] = useState("");
+  const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
   const [customsDate, setCustomsDate] = useState(todayLocal);
   const [vehicleCategory, setVehicleCategory] = useState<"M1" | "N1" | "">("");
   const [tariffCode, setTariffCode] = useState("");
@@ -363,7 +364,7 @@ function App() {
       rates: Object.fromEntries(rates.map((rate) => [rate.code, rate.rawValue])),
       manufactureDate,
       customsDate,
-      engineDisplacementL: selectedCalculatorCar.engineDisplacement,
+      engineDisplacementCc,
       iceKw: selectedCalculatorCar.iceKw,
       frontMotorKw: selectedCalculatorCar.frontMotorKw,
       rearMotorKw: selectedCalculatorCar.rearMotorKw,
@@ -372,7 +373,7 @@ function App() {
       tariffCode,
       erevSeriesConfirmed,
     });
-  }, [selectedCalculatorCar, vehicleCategory, priceInput, priceCurrency, rates, manufactureDate, customsDate, tariffCode, erevSeriesConfirmed]);
+  }, [selectedCalculatorCar, vehicleCategory, priceInput, priceCurrency, rates, manufactureDate, engineDisplacementCc, customsDate, tariffCode, erevSeriesConfirmed]);
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -540,6 +541,7 @@ function App() {
                       setPriceInput("");
                       setPriceCurrency("CNY");
                       setManufactureDate(car.year !== "—" ? `${car.year}-07-01` : "");
+                      setEngineDisplacementCc("");
                       setVehicleCategory("");
                       setTariffCode("");
                       setErevSeriesConfirmed(false);
@@ -592,6 +594,12 @@ function App() {
                       </select>
                     </label>
                   </div>
+                  {!["BEV", "EREV"].includes(selectedCalculatorCar.type) && (
+                    <label className="field">
+                      <span>Точный объём ДВС, см³</span>
+                      <input type="number" min="1" step="1" value={engineDisplacementCc} onChange={(event) => setEngineDisplacementCc(event.target.value)} placeholder="Например, 1498" />
+                    </label>
+                  )}
                   <div className="calculator-input-row">
                     <label className="field">
                       <span>Дата выпуска</span>
