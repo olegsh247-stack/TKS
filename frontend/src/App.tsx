@@ -187,6 +187,7 @@ function App() {
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
   const [manufactureDate, setManufactureDate] = useState("");
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
+  const [vehicleMassKg, setVehicleMassKg] = useState("");
   const [customsDate, setCustomsDate] = useState(todayLocal);
   const [vehicleCategory, setVehicleCategory] = useState<"M1" | "N1" | "">("");
   const [tariffCode, setTariffCode] = useState("");
@@ -368,12 +369,12 @@ function App() {
       iceKw: selectedCalculatorCar.iceKw,
       frontMotorKw: selectedCalculatorCar.frontMotorKw,
       rearMotorKw: selectedCalculatorCar.rearMotorKw,
-      systemPowerKw: selectedCalculatorCar.systemPowerKw,
       electricPowerPs: selectedCalculatorCar.electricPowerPs,
+      vehicleMassKg,
       tariffCode,
       erevSeriesConfirmed,
     });
-  }, [selectedCalculatorCar, vehicleCategory, priceInput, priceCurrency, rates, manufactureDate, engineDisplacementCc, customsDate, tariffCode, erevSeriesConfirmed]);
+  }, [selectedCalculatorCar, vehicleCategory, priceInput, priceCurrency, rates, manufactureDate, engineDisplacementCc, vehicleMassKg, customsDate, tariffCode, erevSeriesConfirmed]);
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -542,6 +543,7 @@ function App() {
                       setPriceCurrency("CNY");
                       setManufactureDate(car.year !== "—" ? `${car.year}-07-01` : "");
                       setEngineDisplacementCc("");
+                      setVehicleMassKg("");
                       setVehicleCategory("");
                       setTariffCode("");
                       setErevSeriesConfirmed(false);
@@ -594,7 +596,7 @@ function App() {
                       </select>
                     </label>
                   </div>
-                  {!["BEV", "EREV"].includes(selectedCalculatorCar.type) && (
+                  {vehicleCategory !== "N1" && !["BEV", "EREV"].includes(selectedCalculatorCar.type) && (
                     <label className="field">
                       <span>Точный объём ДВС, см³</span>
                       <input type="number" min="1" step="1" value={engineDisplacementCc} onChange={(event) => setEngineDisplacementCc(event.target.value)} placeholder="Например, 1498" />
@@ -610,7 +612,22 @@ function App() {
                       <input type="date" value={customsDate} onChange={(event) => setCustomsDate(event.target.value)} />
                     </label>
                   </div>
-                  {(selectedCalculatorCar.type === "BEV" || selectedCalculatorCar.type === "EREV") && (
+                  {vehicleCategory === "N1" && (
+                    <>
+                      <label className="field">
+                        <span>Код ТН ВЭД по документам</span>
+                        <select value={tariffCode} onChange={(event) => setTariffCode(event.target.value)}>
+                          <option value="">Выбери подтверждённый код</option>
+                          {["8704 21", "8704 31", "8704 41", "8704 51", "8704 60 000 0"].map((code) => <option key={code} value={code}>{code}</option>)}
+                        </select>
+                      </label>
+                      <label className="field">
+                        <span>Технически допустимая максимальная масса, кг</span>
+                        <input type="number" min="1" step="1" value={vehicleMassKg} onChange={(event) => setVehicleMassKg(event.target.value)} placeholder="Например, 2500" />
+                      </label>
+                    </>
+                  )}
+                  {vehicleCategory !== "N1" && (selectedCalculatorCar.type === "BEV" || selectedCalculatorCar.type === "EREV") && (
                     <label className="field">
                       <span>Код ТН ВЭД для электрической ветки</span>
                       <select value={tariffCode} onChange={(event) => setTariffCode(event.target.value)}>
@@ -625,7 +642,7 @@ function App() {
                       <span>ДВС работает только как генератор и механически не приводит колёса</span>
                     </label>
                   )}
-                  <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию M1/N1 и код ТН ВЭД сверяй с документами автомобиля.</p>
+                  <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию, код ТН ВЭД и технически допустимую максимальную массу N1 сверяй с документами автомобиля.</p>
                   {calculatorResult && <p className={calculatorResult.status === "ready" ? "calculator-status is-ready" : "calculator-status"} role="status">{calculatorResult.message}</p>}
                   {calculatorResult?.status === "ready" && calculatorResult.priceRub !== undefined && (
                     <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)} · расчётная мощность TKS: {calculatorResult.calculatedPowerKw?.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW</p>
@@ -635,7 +652,7 @@ function App() {
               <section className="calculator-payments" aria-labelledby="calculator-payments-title">
                 <h3 id="calculator-payments-title">Таможенные платежи</h3>
                 <dl>
-                  <div><dt>Таможенный сбор</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.customsFee) : "—"}</dd></div>
+                  <div><dt>Таможенный сбор</dt><dd>{calculatorResult?.customsFee !== undefined ? formatRub(calculatorResult.customsFee) : "—"}</dd></div>
                   {calculatorResult?.method === "electric" ? (
                     <>
                       <div><dt>Ввозная пошлина</dt><dd>{formatRub(calculatorResult.importDuty)}</dd></div>
@@ -644,13 +661,15 @@ function App() {
                     </>
                   ) : calculatorResult?.method === "unified" ? (
                     <div><dt>Единая ставка (пошлина и налоги)</dt><dd>{formatRub(calculatorResult.unifiedPayment)}</dd></div>
+                  ) : calculatorResult?.method === "n1-pending" ? (
+                    <div><dt>Совокупный таможенный платёж (СТП)</dt><dd>Не рассчитан</dd></div>
                   ) : (
                     <div><dt>Таможенный платёж</dt><dd>—</dd></div>
                   )}
                 </dl>
                 <h3>Утилизационный сбор</h3>
                 <dl>
-                  <div><dt>Утилизационный сбор</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.recyclingFee) : "—"}</dd></div>
+                  <div><dt>Утилизационный сбор</dt><dd>{calculatorResult?.recyclingFee !== undefined ? formatRub(calculatorResult.recyclingFee) : "—"}</dd></div>
                 </dl>
                 <dl className="calculator-payments-total">
                   <div><dt>ИТОГО:</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.totalPayments) : "—"}</dd></div>
