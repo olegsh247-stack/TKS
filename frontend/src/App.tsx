@@ -645,7 +645,7 @@ function App() {
                     <div><dt>30 min power</dt><dd>{formatPowerPair(selectedCalculatorCar.power30MinKw, selectedCalculatorCar.electricPowerPs)}</dd></div>
                   </dl>
                   <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Подставлена в расчёт автоматически; при необходимости её можно изменить.</p>
-                  <div className="calculator-tariff-info"><span>Код ТН ВЭД (справочно)</span><strong>{tariffCode}</strong></div>
+                  <div className="calculator-tariff-info"><span>Группа ТН ВЭД (справочно)</span><strong>{tariffCode}</strong></div>
                   {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
                 </div>
               )}
