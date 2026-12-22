@@ -545,7 +545,7 @@ function App() {
               <div className="catalog-popup-wrap">
                 <button className={`catalog-square-button${engineMenuOpen ? " is-active" : ""}`} type="button" aria-label="Тип двигателя" aria-expanded={engineMenuOpen} onClick={() => { setEngineMenuOpen((open) => !open); setSortMenuOpen(false); }}>
                   <span className="catalog-button-caption">Тип</span>
-                  <span className="catalog-button-icon">⚙</span>
+                  <span className="catalog-button-icon">⚡</span>
                 </button>
                 {engineMenuOpen && (
                   <div className="catalog-popup-menu" role="group" aria-label="Тип двигателя">
@@ -565,7 +565,7 @@ function App() {
               <div className="catalog-popup-wrap">
                 <button className={`catalog-square-button${sortMenuOpen ? " is-active" : ""}`} type="button" aria-label="Сортировка" aria-expanded={sortMenuOpen} onClick={() => { setSortMenuOpen((open) => !open); setEngineMenuOpen(false); }}>
                   <span className="catalog-button-caption">Сорт.</span>
-                  <span className="catalog-button-icon">↕</span>
+                  <span className="catalog-button-icon">A↕Z</span>
                 </button>
                 {sortMenuOpen && (
                   <div className="catalog-popup-menu catalog-sort-menu" role="radiogroup" aria-label="Сортировка по алфавиту">
