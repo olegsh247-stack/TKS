@@ -652,7 +652,7 @@ function App() {
                     </label>
                   )}
                   <p className="calculator-input-note">Для года без подтверждённых месяца и дня предварительно используется 1 июля. Категорию, код ТН ВЭД и технически допустимую максимальную массу N1 сверяй с документами автомобиля.</p>
-                  {calculatorResult && <p className={calculatorResult.status === "ready" ? "calculator-status is-ready" : "calculator-status"} role="status">{calculatorResult.message}</p>}
+                  {calculatorResult && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
                   {calculatorResult?.priceRub !== undefined && (
                     <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
                   )}
@@ -681,7 +681,7 @@ function App() {
                   <div><dt>Утилизационный сбор</dt><dd>{calculatorResult?.recyclingFee !== undefined ? formatRub(calculatorResult.recyclingFee) : "—"}</dd></div>
                 </dl>
                 <dl className="calculator-payments-total">
-                  <div><dt>ИТОГО:</dt><dd>{calculatorResult?.status === "ready" ? formatRub(calculatorResult.totalPayments) : "—"}</dd></div>
+                  <div><dt>{calculatorResult?.status === "needs-review" ? "ИТОГО: предварительно" : "ИТОГО:"}</dt><dd>{calculatorResult?.status === "ready" || calculatorResult?.status === "needs-review" ? formatRub(calculatorResult.totalPayments) : calculatorResult?.status === "blocked" ? "Расчёт не завершён" : "—"}</dd></div>
                 </dl>
               </section>
             </section>
