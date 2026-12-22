@@ -16,6 +16,7 @@ export type CalculatorInput = {
   frontMotorKw: string;
   rearMotorKw: string;
   systemPowerKw: string;
+  electricPowerPs: string;
   tariffCode: string;
   erevSeriesConfirmed: boolean;
 };
@@ -73,14 +74,13 @@ function ageFlags(manufactureDate: string, customsDate: string) {
 }
 
 function getCustomsFee(priceRub: bigint): bigint {
-  const rub = Number(priceRub / SCALE);
-  if (rub <= 200_000) return decimal(1231)!;
-  if (rub <= 450_000) return decimal(2462)!;
-  if (rub <= 1_200_000) return decimal(4924)!;
-  if (rub <= 2_700_000) return decimal(13541)!;
-  if (rub <= 4_200_000) return decimal(18465)!;
-  if (rub <= 5_500_000) return decimal(21344)!;
-  if (rub <= 10_000_000) return decimal(49240)!;
+  if (priceRub <= decimal(200000)!) return decimal(1231)!;
+  if (priceRub <= decimal(450000)!) return decimal(2462)!;
+  if (priceRub <= decimal(1200000)!) return decimal(4924)!;
+  if (priceRub <= decimal(2700000)!) return decimal(13541)!;
+  if (priceRub <= decimal(4200000)!) return decimal(18465)!;
+  if (priceRub <= decimal(5500000)!) return decimal(21344)!;
+  if (priceRub <= decimal(10000000)!) return decimal(49240)!;
   return decimal(73860)!;
 }
 
@@ -169,16 +169,15 @@ function recyclingCoefficient(
 }
 
 function unifiedRate(priceEuro: bigint, engineCc: number): bigint | null {
-  const price = Number(priceEuro) / Number(SCALE);
   const bands = [
-    { max: 8500, percent: 54, minPerCc: 2.5 },
-    { max: 16700, percent: 48, minPerCc: 3.5 },
-    { max: 42300, percent: 48, minPerCc: 5.5 },
-    { max: 84500, percent: 48, minPerCc: 7.5 },
-    { max: 169000, percent: 48, minPerCc: 15 },
-    { max: Number.POSITIVE_INFINITY, percent: 48, minPerCc: 20 },
+    { max: decimal(8500)!, percent: 54, minPerCc: 2.5 },
+    { max: decimal(16700)!, percent: 48, minPerCc: 3.5 },
+    { max: decimal(42300)!, percent: 48, minPerCc: 5.5 },
+    { max: decimal(84500)!, percent: 48, minPerCc: 7.5 },
+    { max: decimal(169000)!, percent: 48, minPerCc: 15 },
+    { max: null, percent: 48, minPerCc: 20 },
   ];
-  const band = bands.find((item) => price <= item.max);
+  const band = bands.find((item) => item.max === null || priceEuro <= item.max);
   if (!band) return null;
   const percentage = multiply(priceEuro, decimal(band.percent / 100)!);
   const minimum = multiply(decimal(engineCc)!, decimal(band.minPerCc)!);
@@ -225,14 +224,12 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "needs-input", message: "Для электрической таможенной ветки выбери подтверждённый код 8703 80 000 3, 4, 5 или 8." };
   }
 
-  const systemPower = parseNumber(input.systemPowerKw);
   const frontPower = parseNumber(input.frontMotorKw);
   const rearPower = parseNumber(input.rearMotorKw);
-  const aggregateElectricPower = systemPower ?? (
-    frontPower !== null || rearPower !== null
-      ? (frontPower ?? 0) + (rearPower ?? 0)
-      : null
-  );
+  const electricPowerPs = parseNumber(input.electricPowerPs);
+  const aggregateElectricPower = frontPower !== null || rearPower !== null
+    ? (frontPower ?? 0) + (rearPower ?? 0)
+    : electricPowerPs !== null ? electricPowerPs * 0.7355 : null;
   if (isElectricRoute && aggregateElectricPower === null) {
     return { status: "needs-input", message: "В каталоге нет подтверждённой агрегатной мощности электропривода." };
   }
