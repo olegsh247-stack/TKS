@@ -133,11 +133,6 @@ function normalizeSearchText(value: string): string {
     .replace(/\s+/g, " ");
 }
 
-function priceValue(value: string): number {
-  const parsed = Number(value.replace(/[^0-9]/g, ""));
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : Number.POSITIVE_INFINITY;
-}
-
 function imagePathSegment(value: string): string {
   return value
     .normalize("NFKD")
@@ -167,6 +162,8 @@ function App() {
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
+  const [calculatorMatches, setCalculatorMatches] = useState<Array<{ car: CatalogCar; index: number }>>([]);
+  const [selectedCalculatorIndex, setSelectedCalculatorIndex] = useState<number | null>(null);
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
   const [rateDate, setRateDate] = useState("");
@@ -176,10 +173,12 @@ function App() {
   const [catalogError, setCatalogError] = useState(false);
   const [catalogSearchInput, setCatalogSearchInput] = useState("");
   const [catalogQuery, setCatalogQuery] = useState("");
-  const [catalogFilter, setCatalogFilter] = useState("all");
-  const [catalogSort, setCatalogSort] = useState("default");
+  const [catalogBrandSelection, setCatalogBrandSelection] = useState("all");
+  const [catalogEngineTypes, setCatalogEngineTypes] = useState(["electric", "ice", "hybrid"]);
+  const [catalogSort, setCatalogSort] = useState("asc");
+  const [engineMenuOpen, setEngineMenuOpen] = useState(false);
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [quickSearchInput, setQuickSearchInput] = useState("");
-  const [catalogQuickSearchInput, setCatalogQuickSearchInput] = useState("");
   const lastQuickAutofill = useRef<{ brand: string; model: string } | null>(null);
 
   useEffect(() => {
@@ -258,11 +257,19 @@ function App() {
 
   function handleFind(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!brand.trim() || !model.trim() || !year.trim()) {
-      setNotice("Заполни марку, модель и год выпуска.");
+    if (!brand || !model || !year) {
+      setNotice("Выбери марку, модель и год выпуска.");
+      setCalculatorMatches([]);
+      setSelectedCalculatorIndex(null);
       return;
     }
-    setNotice("Поиск модификаций пока не подключён.");
+    const matches = catalogCars
+      .map((car, index) => ({ car, index }))
+      .filter(({ car }) => car.brand === brand && car.model === model && car.year === year)
+      .sort((a, b) => a.car.trim.localeCompare(b.car.trim, "ru"));
+    setCalculatorMatches(matches);
+    setSelectedCalculatorIndex(null);
+    setNotice(matches.length ? `В каталоге найдено модификаций: ${matches.length}. Выбери нужную версию.` : "Для выбранных параметров модификации не найдены.");
   }
 
   function handleCatalogSearch(event: FormEvent<HTMLFormElement>) {
@@ -283,10 +290,6 @@ function App() {
   const quickSearchMatches = useMemo(() => {
     return findQuickSearchMatches(quickSearchInput);
   }, [catalogCars, quickSearchInput]);
-
-  const catalogQuickSearchMatches = useMemo(() =>
-    findQuickSearchMatches(catalogQuickSearchInput),
-  [catalogCars, catalogQuickSearchInput]);
 
   useEffect(() => {
     const uniquePairs = new Map(
@@ -317,6 +320,11 @@ function App() {
     }
   }, [quickSearchMatches]);
 
+  const calculatorBrands = useMemo(() => [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")), [catalogCars]);
+  const calculatorModels = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand).map((car) => car.model))].sort((a, b) => a.localeCompare(b, "ru")), [catalogCars, brand]);
+  const calculatorYears = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand && car.model === model).map((car) => car.year).filter((value) => value !== "—"))].sort((a, b) => Number(b) - Number(a)), [catalogCars, brand, model]);
+  const selectedCalculatorCar = selectedCalculatorIndex === null ? null : catalogCars[selectedCalculatorIndex] ?? null;
+
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
     [catalogCars],
@@ -331,30 +339,23 @@ function App() {
         car.rearMotorKw, car.systemPowerKw, car.power30MinKw, car.electricPowerPs,
         car.range, car.lidar, car.price,
       ].join(" ").toLocaleLowerCase("ru").includes(query);
-      const matchesFilter = catalogFilter === "all"
-        || (catalogFilter === "electric" && car.type === "BEV")
-        || (catalogFilter === "ice" && car.type === "ICEV")
-        || (catalogFilter === "hybrid" && ["EREV", "HEV", "MHEV", "PHEV"].includes(car.type))
-        || car.brand === catalogFilter;
-      return matchesQuery && matchesFilter;
+      const carEngineType = car.type === "BEV" ? "electric"
+        : car.type === "ICEV" ? "ice"
+        : ["EREV", "HEV", "MHEV", "PHEV"].includes(car.type) ? "hybrid" : null;
+      const matchesEngineType = catalogEngineTypes.length === 0 || (carEngineType !== null && catalogEngineTypes.includes(carEngineType));
+      const matchesBrand = catalogBrandSelection === "all" || car.brand === catalogBrandSelection;
+      return matchesQuery && matchesEngineType && matchesBrand;
     });
 
     return filtered.sort((a, b) => {
-      if (catalogSort === "price-asc" || catalogSort === "price-desc") {
-        const aPrice = priceValue(a.price);
-        const bPrice = priceValue(b.price);
-        if (!Number.isFinite(aPrice)) return 1;
-        if (!Number.isFinite(bPrice)) return -1;
-        return catalogSort === "price-asc" ? aPrice - bPrice : bPrice - aPrice;
-      }
-      if (catalogSort === "year-desc") {
-        const aYear = Number.parseInt(a.year, 10) || 0;
-        const bYear = Number.parseInt(b.year, 10) || 0;
-        return bYear - aYear;
-      }
-      return a.brand.localeCompare(b.brand, "ru") || a.model.localeCompare(b.model, "ru") || a.trim.localeCompare(b.trim, "ru");
+      const brandOrder = a.brand.localeCompare(b.brand, "ru");
+      const modelOrder = a.model.localeCompare(b.model, "ru");
+      const trimOrder = a.trim.localeCompare(b.trim, "ru");
+      return catalogSort === "desc"
+        ? -(brandOrder || modelOrder || trimOrder)
+        : brandOrder || modelOrder || trimOrder;
     });
-  }, [catalogCars, catalogFilter, catalogQuery, catalogSort]);
+  }, [catalogCars, catalogBrandSelection, catalogEngineTypes, catalogQuery, catalogSort]);
 
   const formatRate = (value: number) =>
     value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -428,15 +429,24 @@ function App() {
             <form className="section-block vehicle-form" onSubmit={handleFind}>
               <label className="field">
                 <span>Марка</span>
-                <input value={brand} onChange={(event) => setBrand(event.target.value)} placeholder="Например, Toyota" autoComplete="off" />
+                <select value={brand} onChange={(event) => { setBrand(event.target.value); setModel(""); setYear(""); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={catalogLoading || catalogError}>
+                  <option value="">Выбери марку</option>
+                  {calculatorBrands.map((name) => <option value={name} key={name}>{name}</option>)}
+                </select>
               </label>
               <label className="field">
                 <span>Модель</span>
-                <input value={model} onChange={(event) => setModel(event.target.value)} placeholder="Например, RAV4" autoComplete="off" />
+                <select value={model} onChange={(event) => { setModel(event.target.value); setYear(""); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={!brand || catalogLoading || catalogError}>
+                  <option value="">Выбери модель</option>
+                  {calculatorModels.map((name) => <option value={name} key={name}>{name}</option>)}
+                </select>
               </label>
               <label className="field">
                 <span>Год</span>
-                <input value={year} onChange={(event) => setYear(event.target.value)} placeholder="Год выпуска" inputMode="numeric" maxLength={4} autoComplete="off" />
+                <select value={year} onChange={(event) => { setYear(event.target.value); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={!model || catalogLoading || catalogError}>
+                  <option value="">Выбери год</option>
+                  {calculatorYears.map((value) => <option value={value} key={value}>{value}</option>)}
+                </select>
               </label>
               <button className="find-button" type="submit">Найти</button>
             </form>
@@ -472,9 +482,37 @@ function App() {
                   )}
                 </div>
               )}
+              {!catalogLoading && !catalogError && calculatorMatches.length > 0 && (
+                <div className="calculator-modifications">
+                  <h3>Модификации из каталога</h3>
+                  {calculatorMatches.map(({ car, index }) => (
+                    <button className={`calculator-modification${selectedCalculatorIndex === index ? " is-selected" : ""}`} type="button" key={`${car.brand}-${car.model}-${car.trim}-${index}`} onClick={() => setSelectedCalculatorIndex(index)}>
+                      <span><strong>{car.trim}</strong><small>{car.engine} · {car.iceKw !== "—" ? `${car.iceKw} kW` : car.systemPowerKw !== "—" ? `${car.systemPowerKw} kW` : "Мощность не указана"}</small></span>
+                      <span className="modification-action">{selectedCalculatorIndex === index ? "Выбрано" : "Выбрать"}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </section>
             <section className="section-block calculation-block" aria-labelledby="calculation-title">
               <h2 id="calculation-title">ИТОГО:</h2>
+              {selectedCalculatorCar && (
+                <div className="calculator-selected-car">
+                  <h3>{selectedCalculatorCar.brand} {selectedCalculatorCar.model}</h3>
+                  <p>{selectedCalculatorCar.trim}</p>
+                  <dl>
+                    <div><dt>Год</dt><dd>{selectedCalculatorCar.year}</dd></div>
+                    <div><dt>Тип установки</dt><dd>{selectedCalculatorCar.type}</dd></div>
+                    <div><dt>Объём ДВС</dt><dd>{selectedCalculatorCar.engineDisplacement === "—" ? "—" : `${selectedCalculatorCar.engineDisplacement} л`}</dd></div>
+                    <div><dt>Мощность ДВС</dt><dd>{selectedCalculatorCar.iceKw === "—" ? "—" : `${selectedCalculatorCar.iceKw} kW`}</dd></div>
+                    <div><dt>Электромоторы</dt><dd>{selectedCalculatorCar.frontMotorKw !== "—" || selectedCalculatorCar.rearMotorKw !== "—" ? `${selectedCalculatorCar.frontMotorKw} / ${selectedCalculatorCar.rearMotorKw} kW` : "—"}</dd></div>
+                    <div><dt>System power</dt><dd>{selectedCalculatorCar.systemPowerKw === "—" ? "—" : `${selectedCalculatorCar.systemPowerKw} kW`}</dd></div>
+                    <div><dt>30 min power</dt><dd>{selectedCalculatorCar.power30MinKw === "—" ? "—" : `${selectedCalculatorCar.power30MinKw} kW`}</dd></div>
+                  </dl>
+                  <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Это справочное значение; перед расчётом цену нужно подтвердить.</p>
+                  {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
+                </div>
+              )}
             </section>
           </section>
         </>
@@ -490,56 +528,55 @@ function App() {
             />
             <button className="find-button" type="submit">Ввод</button>
           </form>
-          <div className="catalog-quick-search">
-            <label className="quick-search-field">
-              <span>Быстрый поиск по полному названию</span>
-              <input
-                value={catalogQuickSearchInput}
-                onChange={(event) => setCatalogQuickSearchInput(event.target.value)}
-                placeholder="Например, Longzhi Auto - Longzhi G20 Golden Knight"
-                autoComplete="off"
-              />
-            </label>
-            {catalogQuickSearchInput.trim() && (
-              <div className="quick-search-results" aria-live="polite">
-                {catalogLoading ? <p className="catalog-empty">Загружаем каталог…</p> : catalogError ? (
-                  <p className="catalog-empty">Не удалось загрузить каталог.</p>
-                ) : catalogQuickSearchMatches.length ? (
-                  <>
-                    <p className="quick-results-count">Найдено модификаций: {catalogQuickSearchMatches.length}</p>
-                    <div className="quick-results-list">
-                      {catalogQuickSearchMatches.map((car, index) => (
-                        <article className="quick-result-item" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
-                          <div><strong>{car.brand} {car.model}</strong><span>{car.trim}</span></div>
-                          <small>{car.year && car.year !== "—" ? car.year : "Год не указан"}</small>
-                        </article>
-                      ))}
-                    </div>
-                  </>
-                ) : <p className="catalog-empty">Совпадений в каталоге не найдено.</p>}
-              </div>
-            )}
-          </div>
-          <div className="catalog-tools">
-            <label className="catalog-control">
-              <span>Фильтр</span>
-              <select value={catalogFilter} onChange={(event) => setCatalogFilter(event.target.value)} aria-label="Фильтр автомобилей">
-                <option value="all">Все автомобили</option>
-                <option value="electric">Электромобили</option>
-                <option value="ice">Бензиновые</option>
-                <option value="hybrid">Гибриды</option>
+          <div className="catalog-toolbar-row">
+            <label className="catalog-brand-control">
+              <span>Марка</span>
+              <select value={catalogBrandSelection} onChange={(event) => setCatalogBrandSelection(event.target.value)} aria-label="Выбор марки автомобиля">
+                <option value="all">Все марки</option>
                 {catalogBrands.map((name) => <option value={name} key={name}>{name}</option>)}
               </select>
             </label>
-            <label className="catalog-control">
-              <span>Сортировка</span>
-              <select value={catalogSort} onChange={(event) => setCatalogSort(event.target.value)} aria-label="Сортировка автомобилей">
-                <option value="default">По марке и модели</option>
-                <option value="price-asc">Сначала дешевле</option>
-                <option value="price-desc">Сначала дороже</option>
-                <option value="year-desc">Сначала новые</option>
-              </select>
-            </label>
+            <div className="catalog-toolbar-actions">
+              <div className="catalog-popup-wrap">
+                <button className={`catalog-square-button${engineMenuOpen ? " is-active" : ""}`} type="button" aria-label="Тип двигателя" aria-expanded={engineMenuOpen} onClick={() => { setEngineMenuOpen((open) => !open); setSortMenuOpen(false); }}>
+                  <span className="catalog-button-caption">Тип</span>
+                  <span className="catalog-button-icon">⚡</span>
+                </button>
+                {engineMenuOpen && (
+                  <div className="catalog-popup-menu" role="group" aria-label="Тип двигателя">
+                    {[
+                      { value: "electric", label: "Электромобили" },
+                      { value: "ice", label: "Бензиновые" },
+                      { value: "hybrid", label: "Гибриды" },
+                    ].map((item) => (
+                      <label className="catalog-checkbox-option" key={item.value}>
+                        <input type="checkbox" checked={catalogEngineTypes.includes(item.value)} onChange={(event) => setCatalogEngineTypes((current) => event.target.checked ? [...current, item.value] : current.filter((value) => value !== item.value))} />
+                        <span>{item.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
+              </div>
+              <div className="catalog-popup-wrap">
+                <button className={`catalog-square-button${sortMenuOpen ? " is-active" : ""}`} type="button" aria-label="Сортировка" aria-expanded={sortMenuOpen} onClick={() => { setSortMenuOpen((open) => !open); setEngineMenuOpen(false); }}>
+                  <span className="catalog-button-caption">Сорт.</span>
+                  <span className="catalog-button-icon">A↕Z</span>
+                </button>
+                {sortMenuOpen && (
+                  <div className="catalog-popup-menu catalog-sort-menu" role="radiogroup" aria-label="Сортировка по алфавиту">
+                    <div className="catalog-popup-heading">По алфавиту</div>
+                    <label className="catalog-checkbox-option">
+                      <input type="radio" name="catalog-sort" checked={catalogSort === "asc"} onChange={() => { setCatalogSort("asc"); setSortMenuOpen(false); }} />
+                      <span>A–Z</span>
+                    </label>
+                    <label className="catalog-checkbox-option">
+                      <input type="radio" name="catalog-sort" checked={catalogSort === "desc"} onChange={() => { setCatalogSort("desc"); setSortMenuOpen(false); }} />
+                      <span>Z–A</span>
+                    </label>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
           <div className="catalog-results-line">
             {catalogLoading ? "Загрузка каталога…" : catalogError ? "Не удалось загрузить каталог" : `Найдено модификаций: ${visibleCars.length}`}
