@@ -276,7 +276,7 @@ function App() {
               if (!item) throw new Error(`В ответе ЦБ РФ отсутствует курс ${code}`);
               const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
               const rawValue = item.querySelector("Value")?.textContent?.trim() ?? "";
-              if (!nominal || !/^\\d+(?:[,.]\\d+)?$/.test(rawValue)) throw new Error(`Некорректный курс ${code}`);
+              if (!nominal || !/^\d+(?:[,.]\d+)?$/.test(rawValue)) throw new Error(`Некорректный курс ${code}`);
               const normalizedRate = normalizeCbrRate(rawValue, nominal);
               const numericRate = Number(normalizedRate);
               if (!Number.isFinite(numericRate) || numericRate <= 0) throw new Error(`Некорректный курс ${code}`);
@@ -412,6 +412,7 @@ function App() {
       manufactureDate,
       customsDate,
       engineDisplacementCc,
+      vehicleMassKg: "",
       iceKw: selectedCalculatorCar.iceKw,
       frontMotorKw: selectedCalculatorCar.frontMotorKw,
       rearMotorKw: selectedCalculatorCar.rearMotorKw,
