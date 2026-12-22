@@ -245,12 +245,12 @@ function App() {
           return;
         }
         const [year, month, day] = customsDate.split("-");
-        const requestedDate = \`\${day}/\${month}/\${year}\`;
+        const requestedDate = `${day}/${month}/${year}`;
         const cbrUrl = new URL("https://www.cbr.ru/scripts/XML_daily.asp");
         cbrUrl.searchParams.set("date_req", requestedDate);
         const requestUrls = [
           cbrUrl.toString(),
-          \`https://api.allorigins.win/raw?url=\${encodeURIComponent(cbrUrl.toString())}\`,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(cbrUrl.toString())}`,
         ];
         let lastError: unknown;
 
@@ -273,13 +273,13 @@ function App() {
               const item = Array.from(xml.querySelectorAll("Valute")).find(
                 (node) => node.querySelector("CharCode")?.textContent?.trim() === code,
               );
-              if (!item) throw new Error(\`В ответе ЦБ РФ отсутствует курс \${code}\`);
+              if (!item) throw new Error(`В ответе ЦБ РФ отсутствует курс ${code}`);
               const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
               const rawValue = item.querySelector("Value")?.textContent?.trim() ?? "";
-              if (!nominal || !/^\\d+(?:[,.]\\d+)?$/.test(rawValue)) throw new Error(\`Некорректный курс \${code}\`);
+              if (!nominal || !/^\\d+(?:[,.]\\d+)?$/.test(rawValue)) throw new Error(`Некорректный курс ${code}`);
               const normalizedRate = normalizeCbrRate(rawValue, nominal);
               const numericRate = Number(normalizedRate);
-              if (!Number.isFinite(numericRate) || numericRate <= 0) throw new Error(\`Некорректный курс \${code}\`);
+              if (!Number.isFinite(numericRate) || numericRate <= 0) throw new Error(`Некорректный курс ${code}`);
               return { code, value: numericRate, rawValue: normalizedRate };
             });
 
