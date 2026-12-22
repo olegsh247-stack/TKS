@@ -11,7 +11,7 @@ export type CalculatorInput = {
   rates: Record<string, string>;
   manufactureDate: string;
   customsDate: string;
-  engineDisplacementL: string;
+  engineDisplacementCc: string;
   iceKw: string;
   frontMotorKw: string;
   rearMotorKw: string;
@@ -168,7 +168,13 @@ function recyclingCoefficient(
   return matrixCoefficient(isElectric, engineCc, powerKw, over3);
 }
 
-function unifiedRate(priceEuro: bigint, engineCc: number): bigint | null {
+function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, moreThan5: boolean): bigint | null {
+  if (moreThan3) {
+    const rate = moreThan5
+      ? engineCc <= 1000 ? 3.0 : engineCc <= 1500 ? 3.2 : engineCc <= 1800 ? 3.5 : engineCc <= 2300 ? 4.8 : engineCc <= 3000 ? 5.0 : 5.7
+      : engineCc <= 1000 ? 1.5 : engineCc <= 1500 ? 1.7 : engineCc <= 1800 ? 2.5 : engineCc <= 2300 ? 2.7 : engineCc <= 3000 ? 3.0 : 3.6;
+    return multiply(decimal(engineCc)!, decimal(rate)!);
+  }
   const bands = [
     { max: decimal(8500)!, percent: 54, minPerCc: 2.5 },
     { max: decimal(16700)!, percent: 48, minPerCc: 3.5 },
@@ -241,10 +247,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   }
 
   const icePower = parseNumber(input.iceKw);
-  const engineLitres = parseNumber(input.engineDisplacementL);
-  const engineCc = engineLitres === null ? 0 : engineLitres * 1000;
-  if (!isElectricRoute && (icePower === null || engineLitres === null)) {
-    return { status: "needs-input", message: "Для единой ставки и утильсбора нужны подтверждённые мощность и объём ДВС." };
+  const engineCc = parseNumber(input.engineDisplacementCc);
+  if (!isElectricRoute && (icePower === null || engineCc === null || !Number.isInteger(engineCc))) {
+    return { status: "needs-input", message: "Для единой ставки и утильсбора нужны подтверждённые мощность ДВС и точный объём двигателя в см³." };
   }
 
   const electricEstimate = aggregateElectricPower === null ? 0 : aggregateElectricPower * 0.45;
@@ -289,7 +294,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     };
   }
 
-  const unifiedEuro = unifiedRate(priceEuro, engineCc);
+  const unifiedEuro = unifiedRate(priceEuro, engineCc ?? 0, moreThan3, moreThan5);
   if (unifiedEuro === null) return { status: "blocked", message: "Не удалось выбрать диапазон единой ставки." };
   const unifiedPayment = multiply(unifiedEuro, euroRate);
   const totalPayments = customsFee + unifiedPayment + recyclingFee;
