@@ -521,6 +521,9 @@ function App() {
                   <div><dt>Акциз</dt><dd>—</dd></div>
                   <div><dt>НДС</dt><dd>—</dd></div>
                 </dl>
+                <dl className="calculator-customs-total">
+                  <div><dt>Итого таможенных платежей</dt><dd>—</dd></div>
+                </dl>
                 <h3>Утилизационный сбор</h3>
                 <dl>
                   <div><dt>Утилизационный сбор</dt><dd>—</dd></div>
