@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { calculateCustoms, formatRub } from "./calculator";
+import { calculateCustoms, formatRub, getCurrentMoscowDate } from "./calculator";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
@@ -37,8 +37,6 @@ type CatalogCar = {
   sourceUrl: string;
 };
 
-const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
-const monthShortNames = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
 
 function currencyForCountry(country: (typeof countries)[number]["id"]): CurrencyCode {
   if (country === "usa") return "USD";
@@ -211,12 +209,6 @@ function catalogImagePath(brand: string, model: string): string {
     : "";
 }
 
-function currentCustomsMonth(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-01`;
-}
-
 function App() {
   const [page, setPage] = useState<Page>(() =>
     window.location.hash === "#catalog" ? "catalog" : "calculation",
@@ -232,8 +224,6 @@ function App() {
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
   const [manufactureYear, setManufactureYear] = useState("");
-  const [customsDate, setCustomsDate] = useState(currentCustomsMonth);
-  const [datePickerOpen, setDatePickerOpen] = useState<"month" | "year" | null>(null);
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
@@ -408,7 +398,8 @@ function App() {
   const calculatorYears = useMemo(() => [...new Set(catalogCars.filter((car) => car.brand === brand && car.model === model).map((car) => car.year).filter((value) => value !== "—"))].sort((a, b) => Number(b) - Number(a)), [catalogCars, brand, model]);
   const selectedCalculatorCar = selectedCalculatorIndex === null ? null : catalogCars[selectedCalculatorIndex] ?? null;
   const tariffCode = selectedCalculatorCar ? getInformationalTariffCode(selectedCalculatorCar, erevSeriesConfirmed) : "";
-  const [customsYear, customsMonth] = customsDate.split("-");
+  const calculationDate = getCurrentMoscowDate();
+  const calculationYear = calculationDate.slice(0, 4);
   const calculatorResult = useMemo(() => {
     if (!selectedCalculatorCar) return null;
     return calculateCustoms({
@@ -419,7 +410,6 @@ function App() {
       rates: Object.fromEntries(rates.map((rate) => [rate.code, rate.rawValue])),
       manufactureDate: manufactureYear ? `${manufactureYear}-07-01` : "",
       modelStartYear: selectedCalculatorCar.year,
-      customsDate,
       engineDisplacementCc,
       vehicleMassKg: "",
       iceKw: selectedCalculatorCar.iceKw,
@@ -429,7 +419,7 @@ function App() {
       tariffCode,
       erevSeriesConfirmed,
     });
-  }, [selectedCalculatorCar, priceInput, priceCurrency, rates, engineDisplacementCc, manufactureYear, customsDate, tariffCode, erevSeriesConfirmed]);
+  }, [selectedCalculatorCar, priceInput, priceCurrency, rates, engineDisplacementCc, manufactureYear, tariffCode, erevSeriesConfirmed]);
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -637,7 +627,7 @@ function App() {
                       </label>
                       <label className="field">
                         <span>Год выпуска конкретного автомобиля</span>
-                        <input type="number" inputMode="numeric" min={selectedCalculatorCar.year === "—" ? 1900 : selectedCalculatorCar.year} max={customsYear} step="1" value={manufactureYear} onChange={(event) => setManufactureYear(event.target.value)} placeholder="Например, 2024" />
+                        <input type="number" inputMode="numeric" min={selectedCalculatorCar.year === "—" ? 1900 : selectedCalculatorCar.year} max={calculationYear} step="1" value={manufactureYear} onChange={(event) => setManufactureYear(event.target.value)} placeholder="Например, 2024" />
                       </label>
                       <div className="calculator-date-row">
                         <div className="currency-display" aria-live="polite">
@@ -646,19 +636,9 @@ function App() {
                             {currencyCodes.map((code) => <option key={code} value={code}>{code}</option>)}
                           </select>
                         </div>
-                        <div className="customs-date-inline">
-                          <span>Дата:</span>
-                          <div className="date-popup-wrap">
-                            <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthShortNames[Number(customsMonth) - 1]} {customsYear}</button>
-                            {datePickerOpen === "month" && (
-                              <div className="date-picker-popup customs-date-popup">
-                                <span>Месяц</span>
-                                <div className="month-picker-grid">{monthNames.map((name, index) => { const month = String(index + 1).padStart(2, "0"); return <button type="button" key={month} className={customsMonth === month ? "is-selected" : ""} onClick={() => setCustomsDate(`${customsYear}-${month}-01`)}>{name}</button>; })}</div>
-                                <span>Год</span>
-                                <div className="year-picker-list customs-year-grid">{Array.from({ length: 16 }, (_, index) => String(2020 + index)).map((yearValue) => <button type="button" key={yearValue} className={customsYear === yearValue ? "is-selected" : ""} onClick={() => { setCustomsDate(`${yearValue}-${customsMonth}-01`); setDatePickerOpen(null); }}>{yearValue}</button>)}</div>
-                              </div>
-                            )}
-                          </div>
+                        <div className="customs-date-inline" aria-live="polite">
+                          <span>Расчёт на сегодня:</span>
+                          <strong>{new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date())}</strong>
                         </div>
                       </div>
                       {![ "BEV", "EREV" ].includes(selectedCalculatorCar.type) && (
@@ -673,7 +653,7 @@ function App() {
                           <span>ДВС работает только как генератор и механически не приводит колёса</span>
                         </label>
                       )}
-                      <p className="calculator-input-note">Год в каталоге — начало выпуска выбранной модификации: он определяет, могла ли такая версия уже существовать. Здесь укажи фактический год производства конкретного автомобиля. Если известен только год, для определения возраста применяется дата 1 июля этого года. Дата таможенного оформления задаётся отдельно; расчётная дата — первое число выбранного месяца. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
+                      <p className="calculator-input-note">Год в каталоге — начало выпуска выбранной модификации. Укажи фактический год производства автомобиля: он используется только для определения возраста; если известен только год, применяется дата 1 июля. Все таможенные ставки, сборы и нормативные значения автоматически берутся действующие сегодня ({calculationDate}). Выбрать будущую дату или рассчитать будущие тарифы нельзя. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
                       {calculatorResult && <p className={`calculator-status${calculatorResult.status === "blocked" ? " is-blocked" : ""}`} role="status">{calculatorResult.message}</p>}
                       {calculatorResult?.priceRub !== undefined && (
                         <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
