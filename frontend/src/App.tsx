@@ -42,7 +42,7 @@ function todayMonthLocal(): string {
 }
 
 const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
-const monthShortNames = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+const monthShortNames = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
 
 function currencyForCountry(country: (typeof countries)[number]["id"]): CurrencyCode {
   if (country === "usa") return "USD";
@@ -497,38 +497,38 @@ function App() {
   return (
     <main className={`page-shell page-${page}`}>
       <header className="site-header">
-        <div className="header-brand-group">
+        <div className="header-top-row">
           <a className="brand-name" href="#calculation" aria-label="TKS — калькулятор">TKS</a>
-          <nav className="site-nav" aria-label="Меню сайта">
-            <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Калькулятор</a>
-            <a className={page === "catalog" ? "nav-link is-active" : "nav-link"} href="#catalog" aria-current={page === "catalog" ? "page" : undefined}>Каталог</a>
-          </nav>
+          {page === "calculation" && (
+            <a
+              className="currency-ticker"
+              href="https://www.cbr.ru/currency_base/daily/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Официальные курсы валют Банка России"
+            >
+              <div className="ticker-grid">
+                {currencyCodes.map((code) => {
+                  const rate = rates.find((item) => item.code === code);
+                  return (
+                    <div className="ticker-item" key={code}>
+                      <span className="ticker-code">{code}</span>
+                      <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
+                      <span className="ticker-unit">₽</span>
+                    </div>
+                  );
+                })}
+              </div>
+              <span className="ticker-caption">
+                {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · для расчёта` : "Загрузка курсов ЦБ РФ"}
+              </span>
+            </a>
+          )}
         </div>
-        {page === "calculation" && (
-          <a
-            className="currency-ticker"
-            href="https://www.cbr.ru/currency_base/daily/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Официальные курсы валют Банка России"
-          >
-            <div className="ticker-grid">
-              {currencyCodes.map((code) => {
-                const rate = rates.find((item) => item.code === code);
-                return (
-                  <div className="ticker-item" key={code}>
-                    <span className="ticker-code">{code}</span>
-                    <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
-                    <span className="ticker-unit">₽</span>
-                  </div>
-                );
-              })}
-            </div>
-            <span className="ticker-caption">
-              {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · для расчёта` : "Загрузка курсов ЦБ РФ"}
-            </span>
-          </a>
-        )}
+        <nav className="site-nav" aria-label="Меню сайта">
+          <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Калькулятор</a>
+          <a className={page === "catalog" ? "nav-link is-active" : "nav-link"} href="#catalog" aria-current={page === "catalog" ? "page" : undefined}>Каталог</a>
+        </nav>
       </header>
 
       {page === "calculation" ? (
@@ -666,22 +666,23 @@ function App() {
                         <span>Цена автомобиля (из каталога)</span>
                         <input value={priceInput} onChange={(event) => setPriceInput(event.target.value)} inputMode="decimal" placeholder="В каталоге цена не указана — введи вручную" />
                       </label>
-                      <div className="calculator-input-row calculator-date-row">
+                      <div className="calculator-date-row">
                         <div className="currency-display" aria-live="polite">
                           <span>Валюта</span>
                           <strong>{priceCurrency}</strong>
                         </div>
-                        <div className="field customs-month-field">
-                          <span>Дата</span>
-                          <div className="customs-date-controls">
-                            <div className="date-popup-wrap">
-                              <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthShortNames[Number(customsMonth) - 1]}</button>
-                              {datePickerOpen === "month" && <div className="date-picker-popup"><span>Выбери месяц</span><div className="month-picker-grid">{monthNames.map((name, index) => { const month = String(index + 1).padStart(2, "0"); return <button type="button" key={month} className={customsMonth === month ? "is-selected" : ""} onClick={() => { setCustomsDate(`${customsYear}-${month}-01`); setDatePickerOpen(null); }}>{name}</button>; })}</div></div>}
-                            </div>
-                            <div className="date-popup-wrap">
-                              <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "year"} onClick={() => setDatePickerOpen(datePickerOpen === "year" ? null : "year")}>{customsYear}</button>
-                              {datePickerOpen === "year" && <div className="date-picker-popup year-picker-popup"><span>Выбери год</span><div className="year-picker-list">{Array.from({ length: 16 }, (_, index) => String(2020 + index)).map((yearValue) => <button type="button" key={yearValue} className={customsYear === yearValue ? "is-selected" : ""} onClick={() => { setCustomsDate(`${yearValue}-${customsMonth}-01`); setDatePickerOpen(null); }}>{yearValue}</button>)}</div></div>}
-                            </div>
+                        <div className="customs-date-inline">
+                          <span>Дата:</span>
+                          <div className="date-popup-wrap">
+                            <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthShortNames[Number(customsMonth) - 1]} {customsYear}</button>
+                            {datePickerOpen === "month" && (
+                              <div className="date-picker-popup customs-date-popup">
+                                <span>Месяц</span>
+                                <div className="month-picker-grid">{monthNames.map((name, index) => { const month = String(index + 1).padStart(2, "0"); return <button type="button" key={month} className={customsMonth === month ? "is-selected" : ""} onClick={() => setCustomsDate(`${customsYear}-${month}-01`)}>{name}</button>; })}</div>
+                                <span>Год</span>
+                                <div className="year-picker-list customs-year-grid">{Array.from({ length: 16 }, (_, index) => String(2020 + index)).map((yearValue) => <button type="button" key={yearValue} className={customsYear === yearValue ? "is-selected" : ""} onClick={() => { setCustomsDate(`${yearValue}-${customsMonth}-01`); setDatePickerOpen(null); }}>{yearValue}</button>)}</div>
+                              </div>
+                            )}
                           </div>
                         </div>
                       </div>
