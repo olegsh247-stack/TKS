@@ -205,8 +205,12 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
   }
   if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "В каталоге не указан год выпуска автомобиля или не выбрана дата таможенного оформления." };
-  if (!input.customsDate.startsWith("2026-")) {
-    return { status: "blocked", message: "В этом модуле подтверждены ставки на 2026 год. Для другой даты нужен актуальный нормативный реестр." };
+  if (!/^2026-\\d{2}-\\d{2}$/.test(input.customsDate)) {
+    const selectedYear = input.customsDate.slice(0, 4) || "не указан";
+    return {
+      status: "blocked",
+      message: `Расчёт на ${selectedYear} год не выполнен: в TKS подтверждены нормативные ставки только на 2026 год. Для выбранной даты нужен отдельный проверенный нормативный реестр. Автомобиль, цена и остальные введённые данные сохранены; ставки 2026 года не подставляются вместо ставок выбранного года.`,
+    };
   }
   if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
   const price = decimal(input.price);
