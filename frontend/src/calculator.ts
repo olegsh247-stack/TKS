@@ -102,10 +102,6 @@ function getCustomsFee(priceRub: bigint, customsDate: string): bigint | null {
   return bracket ? decimal(bracket.feeRub) : null;
 }
 
-function roundCoefficient(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
-}
-
 type MatrixRow = {
   vehicleClass: string;
   engineMin: number;
