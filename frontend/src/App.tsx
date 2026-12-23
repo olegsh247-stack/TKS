@@ -237,6 +237,8 @@ function App() {
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
   const [manufactureYear, setManufactureYear] = useState("");
+  const [manufactureYearDropdownOpen, setManufactureYearDropdownOpen] = useState(false);
+  const manufactureYearDropdownRef = useRef<HTMLDivElement>(null);
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
@@ -277,6 +279,22 @@ function App() {
       document.removeEventListener("keydown", closeOnEscape);
     };
   }, [yearDropdownOpen]);
+
+  useEffect(() => {
+    if (!manufactureYearDropdownOpen) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (manufactureYearDropdownRef.current && !manufactureYearDropdownRef.current.contains(event.target as Node)) setManufactureYearDropdownOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setManufactureYearDropdownOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [manufactureYearDropdownOpen]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -429,6 +447,10 @@ function App() {
   const tariffCode = selectedCalculatorCar ? getInformationalTariffCode(selectedCalculatorCar, erevSeriesConfirmed) : "";
   const calculationDate = getCurrentMoscowDate();
   const calculationYear = calculationDate.slice(0, 4);
+  const manufactureYearOptions = useMemo(() => {
+    const firstYear = selectedCalculatorCar?.year === "—" ? 1900 : Number(selectedCalculatorCar?.year ?? calculationYear);
+    return Array.from({ length: Math.max(0, Number(calculationYear) - firstYear + 1) }, (_, index) => String(Number(calculationYear) - index));
+  }, [selectedCalculatorCar, calculationYear]);
   const calculatorResult = useMemo(() => {
     if (!selectedCalculatorCar) return null;
     return calculateCustoms({
@@ -681,7 +703,24 @@ function App() {
                       </label>
                       <label className="field">
                         <span>Год выпуска конкретного автомобиля</span>
-                        <input type="number" inputMode="numeric" min={selectedCalculatorCar.year === "—" ? 1900 : selectedCalculatorCar.year} max={calculationYear} step="1" value={manufactureYear} onChange={(event) => setManufactureYear(event.target.value)} placeholder="Например, 2024" />
+                        <div className="year-dropdown" ref={manufactureYearDropdownRef}>
+                          <button className="year-dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded={manufactureYearDropdownOpen}
+                            onClick={() => setManufactureYearDropdownOpen((open) => !open)}>
+                            <span>{manufactureYear || "Выбери год"}</span><span className="year-dropdown-chevron" aria-hidden="true" />
+                          </button>
+                          {manufactureYearDropdownOpen && (
+                            <div className="year-dropdown-menu" role="listbox" aria-label="Год выпуска конкретного автомобиля">
+                              {manufactureYearOptions.map((value) => (
+                                <button className={`year-dropdown-option${manufactureYear === value ? " is-selected" : ""}`} type="button"
+                                  role="option" aria-selected={manufactureYear === value} key={value}
+                                  onClick={() => {
+                                    setManufactureYear(value);
+                                    setManufactureYearDropdownOpen(false);
+                                  }}>{value}</button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </label>
                       <div className="calculator-date-row">
                         <div className="currency-display" aria-live="polite">
