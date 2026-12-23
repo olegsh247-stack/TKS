@@ -73,9 +73,9 @@ function addYears(date: string, years: number): string {
   return value.toISOString().slice(0, 10);
 }
 
-function ageFlags(manufactureDate: string, customsDate: string) {
-  const moreThan3 = customsDate > addYears(manufactureDate, 3);
-  const moreThan5 = customsDate > addYears(manufactureDate, 5);
+function ageFlags(manufactureDate: string, calculationDate: string) {
+  const moreThan3 = calculationDate > addYears(manufactureDate, 3);
+  const moreThan5 = calculationDate > addYears(manufactureDate, 5);
   return { moreThan3, moreThan5 };
 }
 
@@ -89,8 +89,8 @@ const CUSTOMS_FEE_SCHEDULES: Array<{ from: string; to: string; brackets: Customs
   ] },
 ];
 
-function getCustomsFee(priceRub: bigint, customsDate: string): bigint | null {
-  const schedule = CUSTOMS_FEE_SCHEDULES.find((item) => customsDate >= item.from && customsDate <= item.to);
+function getCustomsFee(priceRub: bigint, calculationDate: string): bigint | null {
+  const schedule = CUSTOMS_FEE_SCHEDULES.find((item) => calculationDate >= item.from && calculationDate <= item.to);
   if (!schedule) return null;
   const bracket = schedule.brackets.find((item) => item.maxRub === null || priceRub <= decimal(item.maxRub)!);
   return bracket ? decimal(bracket.feeRub) : null;
@@ -175,10 +175,10 @@ function recyclingCoefficient(
   engineCc: number,
   powerKw: number,
   over3: boolean,
-  customsDate: string,
+  calculationDate: string,
 ): number | null {
   // Only the currently verified 2026 rate set is enabled in the site runtime.
-  if (Number(customsDate.slice(0, 4)) !== 2026) return null;
+  if (Number(calculationDate.slice(0, 4)) !== 2026) return null;
   if (isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
   if (!isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
   return matrixCoefficient(isElectric, engineCc, powerKw, over3);
@@ -222,8 +222,8 @@ function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, mo
 
 const CURRENT_EXCISE_RATES = [0, 64, 613, 1004, 1711, 1771, 1829];
 
-function exciseRate(powerPs: number, customsDate: string): number | null {
-  if (Number(customsDate.slice(0, 4)) !== 2026) return null;
+function exciseRate(powerPs: number, calculationDate: string): number | null {
+  if (Number(calculationDate.slice(0, 4)) !== 2026) return null;
   const rates = CURRENT_EXCISE_RATES;
   if (powerPs <= 90) return rates[0];
   if (powerPs <= 150) return rates[1];
@@ -238,27 +238,27 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (!input.category) {
     return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
   }
-  const customsDate = getCurrentMoscowDate();
+  const calculationDate = getCurrentMoscowDate();
   if (!input.manufactureDate) return { status: "needs-input", message: "Введи год производства конкретного автомобиля. Таможенные ставки автоматически берутся действующие сегодня." };
   if (input.modelStartYear && Number(input.manufactureDate.slice(0, 4)) < Number(input.modelStartYear)) {
     return { status: "needs-input", message: `Эта модификация начала выпускаться в ${input.modelStartYear} году. Нельзя рассчитать автомобиль, произведённый раньше.` };
   }
-  if (input.manufactureDate > customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
-  const normativeYear = Number(customsDate.slice(0, 4));
+  if (input.manufactureDate > calculationDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
+  const normativeYear = Number(calculationDate.slice(0, 4));
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
   if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
   if (!currencyRate) return { status: "needs-input", message: "Не удалось получить официальный курс ЦБ РФ для выбранной валюты." };
 
   const priceRub = multiply(price, currencyRate);
-  const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, customsDate);
+  const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, calculationDate);
 
   if (input.category === "N1") {
     const code = input.tariffCode.replace(/\\s/g, "");
     if (code === "8704600000") {
       return {
         status: "blocked",
-        message: `Код 8704 60 000 0 пока нельзя провести по личному маршруту: Решение Совета ЕЭК № 140 вступает в силу 16.01.2027, а Решение № 141 — не ранее этой даты. Сегодня ${customsDate}; условие ещё не выполнено.`,
+        message: `Код 8704 60 000 0 пока нельзя провести по личному маршруту: Решение Совета ЕЭК № 140 вступает в силу 16.01.2027, а Решение № 141 — не ранее этой даты. Сегодня ${calculationDate}; условие ещё не выполнено.`,
       };
     }
     if (!["870421", "870431", "870441", "870451"].includes(code)) {
@@ -269,12 +269,12 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
     const coefficient = n1RecyclingCoefficient(mass, moreThan3, normativeYear);
     if (coefficient === null) {
-      return { status: "blocked", message: `Для даты ${customsDate.slice(0, 7)} не найдена подтверждённая строка утильсбора N1.` };
+      return { status: "blocked", message: `Для даты ${calculationDate.slice(0, 7)} не найдена подтверждённая строка утильсбора N1.` };
     }
     const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
-    const customsFee = getCustomsFee(priceRub, customsDate);
+    const customsFee = getCustomsFee(priceRub, calculationDate);
     if (customsFee === null) {
-      return { status: "blocked", message: `Для даты ${customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
+      return { status: "blocked", message: `Для даты ${calculationDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
     }
     return {
       status: "blocked",
@@ -321,33 +321,33 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "needs-input", message: "Не удалось определить расчётную мощность TKS." };
   }
 
-  const customsFee = getCustomsFee(priceRub, customsDate);
+  const customsFee = getCustomsFee(priceRub, calculationDate);
   if (customsFee === null) {
-    return { status: "blocked", message: `Для даты ${customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
+    return { status: "blocked", message: `Для даты ${calculationDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
   }
   const baseRate = decimal(20000)!;
-  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, customsDate);
+  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, calculationDate);
   if (coefficient === null) {
     return {
       status: "blocked",
-      message: `Для даты ${customsDate.slice(0, 7)} технические параметры выходят за пределы подтверждённой личной строки M1, а общая матрица коэффициентов за этот год ещё не подключена. Коэффициенты другого года не подставляются.`,
+      message: `Для даты ${calculationDate.slice(0, 7)} технические параметры выходят за пределы подтверждённой личной строки M1, а общая матрица коэффициентов за этот год ещё не подключена. Коэффициенты другого года не подставляются.`,
     };
   }
   const recyclingFee = multiply(baseRate, decimal(coefficient)!);
 
   if (isElectricRoute) {
     // The 15% BEV tariff route used here is effective only from 2026-01-22.
-    if (customsDate < "2026-01-22") {
+    if (calculationDate < "2026-01-22") {
       return { status: "blocked", message: "Для BEV до 22.01.2026 не подтверждена применимость текущей тарифной подсубпозиции и ставки 15%." };
     }
     const importDuty = multiply(priceRub, decimal(0.15)!);
     const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
     const powerPs = multiply(decimal(calculatedPowerKw)!, decimal(POWER_TO_PS)!);
-    const rate = exciseRate(calculatedPowerPs, customsDate);
-    if (rate === null) return { status: "blocked", message: `Для ${customsDate.slice(0, 4)} года не найдена подтверждённая ставка акциза.` };
+    const rate = exciseRate(calculatedPowerPs, calculationDate);
+    if (rate === null) return { status: "blocked", message: `Для ${calculationDate.slice(0, 4)} года не найдена подтверждённая ставка акциза.` };
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
-    const vatRate = customsDate >= "2026-01-01" ? 0.22 : 0.20;
+    const vatRate = calculationDate >= "2026-01-01" ? 0.22 : 0.20;
     const vat = multiply(vatBase, decimal(vatRate)!);
     const totalPayments = customsFee + importDuty + excise + vat + recyclingFee;
     return {
@@ -367,7 +367,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     };
   }
 
-  if (customsDate < "2025-01-01") {
+  if (calculationDate < "2025-01-01") {
     return { status: "blocked", message: "Для этой даты не подключена подтверждённая редакция единой ставки Решения № 107. Историческая ставка не подменяется современной." };
   }
   if (!euroRate || priceEuro === null) {
