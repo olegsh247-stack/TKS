@@ -731,7 +731,8 @@ function App() {
                   </section>
                 </div>
               </div>
-            </section>          </section>
+            </section>
+          </section>
         </>
       ) : (
         <section className="catalog-page" aria-labelledby="catalog-title">
