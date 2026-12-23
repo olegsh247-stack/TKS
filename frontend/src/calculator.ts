@@ -216,6 +216,10 @@ function n1RecyclingCoefficient(massKg: number, over3: boolean, calculationDate:
   return band[over3 ? 1 : 0];
 }
 
+const UNIFIED_RATE_PERIODS: EffectivePeriod<true>[] = [
+  { from: "2025-01-01", to: null, value: true },
+];
+
 function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, moreThan5: boolean): bigint | null {
   if (moreThan3) {
     const rate = moreThan5
@@ -395,8 +399,8 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     };
   }
 
-  if (calculationDate < "2025-01-01") {
-    return { status: "blocked", message: "Для этой даты не подключена подтверждённая редакция единой ставки Решения № 107. Историческая ставка не подменяется современной." };
+  if (activePeriod(calculationDate, UNIFIED_RATE_PERIODS) === null) {
+    return { status: "blocked", message: `Для даты ${calculationDate} не подключена подтверждённая редакция единой ставки Решения № 107. Историческая ставка не подменяется современной.` };
   }
   if (!euroRate || priceEuro === null) {
     return { status: "needs-input", message: "Для единой ставки нужен официальный курс EUR ЦБ РФ на дату оформления." };
