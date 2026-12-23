@@ -471,7 +471,7 @@ function App() {
         <div className="header-top-row">
           <a className="brand-name" href="#calculation" aria-label="TKS — калькулятор">TKS</a>
           {page === "calculation" && (
-            <div className="currency-ticker" role="group" aria-label="Официальные курсы валют Банка России">
+            <div className={`currency-ticker${ratesUnavailable ? " is-error" : rates.length === currencyCodes.length ? " is-loaded" : ""}`} role="group" aria-label="Официальные курсы валют Банка России">
               <div className="ticker-grid">
                 {currencyCodes.map((code) => {
                   const rate = rates.find((item) => item.code === code);
