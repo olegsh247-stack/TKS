@@ -185,8 +185,22 @@ function recyclingCoefficient(
   customsDate: string,
 ): number | null {
   const year = Number(customsDate.slice(0, 4));
-  if (isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
-  if (!isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
+
+  // 2024: the then-effective personal-use rows were based on powertrain/ICE
+  // displacement, without the later 58.84/117.68 kW thresholds.
+  if (year === 2024) {
+    if (isElectric || engineCc <= 3000) return over3 ? 0.26 : 0.17;
+    return matrixCoefficient(isElectric, engineCc, powerKw, over3, year);
+  }
+
+  // From 2025 the personal-use rows in Decree 1291 are power-limited.
+  if (year >= 2025 && year <= 2030) {
+    if (isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
+    if (!isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
+  }
+
+  // The general M1 matrix currently connected to the calculator is the 2026
+  // matrix only. Do not reuse it for other years when personal thresholds fail.
   return matrixCoefficient(isElectric, engineCc, powerKw, over3, year);
 }
 
@@ -327,12 +341,12 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
   }
   const baseRate = decimal(20000)!;
-  if (Number(input.customsDate.slice(0, 4)) !== 2026) {
-    return { status: "blocked", message: "Для выбранной даты пока не подключена полная официальная матрица утилизационного сбора M1 за соответствующий год. Расчёт не подменяет её коэффициентами 2026 года." };
-  }
   const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate);
   if (coefficient === null) {
-    return { status: "blocked", message: "Для технических параметров автомобиля не найдена строка коэффициента утильсбора M1 в нормативной матрице." };
+    return {
+      status: "blocked",
+      message: `Для даты ${input.customsDate.slice(0, 7)} технические параметры выходят за пределы подтверждённой личной строки M1, а общая матрица коэффициентов за этот год ещё не подключена. Коэффициенты другого года не подставляются.`,
+    };
   }
   const recyclingFee = multiply(baseRate, decimal(coefficient)!);
 
