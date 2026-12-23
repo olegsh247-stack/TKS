@@ -2,6 +2,7 @@ name: Update CBR rates
 
 on:
   schedule:
+    # Overwrite one snapshot file; never create a rates history.
     # 19:00 Moscow time (16:00 UTC), after the Bank of Russia normally publishes daily rates.
     - cron: "0 16 * * *"
   workflow_dispatch:
