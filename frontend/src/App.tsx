@@ -253,6 +253,7 @@ function App() {
   const [catalogBrandSelection, setCatalogBrandSelection] = useState("all");
   const [catalogEngineTypes, setCatalogEngineTypes] = useState(["electric", "ice", "hybrid"]);
   const [catalogSort, setCatalogSort] = useState("asc");
+  const [catalogVisibleCount, setCatalogVisibleCount] = useState(10);
   const [engineMenuOpen, setEngineMenuOpen] = useState(false);
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [quickSearchInput, setQuickSearchInput] = useState("");
@@ -476,6 +477,10 @@ function App() {
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
     [catalogCars],
   );
+
+  useEffect(() => {
+    setCatalogVisibleCount(10);
+  }, [catalogQuery, catalogBrandSelection, catalogEngineTypes, catalogSort]);
 
   const visibleCars = useMemo(() => {
     const query = catalogQuery;
@@ -809,7 +814,6 @@ function App() {
         </>
       ) : (
         <section className="catalog-page" aria-labelledby="catalog-title">
-          <h1 id="catalog-title">Каталог</h1>
           <form className="catalog-search" onSubmit={handleCatalogSearch}>
             <input
               aria-label="Поиск по каталогу"
@@ -879,7 +883,7 @@ function App() {
               <p className="catalog-empty">Проверь файл каталога и попробуй обновить страницу.</p>
             ) : visibleCars.length ? (
               <div className="catalog-cards">
-                {visibleCars.map((car, index) => {
+                {visibleCars.slice(0, catalogVisibleCount).map((car, index) => {
                   const shown = (value: string, suffix = "") =>
                     value && value !== "—" ? `${value}${suffix}` : "—";
                   const price = car.price && car.price !== "—" ? car.price : "Цена не указана";
@@ -934,6 +938,15 @@ function App() {
               <p className="catalog-empty">По заданным условиям автомобили не найдены.</p>
             )}
           </div>
+          {visibleCars.length > catalogVisibleCount && (
+            <button
+              className="catalog-load-more"
+              type="button"
+              onClick={() => setCatalogVisibleCount((count) => Math.min(count + 10, visibleCars.length))}
+            >
+              Загрузить ещё
+            </button>
+          )}
         </section>
       )}
     </main>
