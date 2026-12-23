@@ -213,6 +213,12 @@ function catalogImagePath(brand: string, model: string): string {
     : "";
 }
 
+function currentCustomsMonth(): string {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-01`;
+}
+
 function App() {
   const [page, setPage] = useState<Page>(() =>
     window.location.hash === "#catalog" ? "catalog" : "calculation",
@@ -227,7 +233,7 @@ function App() {
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
-  const [customsDate, setCustomsDate] = useState("2026-12-01");
+  const [customsDate, setCustomsDate] = useState(currentCustomsMonth);
   const [datePickerOpen, setDatePickerOpen] = useState<"month" | "year" | null>(null);
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
