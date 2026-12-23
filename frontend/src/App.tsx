@@ -33,6 +33,7 @@ type CatalogCar = {
   electricPowerPs: string;
   range: string;
   lidar: string;
+  image: string;
   price: string;
   sourceUrl: string;
 };
@@ -180,6 +181,7 @@ function parseCatalogCsv(input: string): CatalogCar[] {
       electricPowerPs: value(row, "electric_power_ps"),
       range: value(row, "range"),
       lidar: value(row, "lidar"),
+      image: value(row, "image") === "—" ? "" : value(row, "image"),
       price: value(row, "price_raw"),
       sourceUrl: value(row, "source_url"),
     }];
@@ -194,27 +196,6 @@ function normalizeSearchText(value: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
     .replace(/\s+/g, " ");
-}
-
-function imagePathSegment(value: string): string {
-  return value
-    .normalize("NFKD")
-    .toLocaleLowerCase("en")
-    .replace(/[\\u0300-\\u036f]/g, "")
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function catalogImagePath(brand: string, model: string): string {
-  if (brand === "BYD" && model === "Seagull") {
-    return "https://car2.autoimg.cn/cardfs/product/g33/M0A/6D/CE/autohomecar__ChxpVWsKRRyAQQKjACwXlw2tjkw673.jpg";
-  }
-  const brandPath = imagePathSegment(brand);
-  const modelPath = imagePathSegment(model);
-  return brandPath && modelPath
-    ? `/catalog/images/${brandPath}/${modelPath}.webp`
-    : "";
 }
 
 function App() {
@@ -890,14 +871,26 @@ function App() {
                   return (
                     <article className="car-card" key={`${car.brand}-${car.model}-${car.trim}-${index}`}>
                       <div className="car-card-main">
-                        <img
-                          className="car-card-image"
-                          src={catalogImagePath(car.brand, car.model)}
-                          alt={`${car.brand} ${car.model}`}
-                          loading="lazy"
-                          onError={(event) => { event.currentTarget.hidden = true; }}
-                          hidden={!catalogImagePath(car.brand, car.model)}
-                        />
+                        <div className="car-card-media">
+                          {car.image ? (
+                            <>
+                              <img
+                                className="car-card-image"
+                                src={car.image}
+                                alt={`${car.brand} ${car.model}`}
+                                loading="lazy"
+                                onError={(event) => {
+                                  event.currentTarget.hidden = true;
+                                  const fallback = event.currentTarget.nextElementSibling;
+                                  if (fallback instanceof HTMLElement) fallback.hidden = false;
+                                }}
+                              />
+                              <div className="car-card-image-placeholder" hidden>Фото временно недоступно</div>
+                            </>
+                          ) : (
+                            <div className="car-card-image-placeholder">Фото скоро появится</div>
+                          )}
+                        </div>
                         <div className="car-card-content">
                       <div className="car-card-heading">
                         <div className="car-title-group">
