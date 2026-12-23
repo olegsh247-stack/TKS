@@ -152,9 +152,7 @@ function parseCatalogCsv(input: string): CatalogCar[] {
     if ([brand, model, trim].some((item) => item === "—")) return [];
 
     const saleDate = value(row, "sale_date_label");
-    const year = saleDate.match(/\b20\d{2}\b/)?.[0]
-      ?? trim.match(/\b20\d{2}\b/)?.[0]
-      ?? "—";
+    const year = saleDate.match(/\b20\d{2}\b/)?.[0] ?? "—";
 
     return [{
       brand,
@@ -233,6 +231,7 @@ function App() {
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
+  const [manufactureYear, setManufactureYear] = useState("");
   const [customsDate, setCustomsDate] = useState(currentCustomsMonth);
   const [datePickerOpen, setDatePickerOpen] = useState<"month" | "year" | null>(null);
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
@@ -418,7 +417,8 @@ function App() {
       price: priceInput,
       currency: priceCurrency,
       rates: Object.fromEntries(rates.map((rate) => [rate.code, rate.rawValue])),
-      manufactureDate: selectedCalculatorCar.year !== "—" ? `${selectedCalculatorCar.year}-07-01` : "",
+      manufactureDate: manufactureYear ? `${manufactureYear}-07-01` : "",
+      modelStartYear: selectedCalculatorCar.year,
       customsDate,
       engineDisplacementCc,
       vehicleMassKg: "",
@@ -429,7 +429,7 @@ function App() {
       tariffCode,
       erevSeriesConfirmed,
     });
-  }, [selectedCalculatorCar, priceInput, priceCurrency, rates, engineDisplacementCc, customsDate, tariffCode, erevSeriesConfirmed]);
+  }, [selectedCalculatorCar, priceInput, priceCurrency, rates, engineDisplacementCc, manufactureYear, customsDate, tariffCode, erevSeriesConfirmed]);
 
   const catalogBrands = useMemo(() =>
     [...new Set(catalogCars.map((car) => car.brand))].sort((a, b) => a.localeCompare(b, "ru")),
@@ -594,6 +594,7 @@ function App() {
                       setPriceInput(catalogPrice?.amount ?? "");
                       setPriceCurrency(catalogPrice?.currency ?? currencyForCountry(country));
                       setEngineDisplacementCc("");
+                      setManufactureYear("");
                       setErevSeriesConfirmed(false);
                     }}>
                       <span><strong>{car.trim}</strong><small>{car.engine} · {car.iceKw !== "—" ? formatPowerPair(car.iceKw, car.icePs) : car.systemPowerKw !== "—" ? formatPowerPair(car.systemPowerKw) : "Мощность не указана"}</small></span>
@@ -612,7 +613,7 @@ function App() {
                       <h3>{selectedCalculatorCar.brand} {selectedCalculatorCar.model}</h3>
                       <p>{selectedCalculatorCar.trim}</p>
                       <dl>
-                        <div><dt>Год</dt><dd>{selectedCalculatorCar.year}</dd></div>
+                        <div><dt>Начало выпуска модификации</dt><dd>{selectedCalculatorCar.year}</dd></div>
                         <div><dt>Тип установки</dt><dd>{selectedCalculatorCar.type}</dd></div>
                         <div><dt>Объём ДВС</dt><dd>{selectedCalculatorCar.engineDisplacement === "—" ? "—" : `${selectedCalculatorCar.engineDisplacement} л`}</dd></div>
                         <div><dt>Мощность ДВС</dt><dd>{formatPowerPair(selectedCalculatorCar.iceKw, selectedCalculatorCar.icePs)}</dd></div>
@@ -633,6 +634,10 @@ function App() {
                       <label className="field">
                         <span>Цена автомобиля (из каталога)</span>
                         <input value={priceInput} onChange={(event) => setPriceInput(event.target.value)} inputMode="decimal" placeholder="В каталоге цена не указана — введи вручную" />
+                      </label>
+                      <label className="field">
+                        <span>Год выпуска конкретного автомобиля</span>
+                        <input type="number" inputMode="numeric" min={selectedCalculatorCar.year === "—" ? 1900 : selectedCalculatorCar.year} max={customsYear} step="1" value={manufactureYear} onChange={(event) => setManufactureYear(event.target.value)} placeholder="Например, 2024" />
                       </label>
                       <div className="calculator-date-row">
                         <div className="currency-display" aria-live="polite">
@@ -668,7 +673,7 @@ function App() {
                           <span>ДВС работает только как генератор и механически не приводит колёса</span>
                         </label>
                       )}
-                      <p className="calculator-input-note">Страница рассчитывает легковые автомобили категории M1. Для расчёта возраста используется год выпуска из каталога; если месяц и день не подтверждены, применяется условная дата 1 июля. Дата таможенного оформления задаётся месяцем и годом; расчётная дата — первое число выбранного месяца. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
+                      <p className="calculator-input-note">Год в каталоге — начало выпуска выбранной модификации: он определяет, могла ли такая версия уже существовать. Здесь укажи фактический год производства конкретного автомобиля. Если известен только год, для определения возраста применяется дата 1 июля этого года. Дата таможенного оформления задаётся отдельно; расчётная дата — первое число выбранного месяца. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
                       {calculatorResult && <p className={`calculator-status${calculatorResult.status === "blocked" ? " is-blocked" : ""}`} role="status">{calculatorResult.message}</p>}
                       {calculatorResult?.priceRub !== undefined && (
                         <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
