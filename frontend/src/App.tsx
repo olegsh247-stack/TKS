@@ -642,9 +642,9 @@ function App() {
                           </select>
                         </div>
                         <div className="customs-date-inline">
-                          <span>Дата таможенного оформления:</span>
+                          <span>Дата:</span>
                           <div className="date-popup-wrap">
-                            <button type="button" className="date-picker-trigger" aria-label="Месяц и год таможенного оформления" title="По этой дате выбираются действующие таможенные ставки" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthShortNames[Number(customsMonth) - 1]} {customsYear}</button>
+                            <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthShortNames[Number(customsMonth) - 1]} {customsYear}</button>
                             {datePickerOpen === "month" && (
                               <div className="date-picker-popup customs-date-popup">
                                 <span>Месяц</span>
