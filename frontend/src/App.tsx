@@ -225,6 +225,8 @@ function App() {
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [year, setYear] = useState("");
+  const [yearDropdownOpen, setYearDropdownOpen] = useState(false);
+  const yearDropdownRef = useRef<HTMLDivElement>(null);
   const [calculatorMatches, setCalculatorMatches] = useState<Array<{ car: CatalogCar; index: number }>>([]);
   const [selectedCalculatorIndex, setSelectedCalculatorIndex] = useState<number | null>(null);
   const [priceInput, setPriceInput] = useState("");
@@ -259,6 +261,22 @@ function App() {
     window.addEventListener("hashchange", syncPage);
     return () => window.removeEventListener("hashchange", syncPage);
   }, []);
+  
+  useEffect(() => {
+    if (!yearDropdownOpen) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (yearDropdownRef.current && !yearDropdownRef.current.contains(event.target as Node)) setYearDropdownOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setYearDropdownOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [yearDropdownOpen]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -555,10 +573,26 @@ function App() {
               </label>
               <label className="field">
                 <span>Год</span>
-                <select value={year} onChange={(event) => { setYear(event.target.value); setCalculatorMatches([]); setSelectedCalculatorIndex(null); }} disabled={!model || catalogLoading || catalogError}>
-                  <option value="">Выбери год</option>
-                  {calculatorYears.map((value) => <option value={value} key={value}>{value}</option>)}
-                </select>
+                <div className="year-dropdown" ref={yearDropdownRef}>
+                  <button className="year-dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded={yearDropdownOpen}
+                    disabled={!model || catalogLoading || catalogError} onClick={() => setYearDropdownOpen((open) => !open)}>
+                    <span>{year || "Выбери год"}</span><span className="year-dropdown-chevron" aria-hidden="true" />
+                  </button>
+                  {yearDropdownOpen && (
+                    <div className="year-dropdown-menu" role="listbox" aria-label="Год выпуска">
+                      {calculatorYears.map((value) => (
+                        <button className={`year-dropdown-option${year === value ? " is-selected" : ""}`} type="button"
+                          role="option" aria-selected={year === value} key={value}
+                          onClick={() => {
+                            setYear(value);
+                            setCalculatorMatches([]);
+                            setSelectedCalculatorIndex(null);
+                            setYearDropdownOpen(false);
+                          }}>{value}</button>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </label>
               <button className="find-button" type="submit">Найти</button>
             </form>
