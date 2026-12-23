@@ -94,17 +94,12 @@ const CUSTOMS_FEE_SCHEDULES: Record<number, Array<{ maxRub: number | null; feeRu
   ],
 };
 
-function getCustomsFee(priceRub: bigint, customsDate: string): bigint {
+function getCustomsFee(priceRub: bigint, customsDate: string): bigint | null {
   const year = Number(customsDate.slice(0, 4));
   const schedule = CUSTOMS_FEE_SCHEDULES[year];
-  if (!schedule) throw new Error(`No customs-fee schedule for ${year}`);
-  const bracket = schedule.find((item) => item.maxRub === null || priceRub <= decimal(item.maxRub)!)!;
-  return decimal(bracket.feeRub)!;
-}
-
-function getNormativeYear(customsDate: string): number | null {
-  const year = Number(customsDate.slice(0, 4));
-  return year >= 2026 && year <= 2028 ? year : null;
+  if (!schedule) return null;
+  const bracket = schedule.find((item) => item.maxRub === null || priceRub <= decimal(item.maxRub)!);
+  return bracket ? decimal(bracket.feeRub) : null;
 }
 
 function roundCoefficient(value: number): number {
@@ -251,13 +246,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   }
   if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "В каталоге не указан год выпуска автомобиля или не выбрана дата таможенного оформления." };
   if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
-  const normativeYear = getNormativeYear(input.customsDate);
-  if (normativeYear === null) {
-    return {
-      status: "blocked",
-      message: "Для выбранного месяца и года в TKS пока нет полного подтверждённого набора ставок. Даты 2026–2028 поддерживаются; ставки другого периода не подменяются значениями 2026 года.",
-    };
-  }
+  const normativeYear = Number(input.customsDate.slice(0, 4));
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
   if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
@@ -291,6 +280,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const coefficient = baseCoefficient;
     const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
     const customsFee = getCustomsFee(priceRub, input.customsDate);
+    if (customsFee === null) {
+      return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
+    }
     return {
       status: "blocked",
       message: `N1: таможенный сбор и утиль рассчитаны. Утиль ${formatRub(recyclingFee)} показан по наиболее вероятному толкованию раздела II Постановления № 1291; альтернативное прочтение сноски 6 не устанавливает сумму, поэтому статус — «рекомендуется уточнение». Сумма СТП не рассчитана: в доступных канонических материалах нет подтверждённой числовой методики её исчисления. Общий итог не выводится.`,
@@ -337,6 +329,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   }
 
   const customsFee = getCustomsFee(priceRub, input.customsDate);
+  if (customsFee === null) {
+    return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
+  }
   const baseRate = decimal(20000)!;
   const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate);
   if (coefficient === null) {
@@ -349,7 +344,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
     const powerPs = multiply(decimal(calculatedPowerKw)!, decimal(POWER_TO_PS)!);
     const rate = exciseRate(calculatedPowerPs, input.customsDate);
-    if (rate === null) return { status: "blocked", message: `Для ${normativeYear} года не найдена подтверждённая ставка акциза.` };
+    if (rate === null) return { status: "blocked", message: `Для ${input.customsDate.slice(0, 4)} года не найдена подтверждённая ставка акциза.` };
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
     const vat = multiply(vatBase, decimal(0.22)!);
