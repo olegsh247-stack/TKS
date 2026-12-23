@@ -204,7 +204,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (!input.category) {
     return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
   }
-  if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "Укажи дату выпуска автомобиля и дату таможенного оформления." };
+  if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "В каталоге не указан год выпуска автомобиля или не выбрана дата таможенного оформления." };
   if (!input.customsDate.startsWith("2026-")) {
     return { status: "blocked", message: "В этом модуле подтверждены ставки на 2026 год. Для другой даты нужен актуальный нормативный реестр." };
   }
