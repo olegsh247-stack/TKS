@@ -37,11 +37,6 @@ type CatalogCar = {
   sourceUrl: string;
 };
 
-function todayMonthLocal(): string {
-  const month = String(new Date().getMonth() + 1).padStart(2, "0");
-  return `${new Date().getFullYear()}-${month}-01`;
-}
-
 const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
 const monthShortNames = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
 
@@ -232,7 +227,7 @@ function App() {
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
-  const [customsDate, setCustomsDate] = useState(todayMonthLocal);
+  const [customsDate, setCustomsDate] = useState("2026-12-01");
   const [datePickerOpen, setDatePickerOpen] = useState<"month" | "year" | null>(null);
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
@@ -668,7 +663,7 @@ function App() {
                         </label>
                       )}
                       <p className="calculator-input-note">Страница рассчитывает легковые автомобили категории M1. Для расчёта возраста используется год выпуска из каталога; если месяц и день не подтверждены, применяется условная дата 1 июля. Дата таможенного оформления задаётся месяцем и годом; расчётная дата — первое число выбранного месяца. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
-                      {calculatorResult && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
+                      {calculatorResult && <p className={`calculator-status${calculatorResult.status === "blocked" ? " is-blocked" : ""}`} role="status">{calculatorResult.message}</p>}
                       {calculatorResult?.priceRub !== undefined && (
                         <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
                       )}
