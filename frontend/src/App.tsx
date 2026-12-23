@@ -230,6 +230,8 @@ function App() {
   const [priceInput, setPriceInput] = useState("");
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
   const [logisticsInput, setLogisticsInput] = useState("200000");
+  const [svhInput, setSvhInput] = useState("100000");
+  const [brokerInput, setBrokerInput] = useState("100000");
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
   const [manufactureYear, setManufactureYear] = useState("");
@@ -465,12 +467,13 @@ function App() {
   const formatRate = (value: number) =>
     value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const logisticsRub = parseRubAmount(logisticsInput);
-  const fixedExpensesRub = 200_000n * 1_000_000_000_000n;
+  const svhRub = parseRubAmount(svhInput);
+  const brokerRub = parseRubAmount(brokerInput);
   const priceInUssuriysk = calculatorResult?.priceRub !== undefined && calculatorResult.totalPayments !== undefined
     ? calculatorResult.priceRub + calculatorResult.totalPayments
     : undefined;
-  const fullEstimatedTotal = priceInUssuriysk !== undefined && logisticsRub !== null
-    ? priceInUssuriysk + logisticsRub + fixedExpensesRub
+  const fullEstimatedTotal = priceInUssuriysk !== undefined && logisticsRub !== null && svhRub !== null && brokerRub !== null
+    ? priceInUssuriysk + logisticsRub + svhRub + brokerRub
     : undefined;
 
   return (
@@ -714,12 +717,12 @@ function App() {
                         <input value={logisticsInput} onChange={(event) => setLogisticsInput(event.target.value)} inputMode="decimal" placeholder="200000" />
                       </label>
                       <label className="field">
-                        <span>СВХ, ₽ — фиксировано</span>
-                        <input value="100000" readOnly aria-readonly="true" />
+                        <span>СВХ, ₽ — можно изменить</span>
+                        <input value={svhInput} onChange={(event) => setSvhInput(event.target.value)} inputMode="decimal" placeholder="100000" />
                       </label>
                       <label className="field">
-                        <span>Брокер, ₽ — фиксировано</span>
-                        <input value="100000" readOnly aria-readonly="true" />
+                        <span>Брокер, ₽ — можно изменить</span>
+                        <input value={brokerInput} onChange={(event) => setBrokerInput(event.target.value)} inputMode="decimal" placeholder="100000" />
                       </label>
                     </div>
                     <dl className="calculator-payments-total">
