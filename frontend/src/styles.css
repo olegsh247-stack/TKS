@@ -82,6 +82,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 22px; margin-top: 18px; }
 .calculator-vehicle-column, .calculator-data-column { min-width: 0; }
 .calculator-data-column { padding-left: 20px; border-left: 1px solid var(--line); }
+/* Align the vehicle-price field with the ИТОГО heading on desktop. */
+.calculator-data-column { margin-top: -43px; }
 .calculator-selected-car { display: grid; gap: 12px; margin-top: 0; }
 .currency-display { display: flex; align-items: center; gap: 10px; min-height: 48px; color: var(--muted); font-size: 13px; }
 .currency-display strong { color: var(--text); font-size: 15px; font-weight: 700; }
