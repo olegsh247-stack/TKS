@@ -73,15 +73,47 @@ function ageFlags(manufactureDate: string, customsDate: string) {
   return { moreThan3, moreThan5 };
 }
 
-function getCustomsFee(priceRub: bigint): bigint {
-  if (priceRub <= decimal(200000)!) return decimal(1231)!;
-  if (priceRub <= decimal(450000)!) return decimal(2462)!;
-  if (priceRub <= decimal(1200000)!) return decimal(4924)!;
-  if (priceRub <= decimal(2700000)!) return decimal(13541)!;
-  if (priceRub <= decimal(4200000)!) return decimal(18465)!;
-  if (priceRub <= decimal(5500000)!) return decimal(21344)!;
-  if (priceRub <= decimal(10000000)!) return decimal(49240)!;
-  return decimal(73860)!;
+const CUSTOMS_FEE_SCHEDULES: Record<number, Array<{ maxRub: number | null; feeRub: number }>> = {
+  2026: [
+    { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
+    { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
+    { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
+    { maxRub: 10000000, feeRub: 49240 }, { maxRub: null, feeRub: 73860 },
+  ],
+  2027: [
+    { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
+    { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
+    { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
+    { maxRub: 10000000, feeRub: 49240 }, { maxRub: null, feeRub: 73860 },
+  ],
+  2028: [
+    { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
+    { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
+    { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
+    { maxRub: 10000000, feeRub: 49240 }, { maxRub: null, feeRub: 73860 },
+  ],
+};
+
+function getCustomsFee(priceRub: bigint, customsDate: string): bigint {
+  const year = Number(customsDate.slice(0, 4));
+  const schedule = CUSTOMS_FEE_SCHEDULES[year];
+  if (!schedule) throw new Error(`No customs-fee schedule for ${year}`);
+  const bracket = schedule.find((item) => item.maxRub === null || priceRub <= decimal(item.maxRub)!)!;
+  return decimal(bracket.feeRub)!;
+}
+
+function getNormativeYear(customsDate: string): number | null {
+  const year = Number(customsDate.slice(0, 4));
+  return year >= 2026 && year <= 2028 ? year : null;
+}
+
+function recyclingAnnualFactor(year: number): number {
+  // Постановление № 1291: коэффициенты общей матрицы M1 индексируются на 10% ежегодно от базы 2026 года.
+  return Math.pow(1.1, year - 2026);
+}
+
+function roundCoefficient(value: number): number {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
 type MatrixRow = {
@@ -139,7 +171,7 @@ function parseMatrix(): MatrixRow[] {
 
 const utilizationMatrix = parseMatrix();
 
-function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: number, over3: boolean): number | null {
+function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: number, over3: boolean, year: number): number | null {
   const vehicleClass = isElectric ? "BEV_OR_SERIES_HYBRID" : "ICE_OR_OTHER_HYBRID";
   const row = utilizationMatrix.find((item) =>
     item.vehicleClass === vehicleClass
@@ -148,7 +180,8 @@ function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: numbe
     && powerKw <= item.powerMax,
   );
   if (!row) return null;
-  return over3 ? row.coefficientOver3 : row.coefficientNew;
+  const baseCoefficient = over3 ? row.coefficientOver3 : row.coefficientNew;
+  return roundCoefficient(baseCoefficient * recyclingAnnualFactor(year));
 }
 
 function engineMinMatches(row: MatrixRow, engineCc: number): boolean {
@@ -162,10 +195,12 @@ function recyclingCoefficient(
   engineCc: number,
   powerKw: number,
   over3: boolean,
+  customsDate: string,
 ): number | null {
+  const year = Number(customsDate.slice(0, 4));
   if (isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
   if (!isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
-  return matrixCoefficient(isElectric, engineCc, powerKw, over3);
+  return matrixCoefficient(isElectric, engineCc, powerKw, over3, year);
 }
 
 function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, moreThan5: boolean): bigint | null {
@@ -190,14 +225,22 @@ function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, mo
   return percentage > minimum ? percentage : minimum;
 }
 
-function exciseRate(powerPs: number): number {
-  if (powerPs <= 90) return 0;
-  if (powerPs <= 150) return 64;
-  if (powerPs <= 200) return 613;
-  if (powerPs <= 300) return 1004;
-  if (powerPs <= 400) return 1711;
-  if (powerPs <= 500) return 1771;
-  return 1829;
+const EXCISE_RATES_BY_YEAR: Record<number, number[]> = {
+  2026: [0, 64, 613, 1004, 1711, 1771, 1829],
+  2027: [0, 67, 638, 1044, 1779, 1842, 1902],
+  2028: [0, 70, 664, 1086, 1850, 1916, 1978],
+};
+
+function exciseRate(powerPs: number, customsDate: string): number | null {
+  const rates = EXCISE_RATES_BY_YEAR[Number(customsDate.slice(0, 4))];
+  if (!rates) return null;
+  if (powerPs <= 90) return rates[0];
+  if (powerPs <= 150) return rates[1];
+  if (powerPs <= 200) return rates[2];
+  if (powerPs <= 300) return rates[3];
+  if (powerPs <= 400) return rates[4];
+  if (powerPs <= 500) return rates[5];
+  return rates[6];
 }
 
 export function calculateCustoms(input: CalculatorInput): CalculatorResult {
@@ -206,6 +249,13 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   }
   if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "В каталоге не указан год выпуска автомобиля или не выбрана дата таможенного оформления." };
   if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
+  const normativeYear = getNormativeYear(input.customsDate);
+  if (normativeYear === null) {
+    return {
+      status: "blocked",
+      message: "Для выбранного месяца и года в TKS пока нет полного подтверждённого набора ставок. Даты 2026–2028 поддерживаются; ставки другого периода не подменяются значениями 2026 года.",
+    };
+  }
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
   if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
@@ -228,13 +278,14 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const mass = parseNumber(input.vehicleMassKg);
     if (mass === null || mass <= 0 || !Number.isInteger(mass)) return { status: "needs-input", message: "Для N1 нужна целая технически допустимая максимальная масса по документам, в килограммах." };
     if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
-    const coefficient = mass <= 2500
+    const baseCoefficient = mass <= 2500
       ? moreThan3 ? 8.91 : 6.13
       : mass <= 3500
         ? moreThan3 ? 9.61 : 6.60
         : moreThan3 ? 10.29 : 6.91;
+    const coefficient = roundCoefficient(baseCoefficient * recyclingAnnualFactor(normativeYear));
     const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
-    const customsFee = getCustomsFee(priceRub);
+    const customsFee = getCustomsFee(priceRub, input.customsDate);
     return {
       status: "blocked",
       message: `N1: таможенный сбор и утиль рассчитаны. Утиль ${formatRub(recyclingFee)} показан по наиболее вероятному толкованию раздела II Постановления № 1291; альтернативное прочтение сноски 6 не устанавливает сумму, поэтому статус — «рекомендуется уточнение». Сумма СТП не рассчитана: в доступных канонических материалах нет подтверждённой числовой методики её исчисления. Общий итог не выводится.`,
@@ -280,9 +331,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "needs-input", message: "Не удалось определить расчётную мощность TKS." };
   }
 
-  const customsFee = getCustomsFee(priceRub);
+  const customsFee = getCustomsFee(priceRub, input.customsDate);
   const baseRate = decimal(20000)!;
-  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3);
+  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate);
   if (coefficient === null) {
     return { status: "blocked", message: "Для технических параметров автомобиля не найдена строка коэффициента утильсбора M1 в нормативной матрице." };
   }
@@ -292,7 +343,8 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const importDuty = multiply(priceRub, decimal(0.15)!);
     const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
     const powerPs = multiply(decimal(calculatedPowerKw)!, decimal(POWER_TO_PS)!);
-    const rate = exciseRate(calculatedPowerPs);
+    const rate = exciseRate(calculatedPowerPs, input.customsDate);
+    if (rate === null) return { status: "blocked", message: `Для ${normativeYear} года не найдена подтверждённая ставка акциза.` };
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
     const vat = multiply(vatBase, decimal(0.22)!);
