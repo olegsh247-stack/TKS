@@ -107,13 +107,15 @@ function getNormativeYear(customsDate: string): number | null {
   return year >= 2026 && year <= 2028 ? year : null;
 }
 
-function recyclingAnnualFactor(year: number): number {
-  // Постановление № 1291: коэффициенты общей матрицы M1 индексируются на 10% ежегодно от базы 2026 года.
-  return Math.pow(1.1, year - 2026);
-}
-
 function roundCoefficient(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+function m1CoefficientForYear(base2026: number, year: number): number {
+  // Таблица Постановления № 1291 индексируется от округлённого коэффициента 2025 года:
+  // 2026 = ×1.20; далее ежегодно ×1.10. Это сохраняет точность официальных строк таблицы.
+  const base2025 = roundCoefficient(base2026 / 1.2);
+  return roundCoefficient(base2025 * 1.2 * Math.pow(1.1, year - 2026));
 }
 
 type MatrixRow = {
@@ -181,7 +183,7 @@ function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: numbe
   );
   if (!row) return null;
   const baseCoefficient = over3 ? row.coefficientOver3 : row.coefficientNew;
-  return roundCoefficient(baseCoefficient * recyclingAnnualFactor(year));
+  return m1CoefficientForYear(baseCoefficient, year);
 }
 
 function engineMinMatches(row: MatrixRow, engineCc: number): boolean {
@@ -265,6 +267,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, input.customsDate);
 
   if (input.category === "N1") {
+    if (normativeYear !== 2026) {
+      return { status: "blocked", message: "Для N1 на выбранный год нет полной подтверждённой матрицы утилизационного сбора. Расчёт N1 пока поддерживается только для 2026 года." };
+    }
     const code = input.tariffCode.replace(/\\s/g, "");
     if (code === "8704600000") {
       return {
@@ -283,7 +288,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
       : mass <= 3500
         ? moreThan3 ? 9.61 : 6.60
         : moreThan3 ? 10.29 : 6.91;
-    const coefficient = roundCoefficient(baseCoefficient * recyclingAnnualFactor(normativeYear));
+    const coefficient = baseCoefficient;
     const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
     const customsFee = getCustomsFee(priceRub, input.customsDate);
     return {
