@@ -10,6 +10,7 @@ export type CalculatorInput = {
   currency: string;
   rates: Record<string, string>;
   manufactureDate: string;
+  modelStartYear: string;
   customsDate: string;
   engineDisplacementCc: string;
   iceKw: string;
@@ -244,7 +245,10 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   if (!input.category) {
     return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
   }
-  if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "В каталоге не указан год выпуска автомобиля или не выбрана дата таможенного оформления." };
+  if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "Введи год производства конкретного автомобиля и выбери дату таможенного оформления." };
+  if (input.modelStartYear && Number(input.manufactureDate.slice(0, 4)) < Number(input.modelStartYear)) {
+    return { status: "needs-input", message: `Эта модификация начала выпускаться в ${input.modelStartYear} году. Нельзя рассчитать автомобиль, произведённый раньше.` };
+  }
   if (input.manufactureDate > input.customsDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
   const normativeYear = Number(input.customsDate.slice(0, 4));
   const price = decimal(input.price);
