@@ -74,44 +74,33 @@ function ageFlags(manufactureDate: string, customsDate: string) {
   return { moreThan3, moreThan5 };
 }
 
-const CUSTOMS_FEE_SCHEDULES: Record<number, Array<{ maxRub: number | null; feeRub: number }>> = {
-  2026: [
+type CustomsFeeBracket = { maxRub: number | null; feeRub: number };
+const CUSTOMS_FEE_SCHEDULES: Array<{ from: string; to: string; brackets: CustomsFeeBracket[] }> = [
+  { from: "2024-01-01", to: "2024-12-31", brackets: [
+    { maxRub: 200000, feeRub: 775 }, { maxRub: 450000, feeRub: 1550 },
+    { maxRub: 1200000, feeRub: 3100 }, { maxRub: 2700000, feeRub: 8530 },
+    { maxRub: 4200000, feeRub: 12000 }, { maxRub: 5500000, feeRub: 15500 },
+    { maxRub: 7000000, feeRub: 20000 }, { maxRub: null, feeRub: 30000 },
+  ] },
+  { from: "2025-01-01", to: "2025-12-31", brackets: [
+    { maxRub: 200000, feeRub: 1067 }, { maxRub: 450000, feeRub: 2134 },
+    { maxRub: 1200000, feeRub: 4269 }, { maxRub: 2700000, feeRub: 11746 },
+    { maxRub: 4200000, feeRub: 16524 }, { maxRub: 5500000, feeRub: 21344 },
+    { maxRub: 7000000, feeRub: 27540 }, { maxRub: null, feeRub: 30000 },
+  ] },
+  { from: "2026-01-01", to: "2026-12-31", brackets: [
     { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
     { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
     { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
     { maxRub: 10000000, feeRub: 49240 }, { maxRub: null, feeRub: 73860 },
-  ],
-  2027: [
-    { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
-    { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
-    { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
-    { maxRub: 10000000, feeRub: 49240 }, { maxRub: null, feeRub: 73860 },
-  ],
-  2028: [
-    { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
-    { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
-    { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
-    { maxRub: 10000000, feeRub: 49240 }, { maxRub: null, feeRub: 73860 },
-  ],
-};
+  ] },
+];
 
 function getCustomsFee(priceRub: bigint, customsDate: string): bigint | null {
-  const year = Number(customsDate.slice(0, 4));
-  const schedule = CUSTOMS_FEE_SCHEDULES[year];
+  const schedule = CUSTOMS_FEE_SCHEDULES.find((item) => customsDate >= item.from && customsDate <= item.to);
   if (!schedule) return null;
-  const bracket = schedule.find((item) => item.maxRub === null || priceRub <= decimal(item.maxRub)!);
+  const bracket = schedule.brackets.find((item) => item.maxRub === null || priceRub <= decimal(item.maxRub)!);
   return bracket ? decimal(bracket.feeRub) : null;
-}
-
-function roundCoefficient(value: number): number {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
-}
-
-function m1CoefficientForYear(base2026: number, year: number): number {
-  // Таблица Постановления № 1291 индексируется от округлённого коэффициента 2025 года:
-  // 2026 = ×1.20; далее ежегодно ×1.10. Это сохраняет точность официальных строк таблицы.
-  const base2025 = roundCoefficient(base2026 / 1.2);
-  return roundCoefficient(base2025 * 1.2 * Math.pow(1.1, year - 2026));
 }
 
 type MatrixRow = {
@@ -169,6 +158,15 @@ function parseMatrix(): MatrixRow[] {
 
 const utilizationMatrix = parseMatrix();
 
+function annualM1Coefficient(base2026: number, year: number): number | null {
+  if (year < 2025) return null;
+  const effectiveYear = Math.min(year, 2030);
+  const factor = effectiveYear < 2026
+    ? 1 / Math.pow(1.2, 2026 - effectiveYear)
+    : Math.pow(1.1, effectiveYear - 2026);
+  return Math.round((base2026 * factor + Number.EPSILON) * 100) / 100;
+}
+
 function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: number, over3: boolean, year: number): number | null {
   const vehicleClass = isElectric ? "BEV_OR_SERIES_HYBRID" : "ICE_OR_OTHER_HYBRID";
   const row = utilizationMatrix.find((item) =>
@@ -178,8 +176,10 @@ function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: numbe
     && powerKw <= item.powerMax,
   );
   if (!row) return null;
-  const baseCoefficient = over3 ? row.coefficientOver3 : row.coefficientNew;
-  return m1CoefficientForYear(baseCoefficient, year);
+  // Annual M1 columns in Decree 1291: 2025 = 2026 / 1.2;
+  // 2027–2030 = annual 10% indexation, rounded to two decimals.
+  const base2026 = over3 ? row.coefficientOver3 : row.coefficientNew;
+  return annualM1Coefficient(base2026, year);
 }
 
 function engineMinMatches(row: MatrixRow, engineCc: number): boolean {
@@ -194,11 +194,42 @@ function recyclingCoefficient(
   powerKw: number,
   over3: boolean,
   customsDate: string,
+  powertrain: string,
 ): number | null {
   const year = Number(customsDate.slice(0, 4));
-  if (isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
-  if (!isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
+
+  // Before 01.10.2024 the previous personal-use rows remained applicable.
+  // The revised annual table has no personal M1 coefficients for the rest of 2024.
+  if (year === 2024) {
+    if (customsDate < "2024-10-01" && (powertrain === "BEV" || powertrain === "ICEV") && (powertrain === "BEV" || engineCc <= 3000)) {
+      return over3 ? 0.26 : 0.17;
+    }
+    return null;
+  }
+
+  // From 2025 personal-use coefficients are present in each annual column.
+  if (year >= 2025 && isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
+  if (year >= 2025 && !isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
+
   return matrixCoefficient(isElectric, engineCc, powerKw, over3, year);
+}
+
+type N1MassBandRates = { upTo2500: [number, number]; upTo3500: [number, number]; upTo5000: [number, number] };
+const N1_RECYCLING_RATES: Record<number, N1MassBandRates> = {
+  2024: { upTo2500: [5.07, 7.36], upTo3500: [5.46, 7.94], upTo5000: [5.71, 8.5] },
+  2025: { upTo2500: [5.57, 8.1], upTo3500: [6, 8.73], upTo5000: [6.28, 9.35] },
+  2026: { upTo2500: [6.13, 8.91], upTo3500: [6.6, 9.61], upTo5000: [6.91, 10.29] },
+  2027: { upTo2500: [6.74, 9.8], upTo3500: [7.26, 10.57], upTo5000: [7.6, 11.31] },
+  2028: { upTo2500: [7.42, 10.78], upTo3500: [7.99, 11.62], upTo5000: [8.36, 12.44] },
+  2029: { upTo2500: [8.16, 11.85], upTo3500: [8.79, 12.79], upTo5000: [9.2, 13.69] },
+  2030: { upTo2500: [8.97, 13.04], upTo3500: [9.67, 14.06], upTo5000: [10.12, 15.06] },
+};
+
+function n1RecyclingCoefficient(massKg: number, over3: boolean, year: number): number | null {
+  const rates = N1_RECYCLING_RATES[Math.min(year, 2030)];
+  if (!rates || year < 2024) return null;
+  const band = massKg <= 2500 ? rates.upTo2500 : massKg <= 3500 ? rates.upTo3500 : rates.upTo5000;
+  return band[over3 ? 1 : 0];
 }
 
 function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, moreThan5: boolean): bigint | null {
@@ -224,6 +255,10 @@ function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, mo
 }
 
 const EXCISE_RATES_BY_YEAR: Record<number, number[]> = {
+  // НК РФ, статья 193: ставки на 1 л.с. (0,75 кВт).
+  2023: [0, 55, 531, 869, 1482, 1534, 1584],
+  2024: [0, 57, 552, 904, 1541, 1595, 1647],
+  2025: [0, 59, 574, 940, 1603, 1659, 1713],
   2026: [0, 64, 613, 1004, 1711, 1771, 1829],
   2027: [0, 67, 638, 1044, 1779, 1842, 1902],
   2028: [0, 70, 664, 1086, 1850, 1916, 1978],
@@ -260,9 +295,6 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, input.customsDate);
 
   if (input.category === "N1") {
-    if (normativeYear !== 2026) {
-      return { status: "blocked", message: "Для N1 на выбранный год нет полной подтверждённой матрицы утилизационного сбора. Расчёт N1 пока поддерживается только для 2026 года." };
-    }
     const code = input.tariffCode.replace(/\\s/g, "");
     if (code === "8704600000") {
       return {
@@ -276,12 +308,10 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const mass = parseNumber(input.vehicleMassKg);
     if (mass === null || mass <= 0 || !Number.isInteger(mass)) return { status: "needs-input", message: "Для N1 нужна целая технически допустимая максимальная масса по документам, в килограммах." };
     if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
-    const baseCoefficient = mass <= 2500
-      ? moreThan3 ? 8.91 : 6.13
-      : mass <= 3500
-        ? moreThan3 ? 9.61 : 6.60
-        : moreThan3 ? 10.29 : 6.91;
-    const coefficient = baseCoefficient;
+    const coefficient = n1RecyclingCoefficient(mass, moreThan3, normativeYear);
+    if (coefficient === null) {
+      return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая строка утильсбора N1.` };
+    }
     const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
     const customsFee = getCustomsFee(priceRub, input.customsDate);
     if (customsFee === null) {
@@ -337,13 +367,20 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
   }
   const baseRate = decimal(20000)!;
-  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate);
+  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate, input.powertrain);
   if (coefficient === null) {
-    return { status: "blocked", message: "Для технических параметров автомобиля не найдена строка коэффициента утильсбора M1 в нормативной матрице." };
+    return {
+      status: "blocked",
+      message: `Для даты ${input.customsDate.slice(0, 7)} технические параметры выходят за пределы подтверждённой личной строки M1, а общая матрица коэффициентов за этот год ещё не подключена. Коэффициенты другого года не подставляются.`,
+    };
   }
   const recyclingFee = multiply(baseRate, decimal(coefficient)!);
 
   if (isElectricRoute) {
+    // The 15% BEV tariff route used here is effective only from 2026-01-22.
+    if (input.customsDate < "2026-01-22") {
+      return { status: "blocked", message: "Для BEV до 22.01.2026 не подтверждена применимость текущей тарифной подсубпозиции и ставки 15%." };
+    }
     const importDuty = multiply(priceRub, decimal(0.15)!);
     const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
     const powerPs = multiply(decimal(calculatedPowerKw)!, decimal(POWER_TO_PS)!);
@@ -351,7 +388,8 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     if (rate === null) return { status: "blocked", message: `Для ${input.customsDate.slice(0, 4)} года не найдена подтверждённая ставка акциза.` };
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
-    const vat = multiply(vatBase, decimal(0.22)!);
+    const vatRate = input.customsDate >= "2026-01-01" ? 0.22 : 0.20;
+    const vat = multiply(vatBase, decimal(vatRate)!);
     const totalPayments = customsFee + importDuty + excise + vat + recyclingFee;
     return {
       status: "needs-review",
@@ -370,6 +408,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     };
   }
 
+  if (input.customsDate < "2025-01-01") {
+    return { status: "blocked", message: "Для этой даты не подключена подтверждённая редакция единой ставки Решения № 107. Историческая ставка не подменяется современной." };
+  }
   if (!euroRate || priceEuro === null) {
     return { status: "needs-input", message: "Для единой ставки нужен официальный курс EUR ЦБ РФ на дату оформления." };
   }
