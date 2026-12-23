@@ -67,6 +67,17 @@ export function getCurrentMoscowDate(): string {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+type EffectivePeriod<T> = { from: string; to: string | null; value: T };
+
+function isWithinPeriod(date: string, period: { from: string; to: string | null }): boolean {
+  return date >= period.from && (period.to === null || date <= period.to);
+}
+
+function activePeriod<T>(date: string, periods: EffectivePeriod<T>[]): T | null {
+  const matches = periods.filter((period) => isWithinPeriod(date, period));
+  return matches.length === 1 ? matches[0].value : null;
+}
+
 function addYears(date: string, years: number): string {
   const value = new Date(`${date}T00:00:00Z`);
   value.setUTCFullYear(value.getUTCFullYear() + years);
@@ -151,6 +162,10 @@ function parseMatrix(): MatrixRow[] {
 
 const utilizationMatrix = parseMatrix();
 
+const M1_RECYCLING_PERIODS: EffectivePeriod<true>[] = [
+  { from: "2026-01-01", to: "2026-12-31", value: true },
+];
+
 function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: number, over3: boolean): number | null {
   const vehicleClass = isElectric ? "BEV_OR_SERIES_HYBRID" : "ICE_OR_OTHER_HYBRID";
   const row = utilizationMatrix.find((item) =>
@@ -160,7 +175,6 @@ function matrixCoefficient(isElectric: boolean, engineCc: number, powerKw: numbe
     && powerKw <= item.powerMax,
   );
   if (!row) return null;
-  // Runtime snapshot contains only the currently effective 2026 values.
   return over3 ? row.coefficientOver3 : row.coefficientNew;
 }
 
@@ -177,8 +191,8 @@ function recyclingCoefficient(
   over3: boolean,
   calculationDate: string,
 ): number | null {
-  // Only the currently verified 2026 rate set is enabled in the site runtime.
-  if (Number(calculationDate.slice(0, 4)) !== 2026) return null;
+  // A rate set is usable only inside its explicit legal period.
+  if (activePeriod(calculationDate, M1_RECYCLING_PERIODS) === null) return null;
   if (isElectric && powerKw <= 58.84) return over3 ? 0.26 : 0.17;
   if (!isElectric && powerKw <= 117.68 && engineCc <= 3000) return over3 ? 0.26 : 0.17;
   return matrixCoefficient(isElectric, engineCc, powerKw, over3);
@@ -191,9 +205,13 @@ const N1_RECYCLING_RATES: N1MassBandRates = {
   upTo5000: [6.91, 10.29],
 };
 
-function n1RecyclingCoefficient(massKg: number, over3: boolean, year: number): number | null {
-  if (year !== 2026) return null;
-  const rates = N1_RECYCLING_RATES;
+const N1_RECYCLING_PERIODS: EffectivePeriod<N1MassBandRates>[] = [
+  { from: "2026-01-01", to: "2026-12-31", value: N1_RECYCLING_RATES },
+];
+
+function n1RecyclingCoefficient(massKg: number, over3: boolean, calculationDate: string): number | null {
+  const rates = activePeriod(calculationDate, N1_RECYCLING_PERIODS);
+  if (rates === null) return null;
   const band = massKg <= 2500 ? rates.upTo2500 : massKg <= 3500 ? rates.upTo3500 : rates.upTo5000;
   return band[over3 ? 1 : 0];
 }
@@ -220,11 +238,13 @@ function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, mo
   return percentage > minimum ? percentage : minimum;
 }
 
-const CURRENT_EXCISE_RATES = [0, 64, 613, 1004, 1711, 1771, 1829];
+const EXCISE_RATE_PERIODS: EffectivePeriod<number[]>[] = [
+  { from: "2026-01-01", to: "2026-12-31", value: [0, 64, 613, 1004, 1711, 1771, 1829] },
+];
 
 function exciseRate(powerPs: number, calculationDate: string): number | null {
-  if (Number(calculationDate.slice(0, 4)) !== 2026) return null;
-  const rates = CURRENT_EXCISE_RATES;
+  const rates = activePeriod(calculationDate, EXCISE_RATE_PERIODS);
+  if (rates === null) return null;
   if (powerPs <= 90) return rates[0];
   if (powerPs <= 150) return rates[1];
   if (powerPs <= 200) return rates[2];
@@ -244,7 +264,6 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "needs-input", message: `Эта модификация начала выпускаться в ${input.modelStartYear} году. Нельзя рассчитать автомобиль, произведённый раньше.` };
   }
   if (input.manufactureDate > calculationDate) return { status: "needs-input", message: "Дата выпуска не может быть позже даты таможенного оформления." };
-  const normativeYear = Number(calculationDate.slice(0, 4));
   const price = decimal(input.price);
   const currencyRate = decimal(input.rates[input.currency] ?? "");
   if (!price || price <= 0n) return { status: "needs-input", message: "Введи подтверждённую цену автомобиля." };
@@ -255,19 +274,20 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
 
   if (input.category === "N1") {
     const code = input.tariffCode.replace(/\\s/g, "");
-    if (code === "8704600000") {
+    const pickupPersonalRouteFrom = "2027-01-16";
+    if (code === "8704600000" && calculationDate < pickupPersonalRouteFrom) {
       return {
         status: "blocked",
-        message: `Код 8704 60 000 0 пока нельзя провести по личному маршруту: Решение Совета ЕЭК № 140 вступает в силу 16.01.2027, а Решение № 141 — не ранее этой даты. Сегодня ${calculationDate}; условие ещё не выполнено.`,
+        message: `Код 8704 60 000 0 нельзя провести по личному маршруту до вступления в силу связанных решений ЕЭК. Условие проверяется по текущей дате расчёта; ожидаемая дата вступления в силу — 16.01.2027. Сегодня ${calculationDate}.`,
       };
     }
-    if (!["870421", "870431", "870441", "870451"].includes(code)) {
+    if (!["870421", "870431", "870441", "870451", "8704600000"].includes(code)) {
       return { status: "needs-input", message: "Для N1 укажи подтверждённый код 8704 21, 8704 31, 8704 41 или 8704 51." };
     }
     const mass = parseNumber(input.vehicleMassKg);
     if (mass === null || mass <= 0 || !Number.isInteger(mass)) return { status: "needs-input", message: "Для N1 нужна целая технически допустимая максимальная масса по документам, в килограммах." };
     if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
-    const coefficient = n1RecyclingCoefficient(mass, moreThan3, normativeYear);
+    const coefficient = n1RecyclingCoefficient(mass, moreThan3, calculationDate);
     if (coefficient === null) {
       return { status: "blocked", message: `Для даты ${calculationDate.slice(0, 7)} не найдена подтверждённая строка утильсбора N1.` };
     }
@@ -336,18 +356,26 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const recyclingFee = multiply(baseRate, decimal(coefficient)!);
 
   if (isElectricRoute) {
-    // The 15% BEV tariff route used here is effective only from 2026-01-22.
-    if (calculationDate < "2026-01-22") {
-      return { status: "blocked", message: "Для BEV до 22.01.2026 не подтверждена применимость текущей тарифной подсубпозиции и ставки 15%." };
+    const bevDutyRate = activePeriod(calculationDate, [
+      { from: "2026-01-22", to: null, value: 0.15 },
+    ]);
+    if (bevDutyRate === null) {
+      return { status: "blocked", message: `На дату ${calculationDate} не найдена действующая подтверждённая ставка ввозной пошлины для выбранного кода BEV.` };
     }
-    const importDuty = multiply(priceRub, decimal(0.15)!);
+    const importDuty = multiply(priceRub, decimal(bevDutyRate)!);
     const calculatedPowerPs = calculatedPowerKw * POWER_TO_PS;
     const powerPs = multiply(decimal(calculatedPowerKw)!, decimal(POWER_TO_PS)!);
     const rate = exciseRate(calculatedPowerPs, calculationDate);
     if (rate === null) return { status: "blocked", message: `Для ${calculationDate.slice(0, 4)} года не найдена подтверждённая ставка акциза.` };
     const excise = rate === 0 ? 0n : multiply(powerPs, decimal(rate)!);
     const vatBase = priceRub + importDuty + excise;
-    const vatRate = calculationDate >= "2026-01-01" ? 0.22 : 0.20;
+    const vatRate = activePeriod(calculationDate, [
+      { from: "2025-01-01", to: "2025-12-31", value: 0.20 },
+      { from: "2026-01-01", to: null, value: 0.22 },
+    ]);
+    if (vatRate === null) {
+      return { status: "blocked", message: `На дату ${calculationDate} не найдена подтверждённая действующая ставка НДС для этой ветки.` };
+    }
     const vat = multiply(vatBase, decimal(vatRate)!);
     const totalPayments = customsFee + importDuty + excise + vat + recyclingFee;
     return {
