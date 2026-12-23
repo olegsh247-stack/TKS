@@ -359,3 +359,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 
 .ticker-source-link { color: #91a5bf; text-decoration: underline; text-decoration-color: #53677f; text-underline-offset: 2px; }
 .ticker-source-link:hover { color: var(--accent); }
+
+
+/* An unsupported customs year must be explained, never look like a silent reset. */
+.calculator-status.is-blocked {
+  padding: 12px 14px;
+  border: 1px solid #a95b61;
+  border-radius: 9px;
+  color: #ffd1d3;
+  background: rgba(169, 91, 97, .12);
+  line-height: 1.5;
+}
