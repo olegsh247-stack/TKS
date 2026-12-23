@@ -11,6 +11,49 @@ const countries = [
 const currencyCodes = ["USD", "EUR", "CNY", "JPY", "KRW"] as const;
 type CurrencyCode = (typeof currencyCodes)[number];
 type CurrencyRate = { code: CurrencyCode; value: number; rawValue: string };
+
+type CbrJsonpPayload = {
+  Date?: string;
+  Valute?: Record<string, { Nominal?: number | string; Value?: number | string }>;
+};
+
+declare global {
+  interface Window {
+    CBR_XML_Daily_Ru?: (payload: CbrJsonpPayload) => void;
+  }
+}
+
+function loadCbrJsonp(url: string, signal: AbortSignal): Promise<CbrJsonpPayload> {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    let settled = false;
+    const cleanup = () => {
+      window.clearTimeout(timeout);
+      script.remove();
+      signal.removeEventListener("abort", abort);
+      if (window.CBR_XML_Daily_Ru === receive) delete window.CBR_XML_Daily_Ru;
+    };
+    const finish = (callback: () => void) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      callback();
+    };
+    const receive = (payload: CbrJsonpPayload) => finish(() => resolve(payload));
+    const abort = () => finish(() => reject(new DOMException("Запрос отменён", "AbortError")));
+    const timeout = window.setTimeout(() => finish(() => reject(new Error("Истекло время ожидания ответа сервиса курсов"))), 12000);
+    if (signal.aborted) {
+      abort();
+      return;
+    }
+    window.CBR_XML_Daily_Ru = receive;
+    signal.addEventListener("abort", abort, { once: true });
+    script.async = true;
+    script.src = url;
+    script.onerror = () => finish(() => reject(new Error("Не удалось загрузить JSONP курсов ЦБ РФ")));
+    document.head.appendChild(script);
+  });
+}
 type Page = "calculation" | "catalog";
 type CatalogCar = {
   brand: string;
@@ -276,65 +319,55 @@ function App() {
 
     async function loadRates() {
       try {
-        if (!customsDate) {
-          setRateDate("");
-          setRatesUnavailable(true);
-          return;
-        }
-        const [year, month, day] = customsDate.split("-");
-        const requestedDate = `${day}/${month}/${year}`;
-        const cbrUrl = new URL("https://www.cbr.ru/scripts/XML_daily.asp");
-        cbrUrl.searchParams.set("date_req", requestedDate);
-        const requestUrls = [
-          cbrUrl.toString(),
-          `https://api.allorigins.win/raw?url=${encodeURIComponent(cbrUrl.toString())}`,
-        ];
+        if (!customsDate) throw new Error("Не задана дата таможенного оформления");
+        const [year, month, day] = customsDate.split("-").map(Number);
+        const requested = new Date(Date.UTC(year, month - 1, day));
+        let loaded = false;
         let lastError: unknown;
 
-        for (const requestUrl of requestUrls) {
+        // Архив содержит файлы на даты публикации курсов. Для выходных и праздников
+        // последовательно ищем ближайшую предыдущую опубликованную дату.
+        for (let offset = 0; offset <= 7; offset += 1) {
+          const candidate = new Date(requested);
+          candidate.setUTCDate(candidate.getUTCDate() - offset);
+          const y = candidate.getUTCFullYear();
+          const m = String(candidate.getUTCMonth() + 1).padStart(2, "0");
+          const d = String(candidate.getUTCDate()).padStart(2, "0");
+          const url = `https://www.cbr-xml-daily.ru/archive/${y}/${m}/${d}/daily_jsonp.js`;
           try {
-            const response = await fetch(requestUrl, {
-              signal: controller.signal,
-              cache: "no-store",
-            });
-            if (!response.ok) throw new Error("Не удалось получить курсы ЦБ РФ");
-            const bytes = await response.arrayBuffer();
-            const xmlText = new TextDecoder("windows-1251").decode(bytes);
-            const xml = new DOMParser().parseFromString(xmlText, "application/xml");
-            if (xml.querySelector("parsererror") || xml.documentElement.tagName !== "ValCurs") {
-              throw new Error("Некорректный ответ сервиса курсов ЦБ РФ");
-            }
-
-            const date = xml.documentElement.getAttribute("Date") ?? "";
+            const response = await loadCbrJsonp(url, controller.signal);
+            if (!response.Valute || !response.Date) throw new Error("В ответе API отсутствуют курсы или дата публикации");
             const parsed = currencyCodes.map((code) => {
-              const item = Array.from(xml.querySelectorAll("Valute")).find(
-                (node) => node.querySelector("CharCode")?.textContent?.trim() === code,
-              );
-              if (!item) throw new Error(`В ответе ЦБ РФ отсутствует курс ${code}`);
-              const nominal = Number(item.querySelector("Nominal")?.textContent?.trim());
-              const rawValue = item.querySelector("Value")?.textContent?.trim() ?? "";
-              if (!nominal || !/^\d+(?:[,.]\d+)?$/.test(rawValue)) throw new Error(`Некорректный курс ${code}`);
-              const normalizedRate = normalizeCbrRate(rawValue, nominal);
+              const item = response.Valute?.[code];
+              const nominal = Number(item?.Nominal);
+              const value = item?.Value;
+              if (!item || !Number.isFinite(nominal) || nominal <= 0 || value === undefined || value === null) {
+                throw new Error(`В ответе ЦБ РФ отсутствует курс ${code}`);
+              }
+              const normalizedRate = normalizeCbrRate(String(value), nominal);
               const numericRate = Number(normalizedRate);
               if (!Number.isFinite(numericRate) || numericRate <= 0) throw new Error(`Некорректный курс ${code}`);
               return { code, value: numericRate, rawValue: normalizedRate };
             });
-
             if (!controller.signal.aborted) {
               setRates(parsed);
-              setRateDate(date);
+              setRateDate(response.Date);
               setRateFetchedAt(new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }));
               setRatesUnavailable(false);
             }
-            return;
+            loaded = true;
+            break;
           } catch (error) {
             if (controller.signal.aborted) return;
             lastError = error;
           }
         }
-        throw lastError ?? new Error("Не удалось получить официальный курс ЦБ РФ");
+        if (!loaded) throw lastError ?? new Error("Не удалось получить курсы ЦБ РФ для выбранной даты");
       } catch {
-        if (!controller.signal.aborted) setRatesUnavailable(true);
+        if (!controller.signal.aborted) {
+          setRates([]);
+          setRatesUnavailable(true);
+        }
       }
     }
 
@@ -503,13 +536,7 @@ function App() {
         <div className="header-top-row">
           <a className="brand-name" href="#calculation" aria-label="TKS — калькулятор">TKS</a>
           {page === "calculation" && (
-            <a
-              className="currency-ticker"
-              href="https://www.cbr.ru/currency_base/daily/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Официальные курсы валют Банка России"
-            >
+            <div className="currency-ticker" role="group" aria-label="Официальные курсы валют Банка России">
               <div className="ticker-grid">
                 {currencyCodes.map((code) => {
                   const rate = rates.find((item) => item.code === code);
@@ -524,8 +551,12 @@ function App() {
               </div>
               <span className="ticker-caption">
                 {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · получено ${rateFetchedAt} · для расчёта` : "Загрузка курсов ЦБ РФ"}
+                {" · "}
+                <a className="ticker-source-link" href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noreferrer">ЦБ РФ</a>
+                {" · "}
+                <a className="ticker-source-link" href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noreferrer">API курсов</a>
               </span>
-            </a>
+            </div>
           )}
         </div>
         <nav className="site-nav" aria-label="Меню сайта">
