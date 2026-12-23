@@ -157,7 +157,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   .site-nav { gap: 18px; }
   .workspace-grid { grid-template-columns: 1fr; }
   .calculator-columns { grid-template-columns: 1fr; }
-  .calculator-data-column { padding-left: 0; border-left: 0; }
+  .calculator-data-column { margin-top: 0; padding-left: 0; border-left: 0; }
   .vehicle-form > .field { grid-column: span 6; }
   .vehicle-form > .find-button { grid-column: 1 / -1; }
   .workspace-grid > .search-results, .workspace-grid > .calculation-block { grid-column: 1 / -1; }
