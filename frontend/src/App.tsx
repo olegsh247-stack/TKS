@@ -51,10 +51,10 @@ function currencyForCountry(country: (typeof countries)[number]["id"]): Currency
   return "CNY";
 }
 
-function parseCatalogPrice(raw: string): { amount: string; currency: CurrencyCode } | null {
+function parseCatalogPrice(raw: string): { amount: string; currency?: CurrencyCode } | null {
   const value = raw.trim();
   if (!value || value === "—" || value === "-") return null;
-  let currency: CurrencyCode = "CNY";
+  let currency: CurrencyCode | undefined;
   const upper = value.toUpperCase();
   if (upper.includes("USD") || value.includes("$")) currency = "USD";
   else if (upper.includes("EUR") || value.includes("€")) currency = "EUR";
@@ -246,6 +246,7 @@ function App() {
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
   const [rateDate, setRateDate] = useState("");
+  const [rateFetchedAt, setRateFetchedAt] = useState("");
   const [ratesUnavailable, setRatesUnavailable] = useState(false);
   const [catalogCars, setCatalogCars] = useState<CatalogCar[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
@@ -270,6 +271,7 @@ function App() {
     const controller = new AbortController();
     setRates([]);
     setRateDate("");
+    setRateFetchedAt("");
     setRatesUnavailable(false);
 
     async function loadRates() {
@@ -321,6 +323,7 @@ function App() {
             if (!controller.signal.aborted) {
               setRates(parsed);
               setRateDate(date);
+              setRateFetchedAt(new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }));
               setRatesUnavailable(false);
             }
             return;
@@ -520,7 +523,7 @@ function App() {
                 })}
               </div>
               <span className="ticker-caption">
-                {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · для расчёта` : "Загрузка курсов ЦБ РФ"}
+                {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · получено ${rateFetchedAt} · для расчёта` : "Загрузка курсов ЦБ РФ"}
               </span>
             </a>
           )}
@@ -624,7 +627,7 @@ function App() {
                       setSelectedCalculatorIndex(index);
                       const catalogPrice = parseCatalogPrice(car.price);
                       setPriceInput(catalogPrice?.amount ?? "");
-                      setPriceCurrency(currencyForCountry(country));
+                      setPriceCurrency(catalogPrice?.currency ?? currencyForCountry(country));
                       setEngineDisplacementCc("");
                       setErevSeriesConfirmed(false);
                     }}>
@@ -669,7 +672,9 @@ function App() {
                       <div className="calculator-date-row">
                         <div className="currency-display" aria-live="polite">
                           <span>Валюта</span>
-                          <strong>{priceCurrency}</strong>
+                          <select className="currency-select" aria-label="Валюта цены автомобиля" value={priceCurrency} onChange={(event) => setPriceCurrency(event.target.value as CurrencyCode)}>
+                            {currencyCodes.map((code) => <option key={code} value={code}>{code}</option>)}
+                          </select>
                         </div>
                         <div className="customs-date-inline">
                           <span>Дата:</span>
