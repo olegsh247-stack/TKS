@@ -92,6 +92,14 @@ function formatPowerPair(kwRaw: string, psRaw = ""): string {
   return kwLabel + " / " + psLabel;
 }
 
+function parseRubAmount(value: string): bigint | null {
+  const normalized = value.trim().replace(/\s/g, "").replace(",", ".");
+  const match = normalized.match(/^(\d+)(?:\.(\d{1,2}))?$/);
+  if (!match) return null;
+  const fraction = (match[2] ?? "").padEnd(12, "0");
+  return BigInt(match[1]) * 1_000_000_000_000n + BigInt(fraction);
+}
+
 function parseCsvRows(input: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
@@ -221,6 +229,7 @@ function App() {
   const [selectedCalculatorIndex, setSelectedCalculatorIndex] = useState<number | null>(null);
   const [priceInput, setPriceInput] = useState("");
   const [priceCurrency, setPriceCurrency] = useState<CurrencyCode>("CNY");
+  const [logisticsInput, setLogisticsInput] = useState("200000");
 
   const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
   const [manufactureYear, setManufactureYear] = useState("");
@@ -455,6 +464,14 @@ function App() {
 
   const formatRate = (value: number) =>
     value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const logisticsRub = parseRubAmount(logisticsInput);
+  const fixedExpensesRub = 200_000n * 1_000_000_000_000n;
+  const priceInUssuriysk = calculatorResult?.priceRub !== undefined && calculatorResult.totalPayments !== undefined
+    ? calculatorResult.priceRub + calculatorResult.totalPayments
+    : undefined;
+  const fullEstimatedTotal = priceInUssuriysk !== undefined && logisticsRub !== null
+    ? priceInUssuriysk + logisticsRub + fixedExpensesRub
+    : undefined;
 
   return (
     <main className={`page-shell page-${page}`}>
@@ -595,7 +612,7 @@ function App() {
               )}
             </section>
             <section className="section-block calculation-block" aria-labelledby="calculation-title">
-              <h2 id="calculation-title">ИТОГО:</h2>
+              <h2 id="calculation-title">Расчёт автомобиля</h2>
               <div className="calculator-columns">
                 <div className="calculator-vehicle-column">
                   {selectedCalculatorCar && (
@@ -661,7 +678,7 @@ function App() {
                     </section>
                   )}
                   <section className="calculator-payments" aria-labelledby="calculator-payments-title">
-                    <h3 id="calculator-payments-title">Таможенные платежи</h3>
+                    <h3 id="calculator-payments-title">ТКС</h3>
                     <dl>
                       <div><dt>Таможенный сбор</dt><dd>{calculatorResult?.customsFee !== undefined ? formatRub(calculatorResult.customsFee) : "—"}</dd></div>
                       {calculatorResult?.method === "electric" ? (
@@ -678,12 +695,35 @@ function App() {
                         <div><dt>Таможенный платёж</dt><dd>—</dd></div>
                       )}
                     </dl>
+                    <dl className="calculator-customs-total">
+                      <div><dt>ТКС — всего таможенных платежей</dt><dd>{calculatorResult?.totalPayments !== undefined && calculatorResult.recyclingFee !== undefined ? formatRub(calculatorResult.totalPayments - calculatorResult.recyclingFee) : "—"}</dd></div>
+                    </dl>
                     <h3>Утилизационный сбор</h3>
                     <dl>
                       <div><dt>Утилизационный сбор</dt><dd>{calculatorResult?.recyclingFee !== undefined ? formatRub(calculatorResult.recyclingFee) : "—"}</dd></div>
                     </dl>
                     <dl className="calculator-payments-total">
-                      <div><dt>{calculatorResult?.status === "needs-review" ? "ИТОГО: предварительно" : "ИТОГО:"}</dt><dd>{calculatorResult?.status === "ready" || calculatorResult?.status === "needs-review" ? formatRub(calculatorResult.totalPayments) : calculatorResult?.status === "blocked" ? "Расчёт не завершён" : "—"}</dd></div>
+                      <div><dt>Цена в Уссурийске</dt><dd>{priceInUssuriysk !== undefined ? formatRub(priceInUssuriysk) : calculatorResult?.status === "blocked" ? "Расчёт не завершён" : "—"}</dd></div>
+                    </dl>
+                  </section>
+                  <section className="calculator-expenses" aria-labelledby="calculator-expenses-title">
+                    <h3 id="calculator-expenses-title">Дополнительные расходы после Уссурийска</h3>
+                    <div className="calculator-expense-grid">
+                      <label className="field">
+                        <span>Логистика до Москвы, ₽ — можно изменить</span>
+                        <input value={logisticsInput} onChange={(event) => setLogisticsInput(event.target.value)} inputMode="decimal" placeholder="200000" />
+                      </label>
+                      <label className="field">
+                        <span>СВХ, ₽ — фиксировано</span>
+                        <input value="100000" readOnly aria-readonly="true" />
+                      </label>
+                      <label className="field">
+                        <span>Брокер, ₽ — фиксировано</span>
+                        <input value="100000" readOnly aria-readonly="true" />
+                      </label>
+                    </div>
+                    <dl className="calculator-payments-total">
+                      <div><dt>Полный ориентировочный итог с расходами</dt><dd>{fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
                     </dl>
                   </section>
                 </div>

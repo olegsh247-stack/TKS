@@ -108,6 +108,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-payments-total { padding-top: 6px; border-top: 1px solid var(--line); }
 .calculator-payments-total dt { color: var(--text); font-weight: 700; }
 .calculator-payments-total dd { font-weight: 700; }
+.calculator-expenses { display: grid; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.calculator-expenses h3 { margin: 0; color: var(--text); font-size: 14px; }
+.calculator-expense-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.calculator-expense-grid .field { min-width: 0; }
+.calculator-expense-grid .field span { display: block; min-height: 30px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+.calculator-expense-grid .field input { width: 100%; min-width: 0; height: 44px; padding: 0 10px; border: 1px solid #405675; border-radius: 8px; color: var(--text); background: #0d1b2c; font: inherit; font-size: 13px; }
+.calculator-expense-grid .field input[readonly] { opacity: .78; cursor: not-allowed; }
+@media (max-width: 680px) { .calculator-expense-grid { grid-template-columns: 1fr; } .calculator-expense-grid .field span { min-height: 0; } }
 
 
 .quick-search-results { display: grid; gap: 12px; margin-top: 18px; }
