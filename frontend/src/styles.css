@@ -35,10 +35,12 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .ticker-grid { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: clamp(10px, 1.7vw, 24px); min-width: 0; }
 .ticker-item { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ticker-code { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .07em; }
-.ticker-value { color: var(--text); font-size: 13px; font-weight: 600; }
+.ticker-value { color: #43c982; font-size: 13px; font-weight: 600; }
+.currency-ticker.is-error .ticker-value { color: #ef646b; }
+.currency-ticker.is-error .ticker-caption { color: #ef858a; }
 .ticker-unit { color: var(--muted); font-size: 10px; }
 .ticker-caption { padding-left: 16px; border-left: 1px solid var(--line); color: #74869e; font-size: 10px; letter-spacing: .025em; white-space: nowrap; }
-.currency-ticker:hover .ticker-value { color: var(--accent); }
+
 .search-section { display: grid; gap: 16px; }
 .section-block { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--block-bg); }
 .country-grid { display: flex; flex-wrap: wrap; gap: 9px; grid-column: span 7; }
