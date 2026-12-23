@@ -3,7 +3,7 @@ name: Update CBR rates
 on:
   schedule:
     # 19:00 Moscow time (16:00 UTC), after the Bank of Russia normally publishes daily rates.
-    - cron: "0 16 * * 1-5"
+    - cron: "0 16 * * *"
   workflow_dispatch:
   push:
     branches:
