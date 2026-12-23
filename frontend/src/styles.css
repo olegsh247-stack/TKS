@@ -24,20 +24,20 @@ body { min-height: 100vh; background: var(--page-bg); }
 button, input { font: inherit; -webkit-tap-highlight-color: transparent; }
 button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .page-shell { width: min(100% - 80px, 1440px); min-height: 100vh; margin: 0 auto; padding: 34px 0 56px; }
-.site-header { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 48px; margin-bottom: 42px; }
-.header-brand-group { display: flex; align-items: center; gap: 38px; min-width: 0; }
-.brand-name { color: var(--text); font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: .075em; text-decoration: none; }
-.site-nav { display: flex; align-items: center; gap: 25px; min-height: 40px; }
-.nav-link { position: relative; display: inline-flex; align-items: center; min-height: 40px; color: #9aabc1; font-size: 14px; font-weight: 600; text-decoration: none; transition: color .16s ease; }
+.site-header { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 30px; }
+.header-top-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 40px; }
+.brand-name { flex: 0 0 auto; color: var(--text); font-size: 30px; line-height: 1; font-weight: 800; letter-spacing: .075em; text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 25px; min-height: 38px; }
+.nav-link { position: relative; display: inline-flex; align-items: center; min-height: 38px; color: #9aabc1; font-size: 14px; font-weight: 600; text-decoration: none; transition: color .16s ease; }
 .nav-link:hover, .nav-link.is-active { color: var(--text); }
 .nav-link.is-active::after { position: absolute; right: 0; bottom: 1px; left: 0; height: 2px; border-radius: 2px; background: var(--accent); content: ""; }
-.currency-ticker { display: grid; gap: 6px; min-width: 250px; padding: 2px 0 2px 22px; border-left: 1px solid var(--line); color: inherit; text-decoration: none; }
-.ticker-grid { display: grid; grid-template-columns: repeat(2, minmax(104px, 1fr)); column-gap: 22px; row-gap: 7px; }
-.ticker-item { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ticker-code { min-width: 31px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .07em; }
-.ticker-value { color: var(--text); font-size: 14px; font-weight: 600; }
-.ticker-unit { color: var(--muted); font-size: 11px; }
-.ticker-caption { color: #74869e; font-size: 10px; letter-spacing: .025em; text-align: right; }
+.currency-ticker { display: flex; align-items: center; justify-content: flex-end; gap: 18px; flex: 1 1 auto; min-width: 0; padding: 0; border: 0; color: inherit; text-decoration: none; }
+.ticker-grid { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: clamp(10px, 1.7vw, 24px); min-width: 0; }
+.ticker-item { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ticker-code { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+.ticker-value { color: var(--text); font-size: 13px; font-weight: 600; }
+.ticker-unit { color: var(--muted); font-size: 10px; }
+.ticker-caption { padding-left: 16px; border-left: 1px solid var(--line); color: #74869e; font-size: 10px; letter-spacing: .025em; white-space: nowrap; }
 .currency-ticker:hover .ticker-value { color: var(--accent); }
 .search-section { display: grid; gap: 16px; }
 .section-block { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--block-bg); }
@@ -92,7 +92,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-selected-car dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; }
 .calculator-price-note { margin: 2px 0 0 !important; padding: 10px 12px; border-radius: 8px; background: var(--block-bg-soft); }
 
-.calculator-payments { display: grid; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.calculator-payments { display: grid; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .calculator-payments h3 { margin: 0; color: var(--text); font-size: 14px; }
 .calculator-payments dl { display: grid; gap: 8px; margin: 0; }
 .calculator-payments dl > div { display: flex; justify-content: space-between; gap: 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
@@ -152,7 +152,6 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 @media (max-width: 900px) {
   .page-shell { width: min(100% - 48px, 720px); padding-top: 26px; }
   .site-header { margin-bottom: 30px; }
-  .header-brand-group { gap: 25px; }
   .site-nav { gap: 18px; }
   .workspace-grid { grid-template-columns: 1fr; }
   .calculator-columns { grid-template-columns: 1fr; }
@@ -171,13 +170,14 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 }
 @media (max-width: 560px) {
   .page-shell { width: calc(100% - 32px); padding-top: 20px; }
-  .site-header { min-height: 40px; margin-bottom: 22px; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
-  .header-brand-group { flex: 1 1 100%; justify-content: space-between; gap: 16px; }
+  .site-header { min-height: 0; margin-bottom: 22px; align-items: stretch; gap: 9px; }
   .brand-name { font-size: 26px; }
   .site-nav { gap: 22px; }
   .nav-link { min-height: 36px; font-size: 13px; }
-  .currency-ticker { min-width: 0; width: 100%; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line); }
-  .ticker-grid { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .header-top-row { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .currency-ticker { flex: 1 1 100%; width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 7px; }
+  .ticker-grid { flex-wrap: wrap; justify-content: flex-start; gap: 7px 14px; width: 100%; }
+  .ticker-caption { padding-left: 0; border-left: 0; }
   .ticker-item { gap: 4px; }
   .ticker-code { min-width: 0; font-size: 10px; }
   .ticker-value { font-size: 12px; }
@@ -269,11 +269,11 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-inputs {
   display: grid;
   gap: 13px;
-  margin: 18px 0;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--block-bg-soft);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .calculator-input-row {
   display: grid;
@@ -320,23 +320,28 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 }
 .calculator-status.is-ready { color: #b7d9c4; border-color: #35664a; }
 @media (max-width: 560px) {
-  .calculator-inputs { padding: 13px; }
   .calculator-input-row { grid-template-columns: 1fr; }
+  .calculator-date-row { gap: 18px; }
+  .customs-date-popup { width: min(310px, calc(100vw - 48px)); }
 }
 
 
 /* Compact month/year selector for customs date. */
-.customs-date-controls { display: flex; align-items: center; gap: 9px; }
+.calculator-date-row { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; margin: 2px 0 3px; }
+.currency-display { display: flex; align-items: center; gap: 12px; min-height: 38px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.currency-display strong { color: var(--text); font-size: 14px; font-weight: 700; }
+.customs-date-inline { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; white-space: nowrap; }
 .date-popup-wrap { position: relative; }
-.date-picker-trigger { min-height: 48px; padding: 0 15px; border: 1px solid #405675; border-radius: 9px; color: var(--text); background: #0d1b2c; font: inherit; font-size: 14px; cursor: pointer; }
+.date-picker-trigger { min-height: 38px; padding: 0 12px; border: 1px solid #405675; border-radius: 8px; color: var(--text); background: #0d1b2c; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 .date-picker-trigger:hover, .date-picker-trigger[aria-expanded="true"] { border-color: var(--accent); }
 .date-picker-popup { position: absolute; z-index: 30; top: calc(100% + 7px); left: 0; width: 270px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #14263c; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
-.date-picker-popup > span { display: block; margin-bottom: 9px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.date-picker-popup > span { display: block; margin: 10px 0 8px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.date-picker-popup > span:first-child { margin-top: 0; }
 .month-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 .month-picker-grid button, .year-picker-list button { min-height: 34px; padding: 5px 7px; border: 1px solid transparent; border-radius: 7px; color: var(--text); background: #0d1b2c; font: inherit; font-size: 11px; cursor: pointer; }
 .month-picker-grid button:hover, .year-picker-list button:hover, .month-picker-grid button.is-selected, .year-picker-list button.is-selected { border-color: var(--accent); background: #203650; color: var(--accent); }
-.year-picker-popup { width: 112px; }
-.year-picker-list { display: grid; grid-template-columns: 1fr; gap: 4px; max-height: 230px; overflow-y: auto; }
+.customs-date-popup { width: 310px; }
+.customs-year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; max-height: 128px; overflow-y: auto; }
 .calculator-tariff-info { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 10px; }
 .calculator-tariff-info strong { color: #aab9cc; font-size: 10px; font-weight: 500; text-align: right; }
 @media (max-width: 560px) { .date-picker-trigger { min-height: 44px; padding: 0 11px; font-size: 12px; } .date-picker-popup { width: 250px; } .calculator-tariff-info, .calculator-tariff-info strong { font-size: 9px; } }
