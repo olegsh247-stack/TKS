@@ -195,7 +195,7 @@ function App() {
 
     async function loadRates() {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/exchange-rates.json`, {
+        const response = await fetch("https://raw.githubusercontent.com/olegsh247-stack/TKS/main/frontend/public/data/exchange-rates.json", {
           signal: controller.signal,
           cache: "no-store",
         });
