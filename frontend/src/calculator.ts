@@ -193,13 +193,14 @@ function recyclingCoefficient(
   powerKw: number,
   over3: boolean,
   customsDate: string,
+  powertrain: string,
 ): number | null {
   const year = Number(customsDate.slice(0, 4));
 
   // Before 01.10.2024 the previous personal-use rows remained applicable.
   // The revised annual table has no personal M1 coefficients for the rest of 2024.
   if (year === 2024) {
-    if (customsDate < "2024-10-01" && (isElectric || engineCc <= 3000)) {
+    if (customsDate < "2024-10-01" && (powertrain === "BEV" || powertrain === "ICEV") && (powertrain === "BEV" || engineCc <= 3000)) {
       return over3 ? 0.26 : 0.17;
     }
     return null;
@@ -362,7 +363,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая шкала таможенного сбора за операции.` };
   }
   const baseRate = decimal(20000)!;
-  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate);
+  const coefficient = recyclingCoefficient(isElectricRoute, engineCc ?? 0, calculatedPowerKw, moreThan3, input.customsDate, input.powertrain);
   if (coefficient === null) {
     return {
       status: "blocked",
