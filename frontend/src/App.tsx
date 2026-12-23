@@ -12,6 +12,75 @@ const currencyCodes = ["USD", "EUR", "CNY", "JPY", "KRW"] as const;
 type CurrencyCode = (typeof currencyCodes)[number];
 type CurrencyRate = { code: CurrencyCode; value: number; rawValue: string };
 
+type Page = "calculation" | "catalog";
+type CatalogCar = {
+  brand: string;
+  model: string;
+  trim: string;
+  year: string;
+  saleDate: string;
+  type: string;
+  bodyType: string;
+  country: string;
+  engine: string;
+  engineDisplacement: string;
+  iceKw: string;
+  icePs: string;
+  frontMotorKw: string;
+  rearMotorKw: string;
+  systemPowerKw: string;
+  power30MinKw: string;
+  electricPowerPs: string;
+  range: string;
+  lidar: string;
+  price: string;
+  sourceUrl: string;
+};
+
+function todayMonthLocal(): string {
+  const month = String(new Date().getMonth() + 1).padStart(2, "0");
+  return `${new Date().getFullYear()}-${month}-01`;
+}
+
+const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const monthShortNames = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
+
+function currencyForCountry(country: (typeof countries)[number]["id"]): CurrencyCode {
+  if (country === "usa") return "USD";
+  if (country === "europe") return "EUR";
+  if (country === "japan") return "JPY";
+  return "CNY";
+}
+
+function parseCatalogPrice(raw: string): { amount: string; currency?: CurrencyCode } | null {
+  const value = raw.trim();
+  if (!value || value === "—" || value === "-") return null;
+  let currency: CurrencyCode | undefined;
+  const upper = value.toUpperCase();
+  if (upper.includes("USD") || value.includes("$")) currency = "USD";
+  else if (upper.includes("EUR") || value.includes("€")) currency = "EUR";
+  else if (upper.includes("JPY") || value.includes("円")) currency = "JPY";
+  else if (upper.includes("KRW") || value.includes("₩")) currency = "KRW";
+  else if (upper.includes("CNY") || value.includes("元") || value.includes("¥")) currency = "CNY";
+  const numeric = value.replace(/[^0-9.,]/g, "");
+  const groups = numeric.split(",");
+  const commaIsThousands = groups.length > 1 && groups.slice(1).every((group) => group.length === 3);
+  const normalized = commaIsThousands ? numeric.replace(/,/g, "") : numeric.replace(",", ".");
+  const amount = Number(normalized);
+  return Number.isFinite(amount) && amount > 0 ? { amount: String(amount), currency } : null;
+}
+
+function getInformationalTariffCode(car: CatalogCar, erevSeriesConfirmed: boolean): string {
+  const engine = car.engine.toLocaleLowerCase("ru");
+  const diesel = /diesel|дизел/.test(engine);
+  if (car.type === "BEV") return "8703 80 000";
+  if (car.type === "EREV") return erevSeriesConfirmed ? "8703 80 000 (последовательная схема)" : "Не определён — нужна схема EREV";
+  if (car.type === "PHEV") return diesel ? "8703 70 000" : "8703 60 000";
+  if (car.type === "HEV" || car.type === "MHEV") return diesel ? "8703 50 000" : "8703 40 000";
+  if (car.type === "ICEV") return diesel ? "8703 31–34" : "8703 21–24";
+  return "8703 (группа легковых автомобилей)";
+}
+
 function formatPowerPair(kwRaw: string, psRaw = ""): string {
   const parse = (value: string) => {
     const normalized = value.trim().replace(",", ".");
