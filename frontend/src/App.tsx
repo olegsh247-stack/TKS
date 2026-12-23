@@ -697,7 +697,7 @@ function App() {
                           <span>ДВС работает только как генератор и механически не приводит колёса</span>
                         </label>
                       )}
-                      <p className="calculator-input-note">Страница рассчитывает легковые автомобили категории M1. Для расчёта возраста используется год выпуска из каталога с условной датой 1 января. Дата таможенного оформления задаётся месяцем и годом; расчётная дата — первое число выбранного месяца. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
+                      <p className="calculator-input-note">Страница рассчитывает легковые автомобили категории M1. Для расчёта возраста используется год выпуска из каталога; если месяц и день не подтверждены, применяется условная дата 1 июля. Дата таможенного оформления задаётся месяцем и годом; расчётная дата — первое число выбранного месяца. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
                       {calculatorResult && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
                       {calculatorResult?.priceRub !== undefined && (
                         <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
