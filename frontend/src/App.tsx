@@ -346,7 +346,7 @@ function App() {
     const controller = new AbortController();
     async function loadCatalog() {
       try {
-        const catalogUrl = new URL("catalog/vehicles.csv", window.location.href);
+        const catalogUrl = new URL("https://raw.githubusercontent.com/olegsh247-stack/TKS/feature/catalog-github-source/frontend/public/catalog/vehicles.csv");
         catalogUrl.searchParams.set("v", String(Date.now()));
         const response = await fetch(catalogUrl.toString(), {
           signal: controller.signal,
