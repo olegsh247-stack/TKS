@@ -87,7 +87,7 @@ const CUSTOMS_FEE_SCHEDULES: Array<{ from: string; to: string; brackets: Customs
     { maxRub: 4200000, feeRub: 16524 }, { maxRub: 5500000, feeRub: 21344 },
     { maxRub: 7000000, feeRub: 27540 }, { maxRub: null, feeRub: 30000 },
   ] },
-  { from: "2026-01-01", to: "2028-12-31", brackets: [
+  { from: "2026-01-01", to: "2026-12-31", brackets: [
     { maxRub: 200000, feeRub: 1231 }, { maxRub: 450000, feeRub: 2462 },
     { maxRub: 1200000, feeRub: 4924 }, { maxRub: 2700000, feeRub: 13541 },
     { maxRub: 4200000, feeRub: 18465 }, { maxRub: 5500000, feeRub: 21344 },
@@ -104,13 +104,6 @@ function getCustomsFee(priceRub: bigint, customsDate: string): bigint | null {
 
 function roundCoefficient(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
-}
-
-function m1CoefficientForYear(base2026: number, year: number): number {
-  // Таблица Постановления № 1291 индексируется от округлённого коэффициента 2025 года:
-  // 2026 = ×1.20; далее ежегодно ×1.10. Это сохраняет точность официальных строк таблицы.
-  const base2025 = roundCoefficient(base2026 / 1.2);
-  return roundCoefficient(base2025 * 1.2 * Math.pow(1.1, year - 2026));
 }
 
 type MatrixRow = {
