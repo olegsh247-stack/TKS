@@ -3,9 +3,9 @@ import { calculateCustoms, formatRub } from "./calculator";
 
 const countries = [
   { id: "china", label: "Китай", available: true },
-  { id: "europe", label: "Европа", available: false },
-  { id: "usa", label: "США", available: false },
-  { id: "japan", label: "Япония", available: false },
+  { id: "europe", label: "Европа", available: true },
+  { id: "usa", label: "США", available: true },
+  { id: "japan", label: "Япония", available: true },
 ] as const;
 
 const currencyCodes = ["USD", "EUR", "CNY", "JPY", "KRW"] as const;
@@ -38,10 +38,11 @@ type CatalogCar = {
 
 function todayMonthLocal(): string {
   const month = String(new Date().getMonth() + 1).padStart(2, "0");
-  return `2026-${month}-01`;
+  return `${new Date().getFullYear()}-${month}-01`;
 }
 
 const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const monthShortNames = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
 
 function currencyForCountry(country: (typeof countries)[number]["id"]): CurrencyCode {
   if (country === "usa") return "USD";
@@ -445,7 +446,7 @@ function App() {
       price: priceInput,
       currency: priceCurrency,
       rates: Object.fromEntries(rates.map((rate) => [rate.code, rate.rawValue])),
-      manufactureDate: selectedCalculatorCar.year !== "—" ? `${selectedCalculatorCar.year}-01-01` : "",
+      manufactureDate: selectedCalculatorCar.year !== "—" ? `${selectedCalculatorCar.year}-07-01` : "",
       customsDate,
       engineDisplacementCc,
       vehicleMassKg: "",
@@ -674,7 +675,7 @@ function App() {
                           <span>Дата</span>
                           <div className="customs-date-controls">
                             <div className="date-popup-wrap">
-                              <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthNames[Number(customsMonth) - 1]}</button>
+                              <button type="button" className="date-picker-trigger" aria-expanded={datePickerOpen === "month"} onClick={() => setDatePickerOpen(datePickerOpen === "month" ? null : "month")}>{monthShortNames[Number(customsMonth) - 1]}</button>
                               {datePickerOpen === "month" && <div className="date-picker-popup"><span>Выбери месяц</span><div className="month-picker-grid">{monthNames.map((name, index) => { const month = String(index + 1).padStart(2, "0"); return <button type="button" key={month} className={customsMonth === month ? "is-selected" : ""} onClick={() => { setCustomsDate(`${customsYear}-${month}-01`); setDatePickerOpen(null); }}>{name}</button>; })}</div></div>}
                             </div>
                             <div className="date-popup-wrap">
