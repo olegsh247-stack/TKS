@@ -1,6 +1,12 @@
 {
   "source": "https://www.cbr.ru/scripts/XML_daily.asp",
-  "rateDate": "",
-  "fetchedAt": "",
-  "rates": {}
+  "rateDate": "23.12.2026",
+  "fetchedAt": "2026-12-23T09:32:26Z",
+  "rates": {
+    "USD": "82.7624",
+    "EUR": "88.6137",
+    "CNY": "12.3063",
+    "KRW": "0.0618923",
+    "JPY": "0.512112"
+  }
 }
