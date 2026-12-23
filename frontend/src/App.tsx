@@ -12,48 +12,6 @@ const currencyCodes = ["USD", "EUR", "CNY", "JPY", "KRW"] as const;
 type CurrencyCode = (typeof currencyCodes)[number];
 type CurrencyRate = { code: CurrencyCode; value: number; rawValue: string };
 
-type CbrJsonpPayload = {
-  Date?: string;
-  Valute?: Record<string, { Nominal?: number | string; Value?: number | string }>;
-};
-
-declare global {
-  interface Window {
-    CBR_XML_Daily_Ru?: (payload: CbrJsonpPayload) => void;
-  }
-}
-
-function loadCbrJsonp(url: string, signal: AbortSignal): Promise<CbrJsonpPayload> {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    let settled = false;
-    const cleanup = () => {
-      window.clearTimeout(timeout);
-      script.remove();
-      signal.removeEventListener("abort", abort);
-      if (window.CBR_XML_Daily_Ru === receive) delete window.CBR_XML_Daily_Ru;
-    };
-    const finish = (callback: () => void) => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      callback();
-    };
-    const receive = (payload: CbrJsonpPayload) => finish(() => resolve(payload));
-    const abort = () => finish(() => reject(new DOMException("Запрос отменён", "AbortError")));
-    const timeout = window.setTimeout(() => finish(() => reject(new Error("Истекло время ожидания ответа сервиса курсов"))), 12000);
-    if (signal.aborted) {
-      abort();
-      return;
-    }
-    window.CBR_XML_Daily_Ru = receive;
-    signal.addEventListener("abort", abort, { once: true });
-    script.async = true;
-    script.src = url;
-    script.onerror = () => finish(() => reject(new Error("Не удалось загрузить JSONP курсов ЦБ РФ")));
-    document.head.appendChild(script);
-  });
-}
 type Page = "calculation" | "catalog";
 type CatalogCar = {
   brand: string;
@@ -111,6 +69,7 @@ function parseCatalogPrice(raw: string): { amount: string; currency?: CurrencyCo
   const amount = Number(normalized);
   return Number.isFinite(amount) && amount > 0 ? { amount: String(amount), currency } : null;
 }
+
 function getInformationalTariffCode(car: CatalogCar, erevSeriesConfirmed: boolean): string {
   const engine = car.engine.toLocaleLowerCase("ru");
   const diesel = /diesel|дизел/.test(engine);
@@ -120,16 +79,6 @@ function getInformationalTariffCode(car: CatalogCar, erevSeriesConfirmed: boolea
   if (car.type === "HEV" || car.type === "MHEV") return diesel ? "8703 50 000" : "8703 40 000";
   if (car.type === "ICEV") return diesel ? "8703 31–34" : "8703 21–24";
   return "8703 (группа легковых автомобилей)";
-}
-
-function normalizeCbrRate(rawValue: string, nominal: number): string {
-  const [whole, fraction = ""] = rawValue.replace(",", ".").split(".");
-  const sourceScale = 10n ** BigInt(fraction.length);
-  const sourceUnits = BigInt(whole) * sourceScale + BigInt(fraction || "0");
-  const normalized = (sourceUnits * 1000000000000n) / (sourceScale * BigInt(nominal));
-  const integer = normalized / 1000000000000n;
-  const decimalPart = (normalized % 1000000000000n).toString().padStart(12, "0").replace(/0+$/, "");
-  return decimalPart ? `${integer}.${decimalPart}` : String(integer);
 }
 
 function formatPowerPair(kwRaw: string, psRaw = ""): string {
@@ -312,60 +261,46 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    setRates([]);
-    setRateDate("");
-    setRateFetchedAt("");
-    setRatesUnavailable(false);
 
     async function loadRates() {
       try {
-        if (!customsDate) throw new Error("Не задана дата таможенного оформления");
-        const [year, month, day] = customsDate.split("-").map(Number);
-        const requested = new Date(Date.UTC(year, month - 1, day));
-        let loaded = false;
-        let lastError: unknown;
-
-        // Архив содержит файлы на даты публикации курсов. Для выходных и праздников
-        // последовательно ищем ближайшую предыдущую опубликованную дату.
-        for (let offset = 0; offset <= 7; offset += 1) {
-          const candidate = new Date(requested);
-          candidate.setUTCDate(candidate.getUTCDate() - offset);
-          const y = candidate.getUTCFullYear();
-          const m = String(candidate.getUTCMonth() + 1).padStart(2, "0");
-          const d = String(candidate.getUTCDate()).padStart(2, "0");
-          const url = `https://www.cbr-xml-daily.ru/archive/${y}/${m}/${d}/daily_jsonp.js`;
-          try {
-            const response = await loadCbrJsonp(url, controller.signal);
-            if (!response.Valute || !response.Date) throw new Error("В ответе API отсутствуют курсы или дата публикации");
-            const parsed = currencyCodes.map((code) => {
-              const item = response.Valute?.[code];
-              const nominal = Number(item?.Nominal);
-              const value = item?.Value;
-              if (!item || !Number.isFinite(nominal) || nominal <= 0 || value === undefined || value === null) {
-                throw new Error(`В ответе ЦБ РФ отсутствует курс ${code}`);
-              }
-              const normalizedRate = normalizeCbrRate(String(value), nominal);
-              const numericRate = Number(normalizedRate);
-              if (!Number.isFinite(numericRate) || numericRate <= 0) throw new Error(`Некорректный курс ${code}`);
-              return { code, value: numericRate, rawValue: normalizedRate };
-            });
-            if (!controller.signal.aborted) {
-              setRates(parsed);
-              setRateDate(response.Date);
-              setRateFetchedAt(new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }));
-              setRatesUnavailable(false);
-            }
-            loaded = true;
-            break;
-          } catch (error) {
-            if (controller.signal.aborted) return;
-            lastError = error;
-          }
+        const response = await fetch("https://raw.githubusercontent.com/olegsh247-stack/TKS/main/frontend/public/data/exchange-rates.json", {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Не удалось загрузить ежедневный снимок курсов ЦБ РФ");
+        const payload = await response.json() as {
+          source?: string;
+          rateDate?: string;
+          fetchedAt?: string;
+          rates?: Partial<Record<CurrencyCode, string>>;
+        };
+        if (!payload.rateDate || !payload.fetchedAt || !payload.rates) {
+          throw new Error("В файле курсов отсутствуют дата или значения");
         }
-        if (!loaded) throw lastError ?? new Error("Не удалось получить курсы ЦБ РФ для выбранной даты");
+        const parsed = currencyCodes.map((code) => {
+          const rawValue = payload.rates?.[code];
+          const value = Number(rawValue);
+          if (rawValue === undefined || !Number.isFinite(value) || value <= 0) {
+            throw new Error(`В снимке ЦБ РФ отсутствует корректный курс ${code}`);
+          }
+          return { code, value, rawValue: String(rawValue) };
+        });
+        if (!controller.signal.aborted) {
+          setRates(parsed);
+          setRateDate(payload.rateDate);
+          setRateFetchedAt(new Date(payload.fetchedAt).toLocaleTimeString("ru-RU", {
+            timeZone: "Europe/Moscow",
+            hour: "2-digit",
+            minute: "2-digit",
+          }));
+          setRatesUnavailable(false);
+        }
       } catch {
         if (!controller.signal.aborted) {
           setRates([]);
+          setRateDate("");
+          setRateFetchedAt("");
           setRatesUnavailable(true);
         }
       }
@@ -373,7 +308,7 @@ function App() {
 
     loadRates();
     return () => controller.abort();
-  }, [customsDate]);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -550,11 +485,9 @@ function App() {
                 })}
               </div>
               <span className="ticker-caption">
-                {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · ${rateDate} · получено ${rateFetchedAt} · для расчёта` : "Загрузка курсов ЦБ РФ"}
+                {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · курс на ${rateDate} · обновлено в ${rateFetchedAt} МСК` : "Загрузка курсов ЦБ РФ"}
                 {" · "}
-                <a className="ticker-source-link" href="https://www.cbr.ru/currency_base/daily/" target="_blank" rel="noreferrer">ЦБ РФ</a>
-                {" · "}
-                <a className="ticker-source-link" href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noreferrer">API курсов</a>
+                <a className="ticker-source-link" href="https://www.cbr.ru/scripts/XML_daily.asp" target="_blank" rel="noreferrer">Официальный источник</a>
               </span>
             </div>
           )}
