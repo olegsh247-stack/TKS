@@ -205,7 +205,7 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     return { status: "needs-input", message: "Подтверди категорию автомобиля по документам: M1 или N1." };
   }
   if (!input.manufactureDate || !input.customsDate) return { status: "needs-input", message: "В каталоге не указан год выпуска автомобиля или не выбрана дата таможенного оформления." };
-  if (!/^2026-\\d{2}-\\d{2}$/.test(input.customsDate)) {
+  if (!/^2026-\d{2}-\d{2}$/.test(input.customsDate)) {
     const selectedYear = input.customsDate.slice(0, 4) || "не указан";
     return {
       status: "blocked",
