@@ -204,24 +204,6 @@ function recyclingCoefficient(
   return matrixCoefficient(isElectric, engineCc, powerKw, over3, year);
 }
 
-type N1MassBandRates = { upTo2500: [number, number]; upTo3500: [number, number]; upTo5000: [number, number] };
-const N1_RECYCLING_RATES: Record<number, N1MassBandRates> = {
-  2024: { upTo2500: [5.07, 7.36], upTo3500: [5.46, 7.94], upTo5000: [5.71, 8.5] },
-  2025: { upTo2500: [5.57, 8.1], upTo3500: [6, 8.73], upTo5000: [6.28, 9.35] },
-  2026: { upTo2500: [6.13, 8.91], upTo3500: [6.6, 9.61], upTo5000: [6.91, 10.29] },
-  2027: { upTo2500: [6.74, 9.8], upTo3500: [7.26, 10.57], upTo5000: [7.6, 11.31] },
-  2028: { upTo2500: [7.42, 10.78], upTo3500: [7.99, 11.62], upTo5000: [8.36, 12.44] },
-  2029: { upTo2500: [8.16, 11.85], upTo3500: [8.79, 12.79], upTo5000: [9.2, 13.69] },
-  2030: { upTo2500: [8.97, 13.04], upTo3500: [9.67, 14.06], upTo5000: [10.12, 15.06] },
-};
-
-function n1RecyclingCoefficient(massKg: number, over3: boolean, year: number): number | null {
-  const rates = N1_RECYCLING_RATES[year];
-  if (!rates) return null;
-  const band = massKg <= 2500 ? rates.upTo2500 : massKg <= 3500 ? rates.upTo3500 : rates.upTo5000;
-  return band[over3 ? 1 : 0];
-}
-
 function unifiedRate(priceEuro: bigint, engineCc: number, moreThan3: boolean, moreThan5: boolean): bigint | null {
   if (moreThan3) {
     const rate = moreThan5
@@ -282,6 +264,9 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
   const { moreThan3, moreThan5 } = ageFlags(input.manufactureDate, input.customsDate);
 
   if (input.category === "N1") {
+    if (normativeYear !== 2026) {
+      return { status: "blocked", message: "Для N1 на выбранный год нет полной подтверждённой матрицы утилизационного сбора. Расчёт N1 пока поддерживается только для 2026 года." };
+    }
     const code = input.tariffCode.replace(/\\s/g, "");
     if (code === "8704600000") {
       return {
@@ -295,10 +280,11 @@ export function calculateCustoms(input: CalculatorInput): CalculatorResult {
     const mass = parseNumber(input.vehicleMassKg);
     if (mass === null || mass <= 0 || !Number.isInteger(mass)) return { status: "needs-input", message: "Для N1 нужна целая технически допустимая максимальная масса по документам, в килограммах." };
     if (mass > 5000) return { status: "blocked", message: "Подтверждённая ветка N1/8704 охватывает массу до 5 000 кг включительно. Для большей массы требуется отдельная проверка." };
-    const coefficient = n1RecyclingCoefficient(mass, moreThan3, normativeYear);
-    if (coefficient === null) {
-      return { status: "blocked", message: `Для даты ${input.customsDate.slice(0, 7)} не найдена подтверждённая годовая строка утильсбора N1.` };
-    }
+    const coefficient = mass <= 2500
+      ? moreThan3 ? 8.91 : 6.13
+      : mass <= 3500
+        ? moreThan3 ? 9.61 : 6.60
+        : moreThan3 ? 10.29 : 6.91;
     const recyclingFee = multiply(decimal(150000)!, decimal(coefficient)!);
     const customsFee = getCustomsFee(priceRub, input.customsDate);
     if (customsFee === null) {
