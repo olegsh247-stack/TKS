@@ -786,7 +786,7 @@ function App() {
                       </label>
                     </div>
                     <dl className="calculator-payments-total">
-                      <div><dt>Полный ориентировочный итог с расходами</dt><dd>{fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
+                      <div><dt>Полный ориентировочный итог:</dt><dd>{fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
                     </dl>
                     {calculatorResult?.status === "needs-review" && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
                   </section>
