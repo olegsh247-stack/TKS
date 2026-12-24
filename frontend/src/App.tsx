@@ -46,6 +46,16 @@ function currencyForCountry(country: (typeof countries)[number]["id"]): Currency
   return "CNY";
 }
 
+function currencySymbol(currency: CurrencyCode): string {
+  return currency === "USD" ? "$" : currency === "EUR" ? "€" : currency === "KRW" ? "₩" : "¥";
+}
+
+function formatCatalogPrice(raw: string, currency: CurrencyCode): string {
+  const parsed = parseCatalogPrice(raw);
+  if (!parsed) return "—";
+  return `${currencySymbol(currency)} ${Number(parsed.amount).toLocaleString("ru-RU", { maximumFractionDigits: 2 })}`;
+}
+
 function parseCatalogPrice(raw: string): { amount: string; currency?: CurrencyCode } | null {
   const value = raw.trim();
   if (!value || value === "—" || value === "-") return null;
@@ -507,27 +517,7 @@ function App() {
       <header className="site-header">
         <div className="header-top-row">
           <a className="brand-name" href="#calculation" aria-label="TKS — калькулятор">TKS</a>
-          {page === "calculation" && (
-            <div className={`currency-ticker${ratesUnavailable ? " is-error" : rates.length === currencyCodes.length ? " is-loaded" : ""}`} role="group" aria-label="Официальные курсы валют Банка России">
-              <div className="ticker-grid">
-                {currencyCodes.map((code) => {
-                  const rate = rates.find((item) => item.code === code);
-                  return (
-                    <div className="ticker-item" key={code}>
-                      <span className="ticker-code">{code}</span>
-                      <span className="ticker-value">{rate ? formatRate(rate.value) : "—"}</span>
-                      <span className="ticker-unit">₽</span>
-                    </div>
-                  );
-                })}
-              </div>
-              <span className="ticker-caption">
-                {ratesUnavailable ? "Курсы ЦБ РФ временно недоступны" : rateDate ? `ЦБ РФ · курс на ${rateDate} · обновлено в ${rateFetchedAt} МСК` : "Загрузка курсов ЦБ РФ"}
-                {" · "}
-                <a className="ticker-source-link" href="https://www.cbr.ru/scripts/XML_daily.asp" target="_blank" rel="noreferrer">Официальный источник</a>
-              </span>
-            </div>
-          )}
+
         </div>
         <nav className="site-nav" aria-label="Меню сайта">
           <a className={page === "calculation" ? "nav-link is-active" : "nav-link"} href="#calculation" aria-current={page === "calculation" ? "page" : undefined}>Калькулятор</a>
@@ -674,7 +664,7 @@ function App() {
                         <div><dt>System power</dt><dd>{formatPowerPair(selectedCalculatorCar.systemPowerKw)}</dd></div>
                         <div><dt>30 min power</dt><dd>{formatPowerPair(selectedCalculatorCar.power30MinKw, selectedCalculatorCar.electricPowerPs)}</dd></div>
                       </dl>
-                      <p className="calculator-price-note">Цена из каталога: {selectedCalculatorCar.price}. Подставлена в расчёт автоматически; при необходимости её можно изменить.</p>
+                      <p className="calculator-price-note">Цена из каталога: {formatCatalogPrice(selectedCalculatorCar.price, priceCurrency)}. Подставлена в расчёт автоматически; при необходимости её можно изменить.</p>
                       <div className="calculator-tariff-info"><span>Группа ТН ВЭД (справочно)</span><strong>{tariffCode}</strong></div>
                       {selectedCalculatorCar.sourceUrl !== "—" && /^https?:\/\//i.test(selectedCalculatorCar.sourceUrl) && <a className="car-source-link" href={selectedCalculatorCar.sourceUrl} target="_blank" rel="noreferrer">Источник характеристик: Autohome</a>}
                     </div>
@@ -685,7 +675,7 @@ function App() {
                     <section className="calculator-inputs" aria-label="Исходные данные расчёта">
                       <div className="calculator-input-row">
                         <label className="field">
-                          <span>Цена авто из каталога</span>
+                          <span>Цена авто из каталога, {currencySymbol(priceCurrency)}</span>
                           <input value={priceInput} onChange={(event) => setPriceInput(event.target.value)} inputMode="decimal" placeholder="Введи цену" />
                         </label>
                         <label className="field">
@@ -709,18 +699,6 @@ function App() {
                           )}
                           </div>
                         </label>
-                      </div>
-                      <div className="calculator-date-row">
-                        <div className="currency-display" aria-live="polite">
-                          <span>Валюта</span>
-                          <select className="currency-select" aria-label="Валюта цены автомобиля" value={priceCurrency} onChange={(event) => setPriceCurrency(event.target.value as CurrencyCode)}>
-                            {currencyCodes.map((code) => <option key={code} value={code}>{code}</option>)}
-                          </select>
-                        </div>
-                        <div className="customs-date-inline" aria-live="polite">
-                          <span>Расчёт на сегодня:</span>
-                          <strong>{new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date())}</strong>
-                        </div>
                       </div>
                       {![ "BEV", "EREV" ].includes(selectedCalculatorCar.type) && (
                         <label className="field">
@@ -788,6 +766,10 @@ function App() {
                     <dl className="calculator-payments-total">
                       <div><dt>Полный ориентировочный итог:</dt><dd>{fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
                     </dl>
+                    <div className="customs-date-inline" aria-live="polite">
+                      <span>Расчёт на сегодня:</span>
+                      <strong>{new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Moscow", day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date())}</strong>
+                    </div>
                     {calculatorResult?.status === "needs-review" && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
                   </section>
                 </div>
