@@ -773,15 +773,15 @@ function App() {
                     <h3 id="calculator-expenses-title">Дополнительные расходы после Уссурийска</h3>
                     <div className="calculator-expense-grid">
                       <label className="field">
-                        <span>Логистика до Москвы, ₽ — можно изменить</span>
+                        <span>Логистика до Москвы, ₽</span>
                         <input value={logisticsInput} onChange={(event) => setLogisticsInput(event.target.value)} inputMode="decimal" placeholder="200000" />
                       </label>
                       <label className="field">
-                        <span>СВХ, ₽ — можно изменить</span>
+                        <span>СВХ, ₽</span>
                         <input value={svhInput} onChange={(event) => setSvhInput(event.target.value)} inputMode="decimal" placeholder="100000" />
                       </label>
                       <label className="field">
-                        <span>Брокер, ₽ — можно изменить</span>
+                        <span>Брокер, ₽</span>
                         <input value={brokerInput} onChange={(event) => setBrokerInput(event.target.value)} inputMode="decimal" placeholder="100000" />
                       </label>
                     </div>
