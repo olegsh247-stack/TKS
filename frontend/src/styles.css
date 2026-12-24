@@ -298,6 +298,16 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  align-items: end;
+}
+.calculator-input-row > .field {
+  min-width: 0;
+}
+.calculator-input-row .field input,
+.calculator-input-row .year-dropdown,
+.calculator-input-row .year-dropdown-trigger {
+  width: 100%;
+  min-width: 0;
 }
 .calculator-inputs .field select {
   width: 100%;
