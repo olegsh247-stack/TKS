@@ -65,7 +65,7 @@ function parseCatalogPrice(raw: string): { amount: string; currency?: CurrencyCo
   else if (upper.includes("EUR") || value.includes("€")) currency = "EUR";
   else if (upper.includes("JPY") || value.includes("円")) currency = "JPY";
   else if (upper.includes("KRW") || value.includes("₩")) currency = "KRW";
-  else if (upper.includes("CNY") || value.includes("元") || value.includes("¥")) currency = "CNY";
+  else if (upper.includes("CNY") || value.includes("元")) currency = "CNY";
   const numeric = value.replace(/[^0-9.,]/g, "");
   const groups = numeric.split(",");
   const commaIsThousands = groups.length > 1 && groups.slice(1).every((group) => group.length === 3);
@@ -233,9 +233,6 @@ function App() {
   const [erevSeriesConfirmed, setErevSeriesConfirmed] = useState(false);
   const [notice, setNotice] = useState("");
   const [rates, setRates] = useState<CurrencyRate[]>([]);
-  const [rateDate, setRateDate] = useState("");
-  const [rateFetchedAt, setRateFetchedAt] = useState("");
-  const [ratesUnavailable, setRatesUnavailable] = useState(false);
   const [catalogCars, setCatalogCars] = useState<CatalogCar[]>([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(false);
@@ -301,10 +298,9 @@ function App() {
         const payload = await response.json() as {
           source?: string;
           rateDate?: string;
-          fetchedAt?: string;
           rates?: Partial<Record<CurrencyCode, string>>;
         };
-        if (!payload.rateDate || !payload.fetchedAt || !payload.rates) {
+        if (!payload.rateDate || !payload.rates) {
           throw new Error("В файле курсов отсутствуют дата или значения");
         }
         const parsed = currencyCodes.map((code) => {
@@ -317,20 +313,10 @@ function App() {
         });
         if (!controller.signal.aborted) {
           setRates(parsed);
-          setRateDate(payload.rateDate);
-          setRateFetchedAt(new Date(payload.fetchedAt).toLocaleTimeString("ru-RU", {
-            timeZone: "Europe/Moscow",
-            hour: "2-digit",
-            minute: "2-digit",
-          }));
-          setRatesUnavailable(false);
         }
       } catch {
         if (!controller.signal.aborted) {
           setRates([]);
-          setRateDate("");
-          setRateFetchedAt("");
-          setRatesUnavailable(true);
         }
       }
     }
@@ -500,8 +486,6 @@ function App() {
     });
   }, [catalogCars, catalogBrandSelection, catalogEngineTypes, catalogQuery, catalogSort]);
 
-  const formatRate = (value: number) =>
-    value.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const logisticsRub = parseRubAmount(logisticsInput);
   const svhRub = parseRubAmount(svhInput);
   const brokerRub = parseRubAmount(brokerInput);
