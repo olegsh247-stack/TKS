@@ -696,7 +696,7 @@ function App() {
                             <span>{manufactureYear || "Выбери год"}</span><span className="year-dropdown-chevron" aria-hidden="true" />
                           </button>
                           {manufactureYearDropdownOpen && (
-                            <div className="year-dropdown-menu" role="listbox" aria-label="Год выпуска конкретного автомобиля">
+                            <div className="year-dropdown-menu" role="listbox" aria-label="Год выпуска этого авто">
                               {manufactureYearOptions.map((value) => (
                                 <button className={`year-dropdown-option${manufactureYear === value ? " is-selected" : ""}`} type="button"
                                   role="option" aria-selected={manufactureYear === value} key={value}
