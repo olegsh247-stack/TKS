@@ -736,7 +736,7 @@ function App() {
                       )}
                       {calculatorResult && calculatorResult.status !== "needs-review" && <p className={`calculator-status${calculatorResult.status === "blocked" ? " is-blocked" : ""}`} role="status">{calculatorResult.message}</p>}
                       {calculatorResult?.priceRub !== undefined && (
-                        <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
+                        <p className="calculator-price-note"><span>Цена для расчёта: {formatRub(calculatorResult.priceRub)}</span>{calculatorResult.calculatedPowerKw !== undefined && <span>Расчётная мощность TKS: {calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW</span>}</p>
                       )}
                     </section>
                   )}
