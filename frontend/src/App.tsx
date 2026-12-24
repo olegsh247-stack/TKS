@@ -618,7 +618,7 @@ function App() {
                       setSelectedCalculatorIndex(index);
                       const catalogPrice = parseCatalogPrice(car.price);
                       setPriceInput(catalogPrice?.amount ?? "");
-                      setPriceCurrency(catalogPrice?.currency ?? currencyForCountry(country));
+                      setPriceCurrency(currencyForCountry(country));
                       setEngineDisplacementCc("");
                       setManufactureYear("");
                       setErevSeriesConfirmed(false);
