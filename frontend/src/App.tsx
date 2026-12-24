@@ -747,8 +747,8 @@ function App() {
                         <input value={brokerInput} onChange={(event) => setBrokerInput(event.target.value)} inputMode="decimal" placeholder="100000" />
                       </label>
                     </div>
-                    <dl className="calculator-payments-total">
-                      <div><dt>Полный ориентировочный итог:</dt><dd>{fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
+                    <dl className="calculator-preliminary-total">
+                      <div><dt>Предварительная стоимость:</dt><dd>~ {fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
                     </dl>
                     <div className="customs-date-inline" aria-live="polite">
                       <span>Расчёт на сегодня:</span>
