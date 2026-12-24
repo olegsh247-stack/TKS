@@ -96,6 +96,7 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-selected-car dt { color: var(--muted); font-size: 12px; }
 .calculator-selected-car dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; }
 .calculator-price-note { margin: 2px 0 0 !important; padding: 10px 12px; border-radius: 8px; background: var(--block-bg-soft); }
+.calculator-price-note span { display: block; }
 
 .calculator-payments { display: grid; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .calculator-payments h3 { margin: 0; color: var(--text); font-size: 14px; }
