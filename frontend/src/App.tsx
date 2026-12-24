@@ -732,8 +732,7 @@ function App() {
                           <span>ДВС работает только как генератор и механически не приводит колёса</span>
                         </label>
                       )}
-                      <p className="calculator-input-note">Год в каталоге — начало выпуска выбранной модификации. Укажи фактический год производства автомобиля: он используется только для определения возраста; если известен только год, применяется дата 1 июля. Все таможенные ставки, сборы и нормативные значения автоматически берутся действующие сегодня ({calculationDate}). Выбрать будущую дату или рассчитать будущие тарифы нельзя. Код ТН ВЭД отображается справочно и не заменяет классификацию по документам.</p>
-                      {calculatorResult && <p className={`calculator-status${calculatorResult.status === "blocked" ? " is-blocked" : ""}`} role="status">{calculatorResult.message}</p>}
+                      {calculatorResult && calculatorResult.status !== "needs-review" && <p className={`calculator-status${calculatorResult.status === "blocked" ? " is-blocked" : ""}`} role="status">{calculatorResult.message}</p>}
                       {calculatorResult?.priceRub !== undefined && (
                         <p className="calculator-price-note">Цена для расчёта: {formatRub(calculatorResult.priceRub)}{calculatorResult.calculatedPowerKw !== undefined ? ` · расчётная мощность TKS: ${calculatorResult.calculatedPowerKw.toLocaleString("ru-RU", { maximumFractionDigits: 2 })} kW` : ""}</p>
                       )}
@@ -787,6 +786,7 @@ function App() {
                     <dl className="calculator-payments-total">
                       <div><dt>Полный ориентировочный итог с расходами</dt><dd>{fullEstimatedTotal !== undefined ? formatRub(fullEstimatedTotal) : "—"}</dd></div>
                     </dl>
+                    {calculatorResult?.status === "needs-review" && <p className="calculator-status" role="status">{calculatorResult.message}</p>}
                   </section>
                 </div>
               </div>
