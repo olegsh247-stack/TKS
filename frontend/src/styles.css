@@ -413,3 +413,8 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .year-dropdown-option:hover, .year-dropdown-option.is-selected { background:#203650; }
 @keyframes year-dropdown-enter { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
 @media (max-width:560px) { .year-dropdown-trigger { height:50px; padding:0 13px; font-size:14px; } .year-dropdown-option { min-height:40px; } }
+
+.calculator-preliminary-total { padding-top: 6px; border-top: 1px solid var(--line); }
+.calculator-preliminary-total > div { display: flex; align-items: baseline; flex-wrap: nowrap; gap: 8px; }
+.calculator-preliminary-total dt { color: var(--text); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.calculator-preliminary-total dd { margin: 0; color: #16a34a; font-size: clamp(18px, 2.6vw, 24px); font-weight: 800; line-height: 1.2; white-space: nowrap; }
