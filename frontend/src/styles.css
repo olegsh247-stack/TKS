@@ -108,8 +108,9 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid 
 .calculator-customs-total dt { color: var(--text); font-weight: 700; }
 .calculator-customs-total dd { font-weight: 700; }
 .calculator-payments-total { padding-top: 6px; border-top: 1px solid var(--line); }
-.calculator-payments-total dt { color: var(--text); font-weight: 700; }
-.calculator-payments-total dd { font-weight: 700; }
+.calculator-payments-total > div { align-items: center; flex-wrap: wrap; }
+.calculator-payments-total dt { color: var(--text); font-size: 14px; font-weight: 700; }
+.calculator-payments-total dd { color: #16a34a; font-size: clamp(20px, 3vw, 26px); font-weight: 800; line-height: 1.2; white-space: nowrap; }
 .calculator-expenses { display: grid; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 .calculator-expenses h3 { margin: 0; color: var(--text); font-size: 14px; }
 .calculator-expense-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
