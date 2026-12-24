@@ -683,13 +683,14 @@ function App() {
                 <div className="calculator-data-column">
                   {selectedCalculatorCar && (
                     <section className="calculator-inputs" aria-label="Исходные данные расчёта">
-                      <label className="field">
-                        <span>Цена автомобиля (из каталога)</span>
-                        <input value={priceInput} onChange={(event) => setPriceInput(event.target.value)} inputMode="decimal" placeholder="В каталоге цена не указана — введи вручную" />
-                      </label>
-                      <label className="field">
-                        <span>Год выпуска конкретного автомобиля</span>
-                        <div className="year-dropdown" ref={manufactureYearDropdownRef}>
+                      <div className="calculator-input-row">
+                        <label className="field">
+                          <span>Цена авто из каталога</span>
+                          <input value={priceInput} onChange={(event) => setPriceInput(event.target.value)} inputMode="decimal" placeholder="Введи цену" />
+                        </label>
+                        <label className="field">
+                          <span>Год выпуска этого авто</span>
+                          <div className="year-dropdown" ref={manufactureYearDropdownRef}>
                           <button className="year-dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded={manufactureYearDropdownOpen}
                             onClick={() => setManufactureYearDropdownOpen((open) => !open)}>
                             <span>{manufactureYear || "Выбери год"}</span><span className="year-dropdown-chevron" aria-hidden="true" />
@@ -706,8 +707,9 @@ function App() {
                               ))}
                             </div>
                           )}
-                        </div>
-                      </label>
+                          </div>
+                        </label>
+                      </div>
                       <div className="calculator-date-row">
                         <div className="currency-display" aria-live="polite">
                           <span>Валюта</span>
