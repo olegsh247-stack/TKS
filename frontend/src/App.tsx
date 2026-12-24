@@ -727,7 +727,7 @@ function App() {
                     <dl>
                       <div><dt>Утилизационный сбор</dt><dd>{calculatorResult?.recyclingFee !== undefined ? formatRub(calculatorResult.recyclingFee) : "—"}</dd></div>
                     </dl>
-                    <dl className="calculator-payments-total">
+                    <dl className="calculator-payments-total calculator-ussuriysk-total">
                       <div><dt>Цена в Уссурийске</dt><dd>{priceInUssuriysk !== undefined ? formatRub(priceInUssuriysk) : calculatorResult?.status === "blocked" ? "Расчёт не завершён" : "—"}</dd></div>
                     </dl>
                   </section>
