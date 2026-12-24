@@ -85,6 +85,11 @@ function getInformationalTariffCode(car: CatalogCar, erevSeriesConfirmed: boolea
   return "8703 (группа легковых автомобилей)";
 }
 
+function engineDisplacementToCc(raw: string): string {
+  const liters = Number(raw.trim().replace(",", "."));
+  return Number.isFinite(liters) && liters > 0 ? String(Math.round(liters * 1000)) : "";
+}
+
 function formatPowerPair(kwRaw: string, psRaw = ""): string {
   const parse = (value: string) => {
     const normalized = value.trim().replace(",", ".");
@@ -226,7 +231,6 @@ function App() {
   const [svhInput, setSvhInput] = useState("100000");
   const [brokerInput, setBrokerInput] = useState("100000");
 
-  const [engineDisplacementCc, setEngineDisplacementCc] = useState("");
   const [manufactureYear, setManufactureYear] = useState("");
   const [manufactureYearDropdownOpen, setManufactureYearDropdownOpen] = useState(false);
   const manufactureYearDropdownRef = useRef<HTMLDivElement>(null);
@@ -429,6 +433,7 @@ function App() {
     const firstYear = selectedCalculatorCar?.year === "—" ? 1900 : Number(selectedCalculatorCar?.year ?? calculationYear);
     return Array.from({ length: Math.max(0, Number(calculationYear) - firstYear + 1) }, (_, index) => String(Number(calculationYear) - index));
   }, [selectedCalculatorCar, calculationYear]);
+  const engineDisplacementCc = selectedCalculatorCar ? engineDisplacementToCc(selectedCalculatorCar.engineDisplacement) : "";
   const calculatorResult = useMemo(() => {
     if (!selectedCalculatorCar) return null;
     return calculateCustoms({
@@ -619,7 +624,6 @@ function App() {
                       const catalogPrice = parseCatalogPrice(car.price);
                       setPriceInput(catalogPrice?.amount ?? "");
                       setPriceCurrency(currencyForCountry(country));
-                      setEngineDisplacementCc("");
                       setManufactureYear("");
                       setErevSeriesConfirmed(false);
                     }}>
@@ -641,7 +645,7 @@ function App() {
                       <dl>
                         <div><dt>Начало выпуска модификации</dt><dd>{selectedCalculatorCar.year}</dd></div>
                         <div><dt>Тип установки</dt><dd>{selectedCalculatorCar.type}</dd></div>
-                        <div><dt>Объём ДВС</dt><dd>{selectedCalculatorCar.engineDisplacement === "—" ? "—" : `${selectedCalculatorCar.engineDisplacement} л`}</dd></div>
+                        <div><dt>Точный объём ДВС, см³</dt><dd>{engineDisplacementCc || "—"}</dd></div>
                         <div><dt>Мощность ДВС</dt><dd>{formatPowerPair(selectedCalculatorCar.iceKw, selectedCalculatorCar.icePs)}</dd></div>
                         <div><dt>Передний электромотор</dt><dd>{formatPowerPair(selectedCalculatorCar.frontMotorKw)}</dd></div>
                         <div><dt>Задний электромотор</dt><dd>{formatPowerPair(selectedCalculatorCar.rearMotorKw)}</dd></div>
@@ -684,12 +688,6 @@ function App() {
                           </div>
                         </label>
                       </div>
-                      {![ "BEV", "EREV" ].includes(selectedCalculatorCar.type) && (
-                        <label className="field">
-                          <span>Точный объём ДВС, см³</span>
-                          <input type="number" min="1" step="1" value={engineDisplacementCc} onChange={(event) => setEngineDisplacementCc(event.target.value)} placeholder="Например, 1498" />
-                        </label>
-                      )}
                       {selectedCalculatorCar.type === "EREV" && (
                         <label className="calculator-confirmation">
                           <input type="checkbox" checked={erevSeriesConfirmed} onChange={(event) => setErevSeriesConfirmed(event.target.checked)} />
