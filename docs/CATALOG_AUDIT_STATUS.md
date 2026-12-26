@@ -1726,3 +1726,22 @@ Reviewed all 61 electrified catalog rows where `system_power_kw` is `—`. They 
 - Body level “compact SUV” maps to the catalog's `SUV` body_style value. Range and LiDAR remain `—` because no evidence supplied for those fields.
 - Updated the catalog source URL to the exact Autohome configuration URL and promoted the row from `needs_review` to `verified`. No price or other specification values changed.
 - The final Volvo pending exception is closed. Catalog row count remains 1866; expected final status is 1,866 verified / 0 needs_review.
+
+---
+
+## Audi SQ5 / SQ7 2024 additions — 2026-12-26
+
+### Verified configurations added
+
+- **Audi SQ5 — 2024 3.0 TFSI quattro:** MSRP 598,800 CNY; listed Apr 2024; 2,995 cm³ / 3.0 L V6; 260 kW / 354 PS; 48V mild-hybrid system classified as ICEV / Gasoline under the catalog convention. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/66921.html
+- **Audi SQ7 — 2024 4.0 TFSI:** MSRP 1,098,800 CNY; listed Jul 2024; 3,996 cm³ / 4.0 L V8; 373 kW / 507 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/68828.html
+- **Audi SQ7 — 2024 4.0 TFSI Dark Knight Edition:** MSRP 1,169,800 CNY; listed Jan 2024; 3,996 cm³ / 4.0 L V8; 373 kW / 507 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/65368.html
+
+All three rows use SUV body style, ICEV / Gasoline, and non-applicable electric fields as em dash. Prices, listing months, engine displacement, and output match the Autohome individual configuration data. No 2025/2026/2027 SQ5 or SQ7 rows were added without exact individual configuration evidence.
+
+### Validation
+
+- Added 3 Audi rows; catalog increased from 2,222 to 2,225 data rows.
+- All records retain the 22-column schema; no malformed rows or duplicate brand/model/modification keys.
+- New rows are verified; no existing vehicle data or prices were changed.
+- Source URLs point to exact Autohome configuration pages, not generic series pages.
