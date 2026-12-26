@@ -1745,3 +1745,22 @@ All three rows use SUV body style, ICEV / Gasoline, and non-applicable electric 
 - All records retain the 22-column schema; no malformed rows or duplicate brand/model/modification keys.
 - New rows are verified; no existing vehicle data or prices were changed.
 - Source URLs point to exact Autohome configuration pages, not generic series pages.
+
+---
+
+## Audi RS Q8 / SQ8 additions — 2026-12-26
+
+### Verified configurations added
+
+- **Audi RS Q8 — 2025 RS Q8 4.0T 45th Anniversary Edition:** MSRP 1,724,800 CNY; listed Mar 2025; 3,996 cm³ / 4.0 L V8; 471 kW / 640 PS; 48V mild-hybrid classification follows the catalog convention ICEV / Gasoline. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/71606.html
+- **Audi RS Q8 — 2025 RS Q8 4.0T Performance:** MSRP 1,468,900 CNY; listed Apr 2025; 3,996 cm³ / 4.0 L V8; 471 kW / 640 PS; 48V mild-hybrid classification follows the catalog convention ICEV / Gasoline. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/72895.html
+- **Audi SQ8 — 2026 4.0 TFSI:** MSRP 1,139,800 CNY; listed Apr 2026; 3,996 cm³ / 4.0 L V8; 373 kW / 507 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/71165.html
+
+All three rows use SUV body style. Electric fields are not applicable and remain em dashes. No RS Q8 2026 row was added because the individual page's configuration data was not sufficiently exposed in this verification pass; no other year was inferred from the series filter.
+
+### Validation
+
+- Added 3 Audi rows; catalog increased from 2,225 to 2,228 data rows.
+- All records retain the 22-column schema; no malformed rows or duplicate brand/model/modification keys.
+- New rows are verified; no existing vehicle data or prices were changed.
+- Source URLs point to exact Autohome configuration pages.
