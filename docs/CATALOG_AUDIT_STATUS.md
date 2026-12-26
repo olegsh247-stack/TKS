@@ -1764,3 +1764,32 @@ All three rows use SUV body style. Electric fields are not applicable and remain
 - All records retain the 22-column schema; no malformed rows or duplicate brand/model/modification keys.
 - New rows are verified; no existing vehicle data or prices were changed.
 - Source URLs point to exact Autohome configuration pages.
+
+---
+
+## Audi S4 / S5 / S6 / S7 additions — 2026-12-26
+
+### Verified configurations added
+
+- **Audi S4 — 2024 S4 3.0 TFSI:** MSRP 488,800 CNY; listed Dec 2023; 2,995 cm³ / 3.0 L V6; 260 kW / 354 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/64252.html
+- **Audi S4 — 2024 S4 Avant 3.0 TFSI:** MSRP 521,800 CNY; listed Dec 2023; 2,995 cm³ / 3.0 L V6; 260 kW / 354 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/64253.html
+- **Audi S4 — 2025 S4 Avant 3.0 TFSI:** MSRP 521,800 CNY; listed Jun 2025; 2,995 cm³ / 3.0 L V6; 260 kW / 354 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/72323.html
+- **Audi S5 — 2024 S5 3.0 T Sportback:** MSRP 631,800 CNY; listed Nov 2023; 2,995 cm³ / 3.0 L V6; 260 kW / 354 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/66010.html
+- **Audi S6 — 2025 S6 2.9 T:** MSRP 858,800 CNY; listed Nov 2025; 2,894 cm³ / 2.9 L V6; 331 kW / 450 PS; 48V mild-hybrid is represented as ICEV / Gasoline per catalog convention. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/75555.html
+- **Audi S7 — 2024 S7 2.9 TFSI quattro:** MSRP 1,032,800 CNY; listed Apr 2024; 2,894 cm³ / 2.9 L V6; 331 kW / 450 PS; 48V mild-hybrid is represented as ICEV / Gasoline per catalog convention. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/65820.html
+
+### Deliberately not added
+
+- S5 2024 Coupe and Cabriolet are visible in the comparison table, but exact individual configuration pages for those two variants were not independently confirmed in this pass; not added.
+- S5 2027 Avant First Edition has an individual page, but the retrieved page did not expose a populated configuration table; not added.
+- S6 2024 appears in the series comparison table, but an exact individual spec page was not recovered; not added.
+- S7 has one 2024 configuration only; no additional years were inferred.
+
+All six added rows use exact individual Autohome configuration URLs. ICEV / Gasoline is retained for petrol engines; the 48V MHEV versions of S6 and S7 follow the existing catalog convention. Electric fields remain not applicable.
+
+### Validation
+
+- Added 6 Audi rows; catalog increased from 2,228 to 2,234 data rows.
+- The catalog retains 22 columns; no malformed rows or duplicate brand/model/modification keys.
+- New rows are marked verified; no existing prices or technical values were modified.
+- Audi rows remain alphabetically sorted by model and modification.
