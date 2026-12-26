@@ -1819,3 +1819,13 @@ Both RS 4 rows use Wagon body style and ICEV / Gasoline. RS 7 uses Liftback body
 - All rows retain the 22-column schema; no malformed rows or duplicate brand/model/modification keys.
 - New rows are marked verified; no existing technical values or prices were modified.
 - Audi records remain alphabetically sorted by model and modification.
+
+---
+
+## Audi RS 6 2024 addition — 2026-12-26
+
+- Added **Audi RS 6 — 2024 RS 6 4.0T Avant Performance**: MSRP 1,453,800 CNY; listed Dec 2023; 3,996 cm³ / 4.0 L V8; 463 kW / 630 PS; 48V mild-hybrid represented as ICEV / Gasoline under catalog convention. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/66265.html
+- Body style is Wagon. Electric fields remain not applicable.
+- The row is marked verified and uses the exact individual Autohome spec page.
+- The 2025 RS 6 Avant GT and RS 6 Avant Performance remain pending: series comparison data exists, but their exact individual configuration pages were not recovered. No IDs were guessed.
+- Catalog increased from 2,237 to 2,238 data rows. The 22-column schema is preserved; no malformed rows or duplicate brand/model/modification keys.
