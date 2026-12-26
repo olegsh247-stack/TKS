@@ -1859,7 +1859,7 @@ Both RS 4 rows use Wagon body style and ICEV / Gasoline. RS 7 uses Liftback body
 ### Still pending
 
 - 2024 RS 5 Sportback Prestige (spec 66269) and Coupe Standard / Combustion Edition (spec 66270/66271) individual pages currently return the trim heading but no populated configuration table / MSRP. Not added.
-- 2025 RS 6 Avant GT and RS 6 4.0T Avant Performance remain visible in the series comparison with their MSRP, listing dates and power data, but no exact individual Autohome configuration pages were recovered. Not added.
+- 2025 RS 6 Avant GT (individual page spec 66639) and RS 6 4.0T Avant Performance (individual page spec 74851) are now identified. However, both exact individual `/config/spec/` pages load only the trim heading and basic filter metadata; neither exposes a populated configuration table or MSRP in the individual page response. The series comparison still provides MSRP, listing dates and power data, but these rows remain unadded under the individual-page verification rule.
 
 ### Validation
 
