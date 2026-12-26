@@ -1793,3 +1793,29 @@ All six added rows use exact individual Autohome configuration URLs. ICEV / Gaso
 - The catalog retains 22 columns; no malformed rows or duplicate brand/model/modification keys.
 - New rows are marked verified; no existing prices or technical values were modified.
 - Audi rows remain alphabetically sorted by model and modification.
+
+---
+
+## Audi RS 4 / RS 7 additions — 2026-12-26
+
+### Verified configurations added
+
+- **Audi RS 4 — 2024 RS4 Avant Standard:** MSRP 828,800 CNY; listed Dec 2023; 2,894 cm³ / 2.9 L V6; 331 kW / 450 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/66274.html
+- **Audi RS 4 — 2024 RS4 Avant Prestige:** MSRP 828,800 CNY; listed Dec 2023; 2,894 cm³ / 2.9 L V6; 331 kW / 450 PS. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/66276.html
+- **Audi RS 7 — 2025 RS 7 4.0T Sportback Performance:** MSRP 1,468,800 CNY; listed Sep 2025; 3,996 cm³ / 4.0 L V8; 463 kW / 630 PS; 48V mild-hybrid is represented as ICEV / Gasoline per catalog convention. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/73543.html
+
+### Deliberately not added
+
+- RS 4 2024 has a third trim, RS4 Avant Combustion Edition, in the Autohome series comparison; its exact individual configuration page was not confirmed, so it remains out of the catalog.
+- RS 4 2026 individual page 76065 currently has no populated configuration table and no confirmed MSRP; not added.
+- RS 6 2025 has two series-table trims (Avant GT and Avant Performance), but exact individual Autohome spec pages were not recovered in this pass; not added.
+- RS 5 series results show older/2024-era configurations, but exact individual pages for eligible 2022+ variants were not sufficiently identified; not added.
+
+Both RS 4 rows use Wagon body style and ICEV / Gasoline. RS 7 uses Liftback body style and ICEV / Gasoline despite its 48V mild-hybrid label, following the existing catalog convention. Electric fields remain not applicable.
+
+### Validation
+
+- Added 3 Audi rows; catalog increased from 2,234 to 2,237 data rows.
+- All rows retain the 22-column schema; no malformed rows or duplicate brand/model/modification keys.
+- New rows are marked verified; no existing technical values or prices were modified.
+- Audi records remain alphabetically sorted by model and modification.
