@@ -1829,3 +1829,21 @@ Both RS 4 rows use Wagon body style and ICEV / Gasoline. RS 7 uses Liftback body
 - The row is marked verified and uses the exact individual Autohome spec page.
 - The 2025 RS 6 Avant GT and RS 6 Avant Performance remain pending: series comparison data exists, but their exact individual configuration pages were not recovered. No IDs were guessed.
 - Catalog increased from 2,237 to 2,238 data rows. The 22-column schema is preserved; no malformed rows or duplicate brand/model/modification keys.
+
+## Audi RS 5 / RS 6 follow-up — 2026-12-27
+
+### Verified configuration added
+
+- **Audi RS 5 — 2024 RS 5 2.9T Sportback Performance:** MSRP 852,800 CNY; listed Dec 2023; 2,894 cm³ / 2.9 L V6; 331 kW / 450 PS; Liftback body style. Exact Autohome configuration page: https://car.autohome.com.cn/config/spec/66268.html
+- The individual page's indexed configuration content confirms the trim, MSRP, December 2023 listing date, 2.9T engine, 331 kW / 450 PS, and Sportback body. It is represented as ICEV / Gasoline under the catalog convention.
+
+### Deliberately not added
+
+- Other 2024 RS 5 Sportback and Coupe trims appear in Autohome's series comparison, but their separate exact individual configuration pages were not all independently confirmed in this pass. They remain pending rather than deriving spec IDs from neighboring pages.
+- 2025 RS 6 Avant GT (190.66 万 CNY, listed Mar 2025) and 2025 RS 6 4.0T Avant Performance (145.38 万 CNY, listed Sep 2025) appear in the series comparison with 463 kW / 630 PS 4.0T V8 and Wagon body. Their exact individual configuration pages were not recovered; neither row was added.
+
+### Validation
+
+- Added 1 Audi RS 5 row; catalog increased from 2,238 to 2,239 data rows.
+- The 22-column schema is preserved; no malformed rows or duplicate brand/model/modification keys were found.
+- No existing rows, prices, or technical values were changed.
