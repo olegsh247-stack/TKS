@@ -1847,3 +1847,22 @@ Both RS 4 rows use Wagon body style and ICEV / Gasoline. RS 7 uses Liftback body
 - Added 1 Audi RS 5 row; catalog increased from 2,238 to 2,239 data rows.
 - The 22-column schema is preserved; no malformed rows or duplicate brand/model/modification keys were found.
 - No existing rows, prices, or technical values were changed.
+
+## Audi RS 5 Coupe Prestige — 2026-12-27
+
+### Verified configuration added
+
+- **Audi RS 5 — 2024 RS 5 2.9T Coupe Prestige:** MSRP 874,800 CNY; listed Dec 2023; 2.9 L V6; 331 kW / 450 PS; Coupe body style.
+- Exact individual Autohome page: https://car.autohome.com.cn/config/spec/66272.html. The page identifies the specific 2024 Coupe Prestige trim and its 874,800 CNY MSRP; the Autohome RS 5 series comparison confirms the 2024 Coupe body, 2.9T V6, 331 kW / 450 PS, and Dec 2023 listing date.
+- Catalog convention: ICEV / Gasoline; all electric fields not applicable.
+
+### Still pending
+
+- 2024 RS 5 Sportback Prestige (spec 66269) and Coupe Standard / Combustion Edition (spec 66270/66271) individual pages currently return the trim heading but no populated configuration table / MSRP. Not added.
+- 2025 RS 6 Avant GT and RS 6 4.0T Avant Performance remain visible in the series comparison with their MSRP, listing dates and power data, but no exact individual Autohome configuration pages were recovered. Not added.
+
+### Validation
+
+- Added 1 Audi RS 5 Coupe row; catalog increased from 2,239 to 2,240 data rows.
+- The 22-column schema is preserved; no malformed rows or duplicate brand/model/modification keys were found.
+- No existing rows, prices, or technical values were modified.
