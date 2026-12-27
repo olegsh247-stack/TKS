@@ -1890,3 +1890,7 @@ Autohome's 2024 series comparison lists six trims (three Sportback and three Cou
 - Catalog remains at 2,240 data rows and 22 columns.
 - CSV validation: 0 malformed rows and 0 duplicate brand/model/modification keys.
 - No vehicle rows were added in this follow-up. One existing RS 5 modification label was corrected; its source URL, MSRP, and technical values were preserved.
+
+### Additional RS 4 check — 2026-12-27
+
+- **Audi RS 4 2024 Avant Combustion Edition — spec 66275:** exact individual Autohome page is now identified. It returns the trim heading and basic filter metadata only; no populated configuration table or MSRP. The 2024 series comparison confirms the trim exists and lists 828,800 CNY, Dec 2023, 2.9T V6, 331 kW / 450 PS, Wagon body, but the individual-page evidence requirement is not met. Not added.
