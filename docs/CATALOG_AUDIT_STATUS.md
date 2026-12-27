@@ -1866,3 +1866,27 @@ Both RS 4 rows use Wagon body style and ICEV / Gasoline. RS 7 uses Liftback body
 - Added 1 Audi RS 5 Coupe row; catalog increased from 2,239 to 2,240 data rows.
 - The 22-column schema is preserved; no malformed rows or duplicate brand/model/modification keys were found.
 - No existing rows, prices, or technical values were modified.
+
+## Audi RS 5 / RS 6 verification follow-up — 2026-12-27
+
+### RS 5 2024 individual pages checked
+
+- **Spec 66267 — RS 5 2.9T Sportback Standard:** exact individual page identified, but it currently returns only the trim heading and filter metadata; no populated configuration table or MSRP. Not added.
+- **Spec 66269 — RS 5 2.9T Sportback Prestige:** exact individual page returns the trim heading and filter metadata only; no populated configuration table or MSRP. Not added.
+- **Spec 66270 — RS 5 2.9T Coupe Standard:** exact individual page returns trim metadata only; no populated configuration table or MSRP. Not added.
+- **Spec 66271 — RS 5 2.9T Coupe Combustion Edition:** exact individual page returns trim metadata only; no populated configuration table or MSRP. Not added.
+- **Spec 66272 — RS 5 2.9T Coupe Prestige:** populated comparative configuration content is available and the verified row is already in the catalog.
+- **Spec 66268 — RS 5 2.9T Sportback Combustion Edition:** populated comparative configuration content is available and the verified row is already in the catalog. Its English modification label was corrected from “Performance” to **“Combustion Edition”** to match the Autohome trim title; price and technical values were not changed.
+
+Autohome's 2024 series comparison lists six trims (three Sportback and three Coupe), but only the two populated individual configuration pages above meet the catalog's evidence rule. The remaining four stay pending.
+
+### RS 5 2025 / RS 6 2025
+
+- The RS 5 series landing page lists a 2025 model-year tab, but the available series response does not expose a populated 2025 trim comparison. No 2025 RS 5 rows added.
+- **RS 6 spec 66639 — 2025 Avant GT** and **spec 74851 — 2025 Avant Performance** were checked again. Both individual pages still expose only trim heading/basic filter metadata and no populated configuration table or MSRP. Series comparison values alone are insufficient; neither row added.
+
+### Validation
+
+- Catalog remains at 2,240 data rows and 22 columns.
+- CSV validation: 0 malformed rows and 0 duplicate brand/model/modification keys.
+- No vehicle rows were added in this follow-up. One existing RS 5 modification label was corrected; its source URL, MSRP, and technical values were preserved.
