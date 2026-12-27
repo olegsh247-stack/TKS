@@ -5,6 +5,31 @@ Source of truth: `frontend/public/catalog/vehicles.csv`
 
 This file is the persistent audit checkpoint. Update it after each audit batch so completed work is not repeated and unresolved items remain visible.
 
+## Land Rover — initial source audit — 2026-12-27
+
+- The canonical catalog currently contains no Land Rover rows (2,240 total data rows; 22 columns). No vehicle rows were added in this pass.
+- The first source survey covered these Autohome China model families:
+  - **Defender (路虎卫士), 2026:** series comparison exposes 13 trims. Exact individual pages checked include specs 76668, 76669, 76674 and 76675. The live individual-page responses expose the trim heading/filter metadata but not a populated configuration table; series-level values are not sufficient for adding rows.
+  - **Range Rover (揽胜), 2026:** series comparison exposes 10 2026 trims plus one 2027 trim, with listing dates, body styles and power outputs. Individual spec references 76564, 76565 and 76567 were identified in search-indexed content, but the live page responses did not expose the populated table. No rows added.
+  - **Discovery (发现), 2026:** Autohome AI parameter page exposes three trims and a populated series-level parameter comparison; an exact individual /config/spec/ page for each trim has not yet been verified. Pending.
+  - **Range Rover Sport (揽胜运动), 2026:** Autohome AI parameter page exposes four 2026 trims (plus a 2027 model). Exact individual configuration pages have not yet been verified. Pending.
+  - **Range Rover Velar (揽胜星脉), 2026:** Autohome AI model page exposes four trims. Exact individual configuration pages have not yet been verified. Pending.
+  - **Range Rover Evoque L (揽胜极光L), 2026:** model page lists SE and HSE trims, but the parameter page currently reports zero matching configurations. Pending.
+  - **Discovery Sport (发现运动):** current model page surfaces mainly 2022–2023 used-model entries; no current 2026 trim table was confirmed in this pass.
+- Source links:
+  - Defender series: https://car.autohome.com.cn/config/series/256.html
+  - Defender individual pages: https://www.autohome.com.cn/config/spec/76668.html ; https://car.autohome.com.cn/config/spec/76669.html ; https://car.autohome.com.cn/config/spec/76674.html ; https://car.autohome.com.cn/config/spec/76675.html
+  - Range Rover series: https://car.autohome.com.cn/config/series/69.html
+  - Range Rover individual pages: https://car.autohome.com.cn/config/spec/76564.html ; https://car.autohome.com.cn/config/spec/76565.html ; https://car.autohome.com.cn/config/spec/76567.html
+  - Discovery parameter table: https://ai.autohome.com.cn/series/802/params
+  - Range Rover Sport parameter table: https://ai.autohome.com.cn/series/850/params
+  - Velar model page: https://ai.autohome.com.cn/series/4316
+  - Evoque L parameter page: https://ai.autohome.com.cn/series/3521/params
+  - Discovery Sport model page: https://ai.autohome.com.cn/series/5536
+- Status: **Land Rover audit in progress**. Next pass must resolve exact individual configuration pages for the identified model families, then inspect populated tables for trim identity, listing date and stable technical specifications. Do not add rows from series-level tables alone.
+- Catalog file was not modified; no prices or technical values were changed.
+
+
 
 
 ## Current main-branch checkpoint — 2026-12-22
