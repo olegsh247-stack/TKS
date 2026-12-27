@@ -1894,3 +1894,35 @@ Autohome's 2024 series comparison lists six trims (three Sportback and three Cou
 ### Additional RS 4 check — 2026-12-27
 
 - **Audi RS 4 2024 Avant Combustion Edition — spec 66275:** exact individual Autohome page is now identified. It returns the trim heading and basic filter metadata only; no populated configuration table or MSRP. The 2024 series comparison confirms the trim exists and lists 828,800 CNY, Dec 2023, 2.9T V6, 331 kW / 450 PS, Wagon body, but the individual-page evidence requirement is not met. Not added.
+
+
+## Audi S5 / S6 follow-up — 2026-12-27
+
+### S5 — 2024 and 2027 configurations rechecked
+
+- Autohome's 2024 S5 comparison table lists three trims:
+  - 2024 S5 3.0T Sportback — MSRP 631,800 CNY; listed Nov 2023; 2,995 cm³ / 3.0 L V6; 260 kW / 354 PS; Liftback body.
+  - 2024 S5 3.0T Coupe — MSRP 631,800 CNY; listed Nov 2023; same engine/output; Coupe body.
+  - 2024 S5 3.0T Cabriolet — MSRP 708,800 CNY; listed Nov 2023; same engine/output; Convertible body.
+- The current individual page for the existing Sportback row (spec 66010) opens with the exact trim heading but no populated configuration table. Search-indexed comparison content for that URL exposes all three columns, but the live individual page response does not; the Coupe and Cabriolet therefore do not meet the individual-page evidence rule either. No additional S5 2024 rows added.
+- The 2027 S5 Avant First Edition individual page (spec 79236) was rechecked: it exposes only filter metadata and “no matching vehicles”, with no populated configuration table. Not added.
+- Sources:
+  - 2024 S5 comparison: https://car.autohome.com.cn/config/series/2734.html
+  - 2024 S5 Sportback individual page: https://car.autohome.com.cn/config/spec/66010.html
+  - 2027 S5 Avant First Edition individual page: https://car.autohome.com.cn/config/spec/79236.html
+
+### S6 — 2024 configuration rechecked
+
+- Autohome's S6 series comparison lists the 2024 S6 2.9T alongside the 2025 version:
+  - MSRP 858,800 CNY; listed Apr 2024; 2,894 cm³ / 2.9 L V6; 331 kW / 450 PS; Sedan body; petrol + 48V mild-hybrid.
+- The series comparison contains detailed trim specifications, but an exact 2024 individual configuration page with a populated table was not recovered. The 2024 row remains pending and was not added.
+- Existing 2025 S6 row (spec 75555) remains unchanged.
+- Sources:
+  - S6 series comparison: https://car.autohome.com.cn/config/series/2736.html
+  - 2024 filtered series view: https://car.autohome.com.cn/config/series/2736-20542.html
+
+### Validation
+
+- No catalog rows were added or modified in this pass.
+- Re-fetched catalog: 2,240 data rows, 22 columns; all rows have exactly 22 fields; zero duplicate brand/model/modification keys.
+- Audi remains 174 rows. S5 2024 Coupe/Cabriolet, S5 2027 Avant First Edition and S6 2024 remain explicitly pending until exact individual configuration pages expose populated tables.
