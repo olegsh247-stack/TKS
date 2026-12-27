@@ -1926,3 +1926,33 @@ Autohome's 2024 series comparison lists six trims (three Sportback and three Cou
 - No catalog rows were added or modified in this pass.
 - Re-fetched catalog: 2,240 data rows, 22 columns; all rows have exactly 22 fields; zero duplicate brand/model/modification keys.
 - Audi remains 174 rows. S5 2024 Coupe/Cabriolet, S5 2027 Avant First Edition and S6 2024 remain explicitly pending until exact individual configuration pages expose populated tables.
+
+
+## Audi RS series — verification follow-up — 2026-12-27
+
+### RS 4
+- The 2024 RS 4 series comparison lists three Avant trims (Standard, Combustion Edition and Prestige), each at 828,800 CNY, listed Dec 2023, with a 2.9T V6 rated at 331 kW / 450 PS.
+- The existing exact individual pages for Standard (66274) and Prestige (66276) remain the previously recorded catalog sources. The third Combustion Edition page (66275) still exposes only its heading/filter metadata and no populated configuration table or MSRP.
+- The 2026 RS4 Avant Prestige page (76065) likewise has no populated technical table or confirmed MSRP. No RS 4 rows added.
+- Sources: https://car.autohome.com.cn/config/series/2733.html ; https://car.autohome.com.cn/config/spec/66275.html ; https://car.autohome.com.cn/config/spec/76065.html
+
+### RS 5
+- The 2024 six-trim series comparison still provides the complete trim names, prices, listing date, 2.9T V6 and 331 kW / 450 PS. The two rows already in the catalog remain the only variants with qualifying populated individual pages (66268 and 66272); the other four individual pages remain pending as documented above.
+- The 2025 series tab exists, but no populated 2025 trim comparison was exposed in this pass. No 2025 RS 5 rows added.
+- Sources: https://car.autohome.com.cn/config/series/2735.html ; https://car.autohome.com.cn/config/spec/66267.html ; https://car.autohome.com.cn/config/spec/66269.html ; https://car.autohome.com.cn/config/spec/66270.html ; https://car.autohome.com.cn/config/spec/66271.html
+
+### RS 6
+- The 2025 series comparison lists Avant GT (1,906,600 CNY; Mar 2025) and Avant Performance (1,453,800 CNY; Sep 2025), both 4.0T V8, 463 kW / 630 PS, Wagon, petrol + 48V mild-hybrid.
+- Exact individual pages 66639 and 74851 still do not expose populated configuration tables or MSRP. Series-level values are not sufficient for new rows. No 2025 RS 6 rows added.
+- The existing 2024 RS 6 Avant Performance row remains unchanged.
+- Sources: https://car.autohome.com.cn/config/series/2737.html ; https://car.autohome.com.cn/config/spec/66639.html ; https://car.autohome.com.cn/config/spec/74851.html
+
+### RS Q8
+- The 2026 RS Q8 4.0T Performance individual page (74842) was rechecked and still exposes only filter metadata with no populated table or confirmed MSRP. The series comparison identifies the 2026 trim and shows the 2025 variants, but the 2026 row remains pending.
+- Existing 2025 RS Q8 rows remain unchanged.
+- Sources: https://car.autohome.com.cn/config/series/5508.html ; https://car.autohome.com.cn/config/spec/74842.html
+
+### Validation
+- No Audi RS rows were added or modified in this pass.
+- The catalog remains at 2,240 data rows and 22 columns, with zero malformed rows and zero duplicate brand/model/modification keys.
+- Audi remains at 174 rows. Pending RS variants are retained as explicit source-access blockers rather than filled from series-only data.
