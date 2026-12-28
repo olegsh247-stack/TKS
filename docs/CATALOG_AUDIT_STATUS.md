@@ -1,5 +1,26 @@
 # TKS Catalog Audit Status
 
+## Land Rover — follow-up source audit — 2026-12-28
+
+### Discovery (发现), 2026
+- Confirmed three current trims: 360PS S, 360PS 双辉版 and 360PS 山风版. Autohome AI series parameter page exposes a populated comparison with 219 parameters, including 3.0L engine displacement, 265 kW / 360 PS, gasoline + 48V mild-hybrid powertrain and listing date 2026-04-10.
+- Exact individual pages identified: https://www.autohome.com.cn/spec/77270/ ; https://car.autohome.com.cn/config/spec/77269.html ; https://car.autohome.com.cn/config/spec/77268.html .
+- Individual configuration pages do not expose populated trim tables: the indexed page for 77270 reports no matching configurations; live pages 77269 and 77268 explicitly show “无符合条件车型”. Series-level comparison is not sufficient for catalog entry under the audit rule.
+- Result: Discovery source mapping completed; no rows added. Keep all three trims pending until Autohome provides populated exact individual configuration tables.
+
+### Range Rover Sport (揽胜运动), 2026 — partial source mapping
+- Current model listing exposes four 2026 trims: 360PS S, 400PS Dynamic SE, 400PS AB and 4.4 V8 SV. A separate 2027 trim is not part of this 2026 batch.
+- Exact individual configuration references found: 360PS S — https://car.autohome.com.cn/config/spec/77013.html ; 400PS Dynamic SE — https://car.autohome.com.cn/config/spec/77014.html ; 4.4 V8 SV — https://car.autohome.com.cn/config/spec/77016.html . The AB individual reference has not yet been established.
+- The indexed 77013 and 77014 pages contain populated comparison tables for all four 2026 trims, with listing month 2026.03, gasoline + 48V mild-hybrid labels, engine sizes and power outputs. The 77016 page currently reports no matching configurations. Because an exact individual page for AB is not established and the SV page is blank, this batch is not yet eligible for catalog entry.
+- Result: partial source mapping only; no rows added.
+
+Sources:
+- Discovery AI comparison: https://ai.autohome.com.cn/series/802/params
+- Discovery series page: https://car.autohome.com.cn/config/series/802.html
+- Range Rover Sport AI comparison: https://ai.autohome.com.cn/series/850/params
+- Range Rover Sport exact pages: https://car.autohome.com.cn/config/spec/77013.html ; https://car.autohome.com.cn/config/spec/77014.html ; https://car.autohome.com.cn/config/spec/77016.html
+
+
 Branch: `main`
 Source of truth: `frontend/public/catalog/vehicles.csv`
 
