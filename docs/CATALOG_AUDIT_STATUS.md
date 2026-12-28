@@ -2746,3 +2746,49 @@ Source links:
 - https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
 
 Validation target after insertion: 2,327 data rows, 22 columns, 87 Mercedes-Benz rows, including 12 A-Class rows; no duplicate (brand, model, modification) keys. Canonical CSV and audit only; Pages deployment is separate.
+
+
+## Mercedes-Benz GLA / GLB — 2024–2026 catalog insertion — 2026-12-28
+
+Добавлены 13 конфигураций Beijing Benz: девять GLA (2024, 2025 и обновление 2025 года) и четыре GLB модельного года 2026.
+
+### GLA — 2024 model year (listing Nov 2023)
+
+| Modification | MSRP CNY | Engine | Autohome |
+|---|---:|---|---|
+| 2024 1.3T GLA 200 | 299,900 | 1.3T, 1,332 cm³, 120 kW / 163 PS, gasoline | [65916](https://car.autohome.com.cn/config/spec/65916.html) |
+| 2024 2.0T GLA 220 | 320,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, gasoline | [62452](https://car.autohome.com.cn/config/spec/62452.html) |
+| 2024 2.0T GLA 220 4MATIC | 346,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, gasoline | [62456](https://car.autohome.com.cn/config/spec/62456.html) |
+
+Autohome lists all three variants as petrol-only, launch date 2023-11. Manufacturer's official announcement at Guangzhou Auto Show confirms prices and three-trim range: https://www.sina.cn/news/detail/4969351558204203.html .
+
+### GLA — 2025 model year (listing Jul 2024) and updated range (Apr 2025)
+
+| Modification | MSRP CNY | Engine / fuel type | Autohome |
+|---|---:|---|---|
+| 2025 1.3T GLA 200 | 299,900 | 1.3T, 1,332 cm³, 120 kW / 163 PS, petrol | [69236 comparison](https://car.autohome.com.cn/config/spec/69236.html) |
+| 2025 2.0T GLA 220 MHEV | 320,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [69236 comparison](https://car.autohome.com.cn/config/spec/69236.html) |
+| 2025 2.0T GLA 220 4MATIC MHEV | 346,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [69236 comparison](https://car.autohome.com.cn/config/spec/69236.html) |
+| 2025 1.3T GLA 200 Facelift | 299,900 | 1.3T, 1,332 cm³, 120 kW / 163 PS, petrol | [72405](https://car.autohome.com.cn/config/spec/72405.html) |
+| 2025 2.0T GLA 220 MHEV Facelift | 320,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [72407 comparison](https://car.autohome.com.cn/config/spec/72407.html) |
+| 2025 2.0T GLA 220 4MATIC MHEV Facelift | 346,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [72407](https://car.autohome.com.cn/config/spec/72407.html) |
+
+2025 launch and prices confirmed by Autohome 2024-07-23: https://www.autohome.com.cn/news/202407/1298818.html . April 2025 refreshed lineup and technical parameters appear in Autohome comparison pages 72405–72407. 48V mild-hybrid classification is confirmed, but a separate rated ISG/electric motor output was not published in the retrieved technical sources; motor-power and TKS P30 fields therefore remain explicitly unknown (—), not estimated from an unsupported value.
+
+### GLB — 2026 model year (listing Nov 2025)
+
+| Modification | MSRP CNY | Engine / fuel type | Autohome |
+|---|---:|---|---|
+| 2026 1.3T GLB 200 Dynamic | 273,900 | 1.3T, 1,332 cm³, 120 kW / 163 PS, petrol | [75808](https://car.autohome.com.cn/config/spec/75808.html) |
+| 2026 2.0T GLB 220 Dynamic MHEV | 301,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [75809](https://car.autohome.com.cn/config/spec/75809.html) |
+| 2026 2.0T GLB 220 Collector Edition MHEV | 311,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [75806](https://car.autohome.com.cn/config/spec/75806.html) |
+| 2026 2.0T GLB 220 Fashion MHEV | 311,900 | 2.0T, 1,991 cm³, 140 kW / 190 PS, petrol + 48V | [75810](https://car.autohome.com.cn/config/spec/75810.html) |
+
+Autohome 2025-11-28 launch report confirms the updated lineup, price range, removal of AWD and engine/fuel classifications: https://www.autohome.com.cn/news/202511/1310833.html . Individual config pages show listing date 2025-11 and the exact output/displacement. 48V ISG rated power was not available in the retrieved technical material; electrical motor and P30 fields are marked unknown rather than fabricated.
+
+### Scope / open items
+- This batch adds 13 rows, each with 22 columns and unique (brand, model, modification) key.
+- GLA 2025 base and facelift comparison pages expose all three trims; not all three trim pages were independently surfaced as separate exact spec URLs.
+- The 2026 GLB range has four current versions. The separate 2025 GLB five-trim lineup (including the former 4MATIC version) is not included in this batch and remains to be added after exact page-to-trim mapping.
+- 48V ISG rated output is unconfirmed for GLA 220 / GLB 220; no motor kW or P30 estimates have been inserted.
+- Canonical CSV and audit only; GitHub Pages deployment is separate.
