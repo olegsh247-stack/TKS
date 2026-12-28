@@ -1,3 +1,22 @@
+## Land Rover — 2026 petrol / 48V mild-hybrid page follow-up — 2026-12-28 (batch 4)
+
+This pass continued the current imported petrol/48V families and checked exact Autohome configuration pages for the 2026 trim groups. No price fields were audited or changed.
+
+- **Range Rover Sport 2026:** exact page https://car.autohome.com.cn/config/spec/77013.html search-index extraction exposes the full four-trim comparison: 360PS S, 400PS Dynamic SE, 400PS AB and 4.4 V8 SV; all listed 2026.03, gasoline + 48V mild hybrid; 3.0T / 2996 mL / 265 or 294 kW for the six-cylinder trims and 4.4T / 4395 mL / 467 kW for SV. Direct open of the exact page returns an internal error. This is a strong candidate table, but not live-page verification.
+- **Discovery 2026:** exact page https://car.autohome.com.cn/config/spec/77270.html is identified as 360PS S; search-index result reports no matching configurations, and direct open returns an internal error. The series table lists three 360PS trims; all remain pending.
+- **Defender 2026:** series page https://car.autohome.com.cn/config/series/256.html exposes the 2026 trim family (13 configurations, including 90/110/130, X-Dynamic, special editions and OCTA). Exact pages found include https://car.autohome.com.cn/config/spec/76666.html (110 3.0T X), https://car.autohome.com.cn/config/spec/76667.html (110 3.0T X-Dynamic HSE), and https://car.autohome.com.cn/config/spec/76627.html (110 3.0T Legend). Search-index extracts contain detailed comparison values, but the direct 76666/76667 requests return internal errors and the directly opened 76627 page explicitly reports no matching configurations. Do not treat indexed series comparison as a populated exact live table.
+- **Range Rover Velar 2026:** exact page https://car.autohome.com.cn/config/spec/73252.html (250PS S) search-index result reports no matching configurations; direct open returns an internal error. The four-trim family remains pending.
+- **Range Rover Evoque L 2026:** existing source inventory still identifies SE and HSE, but the individual-page table is not yet live-verifiable; no change to its pending status.
+
+### Batch 4 conclusion
+- This is not a brand-completeness sign-off. The current petrol/48V imported families have identifiable trim inventories, but the direct Autohome pages either suppress the configuration table, return no matching configurations, or fail to open.
+- No Land Rover rows were added to `frontend/public/catalog/vehicles.csv`.
+- Continue exact-page checks for Range Rover, Defender, Range Rover Sport, Velar and Discovery, then reconcile the domestic CJJLR ICE/PHEV family years 2022+ against the full Autohome brand directory. Land Rover remains **in progress**; Mercedes-Benz remains out of scope until the Land Rover audit is closed.
+
+Sources: exact Autohome URLs above; direct-page checks performed 2026-12-28.
+
+---
+
 ## Land Rover — PHEV family follow-up — 2026-12-28 (batch 3)
 
 This pass continued the 2022+ Land Rover family inventory and tested the exact Autohome individual configuration pages discovered for the previously omitted plug-in hybrid families. No price fields were audited or changed.
