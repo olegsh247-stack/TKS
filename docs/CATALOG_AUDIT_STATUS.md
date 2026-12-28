@@ -2715,3 +2715,34 @@ The separate 2022 GLC 300 L 4MATIC Luxury spec page was also recovered: https://
 - Added 1 row; 22 fields.
 - No duplicate (brand, model, modification) keys.
 - The missing pre-facelift 2023 GLC 300 L Luxury 5-seat configuration is now present.
+
+
+## Mercedes-Benz A-Class L — 2023–2025 catalog insertion — 2026-12-28
+
+Добавлены 12 конфигураций локально производимого Beijing Benz A-Class L за модельные годы 2023–2025. Включены отдельные обновления модельного года, если Autohome указывает отдельный листинг и MSRP; базовые и обновлённые варианты не объединялись.
+
+| Model year | Configurations | MSRP (CNY) | Listing |
+|---|---:|---|---|
+| 2023 | A 180 L; A 200 L Dynamic; A 200 L Fashion | 249,500; 260,800; 272,200 | May 2023 |
+| 2024 | A 180 L; A 200 L Dynamic; A 200 L Fashion | 250,300; 261,600; 273,000 | Dec 2023 |
+| 2024 refresh | A 180 L; A 200 L Fashion | 251,300; 275,700 | Mar 2024 |
+| 2025 | A 180 L; A 200 L Fashion | 251,300; 275,700 | Jul 2024 |
+| 2025 refresh | A 180 L; A 200 L Fashion | 251,300; 275,700 | Oct 2025 |
+
+All 12 are gasoline ICEV, 1,332 cm³ (catalog rounded displacement 1.3 L), 100 kW / 136 PS for A 180 L and 120 kW / 163 PS for A 200 L; no electric drive is listed. Sources: Autohome exact config comparisons 60070–60072, 66126–66128, 67150, 69208, 69239 and 74509; Autohome launch reports for 2023/2024; Autohome series/config listing dates. Production identity is corroborated by Beijing Benz's manufacturer page and Mercedes-Benz Group's Beijing production-network page.
+
+Source links:
+- https://car.autohome.com.cn/config/spec/60070.html
+- https://car.autohome.com.cn/config/spec/60072.html
+- https://car.autohome.com.cn/config/spec/66126.html
+- https://car.autohome.com.cn/config/spec/66128.html
+- https://car.autohome.com.cn/config/spec/67150.html
+- https://car.autohome.com.cn/config/spec/69208.html
+- https://car.autohome.com.cn/config/spec/69239.html
+- https://car.autohome.com.cn/config/spec/74509.html
+- https://www.autohome.com.cn/news/202305/1284635.html
+- https://www.autohome.com.cn/news/202312/1291344.html
+- https://www.baicmotor.com/en/carload/bjhyundai.html
+- https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+
+Validation target after insertion: 2,327 data rows, 22 columns, 87 Mercedes-Benz rows, including 12 A-Class rows; no duplicate (brand, model, modification) keys. Canonical CSV and audit only; Pages deployment is separate.
