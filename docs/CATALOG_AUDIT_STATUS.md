@@ -1,3 +1,42 @@
+# Mercedes-Benz — audit start — 2026-12-28
+
+## Scope and production evidence
+
+Mercedes-Benz is now the active brand audit after the user explicitly approved moving on from the unresolved Land Rover source-page issue. Land Rover findings remain recorded above; no claim of Land Rover completeness is made.
+
+The canonical catalog currently contains no Mercedes-Benz rows (checked at the starting commit for this audit). The audit scope is China-built Mercedes-Benz passenger vehicles and passenger-car derivatives from model years 2022 onward. Imported Mercedes-Benz models are excluded unless separate China-local production evidence is found. Fujian Benz passenger MPVs will be assessed separately from Beijing Benz passenger cars; commercial-only derivatives are out of catalog scope.
+
+### Confirmed China production entities and model families
+
+- **Beijing Benz (BBAC):** Mercedes-Benz's official global production-network page identifies local production in Beijing and lists the 2025/2026 production portfolio: C-Class L, E-Class L, A-Class L, CLA L, GLA, GLB, GLC L, Mercedes-AMG A 35 L, EQA, EQB, EQE and EQE SUV. Official page: https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+- **BBAC current model confirmation:** the BBAC corporate profile currently identifies seven operating locally produced models: electric GLC, electric CLA, GLE L SUV, CLA, E-Class, GLC SUV and C-Class. Official page: https://www.bbac.com.cn/EN/AboutEN/CorEn/default.html
+- **Fujian Benz:** BAIC Motor's 2025 annual report confirms production of Mercedes-Benz V-Class and New Vito passenger-oriented MPV products at Fujian Benz. Source: https://www.baicmotor.com/Uploads/file/20260527/20260527154414_79541.pdf
+- **Electrified and PHEV families requiring year-by-year confirmation:** C-Class New Energy, E-Class New Energy, GLC New Energy, CLA New Energy, EQE, EQA, EQB and EQE SUV. Autohome's Beijing Benz brand directory lists these families, but each model-year/trim must still be matched to local production and exact configuration pages: https://car.autohome.com.cn/AsLeftMenu/As_LeftListNew.ashx?brandId=36+&fctId=152+&seriesId=0&typeId=1+
+
+### Initial Autohome configuration leads
+
+- E-Class 2026 series comparison: https://car.autohome.com.cn/config/series/197.html — 2026 E 260 L / E 300 L gasoline + 48V mild-hybrid trims; the extracted page lists 12 trim variants and listing dates in 2026.04–2026.12.
+- E-Class 2025 comparison: https://car.autohome.com.cn/config/series/197-21439.html — 2025 E 260 L / E 300 L gasoline + 48V mild-hybrid variants.
+- E-Class 2024 comparison: https://car.autohome.com.cn/config/series/197-19244.html — 2024 E 260 L / E 300 L gasoline + 48V mild-hybrid variants.
+- C-Class 2026 series comparison: https://car.autohome.com.cn/config/series/588.html — six 2026 C 200 L / C 260 L variants.
+- C-Class 2025 comparison: https://car.autohome.com.cn/config/series/588-21291.html — 2025 C 200 L / C 260 L variants.
+- C-Class 2024 comparison: https://car.autohome.com.cn/config/series/588-19453.html — 2024 C 200 L / C 260 L variants.
+- AMG A 35 L exact 2024 page: https://car.autohome.com.cn/config/spec/62451.html — 2024 AMG A 35 L 4MATIC and facelift variant, gasoline + 48V mild hybrid, 2.0T / 225 kW, listing 2023.10 and 2024.03.
+
+These are initial family/configuration leads, not a completed catalog audit. Autohome series pages currently expose comparison tables but may show a live filter state of “no matching configurations”; individual exact configuration pages must be checked before any catalog row is added. No prices are to be re-audited in the technical chat audit.
+
+## Next audit sequence
+
+1. Reconcile 2022–2026 Beijing Benz domestic ICE/48V families: C-Class L, E-Class L, A-Class L, CLA L, GLA, GLB, GLC L, A 35 L and GLE L.
+2. Reconcile Beijing Benz electrified/PHEV families by year: EQA, EQB, EQE, EQE SUV, EQC (only years with actual local production), C-Class New Energy, E-Class New Energy, GLC New Energy, CLA New Energy and electric GLC/CLA.
+3. Reconcile Fujian Benz passenger MPVs: V-Class and VLE; assess passenger Vito trims separately and exclude commercial-only versions.
+4. Find and directly verify each exact Autohome individual configuration page and populated technical table. Do not insert rows from series-only comparison tables or search-index extracts.
+5. Save each audit batch here, then perform brand-wide reconciliation against Autohome's local-manufacturer directory.
+
+Status: **Mercedes-Benz audit in progress**. No catalog rows added in this start batch.
+
+---
+
 ## Land Rover — 2026 petrol / 48V mild-hybrid page follow-up — 2026-12-28 (batch 4)
 
 This pass continued the current imported petrol/48V families and checked exact Autohome configuration pages for the 2026 trim groups. No price fields were audited or changed.
