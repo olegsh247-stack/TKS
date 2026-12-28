@@ -2870,3 +2870,35 @@ The 350 L versions use the 1,999 cm³ M254 2.0T engine, 190 kW / 258 PS. The 450
 - Added 5 records, each with 22 columns.
 - All five (brand, model, modification) keys are unique; no existing GLE L records were present.
 - Only canonical catalog CSV and this audit status document were updated. GitHub Pages deployment remains separate.
+
+## Mercedes-Benz E-Class L — China-built model range — 2026-12-28
+
+Добавлены 17 записей по длиннобазному E-Class L Beijing Benz за модельные годы 2022–2026. В каталог включены только силовые/приводные варианты, влияющие на идентификацию: E 260 L, E 260 L 4MATIC, E 300 L и PHEV E 350 e L. Кузовные исполнения Sedan/Sport Sedan и пакеты оснащения не размножались, если не меняют двигатель, мощность или привод.
+
+### Проверенная линейка и параметры
+- 2022: E 260 L / E 260 L 4MATIC — 1,991 cm³, 145 kW / 197 PS; E 300 L — 1,991 cm³, 190 kW / 258 PS. E 350 e L PHEV — 1,991 cm³, ICE 155 kW / 211 PS, front motor 90 kW / 122 PS, system 235 kW, WLTC electric range 101 km. P30 estimate = 90 × 0.45 = 40.5 kW.
+- 2023: E 260 L / 4MATIC — 1,991 cm³, 145 kW / 197 PS; E 300 L — 1,991 cm³, 190 kW / 258 PS.
+- 2024: new-generation E 260 L / 4MATIC — 1,999 cm³, 150 kW / 204 PS; E 300 L — 1,999 cm³, 190 kW / 258 PS. E 350 e L PHEV — system 230 kW, front motor 95 kW / 129 PS, WLTC electric range 106 km; P30 estimate = 42.75 kW.
+- 2025: E 260 L / 4MATIC — 1,999 cm³, 150 kW / 204 PS; E 300 L — 1,999 cm³, 190 kW / 258 PS.
+- 2026: E 260 L — 1,999 cm³, 150 kW / 204 PS; E 260 L 4MATIC — same engine output; E 300 L — 1,999 cm³, 190 kW / 258 PS.
+
+### Sources
+- Beijing Benz is explicitly identified as manufacturer on Autohome's E-Class L series comparison pages: https://car.autohome.com.cn/config/series/197.html
+- Official Beijing Benz production portfolio includes E-Class: https://www.bbac.com.cn/EN/AboutEN/CorEn/default.html
+- Mercedes-Benz Group production network lists E-Class long-wheelbase as a Beijing Benz production model in 2025/2026: https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+- 2022 E-Class L lineup, prices and engine outputs: https://www.autohome.com.cn/news/202209/1261729.html
+- 2022 E 350 e L exact technical comparison: https://car.autohome.com.cn/config/spec/54368.html; official brochure: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/09/Mercedes-Benz-E-Class-L-phev.pdf
+- 2023 E-Class L lineup and prices: https://www.autohome.com.cn/news/202303/1281426.html; comparison: https://car.autohome.com.cn/config/series/197-18114.html
+- 2024 new generation launch and prices: https://www.autohome.com.cn/news/202312/1291555.html; 4MATIC and E 300 L updates: https://www.autohome.com.cn/news/202403/1293912.html; comparison: https://car.autohome.com.cn/config/series/197-19244.html
+- 2024 E 350 e L technical data, MSRP and 106 km WLTC range: https://car.autohome.com.cn/config/spec/68559.html
+- 2025 model-year update and prices: https://www.autohome.com.cn/news/202409/1300544.html; comparison: https://car.autohome.com.cn/config/series/197-21439.html
+- 2026 current range: Autohome comparison https://car.autohome.com.cn/config/series/197.html; exact E 260 L page https://car.autohome.com.cn/config/spec/79712.html; exact E 300 L page https://car.autohome.com.cn/config/spec/79677.html; current official Mercedes-Benz China E-Class L page https://www.mercedes-benz.com.cn/vehicles/sedan/e-class-l.html
+
+### Data limitations
+- For 48V MHEV E-Class variants, the sources identify the mild-hybrid architecture but do not provide a separately rated starter-generator power. Motor power and P30 remain unknown (—); no estimate is invented.
+- PHEV 2022/2024 electric motor power and range are sourced from model-specific parameter data; combined system output is separately recorded.
+- Model year and first listing month are kept distinct. No import-market E-Class records are included.
+
+### Validation
+- Added 17 unique E-Class L records, each with 22 columns.
+- Canonical CSV and this audit status document updated; no separate catalog or spreadsheet created. GitHub Pages deployment remains separate.
