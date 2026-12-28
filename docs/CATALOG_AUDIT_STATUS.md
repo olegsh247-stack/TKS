@@ -2997,3 +2997,42 @@ The 2027 260 L uses a 60 kWh battery; 300 L versions use 89 kWh. All six are sin
 - Mercedes-Benz total: 144 records (was 135).
 - CLA Electric: 9 records; CLA L hybrid records remain separate.
 - Only canonical catalog CSV and docs/CATALOG_AUDIT_STATUS.md updated. GitHub Pages deployment is separate.
+
+
+## Mercedes-Benz EQA — 2022–2024 catalog insertion — 2026-12-28
+
+Добавлены 5 конфигураций локально производимого Beijing Benz EQA за модельные годы 2022–2024:
+
+| Model year | Modification | MSRP (CNY) | Listing |
+|---|---|---:|---|
+| 2022 | EQA 300 4MATIC Launch Special Edition | 365,800 | Nov 2021 |
+| 2022 | EQA 260 | 321,800 | Apr 2022 |
+| 2023 | EQA 260 | 322,000 | Mar 2023 |
+| 2023 | EQA 260 Facelift | 322,000 | Sep 2023 |
+| 2024 | EQA 260 | 322,000 | Aug 2024 |
+
+### Technical data
+
+- All five are BEV, front-wheel drive or dual-motor AWD, with no ICE displacement.
+- EQA 260: front motor 140 kW / 190 PS, CLTC range 619 km, 73.5 kWh battery; TKS estimated electric power: 140 × 0.45 = 63 kW.
+- EQA 300 4MATIC Launch Special Edition: front motor 150 kW and rear motor 70 kW; the official 2021 brochure states system maximum output 168 kW and CLTC range 537 km. TKS estimated electric power uses the documented system output: 168 × 0.45 = 75.6 kW.
+- Source discrepancy recorded: Autohome's 2022 comparison page reports 220 kW as the sum of the two motor maxima, while the contemporaneous official Mercedes-Benz brochure specifies 168 kW system maximum output. The catalog uses the official system output for `system_power_kw` and the TKS estimate; individual front/rear motor maxima remain separately recorded.
+
+### Production and source evidence
+
+- Autohome classifies the EQA under **Beijing Benz**: https://car.autohome.com.cn/diandongche/series-6149-1-3-0-0-0-0-1.html
+- 2022 launch and prices: https://www.autohome.com.cn/news/202204/1244607.html
+- 2022 exact configuration comparison: https://car.autohome.com.cn/config/spec/50822.html and https://car.autohome.com.cn/config/spec/54245.html
+- 2023 launch and trim pricing: https://www.autohome.com.cn/news/202303/1281427.html
+- 2023 exact configuration comparison: https://car.autohome.com.cn/config/spec/62112.html
+- 2023 facelift listing: https://www.autohome.com.cn/spec/64893/
+- 2024 model listing: https://www.autohome.com.cn/spec/65913/
+- Official Mercedes-Benz China 2023 brochure, updated Dec 2023, EQA 260 technical data and MSRP: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/dec/EQA.pdf#page=19
+- Official Mercedes-Benz China 2024 brochure, updated Aug 2024, confirms EQA 260 140 kW, 619 km CLTC and 322,000 CNY MSRP: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/aug/Mercedes-Benz-EQA-SUV.pdf#page=15
+
+### Validation target
+
+- Added 5 rows, each with exactly 22 fields.
+- No duplicate `(brand, model, modification)` keys.
+- EQA family now represented for 2022–2024. No 2025 EQA listing was found in the Autohome model-family history; do not infer a 2025 model-year entry.
+- Canonical CSV and this audit document only; GitHub Pages deployment remains separate.
