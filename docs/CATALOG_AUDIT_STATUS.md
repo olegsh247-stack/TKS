@@ -2902,3 +2902,43 @@ The 350 L versions use the 1,999 cm³ M254 2.0T engine, 190 kW / 258 PS. The 450
 ### Validation
 - Added 17 unique E-Class L records, each with 22 columns.
 - Canonical CSV and this audit status document updated; no separate catalog or spreadsheet created. GitHub Pages deployment remains separate.
+
+
+## Mercedes-Benz AMG A 35 L — China-built range — 2026-12-28
+
+Добавлены шесть подтверждённых конфигураций локально производимого **AMG A 35 L 4MATIC** за модельные годы 2022–2025. Производитель Beijing Benz указан на страницах Autohome; 2025 launch report прямо подтверждает, что удлинённая версия A 35 L производится Beijing Benz.
+
+| Model year | Modification | MSRP (CNY) | Listing | Powertrain |
+|---|---|---:|---|---|
+| 2022 | AMG A 35 L 4MATIC | 395,100 | Dec 2021 | 2.0T gasoline |
+| 2023 | AMG A 35 L 4MATIC | 399,800 | Nov 2022 | 2.0T gasoline |
+| 2024 | AMG A 35 L 4MATIC | 409,400 | Oct 2023 | 2.0T + 48V MHEV |
+| 2024 facelift | AMG A 35 L 4MATIC | 411,300 | Mar 2024 | 2.0T + 48V MHEV |
+| 2025 | AMG A 35 L 4MATIC | 411,300 | Dec 2024 | 2.0T + 48V MHEV |
+| 2025 facelift | AMG A 35 L 4MATIC | 416,600 | May 2025 | 2.0T + 48V MHEV |
+
+### Technical data and source notes
+
+- All six use the 1,991 cm³ M260 2.0T engine, rated at 225 kW / 306 PS.
+- 2022 and 2023 versions are gasoline-only; 2024 and 2025 listings identify gasoline + 48V mild-hybrid architecture.
+- The retrieved exact 2024 spec pages do not publish a separate 48V starter-generator power rating; motor output and TKS 30-minute power are left unknown.
+- For the 2025 facelift, Autohome identifies the MHEV architecture and the May 2025 launch report specifies an additional 14 PS / 150 N·m from the 48V motor. The catalog records 14 PS as 10.3 kW and the TKS estimate as 10.3 × 0.45 = 4.64 kW. Combined system output is not separately stated.
+- The 2022 Autohome special-edition page did not provide a reliable price/parameter table in the retrieved source, so that separate edition was not added. The standard 2022 version is included.
+
+### Sources
+
+- Autohome 2022 exact configuration: https://car.autohome.com.cn/config/spec/55139.html
+- Autohome 2023 exact configuration: https://car.autohome.com.cn/config/spec/60672.html
+- Autohome 2024 comparison (original and facelift): https://car.autohome.com.cn/config/spec/62451.html ; https://car.autohome.com.cn/config/spec/67351.html
+- Autohome 2025 comparison (2025 and facelift, MSRP/listing dates): https://car.autohome.com.cn/config/spec/73108.html
+- Autohome 2025 facelift launch report, including 14 PS / 150 N·m 48V assist and Beijing Benz production: https://www.autohome.com.cn/news/202505/1306195.html
+- Mercedes-Benz China official 2023 AMG A 35 L brochure: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/oct/Mercedes-AMG-A-35-L-4MATIC.pdf
+- Mercedes-Benz Group Beijing production network (AMG A 35 L): https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+
+### Validation
+
+- Added 6 unique records, each with exactly 22 columns.
+- No duplicate (brand, model, modification) keys introduced.
+- Catalog total: 2375 data rows (was 2369).
+- Mercedes-Benz total: 135 records (was 129); A 35 L: 6 records.
+- Only the canonical catalog CSV and `docs/CATALOG_AUDIT_STATUS.md` were updated. GitHub Pages deployment is separate.
