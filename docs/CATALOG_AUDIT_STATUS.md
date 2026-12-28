@@ -1,3 +1,46 @@
+## Land Rover — PHEV family follow-up — 2026-12-28 (batch 3)
+
+This pass continued the 2022+ Land Rover family inventory and tested the exact Autohome individual configuration pages discovered for the previously omitted plug-in hybrid families. No price fields were audited or changed.
+
+### Exact PHEV pages found; direct-page verification remains blocked
+
+- **Range Rover Sport New Energy — P510e / P550e**
+  - 2023 P510e First Edition: https://car.autohome.com.cn/config/spec/57040.html . Search-index extraction exposes a populated parameter table: 3.0T / 2996 mL / 294 kW ICE, 375 kW system output, 100 km WLTC electric range, listing month 2022.10. The directly opened page does not expose the populated table.
+  - 2024 P550e Autobiography: https://car.autohome.com.cn/config/spec/65825.html . Search-index extraction exposes a populated table: 3.0T / 2996 mL / 294 kW ICE, 160 kW electric motor, 404.5 kW system output, 112 km WLTC electric range, listing month 2023.11. The directly opened page explicitly reports no matching configurations.
+  - 2025 P550e Autobiography: https://car.autohome.com.cn/config/spec/69148.html . Search-index extraction exposes electric motor and system values (160 kW motor; 404.5 kW system output; 112 km WLTC range); direct page explicitly reports no matching configurations.
+  - Result: exact trims and indexed technical values mapped, but none currently qualifies for insertion under the live populated individual-page rule.
+
+- **Range Rover New Energy — P440e**
+  - 2023 P440e Autobiography LWB: https://car.autohome.com.cn/config/spec/53950.html . Search-index extraction exposes 3.0T / 2996 mL / 323.5 kW ICE and 2022.09 listing month. Direct page explicitly reports no matching configurations; motor/system values are incomplete in the indexed extract.
+  - Result: pending; no row.
+
+- **Defender New Energy — 110 P400e**
+  - 2022 110 P400e: https://car.autohome.com.cn/config/spec/52966.html .
+  - 2023 110 P400e: https://car.autohome.com.cn/config/spec/55866.html .
+  - 2023 facelift 110 P400e SE: https://car.autohome.com.cn/config/spec/58547.html .
+  - Search-index extracts expose 2.0T / 1997 mL / 221 kW ICE, 297 kW system output, 143 PS motor and 51 km NEDC electric range; 2023 series comparison identifies both standard and facelift SE trims with listing months 2022.03 and 2022.08. Direct individual pages do not currently expose the populated parameter table (and the 2023 pages show no matching configurations).
+  - Result: trim inventory expanded to three exact pages; pending for catalog entry.
+
+- **Range Rover Evoque L New Energy — P300e**
+  - 2022 P300e: https://car.autohome.com.cn/config/spec/56133.html .
+  - 2023 P300e: https://car.autohome.com.cn/config/spec/61838.html .
+  - Search-index extract for 2023 exposes 1.5T / 1498 mL / 147 kW ICE, 109 PS electric motor, 227 kW system output and 52 km WLTC range; listing month 2023.03. Direct pages do not expose the populated parameter table. The 2022 exact page likewise remains unverified from its live table.
+  - Result: both 2022 and 2023 individual pages mapped; pending.
+
+- **Discovery Sport New Energy — P300e**
+  - 2023 exact page: https://car.autohome.com.cn/config/spec/62168.html . It identifies the 1.5T P300e trim but the live page reports no matching configurations.
+  - 2024 model-year series comparison: https://car.autohome.com.cn/config/series/5828-19482.html . Search-index extraction shows 2024 1.5T P300e, listed 2023.07, with 53 km WLTC range, 227 kW system output, 1.5T 200 PS engine and 109 PS electric motor. This is a series page, not an exact individual configuration page; the individual ID is still unresolved.
+  - Result: 2024 family confirmed but no eligible exact individual page; no row.
+
+### Batch 3 conclusion
+- This pass found and mapped the missing PHEV families and exact pages, but the live Autohome pages continue to suppress the populated tables. Search-indexed tables are evidence for candidate identity and technical values only; they do not meet the strict publication rule.
+- No Land Rover rows were added to `frontend/public/catalog/vehicles.csv`.
+- Continue with the unresolved petrol/48V mild-hybrid individual trims and complete the brand-wide model-year reconciliation. Land Rover remains **in progress**; do not start Mercedes-Benz.
+
+Sources are the exact Autohome links recorded above; direct-page checks were performed on 2026-12-28.
+
+---
+
 # TKS Catalog Audit Status
 
 ## Land Rover — follow-up source audit — 2026-12-28 (batch 2)
