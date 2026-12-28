@@ -2844,3 +2844,29 @@ The catalog stores 22 kW electric motor peak output and 9.9 kW TKS estimate (22 
 - Added 2 unique records, 22 columns each.
 - Canonical CSV and audit document only; no Pages deployment performed.
 
+
+## Mercedes-Benz GLE L — 2027 China-built range insertion — 2026-12-28
+
+Добавлены пять модификаций локально производимого Mercedes-Benz GLE L. Производство подтверждено официальным сообщением Beijing Benz: автомобиль сошёл с конвейера завода BBAC Shunyi 2026-08-31. Публичный запуск состоялся 2026-09-16; каталог фиксирует месяц выхода на рынок как Sep 2026, отдельно от модельного года 2027.
+
+| Modification | MSRP CNY | Powertrain | Engine | ICE output |
+|---|---:|---|---|---:|
+| 2027 2.0T GLE 350 L 4MATIC Hoya Edition MHEV | 599,800 | MHEV | 2.0L / 1,999 cm³ | 190 kW / 258 PS |
+| 2027 2.0T GLE 350 L 4MATIC Huiyin Edition MHEV | 633,800 | MHEV | 2.0L / 1,999 cm³ | 190 kW / 258 PS |
+| 2027 3.0T GLE 450 L 4MATIC Liujin Edition MHEV | 716,800 | MHEV | 3.0L | 280 kW / 381 PS |
+| 2027 3.0T GLE 450 L 4MATIC 140th Anniversary Edition MHEV | 726,800 | MHEV | 3.0L | 280 kW / 381 PS |
+| 2027 3.0T GLE 450 L 4MATIC Xingbo Edition MHEV | 767,800 | MHEV | 3.0L | 280 kW / 381 PS |
+
+### Sources and scope
+- Beijing Benz official production announcement, BBAC Shunyi plant, 2026-08-31: https://www.bbac.com.cn/Mobile/EN/NewsEN/CNewsEN/3591.html
+- Autohome launch report (2026-09-16), five variants and exact MSRP: https://www.autohome.com.cn/news/202609/1317208.html
+- Autohome five-variant parameter comparison: https://car.autohome.com.cn/config/spec/75987.html
+- Autohome exact 2027 GLE 350 L Hoya listing: https://www.autohome.com.cn/spec/78944
+- Mercedes-Benz China official GLE L model page: https://www.mercedes-benz.com.cn/vehicles/suv/gle-l.html
+
+The 350 L versions use the 1,999 cm³ M254 2.0T engine, 190 kW / 258 PS. The 450 L versions use the 3.0T inline-six, 280 kW / 381 PS. Available sources identify gasoline + 48V mild-hybrid architecture; the separate 48V starter-generator power rating is not established, so front/rear motor output, system power and P30 estimate remain unknown (—). The 3.0L engine displacement is recorded at the published rounded level; exact cm³ is not inferred. Equipment-only editions remain separate catalog records to preserve the full published five-trim range.
+
+### Validation
+- Added 5 records, each with 22 columns.
+- All five (brand, model, modification) keys are unique; no existing GLE L records were present.
+- Only canonical catalog CSV and this audit status document were updated. GitHub Pages deployment remains separate.
