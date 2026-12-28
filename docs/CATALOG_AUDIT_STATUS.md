@@ -2478,3 +2478,23 @@ Both use a 1,999 cm³ M254 engine and single front electric motor. TKS estimated
 ### Next
 The remaining C-Class L gap is the 2025 PHEV specification refresh (250 kW system / 126 km WLTC), for which the exact electric-motor output and final trim-specific source fields must be confirmed before insertion. Then continue to GLC L.
 
+## Mercedes-Benz — C-Class L 2025 PHEV refresh — 2026-12-28
+
+Added the 2025 C 350 e L PHEV facelift record:
+
+| MSRP | Listing date | ICE | Motor | System power | WLTC EV range |
+|---:|---|---:|---:|---:|---:|
+| 410,600 CNY | Feb 2025 | 150 kW / 204 PS | 95 kW / 129 PS | 250 kW | 126 km |
+
+Engine displacement: 1,999 cm³. Single front motor. TKS estimated electric 30-minute power: 95 × 0.45 = 42.75 kW.
+
+Sources:
+- Autohome exact 2025 facelift configuration: https://car.autohome.com.cn/config/spec/71974.html
+- Detailed 2025 parameters, including 95 kW electric motor, 150 kW ICE, 250 kW system and 126 km WLTC: https://www.dongchedi.com/auto/params-carIds-245639
+- 2025 model comparison: https://data.carnewschina.com/database/mercedes-benz/mercedes-benz-c-class-phev/2025/params
+- Mercedes-Benz official 2025 C-Class brochure, confirming 250 kW system output, 1,999 cm³ and 126 km WLTC: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/Mercedes-Benz-C-Class.pdf#page=23
+
+Validation: one row added, 22 columns, no duplicate key. Catalog total: 2,260 rows; Mercedes-Benz: 20 rows (3 E-Class L + 17 C-Class L).
+
+C-Class L ICE/48V range 2022–2026 and PHEV 2023–2025 are now represented. Next family: GLC L (ICE/48V first, then GLC New Energy / PHEV or BEV versions by year).
+
