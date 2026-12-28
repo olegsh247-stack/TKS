@@ -2418,3 +2418,35 @@ All are Beijing Benz gasoline + 48V mild-hybrid sedans with 1,496 cm³ engines a
 ### Next
 Continue with 2022–2023 C-Class L and the C 350 e L PHEV variants, retaining separate exact engine and electric-drive data. Then proceed to GLC L.
 
+## Mercedes-Benz — C-Class L 2022–2023 ICE / 48V batch — 2026-12-28
+
+### Added records
+Added four early-generation Beijing Benz C-Class L records:
+
+| Modification | MSRP (CNY) | Listing date | ICE |
+|---|---:|---|---|
+| 2022 1.5T C 200 L Sport | 325,200 | Feb 2022 | 125 kW / 170 PS |
+| 2022 1.5T C 260 L Sedan | 351,200 | Feb 2022 | 150 kW / 204 PS |
+| 2023 1.5T C 200 L Sport | 331,500 | Sep 2022 | 125 kW / 170 PS |
+| 2023 1.5T C 260 L Sedan | 353,500 | Sep 2022 | 150 kW / 204 PS |
+
+All four are gasoline + 48V mild-hybrid sedans with 1,496 cm³ engines. ISG electric assist: 15 kW / 20 PS. TKS estimated electric 30-minute power: 6.75 kW. The 2022 / 2023 Autohome spec comparison and the 2022 launch report provide exact trim, MSRP and listing-date evidence.
+
+### Sources
+- Autohome 2022 C-Class L individual spec / full comparison: https://car.autohome.com.cn/config/spec/52394.html
+- Autohome 2023 C 200 L individual spec / comparison: https://car.autohome.com.cn/config/spec/58328.html
+- Autohome 2023 C 260 L individual spec: https://car.autohome.com.cn/config/spec/58329.html
+- Autohome 2022 updated C-Class launch and MSRP: https://www.autohome.com.cn/news/202209/1263375.html
+- Autohome 2023 C-Class model-year comparison with listing dates: https://car.autohome.com.cn/config/spec/62115.html
+- Mercedes-Benz official 2023 C-Class L brochure, 1,496 cm³ and 125/150 kW: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/jul/Mercedes-Benz-C-Class-L.pdf#page=10
+- M254 48V ISG 15 kW / 200 Nm: https://auto.news18a.com/news/storys_156946.html
+
+### Validation
+- Added 4 rows; all have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total after this batch: 2,257 data rows.
+- Mercedes-Benz total: 17 rows (3 E-Class L + 14 C-Class L).
+
+### Next
+The 2022–2026 ICE / 48V C-Class L range is now represented in the catalog. Next, add the C 350 e L PHEV variants only after verifying exact year-specific engine power, motor power, system power, displacement, electric range, MSRP and listing date. Then move to GLC L.
+
