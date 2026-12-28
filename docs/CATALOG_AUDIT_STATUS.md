@@ -2279,3 +2279,29 @@ This batch distinguishes indexed/search-rendered configuration data from what th
 - PHEV model families requiring further evidence are now tied to exact pages or an explicit unresolved individual-page ID: Range Rover Sport, Range Rover, Defender, Discovery Sport, and Range Rover Evoque L.
 - Autohome search-index extracts can help identify exact trims and expected technical values, but they do not override the direct-page rule. No PHEV row is inserted in this batch.
 - Next work: continue the full Land Rover family reconciliation (including domestic ICE families and all import families in scope), resolve remaining individual-page IDs, then re-check the catalog against the complete series inventory. Mercedes-Benz remains blocked until Land Rover reconciliation is complete.
+
+
+## Mercedes-Benz — E-Class / E-Class New Energy first audit batch — 2026-12-28
+
+### Family inventory and scope
+- Autohome's Beijing Benz manufacturer directory lists **奔驰E级** and **奔驰E级新能源** under Beijing Benz, separately from imported E-Class. Both are in the China-local audit scope.
+- Current Autohome price/model directory lists Beijing Benz E-Class with 12 current model configurations and E-Class New Energy with 15 historical/current catalog entries. These are model-family counts, not confirmed catalog-row counts.
+- The supplied current model summary (E-Class, 2.0T/automatic) is a discovery lead only. It does not identify individual trim names, displacement, power or exact listing dates and cannot be used as catalog data.
+
+### E-Class (ICE / 48V)
+- 2026 series comparison: https://car.autohome.com.cn/config/series/197.html — lists 12 E 260 L / E 300 L variants, gasoline + 48V mild hybrid, 2.0T, with listing dates from 2026.04 to 2026.12 and engine power values 150 or 190 kW.
+- Exact configuration candidate: https://car.autohome.com.cn/config/spec/76680.html (2026 facelift E 300 L Fashion Sport). Search-index extraction exposes the populated comparison table and listing dates / engine outputs for the 2026 family. Direct open through the page reader fails with an internal error; the table is not live-verifiable in this pass.
+- Earlier E-Class L years 2022–2025 remain to be reconciled against exact individual configuration pages. The previously known 2024/2025 series pages are discovery references only, not admission evidence.
+
+### E-Class New Energy (PHEV)
+- 2022 E 350 e L — exact pages identified: https://car.autohome.com.cn/config/spec/54368.html, https://car.autohome.com.cn/config/spec/57630.html and https://car.autohome.com.cn/config/spec/56293.html. Search-index extracts identify 2.0T PHEV, 1,991 mL, ICE 155 kW / 211 PS, electric motor 122 PS, combined maximum output 235 kW, WLTC electric range 101 km for the later 2022 variants; earlier 2021.11/2021.12 versions also appear in the comparison, so retain only configurations whose own listing date is within the 2022+ scope.
+- 2023 E 350 e L — exact page https://car.autohome.com.cn/config/spec/59261.html. Indexed table identifies 2.0T PHEV, 1,991 mL, ICE 155 kW / 211 PS, electric motor 122 PS, 235 kW combined maximum output and 101 km WLTC electric range; listing 2022.09.
+- 2024 E 350 e L — exact page https://car.autohome.com.cn/config/spec/68559.html. Indexed table identifies 2.0T PHEV, 1,999 mL, ICE 150 kW / 204 PS, electric motor 129 PS, 230 kW combined maximum output and 106 km WLTC electric range; listing 2024.06.
+- Direct open of the 2024 exact page returns only the trim heading/filter and “无符合条件车型” (no matching configurations), not the populated table. The 2022/2023 exact pages are also not yet verified with a populated live table in this pass.
+
+### Batch conclusion
+- E-Class and E-Class New Energy are confirmed Beijing Benz families and mapped to exact Autohome candidate pages.
+- No Mercedes-Benz catalog rows added: available exact-page technical tables are search-index extracts, while direct individual-page retrieval either fails or suppresses the populated table. Series pages and the user-provided model summary are not substitutes for the required exact live configuration table.
+- Do not re-audit prices. Continue with GLC next, then the remaining Beijing Benz families from the supplied directory. Catalog remains unchanged.
+
+Sources: Autohome Beijing Benz directory https://car.autohome.com.cn/AsLeftMenu/As_LeftListNew.ashx?brandId=36+&fctId=152+&seriesId=0&typeId=1+ ; current model listing https://www.autohome.com.cn/price/bc/brandid_36 ; exact Autohome configuration pages linked above.
