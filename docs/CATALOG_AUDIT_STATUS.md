@@ -2558,3 +2558,19 @@ The November 2026 Autohome launch report and individual Autohome spec pages call
 ### Next
 Continue GLC L with the 2026 model-year ICE/48V versions and earlier 2024/2023 families; separately identify and add GLC 350 e L PHEV and the 2026 battery-electric GLC L as distinct powertrains.
 
+## Mercedes-Benz GLC — 2026 facelift ICE/48V batch — 2026-12-28
+
+Добавлены 6 точных конфигураций обновлённого GLC L (Autohome указывает дату выхода 2026-04-08):
+
+| Modification | MSRP (CNY) | Engine | Autohome spec |
+|---|---:|---:|---|
+| 2026 GLC 260 L 4MATIC Classic 5-seat Facelift | 351,800 | 2.0T, 150 kW / 204 PS | [77201](https://car.autohome.com.cn/config/spec/77201.html) |
+| 2026 GLC 260 L 4MATIC Dynamic 5-seat Facelift | 376,800 | 2.0T, 150 kW / 204 PS | [77202](https://car.autohome.com.cn/config/spec/77202.html) |
+| 2026 GLC 260 L 4MATIC Luxury 5-seat Facelift | 399,800 | 2.0T, 150 kW / 204 PS | [77203](https://car.autohome.com.cn/config/spec/77203.html) |
+| 2026 GLC 300 L 4MATIC Dynamic 5-seat Facelift | 421,800 | 2.0T, 190 kW / 258 PS | [77204](https://car.autohome.com.cn/config/spec/77204.html) |
+| 2026 GLC 300 L 4MATIC Dynamic 7-seat Facelift | 426,800 | 2.0T, 190 kW / 258 PS | [77205](https://car.autohome.com.cn/config/spec/77205.html) |
+| 2026 GLC 300 L 4MATIC Luxury 5-seat Facelift | 462,800 | 2.0T, 190 kW / 258 PS | [77206](https://car.autohome.com.cn/config/spec/77206.html) |
+
+Общие параметры: 1,999 см³; бензин + 48V MHEV; ISG 17 kW / 23 PS; power_30min_kw по принятой в каталоге оценке 17 × 0.45 = 7.65 kW. Для 260 L двигатель 150 kW, для 300 L — 190 kW. Источники: Autohome series/spec comparison (MSRP, дата листинга, объём, двигатель, тип энергии) и разбор Autohome M254/ISG (17 kW / 200 Nm): https://chejiahao.m.autohome.com.cn/info/12726023?from=m .
+
+Проверки: 22 поля на запись; дубли ключа (brand, model, modification) отсутствуют.
