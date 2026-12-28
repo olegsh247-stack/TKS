@@ -2655,3 +2655,46 @@ All: 1,999 cm³, 150/190 kW, 48V MHEV with 17 kW ISG. MSRP and eight-trim lineup
 These are the previous-generation M264 gasoline-only vehicles: 1,991 cm³; 145 kW/197 PS (260) or 190 kW/258 PS (300); no 48V electric-assist fields. March 2022 price update and July 2022 Collector Edition corroborated by contemporaneous reporting and the official 2022 Mercedes brochure. The 300 L Luxury uses the series comparison page because a standalone spec URL was not recovered in this pass.
 
 Проверки: каждая новая строка содержит 22 поля; ключи (brand, model, modification) уникальны. Два источниковых ограничения явно отмечены: 2023 GLC 300 L Luxury 5-seat и индивидуальная страница 2022 GLC 300 L Luxury.
+
+ 
+## Mercedes-Benz GLC — 2023 facelift and 2024 May update — 2026-12-28
+
+Добавлены 12 отдельных конфигураций GLC L: восемь версий рестайлинга 2023 модельного года (листинг September 2023) и четыре версии обновления 2024 модельного года (листинг May 2024). Они не заменяют и не дублируют дорестайлинговые записи: в поле modification добавлен суффикс Facelift.
+
+### 2023 model year facelift — 8 trims
+
+| Modification | MSRP (CNY) | Autohome spec |
+|---|---:|---|
+| GLC 260 L 4MATIC Dynamic 5-seat | 427,800 | [64883](https://car.autohome.com.cn/config/spec/64883.html) |
+| GLC 260 L 4MATIC Dynamic 7-seat | 438,000 | [64884](https://car.autohome.com.cn/config/spec/64884.html) |
+| GLC 260 L 4MATIC Luxury 5-seat | 455,300 | [64885](https://car.autohome.com.cn/config/spec/64885.html) |
+| GLC 260 L 4MATIC Luxury 7-seat | 465,500 | [64886](https://car.autohome.com.cn/config/spec/64886.html) |
+| GLC 300 L 4MATIC Dynamic 5-seat | 479,300 | [64887](https://car.autohome.com.cn/config/spec/64887.html) |
+| GLC 300 L 4MATIC Dynamic 7-seat | 485,300 | [64888](https://car.autohome.com.cn/config/spec/64888.html) |
+| GLC 300 L 4MATIC Luxury 5-seat | 525,300 | [64889](https://car.autohome.com.cn/config/spec/64889.html) |
+| GLC 300 L 4MATIC Luxury 7-seat | 531,300 | [64890](https://car.autohome.com.cn/config/spec/64890.html) |
+
+### 2024 model year May update — 4 trims
+
+| Modification | MSRP (CNY) | Autohome spec |
+|---|---:|---|
+| GLC 260 L 4MATIC Luxury 5-seat | 453,500 | [68180](https://car.autohome.com.cn/config/spec/68180.html) |
+| GLC 260 L 4MATIC Luxury 7-seat | 463,700 | [68181](https://car.autohome.com.cn/config/spec/68181.html) |
+| GLC 300 L 4MATIC Dynamic 5-seat | 477,500 | [68182](https://car.autohome.com.cn/config/spec/68182.html) |
+| GLC 300 L 4MATIC Dynamic 7-seat | 483,500 | [68183](https://car.autohome.com.cn/config/spec/68183.html) |
+
+All 12: 1,999 cm³ M254 2.0T, gasoline + 48V mild hybrid, 150 kW / 204 PS for GLC 260 and 190 kW / 258 PS for GLC 300. ISG assist 17 kW / 23 PS; catalog estimate for 30-minute electric power: 17 × 0.45 = 7.65 kW.
+
+### Sources and cross-checks
+- Autohome 2023 facelift configuration comparison, including all eight September 2023 trims, MSRP and engine power: https://car.autohome.com.cn/config/spec/64884.html
+- Autohome exact spec pages for 2023 facelift: https://car.autohome.com.cn/config/spec/64883.html through https://car.autohome.com.cn/config/spec/64890.html
+- Autohome 2024 updated configuration comparison, listing date 2024-05-07, all four updated trims and revised MSRP: https://car.autohome.com.cn/config/spec/67146.html
+- Autohome May 7, 2024 launch report confirms the four revised trims and the price range: https://chejiahao.m.autohome.com.cn/pingan/chejiahao/detailinfo/15167887
+- Autohome exact spec pages for 2024 update: https://car.autohome.com.cn/config/spec/68180.html through https://car.autohome.com.cn/config/spec/68183.html
+
+### Validation
+- Added 12 rows; every row has exactly 22 fields.
+- No duplicate (brand, model, modification) keys.
+- Catalog total after this batch: 2314 data rows.
+- Mercedes-Benz total: 73; GLC total: 54.
+- These changes update the canonical GitHub CSV and audit file only; the Pages site has not been redeployed.
