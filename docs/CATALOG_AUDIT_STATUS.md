@@ -2026,3 +2026,34 @@ Autohome's 2024 series comparison lists six trims (three Sportback and three Cou
 - No Audi RS rows were added or modified in this pass.
 - The catalog remains at 2,240 data rows and 22 columns, with zero malformed rows and zero duplicate brand/model/modification keys.
 - Audi remains at 174 rows. Pending RS variants are retained as explicit source-access blockers rather than filled from series-only data.
+
+
+## Land Rover — follow-up source audit — 2026-12-28 (batch 3)
+
+### Range Rover Sport (揽胜运动), 2026 — 400PS AB
+- Rechecked the exact individual configuration page: https://car.autohome.com.cn/config/spec/77015.html
+- The page identifies the exact 2026 400PS AB trim but explicitly returns “无符合条件车型，请重新筛选” and contains no populated technical configuration table. The separate vehicle-detail page (77015) does confirm the 3.0T / 2,996 mL / 294 kW / 400 PS / petrol + 48V mild-hybrid specification, but it is not a populated configuration table.
+- Result: remains pending; no catalog row added.
+
+### Range Rover Velar (揽胜星脉), 2026 — 250PS AB
+- Search-indexed content for the exact individual configuration URL https://www.autohome.com.cn/config/spec/73254.html exposes a populated comparison table headed “2026款 250PS AB参数配置表”, with four trims. It includes the target 250PS AB and the other three 2026 trims.
+- Indexed technical values for 250PS AB: 2.0T, 1,997 mL, 184 kW / 250 PS, gasoline, listing date 2025-06-03, MSRP 688,000 CNY; body type is five-door, five-seat SUV. The same comparison identifies the 400PS AB as 3.0T / 2,996 mL / 294 kW / 400 PS and petrol + 48V mild hybrid.
+- The live page extraction still strips the table (the opened URL returns only the site shell), while the search index retains the full table. This is stronger evidence than the prior series-only result, but direct live retrieval of the table is still unavailable in this pass. Keep the row pending under the strict live individual-page verification rule; do not infer LiDAR absence from the incomplete live extraction.
+- Result: no catalog row added.
+- Sources: https://www.autohome.com.cn/config/spec/73254.html ; https://www.autohome.com.cn/spec/73254/
+
+### Range Rover Evoque L (揽胜极光 L), 2026 — SE / HSE
+- Exact individual configuration page https://car.autohome.com.cn/config/spec/75264.html is indexed with a populated comparison table for 2026 Evoque L HSE and SE. Indexed values: 2.0T, 1,997 mL, 183 kW / 249 PS, petrol + 48V mild hybrid, listing month 2025.10; MSRP 475,800 CNY (HSE) and 429,800 CNY (SE).
+- The exact SE page https://car.autohome.com.cn/config/spec/75263.html explicitly returns “无符合条件车型”. The HSE page cannot currently be opened through the live page reader; only the indexed comparison content is available. Therefore neither trim is added pending direct verification of the individual populated table and the remaining required fields.
+- Result: no catalog rows added.
+- Sources: https://car.autohome.com.cn/config/spec/75264.html ; https://car.autohome.com.cn/config/spec/75263.html
+
+### Discovery Sport (发现运动)
+- The current Autohome maintenance/model listing shows 2025 trims (249PS Performance Technology, Exploration Special, 35th Anniversary) and older model years, but no 2026 Discovery Sport trim set. The 2024 individual page 63521 has a populated comparison table for two 2.0T 249PS mild-hybrid trims; this is historical model-year coverage, not a new 2026 offering.
+- The 2025 exact individual page checked in the prior pass (68602) still reports no matching vehicles. No new qualifying 2025 individual configuration page was found in this pass.
+- Result: no catalog rows added; 2025 trim coverage remains incomplete and 2026 availability is not confirmed.
+- Sources: https://car.autohome.com.cn/config/spec/63521.html ; https://car.autohome.com.cn/config/spec/68602.html ; https://car.autohome.com.cn/mtn/series/5536
+
+### Validation
+- This pass added source findings only; no vehicle rows were added or modified.
+- The catalog remains at 2,240 data rows and 22 columns, with zero Land Rover rows. The previously recorded CSV validation remains unchanged; revalidation is required after any future catalog edit.
