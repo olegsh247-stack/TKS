@@ -2498,3 +2498,31 @@ Validation: one row added, 22 columns, no duplicate key. Catalog total: 2,260 ro
 
 C-Class L ICE/48V range 2022–2026 and PHEV 2023–2025 are now represented. Next family: GLC L (ICE/48V first, then GLC New Energy / PHEV or BEV versions by year).
 
+## Mercedes-Benz — GLC L 2025 ICE / 48V first batch — 2026-12-28
+
+### Added records
+Added two Beijing Benz long-wheelbase GLC L configurations:
+
+| Modification | MSRP (CNY) | Listing date | ICE |
+|---|---:|---|---:|
+| 2025 2.0T GLC 260 L 4MATIC Dynamic 5-seat | 427,800 | Mar 2025 | 150 kW / 204 PS |
+| 2025 2.0T GLC 300 L 4MATIC Dynamic 5-seat | 479,300 | Mar 2025 | 190 kW / 258 PS |
+
+Both use the 1,999 cm³ M254 engine, 48V mild-hybrid system and 4MATIC all-wheel drive. The GLC ISG electric assist is 17 kW / 23 PS; TKS estimated electric 30-minute power is 17 × 0.45 = 7.65 kW. Combined system power is not populated because no confirmed combined rating was identified for these ICE/48V trims.
+
+### Sources
+- Autohome exact 2025 updated GLC L configuration comparison, including both power outputs, listing dates and guide prices: https://car.autohome.com.cn/config/spec/72170.html
+- Mercedes-Benz official 2025 GLC L brochure, engine, displacement and MSRP table: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/june/Mercedes-Benz-GLC-L-SUV.pdf#page=25
+- Detailed GLC 300 L 48V / 254 920 engine data: https://www.dongchedi.com/auto/params-carIds-246162
+- Mercedes-Benz GLC 48V mild-hybrid technical listing, ISG 17 kW / 23 PS: https://dam.oneweb.mercedes-benz.com/api/public/content/belgium-passengercars-pricelist-2026-may-prijslijst_glc-suv.pdf#page=23
+- 2025 GLC L facelift launch context and engine outputs: https://www.ithome.com/0/837/545.htm
+
+### Validation
+- Added 2 rows; all have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total after this batch: 2,262 data rows.
+- Mercedes-Benz total: 22 rows (3 E-Class L + 17 C-Class L + 2 GLC L).
+
+### Next
+Continue with 2027 model-year GLC L facelift (four current trims), then fill 2026 and earlier model years, plus the separate GLC 350 e L PHEV and 2026 battery-electric GLC family.
+
