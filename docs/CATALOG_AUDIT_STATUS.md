@@ -2057,3 +2057,49 @@ Autohome's 2024 series comparison lists six trims (three Sportback and three Cou
 ### Validation
 - This pass added source findings only; no vehicle rows were added or modified.
 - The catalog remains at 2,240 data rows and 22 columns, with zero Land Rover rows. The previously recorded CSV validation remains unchanged; revalidation is required after any future catalog edit.
+
+
+## Land Rover — completeness review — 2026-12-28
+
+### Scope result: NOT COMPLETE — do not move to Mercedes-Benz yet
+
+A broader review of Autohome's Land Rover brand directory and Chery Jaguar Land Rover's official model lineup shows that the earlier seven-family audit list was not a complete model-family inventory. The brand directory reports 23 historical model series in total; the current import segment surfaces five primary series, while the Chery Jaguar Land Rover section includes discontinued domestic families and their PHEV derivatives.
+
+### Model-family coverage matrix
+
+| Family / series | Market origin / status | Audit status |
+|---|---|---|
+| Range Rover (揽胜) | Import; 2026 lineup | 2026 trim list mapped; individual-page tables inconsistently available; pending |
+| Defender (路虎卫士) | Import; 2026 lineup | 13-trim series mapped; exact individual pages mostly return no matching configurations; pending |
+| Range Rover Sport (揽胜运动) | Import; 2026 lineup | Four 2026 trims mapped; series comparison detailed, dedicated AB/SV pages incomplete; pending |
+| Range Rover Velar (揽胜星脉) | Import; 2026 lineup | Four trims mapped; individual pages do not expose populated tables; pending |
+| Discovery (发现) | Import; 2026 lineup | Three trims mapped; exact individual pages incomplete; pending |
+| Range Rover Evoque L (揽胜极光L) | Chery Jaguar Land Rover; domestically produced, production ended 2026-03-31 | 2026 SE/HSE mapped; exact live individual table not available; historical model-year coverage still needs closing |
+| Discovery Sport (发现运动) | Chery Jaguar Land Rover; domestically produced, discontinued before 2026 | 2025/2024 and earlier trim coverage incomplete; 2026 offering not confirmed |
+| Range Rover Evoque New Energy (揽胜极光新能源) | Chery Jaguar Land Rover; PHEV derivative, discontinued | Missed by the initial family list. 2024 P300e exact individual page 67355 has an indexed populated table: 1.5T / 1,498 mL / 147 kW ICE, 80 kW rear motor, 227 kW system output, 56 km WLTC EV range, listed 2024.04. Direct live-page table retrieval remains to be checked. Earlier 2022/2023 variants also exist and need coverage review. |
+| Discovery Sport New Energy (发现运动新能源) | Chery Jaguar Land Rover; PHEV derivative, discontinued | Missed by the initial family list. 2024 1.5T P300e confirmed in Autohome series and vehicle listings; exact 2024 individual spec page not yet identified. 2021–2023 individual variants also exist and need review. |
+| Range Rover Sport New Energy (揽胜运动新能源) | Import; PHEV derivative | Missed by the initial family list. Autohome lists 2023 P510e First Edition, 2024 and 2025 P550e. Exact individual configuration pages and technical tables still need identification. |
+| Range Rover New Energy (揽胜新能源) | Import; PHEV derivative | Autohome's new-energy directory lists 2023 P440e and older P400e variants; assess the 2022+ scope and identify exact individual pages. |
+| Defender New Energy (路虎卫士新能源) | Import; PHEV derivative | Autohome's new-energy directory lists 2022/2023 110 P400e variants; assess the 2022+ scope and identify exact individual pages. |
+
+### Important production-status correction
+- Chery Jaguar Land Rover's official site currently presents Range Rover Evoque L and Discovery Sport as its Land Rover model families: https://www.cheryjaguarlandrover.com/
+- Autohome's Land Rover brand directory lists the domestic Chery Jaguar Land Rover families as Range Rover Evoque, Discovery Sport, Discovery Sport New Energy and Range Rover Evoque New Energy (plus the older discontinued Discovery Freelander).
+- Public reporting states that Discovery Sport and the other locally assembled models were discontinued in stages, and the last domestically produced Range Rover Evoque L left the Changshu plant on 2026-03-31. Therefore do not treat 2026 trim listings or unsold stock as proof of ongoing domestic production.
+- The newly announced Freelander marque is a separate brand/project, not a Land Rover model row; keep it outside this Land Rover audit unless the catalog scope is explicitly expanded.
+
+### Evidence links
+- Autohome Land Rover directory (brand-wide series index): https://www.autohome.com.cn/cars/brand-49-x-x-x-x-1.html
+- Chery Jaguar Land Rover official model lineup: https://www.cheryjaguarlandrover.com/
+- Chery Jaguar Land Rover official history: https://www.cheryjaguarlandrover.com/develop/
+- Range Rover Evoque PHEV 2024 exact configuration page: https://car.autohome.com.cn/config/spec/67355.html
+- Range Rover Evoque PHEV 2022/2023 model listings: https://car.autohome.com.cn/diandongche/series-6362.html
+- Discovery Sport PHEV 2024 series comparison: https://car.autohome.com.cn/config/series/5828-19482.html
+- Discovery Sport PHEV 2023 exact configuration page: https://car.autohome.com.cn/config/spec/62168.html
+- Range Rover Sport PHEV series listing: https://car.autohome.com.cn/diandongche/series-<series-id-to-resolve>.html
+- Land Rover domestic production end report: https://finance.sina.com.cn/jjxw/2026-07-13/doc-inihsist7412799.shtml
+
+### Catalog status
+- Canonical CSV remains unchanged: 2,240 data rows, 22 columns, 0 Land Rover rows.
+- No rows were added from series-level pages, incomplete live pages, or search-index-only technical data.
+- The Land Rover brand-wide audit is not closed. Required next work: resolve PHEV model families (including individual page IDs), complete domestic Evoque L / Discovery Sport model-year coverage, then finish exact-page evidence for imported families.
