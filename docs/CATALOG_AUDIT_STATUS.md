@@ -2386,3 +2386,35 @@ The initial launch report carried the earlier launch price figures (C 200 L 338,
 ### Next
 Continue with C-Class L earlier model years and the C 350 e L PHEV only when exact year-specific trim, engine, motor, system power, electric range and listing date are corroborated. Then proceed to GLC L.
 
+## Mercedes-Benz — C-Class L 2024–2025 ICE / 48V batch — 2026-12-28
+
+### Added records
+Added four year-specific C-Class L records:
+
+| Modification | MSRP (CNY) | Listing date | ICE |
+|---|---:|---|---|
+| 2024 1.5T C 200 L Sport | 334,800 | Sep 2024 | 125 kW / 170 PS |
+| 2024 1.5T C 260 L Sedan | 355,200 | Sep 2024 | 150 kW / 204 PS |
+| 2025 1.5T C 200 L Sport | 334,800 | Feb 2025 | 125 kW / 170 PS |
+| 2025 1.5T C 260 L Sedan | 356,800 | Feb 2025 | 150 kW / 204 PS |
+
+All are Beijing Benz gasoline + 48V mild-hybrid sedans with 1,496 cm³ engines and 15 kW / 20 PS ISG assist. TKS catalog estimate: 15 × 0.45 = 6.75 kW. Combined system output remains blank because no exact combined rating is confirmed for these trims.
+
+### Sources
+- Autohome 2024 facelift C 200 L configuration and comparison: https://car.autohome.com.cn/config/spec/67138.html
+- Autohome 2025 C 200 L configuration: https://car.autohome.com.cn/config/spec/69625.html
+- Autohome 2025 updated C 260 L comparison; lists 2025.02 and 2024.09 listing groups, 125/150 kW engines and trim MSRP: https://car.autohome.com.cn/config/spec/71972.html
+- Mercedes-Benz official 2024 C-Class brochure, engine displacement 1,496 cm³, 125/150 kW and official model range: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/jul/Mercedes-Benz-C-Class.pdf#page=23
+- Mercedes-Benz official 2025 C-Class brochure, same 1,496 cm³ ICE configurations and PHEV separately specified: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/Mercedes-Benz-C-Class.pdf#page=23
+- M254 48V ISG 15 kW / 200 Nm: https://auto.news18a.com/news/storys_156946.html
+
+### Validation
+- Added 4 rows; all have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total after this batch: 2,253 data rows.
+- Mercedes-Benz total: 13 rows (3 E-Class L + 10 C-Class L).
+- Records remain grouped in the Mercedes-Benz section.
+
+### Next
+Continue with 2022–2023 C-Class L and the C 350 e L PHEV variants, retaining separate exact engine and electric-drive data. Then proceed to GLC L.
+
