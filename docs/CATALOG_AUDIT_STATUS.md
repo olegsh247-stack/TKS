@@ -2341,3 +2341,48 @@ All three are Beijing Benz long-wheelbase E-Class sedans with gasoline + 48V mil
 ### Next
 Continue with the remaining Beijing Benz families, starting with C-Class L, then GLC L. Keep imported Mercedes models out of the Beijing Benz production scope. Do not return to price-audit work; MSRP is recorded only as a required catalog field.
 
+## Mercedes-Benz — C-Class L 2026 ICE / 48V batch — 2026-12-28
+
+### Added records
+Added six 2026 Beijing Benz C-Class L configurations to `frontend/public/catalog/vehicles.csv`:
+
+| Modification | MSRP (CNY) | Listing date | Engine |
+|---|---:|---|---|
+| C 200 L Sport | 304,600 | Nov 2025 | 2.0T, 125 kW / 170 PS |
+| C 260 L Sport Classic | 299,900 | May 2026 | 2.0T, 150 kW / 204 PS |
+| C 260 L Sport Special | 321,600 | Nov 2025 | 2.0T, 150 kW / 204 PS |
+| C 260 L Sedan | 324,600 | Nov 2025 | 2.0T, 150 kW / 204 PS |
+| C 260 L Sport | 324,600 | Nov 2025 | 2.0T, 150 kW / 204 PS |
+| C 260 L Night Edition Sport | 345,600 | Nov 2025 | 2.0T, 150 kW / 204 PS |
+
+All six are gasoline + 48V mild-hybrid configurations, 1,999 cm³, 9-speed automatic, sedan. Autohome's 2026 spec comparison lists all six versions, exact listing months, engine output, displacement and manufacturer guide prices. Its indexed comparison page is https://car.autohome.com.cn/config/spec/75629.html; the Night Edition's individual page is https://car.autohome.com.cn/config/spec/75633.html.
+
+### Powertrain data
+The M254 48V ISG is documented as a 15 kW / 200 Nm motor for the C-Class generation. The 2026 configurations use the 254 920 engine family, and the 48V system remains part of the listed powertrain. Catalog fields:
+- ICE power: 125 or 150 kW (170 or 204 PS).
+- Electric assist peak: 15 kW / 20 PS.
+- TKS estimated 30-minute electric power: 15 × 0.45 = 6.75 kW.
+- Combined system power is not entered because a confirmed combined rating for these exact variants was not found.
+
+### Sources
+- Autohome 2026 C-Class L configuration table: https://car.autohome.com.cn/config/spec/75629.html
+- Autohome C-Class 2026 series price list: https://car.autohome.com.cn/price/series-588.html
+- Autohome launch report (2025-11-14), confirming 2026 model range, 2.0T transition and engine outputs: https://www.autohome.com.cn/news/202511/1310455.html
+- Autohome / DCar indexed detailed technical parameters, 254 920, 1,999 cm³ and 125/150 kW: https://www.dongchedi.com/auto/params-carIds-253737 ; https://www.dongchedi.com/auto/params-carIds-253738
+- M254 ISG 15 kW / 200 Nm: https://auto.news18a.com/news/storys_156946.html
+- Mercedes-Benz official 2025 C-Class brochure, engine / model family context: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/Mercedes-Benz-C-Class.pdf#page=23
+
+### MSRP reconciliation
+The initial launch report carried the earlier launch price figures (C 200 L 338,300 CNY; C 260 L variants 356,800–384,100 CNY). These were not retained: the current Autohome 2026 configuration/series listing provides the six current manufacturer guide prices used above (304,600; 299,900; 321,600; 324,600; 324,600; 345,600 CNY). Catalog prices were corrected before audit close.
+
+### Validation
+- Added 6 rows; all rows have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total after this batch: 2,249 data rows.
+- Mercedes-Benz total: 9 rows (3 E-Class L + 6 C-Class L).
+- The 2026 C-Class entries are in the Mercedes-Benz brand section.
+- Images remain blank under the established catalog policy.
+
+### Next
+Continue with C-Class L earlier model years and the C 350 e L PHEV only when exact year-specific trim, engine, motor, system power, electric range and listing date are corroborated. Then proceed to GLC L.
+
