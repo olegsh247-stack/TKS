@@ -2574,3 +2574,21 @@ Continue GLC L with the 2026 model-year ICE/48V versions and earlier 2024/2023 f
 Общие параметры: 1,999 см³; бензин + 48V MHEV; ISG 17 kW / 23 PS; power_30min_kw по принятой в каталоге оценке 17 × 0.45 = 7.65 kW. Для 260 L двигатель 150 kW, для 300 L — 190 kW. Источники: Autohome series/spec comparison (MSRP, дата листинга, объём, двигатель, тип энергии) и разбор Autohome M254/ISG (17 kW / 200 Nm): https://chejiahao.m.autohome.com.cn/info/12726023?from=m .
 
 Проверки: 22 поля на запись; дубли ключа (brand, model, modification) отсутствуют.
+
+## Mercedes-Benz GLC — 2026 original ICE/48V range and 2025 PHEV — 2026-12-28
+
+Добавлены 6 исходных версий модельного года 2026 (Autohome: листинг 2025-11-07) и GLC 350 e L PHEV (листинг 2024-12):
+
+| Modification | MSRP (CNY) | Engine / electric motor | Autohome spec |
+|---|---:|---|---|
+| 2026 GLC 260 L 4MATIC Classic 5-seat | 351,800 | 2.0T 150 kW; 48V ISG 17 kW | [75592](https://car.autohome.com.cn/config/spec/75592.html) |
+| 2026 GLC 260 L 4MATIC Dynamic 5-seat | 376,800 | 2.0T 150 kW; 48V ISG 17 kW | [75593](https://car.autohome.com.cn/config/spec/75593.html) |
+| 2026 GLC 260 L 4MATIC Luxury 5-seat | 399,800 | 2.0T 150 kW; 48V ISG 17 kW | [75594](https://car.autohome.com.cn/config/spec/75594.html) |
+| 2026 GLC 300 L 4MATIC Dynamic 5-seat | 421,800 | 2.0T 190 kW; 48V ISG 17 kW | [75595](https://car.autohome.com.cn/config/spec/75595.html) |
+| 2026 GLC 300 L 4MATIC Dynamic 7-seat | 426,800 | 2.0T 190 kW; 48V ISG 17 kW | [75596](https://car.autohome.com.cn/config/spec/75596.html) |
+| 2026 GLC 300 L 4MATIC Luxury 5-seat | 462,800 | 2.0T 190 kW; 48V ISG 17 kW | [75597](https://car.autohome.com.cn/config/spec/75597.html) |
+| 2025 GLC 350 e L 4MATIC Collector Edition PHEV | 518,000 | 2.0T 150 kW + front motor 115 kW; system 250 kW | [68264](https://car.autohome.com.cn/config/spec/68264.html) |
+
+Для шести MHEV: 1,999 см³, ISG 17 kW / 23 PS, оценка TKS 17 × 0.45 = 7.65 kW. Для PHEV: 1,999 см³, ДВС 150 kW / 204 PS, один электромотор 115 kW / 156 PS, система 250 kW, WLTC EV range 115 km; оценка TKS для электромотора 115 × 0.45 = 51.75 kW. Источники: Autohome spec pages; для PHEV точные характеристики и дата листинга приведены на Autohome spec 68264.
+
+Проверки: 22 поля на запись; дубли ключа (brand, model, modification) отсутствуют.
