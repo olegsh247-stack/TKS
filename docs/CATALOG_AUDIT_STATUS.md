@@ -3085,3 +3085,52 @@ For the two 2022 EQB 350 trims, the current Autohome model-family list and offic
 - No duplicate `(brand, model, modification)` keys.
 - EQB now represented for model years 2022–2024.
 - Canonical CSV and `docs/CATALOG_AUDIT_STATUS.md` only; GitHub Pages deployment remains separate.
+
+ 
+## Mercedes-Benz EQE — China-built electric sedan — 2026-12-28
+
+Добавлены девять модификаций локально производимого **Mercedes-Benz EQE (седан)**. Модель EQE SUV в эту группу не включалась.
+
+### Добавленные модификации
+
+| Model year | Modification | MSRP (CNY) | Listing / launch |
+|---|---|---:|---|
+| 2022 | 350 Pioneer Edition | 528,000 | Aug 2022 |
+| 2022 | 350 Luxury Edition | 546,000 | Aug 2022 |
+| 2022 | 350 First Edition Special | 585,000 | Aug 2022 |
+| 2025 | 500 4MATIC Pioneer Edition | 478,000 | Nov 2024 |
+| 2025 | 500 4MATIC Luxury Edition | 496,000 | Nov 2024 |
+| 2025 | 500 4MATIC Flagship Edition | 627,000 | Nov 2024 |
+| 2026 | 500 4MATIC Pioneer Edition | 478,000 | Nov 2025 |
+| 2026 | 500 4MATIC Luxury Edition | 496,000 | Nov 2025 |
+| 2026 | 500 4MATIC Flagship Edition | 627,000 | Nov 2025 |
+
+### Технические параметры
+
+- Все версии — BEV, Pure electric; двигатель внутреннего сгорания и его объём неприменимы.
+- 2022 EQE 350: один задний электромотор, 215 kW / 292 PS; CLTC range — 752 km у Pioneer Edition и 717 km у двух других версий. TKS power estimate: 215 × 0.45 = **96.75 kW**.
+- EQE 500 4MATIC 2025/2026: два электромотора, передний 135 kW и задний 215 kW; подтверждённая пиковая системная мощность — 300 kW / 408 PS; CLTC range — 681 km. TKS power estimate: 300 × 0.45 = **135 kW**. Мощности переднего и заднего моторов повторно не суммировались.
+- LiDAR в использованных источниках не подтверждён; поле оставлено «—».
+
+### Производство и источники
+
+- Официальное подтверждение Beijing Benz: EQE сошёл с конвейера завода Shunyi 13.06.2022 и стал четырёхмиллионным произведённым автомобилем BBAC: https://www.bbac.com.cn/EN/NewsEN/CNewsEN/3095.html
+- Autohome, запуск EQE в Китае 24.08.2022: три версии и первоначальные цены 528,000 / 546,000 / 585,000 CNY: https://www.autohome.com.cn/news/202208/1259581.html
+- Autohome exact specs: 2022 350 Pioneer https://car.autohome.com.cn/config/spec/57665.html ; 350 Luxury https://car.autohome.com.cn/config/spec/55661.html ; 350 First Edition Special https://car.autohome.com.cn/config/spec/58459.html
+- Официальная брошюра Mercedes-Benz China 2023 подтверждает характеристики 215 kW, 96.1 kWh и CLTC 752/717 km, а также цены после последующего снижения: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/aug/EQE.pdf#page=25
+- Новая версия EQE 500 4MATIC представлена в ноябре 2024; Autohome сообщает о трёх версиях и ценах 478,000 / 496,000 / 627,000 CNY: https://www.ithome.com/0/810/711.htm
+- Autohome exact specs 2025: Pioneer https://car.autohome.com.cn/config/spec/70754.html ; Luxury https://car.autohome.com.cn/config/spec/69750.html ; Flagship https://car.autohome.com.cn/config/spec/70753.html
+- Mercedes-Benz China official comparison for all three EQE 500 4MATIC trims confirms 300 kW, 858 Nm, 681 km CLTC and 96.1 kWh: https://www.mercedes-benz.com.cn/car-comparison/engine?body=NEV&code=29512210-CBH
+- Autohome 2026 model-year launch (26.11.2025), three trims, unchanged prices and 300 kW dual-motor AWD: https://www.autohome.com.cn/news/202511/1310782.html
+- Autohome exact specs 2026: Pioneer https://car.autohome.com.cn/config/spec/75856.html ; Luxury https://car.autohome.com.cn/config/spec/75857.html ; Flagship https://car.autohome.com.cn/config/spec/75858.html
+
+### Price and source note
+
+The 2022 catalog prices are the original launch MSRPs from August 2022. Mercedes-Benz later reduced the recommended prices; the August 2023 official brochure records the reduced prices 478,000 / 496,000 / 534,300 CNY. The original launch prices are retained to represent the first listing of the 2022 model-year versions. The 2025 and 2026 EQE 500 prices are the launch MSRPs for their respective model years.
+
+### Validation
+
+- Added 9 records, each with exactly 22 columns.
+- The 2022 single-motor EQE 350 and 2025/2026 dual-motor EQE 500 4MATIC are kept as distinct technical variants.
+- No EQE SUV records were mixed into the EQE sedan model.
+- Canonical catalog CSV and this audit document only; no alternate catalog or spreadsheet created. GitHub Pages deployment remains separate.
