@@ -2819,3 +2819,28 @@ All 220 versions are classified as gasoline + 48V mild hybrid; the retrieved sou
 - No duplicate keys introduced.
 - Canonical CSV and this audit document updated; GitHub Pages deployment remains separate.
 
+## Mercedes-Benz CLA L — 2026 catalog insertion — 2026-12-28
+
+Добавлены две модификации локально производимого Beijing Benz CLA L, обе выведены на рынок 2026-11-27. Импортные CLA 2025 года в этот блок и в китайский каталог не включались.
+
+| Modification | MSRP CNY | Powertrain | ICE | Electric motor | Autohome |
+|---|---:|---|---|---|---|
+| 2026 1.5T CLA 200L Hybrid | 229,000 | HEV | 1,499 cm³, 120 kW / 163 PS | front 22 kW / 30 PS | https://car.autohome.com.cn/config/spec/76545.html |
+| 2026 1.5T CLA 220L Hybrid | 285,600 | HEV | 1,499 cm³, 140 kW / 190 PS | front 22 kW / 30 PS | https://car.autohome.com.cn/config/spec/80066.html |
+
+Autohome's full comparison page identifies the manufacturer as Beijing Benz, both variants as petrol-electric hybrids, lists the exact MSRP and launch date, and specifies 1,499 cm³ engine displacement, engine output, front electric motor output (22 kW / 30 PS), front-wheel drive and sedan body style:
+https://ai.autohome.com.cn/series/8542/params
+
+Mercedes-Benz Group's official Beijing production network page lists the CLA long-wheelbase model in Beijing Benz's 2025/2026 production portfolio:
+https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+
+Official Beijing Benz company page independently lists CLA among its locally produced models:
+https://www.bbac.com.cn/CN/2/21/default.html
+
+The catalog stores 22 kW electric motor peak output and 9.9 kW TKS estimate (22 × 0.45); electric power is 30 PS. Combined system output is not separately stated by the sources and remains unknown. Model year and listing date are kept distinct: model year 2026; sale/listing Nov 2026.
+
+### Scope note
+- 2025 CLA 200/220 results from Autohome refer to **Mercedes-Benz CLA (imported)**, not Beijing Benz; they are excluded from this China-production catalog.
+- Added 2 unique records, 22 columns each.
+- Canonical CSV and audit document only; no Pages deployment performed.
+
