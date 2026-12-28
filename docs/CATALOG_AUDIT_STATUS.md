@@ -1,5 +1,29 @@
 # TKS Catalog Audit Status
 
+## Land Rover — follow-up source audit — 2026-12-28 (batch 2)
+
+### Range Rover Sport (揽胜运动), 2026 — individual-page follow-up
+- Located the exact model-detail page for **400PS AB**: https://www.autohome.com.cn/spec/77015/ . It confirms 3.0T, 294 kW / 400 PS and 48V mild-hybrid powertrain, but it is a vehicle-detail page, not a populated configuration comparison.
+- The populated configuration comparison at https://car.autohome.com.cn/config/spec/77014.html lists all four 2026 trims side by side, including 400PS AB and 4.4 V8 SV. It exposes listing month 2026.03, engine sizes and outputs: 3.0T / 2996 mL / 294 kW for AB; 4.4T / 4395 mL / 467 kW for SV. The same table is exposed from https://car.autohome.com.cn/config/spec/77013.html.
+- The dedicated SV configuration page https://car.autohome.com.cn/config/spec/77016.html explicitly returns “无符合条件车型”. AB’s dedicated /config/spec/77015.html page has not been verified as a populated table (the discovered 77015 is a /spec/ vehicle-detail page). Under the strict exact-individual-page rule, keep AB and SV pending for catalog entry despite their data appearing in comparison tables.
+- Result: exact model identity and table values mapped; no rows added.
+
+### Range Rover Velar (揽胜星脉), 2026 — individual-page follow-up
+- Confirmed four 2026 trims on Autohome: **250PS S**, **250PS Dynamic SE**, **250PS AB**, **400PS AB**. The series listing gives 2.0T gasoline variants and one 3.0T gasoline + 48V mild-hybrid variant.
+- Exact configuration pages identified:
+  - 250PS S — https://car.autohome.com.cn/config/spec/73252.html
+  - 250PS Dynamic SE — https://car.autohome.com.cn/config/spec/73253.html
+  - 250PS AB — https://car.autohome.com.cn/config/spec/73254.html
+  - 400PS AB — https://car.autohome.com.cn/config/spec/73255.html
+- The 73252 and 73253 pages explicitly report no matching configurations. The 73255 page likewise reports no matching configurations. The search-indexed content for the 73254 page exposes a populated four-trim comparison table, including engine displacement, power, powertrain and listing date; however, the live page extraction did not preserve the table. This is sufficient to retain 250PS AB as a promising exact-page candidate, but not to publish catalog data until the source can be re-opened with the populated table directly verifiable.
+- Series/model overview: https://ai.autohome.com.cn/series/4316 ; configuration comparison candidate: https://www.autohome.com.cn/config/spec/73254.html .
+- Result: source mapping completed; no rows added. Keep Velar trims pending, with 250PS AB prioritized for re-verification.
+
+### Range Rover Sport / Velar checkpoint
+- No changes to `frontend/public/catalog/vehicles.csv`.
+- Continue only with unresolved source evidence; do not repeat the already completed Defender, Range Rover, or Discovery checks without new source changes.
+
+
 ## Land Rover — follow-up source audit — 2026-12-28
 
 ### Discovery (发现), 2026
