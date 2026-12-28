@@ -2942,3 +2942,58 @@ The 350 L versions use the 1,999 cm³ M254 2.0T engine, 190 kW / 258 PS. The 450
 - Catalog total: 2375 data rows (was 2369).
 - Mercedes-Benz total: 135 records (was 129); A 35 L: 6 records.
 - Only the canonical catalog CSV and `docs/CATALOG_AUDIT_STATUS.md` were updated. GitHub Pages deployment is separate.
+
+
+## Mercedes-Benz CLA Electric — China-built BEV range — 2026-12-28
+
+Добавлены девять подтверждённых конфигураций **Mercedes-Benz CLA Electric / 纯电CLA** производства Beijing Benz: три комплектации первого модельного года 2025 и шесть комплектаций обновлённого модельного года 2027 (выход на рынок — ноябрь 2026). Электрический CLA учтён отдельной моделью **CLA Electric**, не смешан с гибридным CLA L, уже присутствующим в каталоге.
+
+### 2025 model year — launch range (listing Nov 2025)
+
+| Modification | MSRP (CNY) | Rear motor | CLTC range | Autohome |
+|---|---:|---:|---:|---|
+| 300 L Long Range | 249,000 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/73788.html |
+| 300 L Long Range Lead Smart | 285,600 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/72614.html |
+| 300 L Long Range Champion Limited Edition | 299,900 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/75587.html |
+
+All three are single-motor rear-wheel-drive BEVs with 89 kWh battery, 800 V architecture and two-speed transmission. Beijing Benz's official launch release confirms the three launch prices and trim names.
+
+### 2027 model year — refreshed range (listing Nov 2026)
+
+| Modification | MSRP (CNY) | Rear motor | CLTC range | Autohome |
+|---|---:|---:|---:|---|
+| 260 L Huiyin Edition | 229,000 | 165 kW / 224 PS | 600 km | https://car.autohome.com.cn/config/spec/79798.html |
+| 300 L Huiyin Edition | 249,000 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/79799.html |
+| 300 L Huiyin Launch Edition | 249,000 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/79800.html |
+| 300 L Liujin Edition | 285,600 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/79801.html |
+| 300 L Liujin Launch Edition | 285,600 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/79802.html |
+| 300 L Champion Limited Edition | 299,900 | 200 kW / 272 PS | 866 km | https://car.autohome.com.cn/config/spec/79803.html |
+
+The 2027 260 L uses a 60 kWh battery; 300 L versions use 89 kWh. All six are single rear-motor BEVs. The 2027 Autohome comparison lists all six trims, November 2026 listing date and prices; exact power outputs are 165 kW / 224 PS for 260 L and 200 kW / 272 PS for 300 L.
+
+### TKS catalog power fields
+
+- 300 L: rear motor 200 kW; TKS 30-minute estimate = 200 × 0.45 = **90 kW**.
+- 260 L: rear motor 165 kW; TKS 30-minute estimate = 165 × 0.45 = **74.25 kW**.
+- No ICE output or displacement applies. Front motor is not present; all versions use one rear motor.
+- sale_date_label stores the market listing month (Nov 2025 / Nov 2026), not the model year.
+
+### Production and technical sources
+
+- Beijing Benz official factory roll-off announcement, 2025-09-11: https://www.bbac.com.cn/Mobile/CN/4/41/3474.html
+- Beijing Benz official launch and three 2025 prices, 2025-11-07: https://www.bbac.com.cn/Mobile/CN/4/41/3512.html
+- Autohome 2025 three-trim comparison: https://car.autohome.com.cn/config/spec/73788.html
+- Autohome 2025 Lead Smart: https://car.autohome.com.cn/config/spec/72614.html
+- Autohome 2025 Champion Limited: https://car.autohome.com.cn/config/spec/75587.html
+- Autohome 2027 six-trim comparison and technical data: https://car.autohome.com.cn/config/spec/79798.html
+- Autohome 2027 exact trim pages: https://car.autohome.com.cn/config/spec/79799.html ; https://car.autohome.com.cn/config/spec/79800.html ; https://car.autohome.com.cn/config/spec/79801.html ; https://car.autohome.com.cn/config/spec/79802.html ; https://car.autohome.com.cn/config/spec/79803.html
+- Mercedes-Benz China official current CLA Electric page: https://www.mercedes-benz.com.cn/vehicles/eq/cla-l.html
+
+### Validation
+
+- Added 9 records, each with exactly 22 columns.
+- All (brand, model, modification) keys are unique; no duplicate keys introduced.
+- Catalog total: 2384 data rows (was 2375).
+- Mercedes-Benz total: 144 records (was 135).
+- CLA Electric: 9 records; CLA L hybrid records remain separate.
+- Only canonical catalog CSV and docs/CATALOG_AUDIT_STATUS.md updated. GitHub Pages deployment is separate.
