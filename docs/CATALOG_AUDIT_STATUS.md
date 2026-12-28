@@ -2609,3 +2609,49 @@ Continue GLC L with the 2026 model-year ICE/48V versions and earlier 2024/2023 f
 Источники: Autohome config/spec 80009, 74577, 77824; официальный сайт Mercedes-Benz China https://www.mercedes-benz.com.cn/vehicles/eq/glc-l.html ; CCTV launch report https://auto.cctv.cn/2026/11/29/ARTITMZPI2OvusuA7UfiLO2o261129.shtml .
 
 Проверки: 22 поля на запись; дубли ключа (brand, model, modification) отсутствуют.
+
+## Mercedes-Benz GLC — 2022–2024 earlier LWB generations — 2026-12-28
+
+Добавлены 19 подтверждённых конфигураций: 8 версий 2024 MY, 7 версий 2023 MY и 4 версии 2022 MY.
+
+### 2024 model year — 8 trims
+
+| Trim | MSRP CNY | Autohome config |
+|---|---:|---|
+| GLC 260 L 4MATIC Dynamic 5-seat | 427,800 | [67142](https://car.autohome.com.cn/config/spec/67142.html) |
+| GLC 260 L 4MATIC Dynamic 7-seat | 438,000 | [67143](https://car.autohome.com.cn/config/spec/67143.html) |
+| GLC 260 L 4MATIC Luxury 5-seat | 455,300 | [67144](https://car.autohome.com.cn/config/spec/67144.html) |
+| GLC 260 L 4MATIC Luxury 7-seat | 465,500 | [67145](https://car.autohome.com.cn/config/spec/67145.html) |
+| GLC 300 L 4MATIC Dynamic 5-seat | 479,300 | [67146](https://car.autohome.com.cn/config/spec/67146.html) |
+| GLC 300 L 4MATIC Dynamic 7-seat | 485,300 | [67147](https://car.autohome.com.cn/config/spec/67147.html) |
+| GLC 300 L 4MATIC Luxury 5-seat | 525,300 | [67148](https://car.autohome.com.cn/config/spec/67148.html) |
+| GLC 300 L 4MATIC Luxury 7-seat | 531,300 | [67149](https://car.autohome.com.cn/config/spec/67149.html) |
+
+All: 1,999 cm³, M254 2.0T, 150 kW/204 PS (260) or 190 kW/258 PS (300), gasoline + 48V MHEV with 2nd-generation ISG; ISG 17 kW/23 PS, TKS estimated electrical power 7.65 kW. Autohome series config confirms listing March 12, 2024 for initial group; official Mercedes Feb 2024 brochure corroborates trims, output, displacement and MSRP.
+
+### 2023 model year — 7 trims with exact spec pages
+
+| Trim | MSRP CNY | Autohome config |
+|---|---:|---|
+| GLC 260 L 4MATIC Dynamic 5-seat | 427,800 | [62391](https://car.autohome.com.cn/config/spec/62391.html) |
+| GLC 260 L 4MATIC Dynamic 7-seat | 438,000 | [61435](https://car.autohome.com.cn/config/spec/61435.html) |
+| GLC 260 L 4MATIC Luxury 5-seat | 455,300 | [62667](https://car.autohome.com.cn/config/spec/62667.html) |
+| GLC 260 L 4MATIC Luxury 7-seat | 465,500 | [58687](https://car.autohome.com.cn/config/spec/58687.html) |
+| GLC 300 L 4MATIC Dynamic 5-seat | 479,300 | [62668](https://car.autohome.com.cn/config/spec/62668.html) |
+| GLC 300 L 4MATIC Dynamic 7-seat | 485,300 | [61436](https://car.autohome.com.cn/config/spec/61436.html) |
+| GLC 300 L 4MATIC Luxury 7-seat | 531,300 | [60802](https://car.autohome.com.cn/config/spec/60802.html) |
+
+All: 1,999 cm³, 150/190 kW, 48V MHEV with 17 kW ISG. MSRP and eight-trim lineup corroborated by Autohome launch report 2023-04-18 and official Mercedes 2023 brochure. The eighth trim (GLC 300 L Luxury 5-seat) was not added because an exact individual Autohome spec page could not be independently confirmed in this batch. The later September 2023 facelift lineup is a separate pending group and is not mixed into these April 2023 rows.
+
+### 2022 model year — previous generation, gasoline-only
+
+| Trim | MSRP CNY | Autohome config/source |
+|---|---:|---|
+| GLC 260 L 4MATIC Dynamic | 406,300 | [55934](https://car.autohome.com.cn/config/spec/55934.html) |
+| GLC 260 L 4MATIC Luxury | 429,200 | [55337](https://car.autohome.com.cn/config/spec/55337.html) |
+| GLC 300 L 4MATIC Dynamic Collector Edition | 451,900 | [58358](https://car.autohome.com.cn/config/spec/58358.html) |
+| GLC 300 L 4MATIC Luxury | 473,900 | [Autohome 2022 series](https://car.autohome.com.cn/config/series/3862-16600.html) |
+
+These are the previous-generation M264 gasoline-only vehicles: 1,991 cm³; 145 kW/197 PS (260) or 190 kW/258 PS (300); no 48V electric-assist fields. March 2022 price update and July 2022 Collector Edition corroborated by contemporaneous reporting and the official 2022 Mercedes brochure. The 300 L Luxury uses the series comparison page because a standalone spec URL was not recovered in this pass.
+
+Проверки: каждая новая строка содержит 22 поля; ключи (brand, model, modification) уникальны. Два источниковых ограничения явно отмечены: 2023 GLC 300 L Luxury 5-seat и индивидуальная страница 2022 GLC 300 L Luxury.
