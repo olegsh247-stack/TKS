@@ -2096,7 +2096,7 @@ A broader review of Autohome's Land Rover brand directory and Chery Jaguar Land 
 - Range Rover Evoque PHEV 2022/2023 model listings: https://car.autohome.com.cn/diandongche/series-6362.html
 - Discovery Sport PHEV 2024 series comparison: https://car.autohome.com.cn/config/series/5828-19482.html
 - Discovery Sport PHEV 2023 exact configuration page: https://car.autohome.com.cn/config/spec/62168.html
-- Range Rover Sport PHEV series listing: https://car.autohome.com.cn/diandongche/series-<series-id-to-resolve>.html
+- Range Rover Sport PHEV series listing: https://car.autohome.com.cn/diandongche/list-0-9-0-0-0-0-2-3-1.html
 - Land Rover domestic production end report: https://finance.sina.com.cn/jjxw/2026-07-13/doc-inihsist7412799.shtml
 
 ### Catalog status
