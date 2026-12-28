@@ -3036,3 +3036,52 @@ The 2027 260 L uses a 60 kWh battery; 300 L versions use 89 kWh. All six are sin
 - No duplicate `(brand, model, modification)` keys.
 - EQA family now represented for 2022–2024. No 2025 EQA listing was found in the Autohome model-family history; do not infer a 2025 model-year entry.
 - Canonical CSV and this audit document only; GitHub Pages deployment remains separate.
+
+
+## Mercedes-Benz EQB — 2022–2024 China-built BEV range — 2026-12-28
+
+Добавлены 9 конфигураций **Mercedes-Benz EQB** производства Beijing Benz за модельные годы 2022–2024. По актуальной истории модельного ряда Autohome на странице EQB показаны девять вариантов в этих трёх модельных годах; более поздних китайских EQB-конфигураций в текущем списке нет.
+
+### Добавленные конфигурации
+
+| Model year | Modification | MSRP (CNY) | Listing | Autohome source |
+|---|---|---:|---|---|
+| 2022 | EQB 350 4MATIC Launch Special Edition | 437,800 | Nov 2021 | [EQB model range](https://car.autohome.com.cn/diandongche/series-6150-2-3-0-0-0-0-1.html) |
+| 2022 | EQB 350 4MATIC | 423,700 | Apr 2022 | [EQB model range](https://car.autohome.com.cn/diandongche/series-6150-2-3-0-0-0-0-1.html) |
+| 2022 | EQB 260 | 351,800 | Apr 2022 | [Exact spec 54246](https://car.autohome.com.cn/config/spec/54246.html) |
+| 2023 | EQB 260 | 352,000 | Mar 2023 | [Exact spec 62113](https://car.autohome.com.cn/config/spec/62113.html) |
+| 2023 | EQB 350 4MATIC | 428,000 | Mar 2023 | [Exact spec 62114](https://car.autohome.com.cn/config/spec/62114.html) |
+| 2023 | EQB 260 Facelift | 352,000 | Sep 2023 | [Exact spec 64904](https://car.autohome.com.cn/config/spec/64904.html) |
+| 2023 | EQB 350 4MATIC Facelift | 428,000 | Sep 2023 | [Exact spec 64905](https://car.autohome.com.cn/config/spec/64905.html) |
+| 2024 | EQB 260 | 352,000 | Feb 2024 | [Exact spec 65924](https://car.autohome.com.cn/config/spec/65924.html) |
+| 2024 | EQB 350 4MATIC | 428,000 | Feb 2024 | [Exact spec 65912](https://car.autohome.com.cn/config/spec/65912.html) |
+
+### Technical data
+
+- All nine configurations are BEV, Pure electric, with 73.5 kWh battery; no ICE displacement or ICE output applies.
+- EQB 260: single front motor, 140 kW / 190 PS; CLTC range 600 km; TKS estimate = 140 × 0.45 = **63 kW**.
+- EQB 350 4MATIC: dual motor, front 150 kW + rear 70 kW; aggregate/system peak output is 215 kW / 292 PS (do not add the two individual maxima again); CLTC range 512 km; TKS estimate = 215 × 0.45 = **96.75 kW**.
+- The launch special edition and standard 2022 EQB 350 share the 215 kW system output and 512 km CLTC range.
+- No LiDAR configuration was specified in the consulted model specification sources; field remains —.
+
+### Production and source evidence
+
+- Autohome identifies the model series as **Beijing Benz** and lists all nine configurations for 2022, 2023 and 2024: https://car.autohome.com.cn/diandongche/series-6150-2-3-0-0-0-0-1.html
+- Autohome April 2022 launch report confirms Beijing Benz 2022 EQB 260 and EQB 350 4MATIC, prices 351,800 / 423,700 CNY: https://www.autohome.com.cn/news/202204/1244607.html
+- Autohome March 2023 launch report confirms revised prices and motor outputs: https://www.autohome.com.cn/news/202303/1281427.html
+- Autohome September 2023 facelift report confirms two updated trims and unchanged prices: https://chejiahao.autohome.com.cn/info/13171508
+- Autohome exact spec pages: 2022 EQB 260 https://car.autohome.com.cn/config/spec/54246.html ; 2023 range https://car.autohome.com.cn/config/spec/62113.html ; 2023 facelift https://car.autohome.com.cn/config/spec/64904.html ; 2024 range https://car.autohome.com.cn/config/spec/65912.html
+- Official Mercedes-Benz China 2021 EQB brochure, including 350 4MATIC launch edition price and technical data: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2021%E8%BD%A6%E4%B9%A6/eqb-suv-211201.pdf#page=15
+- Official Mercedes-Benz China 2023 EQB brochure, confirming battery, output, CLTC range and prices: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/dec/EQB.pdf#page=21
+- Autohome October 2021 report states EQB production had started at Beijing Benz: https://www.autohome.com.cn/news/202110/1219972.html
+
+### Source limitation
+
+For the two 2022 EQB 350 trims, the current Autohome model-family list and official Mercedes-Benz brochures/launch material confirm trim identity, MSRP and technical family values, but an independently accessible standalone Autohome spec URL was not recovered in this pass. This is recorded rather than inventing a configuration-page URL.
+
+### Validation
+
+- Added 9 records, each with exactly 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- EQB now represented for model years 2022–2024.
+- Canonical CSV and `docs/CATALOG_AUDIT_STATUS.md` only; GitHub Pages deployment remains separate.
