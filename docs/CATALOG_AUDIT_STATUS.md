@@ -2792,3 +2792,30 @@ Autohome 2025-11-28 launch report confirms the updated lineup, price range, remo
 - The 2026 GLB range has four current versions. The separate 2025 GLB five-trim lineup (including the former 4MATIC version) is not included in this batch and remains to be added after exact page-to-trim mapping.
 - 48V ISG rated output is unconfirmed for GLA 220 / GLB 220; no motor kW or P30 estimates have been inserted.
 - Canonical CSV and audit only; GitHub Pages deployment is separate.
+
+## Mercedes-Benz GLB — 2025 catalog insertion — 2026-12-28
+
+Добавлены все пять конфигураций Beijing Benz GLB модельного года 2025 (листинг Autohome: апрель 2025).
+
+| Modification | MSRP CNY | Engine / fuel type | Displacement | Power | Seats / drive |
+|---|---:|---|---:|---:|---|
+| 2025 1.3T GLB 200 Dynamic | 311,900 | 1.3T gasoline ICEV | 1,332 cm³ | 120 kW / 163 PS | 5 / FWD |
+| 2025 1.3T GLB 200 Fashion | 321,900 | 1.3T gasoline ICEV | 1,332 cm³ | 120 kW / 163 PS | 7 / FWD |
+| 2025 2.0T GLB 220 Dynamic MHEV | 339,900 | 2.0T gasoline + 48V MHEV | 1,991 cm³ | 140 kW / 190 PS | 5 / FWD |
+| 2025 2.0T GLB 220 Fashion MHEV | 349,900 | 2.0T gasoline + 48V MHEV | 1,991 cm³ | 140 kW / 190 PS | 7 / FWD |
+| 2025 2.0T GLB 220 4MATIC MHEV | 367,900 | 2.0T gasoline + 48V MHEV | 1,991 cm³ | 140 kW / 190 PS | 7 / AWD |
+
+### Sources
+- Autohome five-trim configuration comparison, including MSRP, listing month, fuel type, engine displacement, rated output, seating and drive: https://car.autohome.com.cn/config/spec/68996.html
+- Autohome 2025 GLB model-year range and five-trim inventory: https://car.autohome.com.cn/price/series-5348-1-3-0-0-0-0-1.html
+- 2025 launch report confirming five trims and price range: https://chejiahao.m.autohome.com.cn/info/19743246
+- 2025 GLB technical brochure / spec table: https://www.ytdutyfree.com/uploads/20250121/624bf4b2a0f126d9b63ef34613ebfcec.pdf#page=21
+
+All 220 versions are classified as gasoline + 48V mild hybrid; the retrieved source does not specify a separately rated 48V starter-generator output. Therefore electric motor power and P30 fields remain unknown (—), not inferred. The two 200 versions are gasoline-only. The 2025 4MATIC trim is included; its removal applies to the subsequent November 2025 2026-model-year update, not to the 2025 range.
+
+### Validation
+- Added 5 rows, each with 22 columns.
+- All five (brand, model, modification) keys are unique.
+- No duplicate keys introduced.
+- Canonical CSV and this audit document updated; GitHub Pages deployment remains separate.
+
