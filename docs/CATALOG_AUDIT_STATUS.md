@@ -2450,3 +2450,31 @@ All four are gasoline + 48V mild-hybrid sedans with 1,496 cm³ engines. ISG elec
 ### Next
 The 2022–2026 ICE / 48V C-Class L range is now represented in the catalog. Next, add the C 350 e L PHEV variants only after verifying exact year-specific engine power, motor power, system power, displacement, electric range, MSRP and listing date. Then move to GLC L.
 
+## Mercedes-Benz — C-Class L PHEV batch — 2026-12-28
+
+### Added records
+Added two C 350 e L plug-in hybrid configurations:
+
+| Modification | MSRP (CNY) | Listing date | ICE | Motor | System power | WLTC EV range |
+|---|---:|---|---:|---:|---:|---:|
+| 2023 2.0T C 350 e L PHEV | 405,600 | Jul 2023 | 150 kW / 204 PS | 95 kW / 129 PS | 230 kW | 105 km |
+| 2024 2.0T C 350 e L PHEV | 408,800 | May 2024 | 150 kW / 204 PS | 95 kW / 129 PS | 230 kW | 105 km |
+
+Both use a 1,999 cm³ M254 engine and single front electric motor. TKS estimated electric 30-minute power is 95 × 0.45 = 42.75 kW. System peak power is stored separately; it is not substituted for the TKS electric-power estimate.
+
+### Sources
+- Autohome 2023 C 350 e L updated trim: https://car.autohome.com.cn/config/spec/63786.html
+- Autohome 2024 C 350 e L comparison, including listing dates and current guide prices: https://car.autohome.com.cn/config/spec/65584.html
+- 2023 detailed technical values (2.0T 150 kW, 1,999 cm³, 95 kW motor, 230 kW system, 105 km WLTC): https://product.58che.com/272/271403/param.shtml
+- Mercedes-Benz official C 350 e L technical brochure: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/mar/Mercedes-Benz-C-350-e-L.pdf#page=12
+- 2023 C 350 e L updated price announcement (405,600 CNY): https://www.ithome.com/0/705/309.htm
+
+### Validation
+- Added 2 rows; all have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total after this batch: 2,259 data rows.
+- Mercedes-Benz total: 19 rows (3 E-Class L + 16 C-Class L).
+
+### Next
+The remaining C-Class L gap is the 2025 PHEV specification refresh (250 kW system / 126 km WLTC), for which the exact electric-motor output and final trim-specific source fields must be confirmed before insertion. Then continue to GLC L.
+
