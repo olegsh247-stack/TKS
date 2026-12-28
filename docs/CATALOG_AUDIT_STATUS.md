@@ -2526,3 +2526,35 @@ Both use the 1,999 cm³ M254 engine, 48V mild-hybrid system and 4MATIC all-wheel
 ### Next
 Continue with 2027 model-year GLC L facelift (four current trims), then fill 2026 and earlier model years, plus the separate GLC 350 e L PHEV and 2026 battery-electric GLC family.
 
+## Mercedes-Benz — GLC L 2027 ICE / 48V facelift — 2026-12-28
+
+### Added records
+Added the four new 2027 Beijing Benz GLC L trims launched in November 2026:
+
+| Modification | MSRP (CNY) | ICE | Engine displacement |
+|---|---:|---:|---:|
+| GLC 260 L 4MATIC Hao Ya | 349,800 | 150 kW / 204 PS | 1,999 cm³ |
+| GLC 300 L 4MATIC Hui Yin | 399,800 | 190 kW / 258 PS | 1,999 cm³ |
+| GLC 300 L 4MATIC Liu Jin | 419,800 | 190 kW / 258 PS | 1,999 cm³ |
+| GLC 300 L 4MATIC Xing Bo | 455,800 | 190 kW / 258 PS | 1,999 cm³ |
+
+All are 2.0T gasoline + 48V mild-hybrid, 9-speed automatic and 4MATIC AWD. ISG assist: 17 kW / 23 PS. TKS estimated electric 30-minute power: 7.65 kW.
+
+### Sources
+- Autohome launch report (2026-11-10), exact trim names and guide prices: https://www.autohome.com.cn/news/202611/1318282.html
+- Autohome exact trim pages: https://car.autohome.com.cn/config/spec/79804.html ; https://car.autohome.com.cn/config/spec/79805.html ; https://car.autohome.com.cn/config/spec/79806.html ; https://car.autohome.com.cn/config/spec/79807.html
+- Mercedes-Benz official November 2026 GLC brochure, technical values and prices: https://asset.prod.cms.mercedes-benz.com.cn/dots-common/API%20Uploads/DOTS_VMD_Brochure_PDF_Desktop_20261109154847_0098880228.pdf#page=3
+- GLC M254 48V ISG technical listing (17 kW / 23 PS): https://dam.oneweb.mercedes-benz.com/api/public/content/belgium-passengercars-pricelist-2026-may-prijslijst_glc-suv.pdf#page=23
+
+### Naming note
+The November 2026 Autohome launch report and individual Autohome spec pages call the third trim **鎏金版** (Liu Jin). The November 2026 Mercedes-Benz brochure's parameter table labels that trim **璨金版**. Catalog follows the current Autohome retail trim name and retains the official brochure as technical corroboration.
+
+### Validation
+- Added 4 rows; all have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total after this batch: 2,266 data rows.
+- Mercedes-Benz total: 26 rows (3 E-Class L + 17 C-Class L + 6 GLC L).
+
+### Next
+Continue GLC L with the 2026 model-year ICE/48V versions and earlier 2024/2023 families; separately identify and add GLC 350 e L PHEV and the 2026 battery-electric GLC L as distinct powertrains.
+
