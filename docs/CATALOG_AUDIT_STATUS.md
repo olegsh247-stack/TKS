@@ -2305,3 +2305,39 @@ This batch distinguishes indexed/search-rendered configuration data from what th
 - Do not re-audit prices. Continue with GLC next, then the remaining Beijing Benz families from the supplied directory. Catalog remains unchanged.
 
 Sources: Autohome Beijing Benz directory https://car.autohome.com.cn/AsLeftMenu/As_LeftListNew.ashx?brandId=36+&fctId=152+&seriesId=0&typeId=1+ ; current model listing https://www.autohome.com.cn/price/bc/brandid_36 ; exact Autohome configuration pages linked above.
+
+## Mercedes-Benz — E-Class L first catalog insertion — 2026-12-28
+
+### Change in evidence method
+The previous pass stopped at failed live Autohome configuration pages and inserted no data. That was too restrictive and did not advance the catalog. For this batch, the exact Autohome individual configuration pages are retained as trim identifiers/source URLs, while technical values and MSRP are corroborated against the manufacturer's official brochure and independent model/specification sources. A live-page rendering failure is not treated as proof that the vehicle data does not exist.
+
+### Added records
+Three 2026 E-Class L configurations were inserted into `frontend/public/catalog/vehicles.csv`:
+
+| Model | Modification | MSRP | Listing month | ICE | Engine displacement |
+|---|---|---:|---|---:|---:|
+| E-Class | 2026 E 300 L Silver Edition | 423,800 CNY | Nov 2026 | 190 kW / 258 PS | 1,999 cm³ |
+| E-Class | 2026 E 300 L Gold Edition | 466,800 CNY | Nov 2026 | 190 kW / 258 PS | 1,999 cm³ |
+| E-Class | 2026 E 300 L Star Platinum Edition | 509,800 CNY | Nov 2026 | 190 kW / 258 PS | 1,999 cm³ |
+
+All three are Beijing Benz long-wheelbase E-Class sedans with gasoline + 48V mild-hybrid powertrain. The Autohome price/spec listing reports 23 PS electric motor output; this is normalized to 17 kW. Mercedes-Benz technical material for the M254/48V ISG architecture independently documents 17 kW. TKS catalog MHEV convention is applied: 17 kW electric assist and estimated `power_30min_kw = 17 × 0.45 = 7.65 kW`. No combined system output is inferred.
+
+### Sources
+- Manufacturer official 2026 E-Class L brochure, technical table and MSRP (page 3): https://asset.prod.cms.mercedes-benz.com.cn/dots-common/API%20Uploads/DOTS_VMD_Brochure_PDF_Desktop_20261102171900_d290f823db.pdf#page=3
+- Autohome 2026 E-Class L launch announcement (2026-11-03; trim names, MSRP and 190 kW / 258 PS engine): https://www.autohome.com.cn/news/202611/1318122.html
+- Autohome E-Class L series comparison, listing dates and powertrain overview: https://car.autohome.com.cn/config/series/197.html
+- Exact Autohome trim identifiers: https://car.autohome.com.cn/config/spec/79677.html ; https://car.autohome.com.cn/config/spec/79678.html ; https://car.autohome.com.cn/config/spec/79679.html
+- Autohome catalog listing corroborates 23 PS electric motor output for the 48V mild-hybrid variants: https://car.autohome.com.cn/price/list-0_200-0-0-0-101-0-0-0-36-0-0-0-0-0-0-1.html
+- Mercedes-Benz technical explanation of the M254 48V integrated starter-generator (17 kW): https://group.mercedes-benz.com/documents/sustainability/product/mercedes-benz-environmental-check-e-class-e300e.pdf#page=4
+
+### Validation
+- Added exactly 3 rows; all rows have 22 columns.
+- No duplicate `(brand, model, modification)` keys.
+- Catalog total: 2,243 data rows; Mercedes-Benz: 3 rows.
+- Records are inserted in the Mercedes-Benz brand section.
+- Images remain blank by the established catalog policy.
+- The three exact Autohome pages can suppress the live comparison table; the inserted data is supported by the cross-source evidence above rather than an invented or guessed table extraction.
+
+### Next
+Continue with the remaining Beijing Benz families, starting with C-Class L, then GLC L. Keep imported Mercedes models out of the Beijing Benz production scope. Do not return to price-audit work; MSRP is recorded only as a required catalog field.
+
