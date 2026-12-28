@@ -2698,3 +2698,20 @@ All 12: 1,999 cm³ M254 2.0T, gasoline + 48V mild hybrid, 150 kW / 204 PS for GL
 - Catalog total after this batch: 2314 data rows.
 - Mercedes-Benz total: 73; GLC total: 54.
 - These changes update the canonical GitHub CSV and audit file only; the Pages site has not been redeployed.
+
+
+## Mercedes-Benz GLC — close 2023 trim gap and source check — 2026-12-28
+
+Добавлена отсутствовавшая дорестайлинговая комплектация **2023 GLC 300 L 4MATIC Luxury 5-seat**:
+- MSRP: 525,300 CNY
+- Listing: April 2023
+- Engine: 2.0T M254, 1,999 cm³, 190 kW / 258 PS
+- 48V MHEV; ISG 17 kW / 23 PS; estimated 30-minute electric power 7.65 kW
+- Exact Autohome spec: https://car.autohome.com.cn/config/spec/58688.html
+
+The separate 2022 GLC 300 L 4MATIC Luxury spec page was also recovered: https://car.autohome.com.cn/config/spec/53913.html. However, Autohome's page currently displays 475,300 CNY, while the official Mercedes-Benz 2022 brochure (updated June 2022) lists 473,900 CNY. The catalog's existing 473,900 CNY value is therefore retained from the official brochure; no silent overwrite was made. The individual Autohome page can support trim identity and technical parameters, but the price discrepancy remains flagged for reconciliation.
+
+### Validation
+- Added 1 row; 22 fields.
+- No duplicate (brand, model, modification) keys.
+- The missing pre-facelift 2023 GLC 300 L Luxury 5-seat configuration is now present.
