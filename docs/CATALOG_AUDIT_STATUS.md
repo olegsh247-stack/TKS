@@ -2592,3 +2592,20 @@ Continue GLC L with the 2026 model-year ICE/48V versions and earlier 2024/2023 f
 Для шести MHEV: 1,999 см³, ISG 17 kW / 23 PS, оценка TKS 17 × 0.45 = 7.65 kW. Для PHEV: 1,999 см³, ДВС 150 kW / 204 PS, один электромотор 115 kW / 156 PS, система 250 kW, WLTC EV range 115 km; оценка TKS для электромотора 115 × 0.45 = 51.75 kW. Источники: Autohome spec pages; для PHEV точные характеристики и дата листинга приведены на Autohome spec 68264.
 
 Проверки: 22 поля на запись; дубли ключа (brand, model, modification) отсутствуют.
+
+## Mercedes-Benz GLC — 2026 all-electric GLC L — 2026-12-28
+
+Добавлены 4 серийные BEV-конфигурации. Autohome показывает MSRP, дату листинга, CLTC range и агрегатную мощность электропривода; официальная страница Mercedes подтверждает 800V архитектуру, двойной мотор и 680 км базового запаса хода для AWD-версий.
+
+| Modification | MSRP (CNY) | Listing | Total motor power | CLTC range | Autohome spec |
+|---|---:|---|---:|---:|---|
+| 2026 Electric GLC 300 L Hao Ya | 269,900 | Nov 2026 | 230 kW | 550 km | [80009](https://car.autohome.com.cn/config/spec/80009.html) |
+| 2026 Electric GLC 350 L 4MATIC Hui Yin | 299,900 | Nov 2026 | 310 kW | 680 km | [74577](https://car.autohome.com.cn/config/spec/74577.html) |
+| 2026 Electric GLC 350 L 4MATIC Liu Jin | 339,800 | Jul 2026 | 310 kW | 680 km | [Autohome comparison](https://car.autohome.com.cn/config/spec/80009.html) |
+| 2026 Electric GLC 400 L 4MATIC Xing Bo | 362,200 | Nov 2026 | 310 kW | 675 km | [77824](https://car.autohome.com.cn/config/spec/77824.html) |
+
+Для 300 L: один задний электромотор 230 kW, 313 PS, батарея 68 kWh; оценка TKS 230 × 0.45 = 103.5 kW. Для трёх AWD-версий: передний мотор 163 kW, задний 300 kW, агрегатная мощность системы 310 kW (не складывать мощности моторов повторно), 422 PS; оценка TKS 310 × 0.45 = 139.5 kW. Батарея 89 kWh; CLTC 680 km у 350 L, 675 km у 400 L. Liu Jin source URL ведёт на Autohome comparative config page 80009, в которой эта модификация представлена отдельной колонкой; отдельная config/spec URL в поисковой выдаче не обнаружена. LiDAR в параметрах Autohome не заявлен.
+
+Источники: Autohome config/spec 80009, 74577, 77824; официальный сайт Mercedes-Benz China https://www.mercedes-benz.com.cn/vehicles/eq/glc-l.html ; CCTV launch report https://auto.cctv.cn/2026/11/29/ARTITMZPI2OvusuA7UfiLO2o261129.shtml .
+
+Проверки: 22 поля на запись; дубли ключа (brand, model, modification) отсутствуют.
