@@ -2110,3 +2110,39 @@ A broader review of Autohome's Land Rover brand directory and Chery Jaguar Land 
 - Opened the 2024 Discovery Sport PHEV series comparison https://car.autohome.com.cn/config/series/5828-19482.html . The live page itself reports no matching vehicles. The 2024 trim is confirmed by Autohome's model listing, but its exact populated individual configuration page remains unidentified.
 - Thus the PHEV families are confirmed as missing coverage, not eligible for catalog insertion yet. Continue to identify individual pages for Range Rover Sport PHEV (2023/2024/2025), Range Rover PHEV (2023), Defender PHEV (2022/2023), and Discovery Sport PHEV (2024 and earlier 2021–2023).
 - Sources: https://car.autohome.com.cn/config/spec/67355.html ; https://car.autohome.com.cn/config/series/5828-19482.html ; https://car.autohome.com.cn/diandongche/series-6362.html ; https://car.autohome.com.cn/diandongche/series-5828.html
+
+
+## Land Rover — PHEV individual-page verification — 2026-12-28 (batch 3)
+
+This batch distinguishes indexed/search-rendered configuration data from what the individual Autohome configuration page currently exposes when opened directly. Under the catalog's strict admission rule, a search-index extract is not sufficient if the live individual page returns only the filter header and "无符合条件车型" (no matching configurations). No CSV rows are added from these cases.
+
+### Range Rover Sport New Energy
+- 2023 P510e First Edition — exact page https://car.autohome.com.cn/config/spec/57040.html. Search result identifies the exact trim, but opening the individual page exposes only the heading/filter and "无符合条件车型"; no populated specification table is available in the live page.
+- 2024 P550e Autobiography — exact page https://car.autohome.com.cn/config/spec/65825.html. Search index contains a detailed table (3.0T, 2996 mL, ICE 294 kW, electric motor 160 kW, system 404.5 kW, WLTC EV range 112 km; listing 2023.11), but direct page open returns no matching configurations and no populated table.
+- 2025 P550e Autobiography — exact page https://car.autohome.com.cn/config/spec/69148.html. Search index contains detailed table (3.0T, 2996 mL, ICE 294 kW, electric motor 160 kW, system 404.5 kW, WLTC EV range 112 km; listing 2024.11), but direct page open returns no matching configurations and no populated table.
+- Status: trims and technical values are discoverable in indexed content, but none pass the live individual-page evidence gate. Do not add rows yet.
+
+### Range Rover New Energy
+- 2023 P440e Autobiography LWB — exact page https://car.autohome.com.cn/config/spec/53950.html. Search index exposes a partial table (3.0T, 2996 mL, ICE 323.5 kW / 440 PS, listing 2022.09, MSRP 2,198,000 CNY), but the electric/system output fields are absent or blank in the indexed extract. Direct page does not provide a populated spec table. Not eligible for insertion.
+- Status: exact trim identified; full powertrain fields and live table remain unverified.
+
+### Defender New Energy
+- 2023 110 P400e and 2023 facelift 110 P400e SE — series comparison page https://car.autohome.com.cn/config/series/5889-17269.html lists both trims and reports 2.0T, 1997 mL, ICE 221 kW / 301 PS, electric motor 105 kW / 143 PS, system 297 kW, NEDC EV range 51 km, listing 2022.03 / 2022.08.
+- Individual page https://car.autohome.com.cn/config/spec/55866.html is identifiable for the P400e, but direct open exposes no populated table. The indexed output contains a comparison for both trims but does not establish a live populated individual-page table for each exact trim.
+- Status: two exact trim names and series-level technical values recorded; no rows admitted.
+
+### Discovery Sport New Energy
+- 2024 1.5T P300e — series comparison page https://car.autohome.com.cn/config/series/5828-19482.html exposes a populated comparison extract (listing 2023.07, 1.5T, 1498 mL, ICE 147 kW / 200 PS, electric motor 80 kW / 109 PS, system 227 kW / 309 PS, WLTC EV range 53 km, MSRP 409,800 CNY). The series page is not an individual trim page; exact individual page ID remains unresolved.
+- 2023 1.5T P300e — exact page https://car.autohome.com.cn/config/spec/62168.html. Direct page shows the trim and filter metadata but no matching configurations / populated table.
+- 2022 facelift P300e — exact page https://car.autohome.com.cn/config/spec/57628.html. Direct page similarly returns no matching configurations / populated table.
+- Status: the 2024 series-level table is useful discovery evidence only; no individual trim page meets admission criteria.
+
+### Range Rover Evoque New Energy
+- 2023 Evoque L P300e — exact page https://car.autohome.com.cn/config/spec/61838.html. Search index contains a detailed table (1.5T, 1498 mL, ICE 147 kW / 200 PS, rear motor 80 kW / 109 PS, system 227 kW / 309 PS, WLTC EV range 52 km, listing 2023.03), but direct page open returns no matching configurations and no populated table.
+- 2022 Evoque L P300e — exact page https://car.autohome.com.cn/config/spec/56133.html. Search index identifies the trim, but no complete live populated table was available in this review.
+- Status: both years remain pending live individual-page verification; no rows admitted.
+
+### Batch conclusion
+- PHEV model families requiring further evidence are now tied to exact pages or an explicit unresolved individual-page ID: Range Rover Sport, Range Rover, Defender, Discovery Sport, and Range Rover Evoque L.
+- Autohome search-index extracts can help identify exact trims and expected technical values, but they do not override the direct-page rule. No PHEV row is inserted in this batch.
+- Next work: continue the full Land Rover family reconciliation (including domestic ICE families and all import families in scope), resolve remaining individual-page IDs, then re-check the catalog against the complete series inventory. Mercedes-Benz remains blocked until Land Rover reconciliation is complete.
