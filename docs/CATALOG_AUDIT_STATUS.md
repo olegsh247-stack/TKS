@@ -1,3 +1,35 @@
+## Mercedes-Benz — C-Class L first audit batch — 2026-12-28
+
+### Model family inventory (Autohome / Beijing Benz)
+- Autohome manufacturer directory classifies C-Class under **Beijing Benz**, separately from imported Mercedes-Benz models and Fujian Benz MPVs.
+- Model years present in the C-Class history include 2022, 2023, 2024, 2025 and 2026.
+- 2022: trim comparison shows C 200 L and C 260 L family, including 4MATIC and sport/night variants; 1.5T, gasoline + 48V mild hybrid. The indexed comparison table exposes 1496 mL, 125 kW (C 200 L) and 150 kW (C 260 L), with listing dates from 2022.09 and subsequent 2023 refreshes.
+- 2023: C 200 L / C 260 L family with multiple refreshes; indexed comparison exposes 1.5T / 1496 mL, 125 or 150 kW, gasoline + 48V, listing dates 2022.09–2023.07.
+- 2024: series-level comparison includes C 200 L and C 260 L variants, including several refreshes and 4MATIC. The series source is https://car.autohome.com.cn/config/series/588-19453.html.
+- 2025: series-level comparison includes C 200 L and C 260 L variants. An exact config page for 2025 facelift C 260 L is https://car.autohome.com.cn/config/spec/71972.html; its indexed comparison lists 1.5T / 1496 mL / 150 kW for C 260 L and 125 kW for C 200 L, gasoline + 48V, listing 2024.09–2025.02.
+- 2026: current series comparison https://car.autohome.com.cn/config/series/588.html lists six 2026 C 200 L / C 260 L variants. Autohome's 2025-11-14 launch report says the 2026 C-Class switches to 2.0T engines; do not carry forward the prior 1.5T figures into 2026. Exact 2026 individual config IDs still need to be extracted and directly verified.
+
+### Exact individual page verification
+- 2022 C 260 L Sport: https://car.autohome.com.cn/config/spec/50915.html — search index confirms exact trim and 1.5T / 1496 mL / 150 kW, gasoline + 48V; direct open returns an internal error.
+- 2023 C 200 L Sport: https://car.autohome.com.cn/config/spec/58328.html — search index exposes the comparison table and technical data for all 14 trims; direct open returns only title/filter and “no matching configurations”, not the populated table.
+- 2025 facelift C 260 L: https://car.autohome.com.cn/config/spec/71972.html — search index exposes the comparison table; direct open returns only title/filter and “no matching configurations”.
+- The exact 2024 and 2026 individual IDs remain to be resolved. Series comparisons establish candidate trims and expected data, but are not a substitute for a populated exact individual page.
+
+### Batch result
+- C-Class L family and 2022–2026 year coverage are mapped at model-family level.
+- No C-Class row added: direct individual pages do not currently expose populated configuration tables under the required verification standard.
+- Do not re-audit prices. Continue with exact individual pages and then move through E-Class L and remaining Beijing Benz families.
+
+Sources:
+- Autohome local-manufacturer directory: https://car.autohome.com.cn/AsLeftMenu/As_LeftListNew.ashx?brandId=36+&fctId=152+&seriesId=0&typeId=1+
+- C-Class history and trim list: https://www.autohome.com.cn/588/sale.html
+- C-Class 2022/2023/2025 individual config pages and 2024/2026 series links above.
+- 2026 engine change announcement: https://www.autohome.com.cn/news/202511/1310455.html
+
+Status: **Mercedes-Benz audit in progress**. Catalog unchanged.
+
+---
+
 # Mercedes-Benz — audit start — 2026-12-28
 
 ## Scope and production evidence
