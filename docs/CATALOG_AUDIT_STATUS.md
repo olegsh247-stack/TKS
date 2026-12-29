@@ -3293,3 +3293,26 @@ The February 2022 prices are the original 2022 model-year MSRPs. The May 2022 fa
 - Не путать китайскую спецификацию (470 кВт) и рынок продаж с местом окончательной сборки.
 - Производство Maybach EQS SUV подтверждено в США с 2023 года; китайское производство не подтверждено.
 - Канонический CSV не изменён; обновлён только этот аудит.
+
+
+## Mercedes-Benz V-Class — Fujian Benz production confirmed; exact trim verification pending — 2026-12-29
+
+### Производство
+- Официальная страница Mercedes-Benz Group подтверждает, что Fujian Benz Automotive Co., Ltd. в Фучжоу производит Vito и V-Class для китайского рынка: https://group.mercedes-benz.com/careers/about-us/locations/location-detail-page-5186.html
+- BAIC Motor описывает Fujian Benz как локальный центр производства фургонов Mercedes-Benz и перечисляет Viano, Vito, Sprinter, V-Class и New Vito: https://www.baicmotor.com/en/carload/fjbenz.html
+- V-Class — пассажирский MPV; модель входит в область каталога пассажирских автомобилей. Коммерческий Vito не включать автоматически: пассажирские версии Vito проверять отдельно.
+
+### Найденные модельные годы и комплектации
+- 2022: Autohome сообщает о четырёх версиях — V 260 Pilot, V 260 Premium, V 260 L Long Wheelbase Premium и V 260 L Long Wheelbase Luxury. Публикация от 16.12.2022: https://www.autohome.com.cn/news/202212/1272975.html
+- 2024: четыре версии V 300 — Pilot, Premium, V 300 L Long Wheelbase Premium и V 300 L Long Wheelbase Luxury; запуск 24.08.2024: https://www.autohome.com.cn/news/202408/1299757.html
+- 2025: Autohome показывает линейку V 300 из четырёх версий. Найденные индивидуальные страницы: https://car.autohome.com.cn/config/spec/73485.html, https://car.autohome.com.cn/config/spec/73486.html, https://car.autohome.com.cn/config/spec/73487.html, https://car.autohome.com.cn/config/spec/73488.html
+- Для 2022 и 2024 найдены сравнительные страницы/индивидуальные страницы: https://car.autohome.com.cn/config/series/3823-18676.html, https://car.autohome.com.cn/config/series/3823.html, https://car.autohome.com.cn/config/spec/67806.html, https://car.autohome.com.cn/config/spec/67807.html, https://car.autohome.com.cn/config/spec/69449.html
+- В опубликованных Autohome таблицах 2022 указан 2.0T бензиновый двигатель 155 kW; 2024/2025 — 2.0T бензин + 48V mild hybrid, 170 kW. Эти значения пока не переносить в CSV без выполнения критерия индивидуальной проверки.
+
+### Ограничение проверки и решение
+- Прямое открытие индивидуальных страниц Autohome 2024/2025 в проверке 29.12.2026 показывает «无符合条件车型» / пустую таблицу конфигураций, несмотря на то что поисковый индекс и страницы сравнения содержат строки комплектаций.
+- По текущему стандарту аудита поисковая выдержка и общая страница серии не заменяют проверку заполненной таблицы точной индивидуальной комплектации.
+- Поэтому **строки V-Class пока не добавлены**. Требуется получить доступ к заполненной точной конфигурационной таблице по каждой комплектации (или эквивалентный прямой источник с полным техническим набором, позволяющий однозначно связать данные с конкретной версией).
+- Отдельный модельный год 2023 не подтверждён как самостоятельная линейка; не создавать его копированием 2022.
+- 2026 модельный год не подтверждён источниками этой проверки.
+- Канонический CSV не изменён; обновлён только этот аудит.
