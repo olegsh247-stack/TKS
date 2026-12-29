@@ -3769,3 +3769,26 @@ Status: **GLB 2022–2026 model-year matrix reviewed for China-market engine / d
 - After the CSV update: 2,484 data rows, 22 columns, zero malformed rows and zero duplicate (brand, model, modification) keys. GLC count: 65.
 
 Status: **GLC L 2022–2027 China-market model-year and powertrain matrix reviewed; all verified 2025 trim groups now represented.**
+
+## Mercedes-Benz V-Class — model-year coverage recheck and 2023 trims added — 2026-12-29
+
+### 2023 model year — four factory trims verified and added
+- A dated 2022-09-24 launch report explicitly identifies the 2023 model-year Fujian Benz Mercedes-Benz V-Class and lists all four factory versions and MSRP: V 260 Pioneer, V 260 Premium, V 260 L Long Wheelbase Premium, and V 260 L Long Wheelbase Luxury: https://auto.sina.cn/sales/2022-09-24/detail-imqmmtha8565965.d.html
+- The four versions match the China V-Class technical matrix in the model brochure: M274 turbo gasoline, 1,991 cm³, 155 kW / 211 PS, 350 Nm, 9G-TRONIC, rear-wheel drive. The brochure's four-trim matrix and specifications: https://autocatalogarchive.com/wp-content/uploads/2023/06/Mercedes-Clase-V-2022-CN.pdf#page=13
+- Fujian Benz production is independently confirmed by BAIC Motor's 2025 interim report: https://www.baicmotor.com/Uploads/file/20250923/20250923144723_32801.pdf#page=9
+- Added four distinct 2023 model-year rows to the canonical CSV. sale_date_label is Sep 2022 (actual launch/listing month), while 2023 remains the model year in modification. price_raw is — for the separate Price Monitor; published MSRP is preserved in this audit/source, not manually populated as a live monitored price.
+- All four new rows carry the same source-backed technical values as the 2023 launch range; no motor output, range or LiDAR fitment is inferred.
+
+### 2025 model year — reviewed, not added
+- Autohome's exact 2025 V-Class trim pages identify the four V 300 versions and expose basic technical fields (Fujian manufacturer, gasoline + 48V mild hybrid, 170 kW, 370 Nm, 2.0T, 9-speed automatic): https://car.autohome.com.cn/config/spec/73485.html ; https://car.autohome.com.cn/config/spec/73486.html ; https://car.autohome.com.cn/config/spec/73487.html ; https://car.autohome.com.cn/config/spec/73488.html
+- The direct individual configuration pages currently return an empty configuration result / no matching configurations, with no listing date and no MSRP. The indexed snippets alone do not meet the catalog's exact-trim-table validation rule. The current Mercedes-Benz China comparison page confirms the four V 300 trims and technical values, but does not identify them as 2025 model year: https://www.mercedes-benz.com.cn/car-comparison/engine?body=Van&code=44881313-CNB
+- Decision: do not add 2025 rows until a populated exact 2025 trim matrix or equivalent reliable factory/dealer source establishes the specific variants. Do not copy 2024 data into 2025 merely because the four names and engine outputs match.
+
+### 2026 model year — not established
+- No reliable exact 2026 China-market V-Class model-year trim matrix was found in this recheck. Current official product/comparison material does not label the four V 300 trims as 2026 model year. No 2026 rows added.
+
+### Result and validation
+- V-Class now has 12 rows: 2022 — 4; 2023 — 4; 2024 — 4.
+- Four new 2023 rows added; no existing 2022/2024 rows modified.
+- New records have 22 columns, unique (brand, model, modification) keys, price_raw=—, and source-backed technical fields.
+- The canonical CSV remains the only catalog. No deployment performed.
