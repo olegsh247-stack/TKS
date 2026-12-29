@@ -3792,3 +3792,29 @@ Status: **GLC L 2022–2027 China-market model-year and powertrain matrix review
 - Four new 2023 rows added; no existing 2022/2024 rows modified.
 - New records have 22 columns, unique (brand, model, modification) keys, price_raw=—, and source-backed technical fields.
 - The canonical CSV remains the only catalog. No deployment performed.
+
+## Mercedes-Benz Vito — 2025 passenger trim matrix added — 2026-12-29
+
+### 2025 model year — six factory passenger versions
+- Autohome's current series matrix explicitly lists all six 2025 Fujian Benz Vito (威霆) passenger trims alongside the six 2024 versions: Elite 7/8/9-seat and Business 7/8/9-seat. Source: https://car.autohome.com.cn/config/series/2084.html
+- Each exact 2025 Autohome trim page independently identifies the 2025 model-year trim, Fujian Benz manufacturer, MPV body, gasoline + 48V mild hybrid, 2.0T, 170 kW, 370 Nm and 9-speed automatic:
+  - Elite 7-seat: https://www.autohome.com.cn/spec/73489/
+  - Elite 8-seat: https://www.autohome.com.cn/spec/73490/
+  - Elite 9-seat: https://www.autohome.com.cn/spec/73491/
+  - Business 7-seat: https://www.autohome.com.cn/spec/73492/
+  - Business 8-seat: https://dealer.m.yiche.com/100030352/price_detail_187688.html
+  - Business 9-seat: https://www.autohome.com.cn/spec/73494/
+- Yiche's authorized Fujian Benz dealer page independently confirms the 2025 Business 8-seat trim, listed 2025-02-01, 170 kW / 370 Nm, gasoline + 48V and 9-speed automatic. Its 386,800 CNY manufacturer MSRP is recorded here as source evidence only; the catalog price field remains `—` for the separate Price Monitor.
+- Official Mercedes-Benz China September 2024 Vito brochure confirms the new-generation M254 2.0T, 1,999 cm³, 170 kW / 231 PS, 370 Nm, RWD and 9G-TRONIC; it gives the Elite and Business MSRP groups but does not label the lineup as 2025 model year: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/sep/Mercedes-Benz-Vito.pdf#page=18
+- The five Autohome 2025 pages still show 'coming soon' and no official MSRP / listing date. Therefore their `sale_date_label` and all six `price_raw` cells remain `—`; no dates or prices are inferred. The Business 8-seat row alone uses Feb 2025 because the authorized dealer page explicitly gives 2025-02-01.
+- Added six 2025 rows to the canonical CSV. All use MHEV, Gasoline-electric hybrid, 1,999 cm³, 170 kW / 231 PS. Electric-machine output, system power, P30, range and LiDAR remain unknown and are not inferred.
+
+### Reconciliation with the previous pending assessment
+- The earlier 2026-12-29 note said not to add 2025 because a complete exact matrix was not then established. The current Autohome series matrix plus six exact 2025 trim pages establishes the complete six-version identity and technical matrix; the earlier pending decision is superseded.
+- The exact pages still do not establish six distinct release dates or official retail prices. This does not block adding the model-year / powertrain identity records because those fields are explicitly left blank for Price Monitor / source verification.
+- 2022 and 2026 model years remain unverified and are not added. Third-party conversions and commercial variants remain excluded.
+
+### Result and validation
+- Vito now has 18 rows: 2023 — 6; 2024 — 6; 2025 — 6.
+- Six new 2025 records added; no 2023/2024 records changed.
+- Canonical CSV only; no deployment performed.
