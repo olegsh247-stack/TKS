@@ -3197,3 +3197,61 @@ The February 2022 prices are the original 2022 model-year MSRPs. The May 2022 fa
 - **EQS sedan** не добавлять: производство в Китае не подтверждено, имеющиеся данные указывают на импорт из Германии.
 - **EQS SUV** — отдельная модель, не смешивать с EQS sedan; источник Mercedes-Benz относит её производство к Tuscaloosa, США. Для китайского каталога также не подходит.
 - Каталог CSV не изменялся. Это зафиксированная проверка исключения, чтобы не повторять исследование EQS при следующем проходе.
+
+
+## Mercedes-Benz EQE SUV — China-built versions — 2026-12-29
+
+Добавлены **13 модификаций Mercedes-Benz EQE SUV** китайского производства Beijing Benz Automotive Co. Ltd. (BBAC), завод Shunyi. Производство подтверждено официальным сообщением BBAC от 07.04.2023: локально произведённый EQE SUV сошёл с конвейера Shunyi 06.04.2023. EQE SUV учитывается отдельно от седана EQE и EQS SUV.
+
+### Добавленные версии
+
+| Model year | Modification | MSRP (CNY) | First listing |
+|---|---|---:|---|
+| 2023 | 350 4MATIC Pioneer Edition | 486,000 | May 2023 |
+| 2023 | 350 4MATIC Luxury Edition | 510,000 | May 2023 |
+| 2023 | 500 4MATIC Special Edition | 564,600 | May 2023 |
+| 2023 | 500 4MATIC | 630,600 | May 2023 |
+| 2024 | 350 4MATIC Pioneer Edition | 486,000 | Dec 2023 |
+| 2024 | 350 4MATIC Luxury Edition | 510,000 | Dec 2023 |
+| 2024 | 500 4MATIC | 630,600 | Dec 2023 |
+| 2024 | 500 4MATIC Pioneer Edition (Updated) | 486,000 | Apr 2024 |
+| 2024 | 500 4MATIC Luxury Edition (Updated) | 510,000 | Apr 2024 |
+| 2024 | 500 4MATIC Flagship Edition (Updated) | 630,600 | Apr 2024 |
+| 2026 | 500 4MATIC Pioneer Edition | 486,000 | Nov 2025 |
+| 2026 | 500 4MATIC Luxury Edition | 510,000 | Nov 2025 |
+| 2026 | 500 4MATIC Flagship Edition | 630,600 | Nov 2025 |
+
+### Технические параметры
+
+- Все добавленные версии — BEV, Pure electric, SUV, полный привод.
+- Версии 350 4MATIC: системная мощность 215 kW / 292 PS; CLTC 613 km (Pioneer) или 595 km (Luxury); оценка TKS 30-minute power = 215 × 0.45 = **96.75 kW**.
+- Версии 500 4MATIC: системная мощность 300 kW / 408 PS; CLTC 609 km; оценка TKS 30-minute power = 300 × 0.45 = **135 kW**.
+- Сравнительные спецификации Autohome показывают максимальную мощность переднего электромотора 135 kW и заднего 215 kW. Для 350 системная мощность остаётся ограниченной 215 kW; значения отдельных моторов не суммировались повторно.
+- LiDAR не подтверждён использованными источниками; поле оставлено «—».
+
+### Производство и источники
+
+- Официальное подтверждение BBAC: EQE SUV локального производства сошёл с конвейера Shunyi 06.04.2023: https://www.bbac.com.cn/Mobile/EN/NewsEN/CNewsEN/3103.html
+- Официальный обзор инвесторам Mercedes-Benz Group подтверждает, что локальное производство EQE SUV началось в 2023 году: https://group.mercedes-benz.com/dokumente/investoren/praesentationen/mercedes-benz-ir-equityroadshowpresentation-q2-2024.pdf#page=100
+- Autohome, запуск 27.05.2023, четыре версии и стартовые цены: https://www.autohome.com.cn/news/202305/1284938.html
+- Autohome exact specs 2023: 350 4MATIC Luxury https://car.autohome.com.cn/config/spec/63269.html ; 500 4MATIC Special Edition https://car.autohome.com.cn/config/spec/63268.html ; 350 Pioneer и 500 4MATIC — страницы серии/конфигурации Autohome, идентификаторы 63267 и 63270 соответственно.
+- Autohome comparison for 2024 versions, including December 2023 trims and April 2024 refresh: https://car.autohome.com.cn/config/spec/66203.html ; exact April 2024 specs: https://car.autohome.com.cn/config/spec/68008.html , https://car.autohome.com.cn/config/spec/68009.html , https://car.autohome.com.cn/config/spec/68010.html
+- Mercedes-Benz China official 2024 brochure confirms 350/500 system output, battery capacity, CLTC range and MSRP: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/jan/EQE-SUV.pdf#page=33
+- Mercedes-Benz China brochure for the updated 500 trims confirms 300 kW, 609 km CLTC and prices 486,000 / 510,000 / 630,600 CNY: https://autocatalogarchive.com/wp-content/uploads/2024/11/Mercedes-EQE-SUV-2024-CN.pdf#page=34
+- 2026 model year launch date 24.11.2025, manufacturer BBAC, three trims and same technical parameters/prices: https://price.pcauto.com.cn/m138090/config.html ; Autohome exact spec pages: https://car.autohome.com.cn/config/spec/75755.html , https://car.autohome.com.cn/config/spec/75756.html , https://car.autohome.com.cn/config/spec/75757.html
+- Front/rear motor ratings 135/215 kW cross-checked against the Autohome comparison data and Dongchedi specification: https://www.dongchedi.com/auto/params-carIds-100818
+
+### Scope and exclusions
+
+- The 2024 April refresh is recorded separately from the December 2023 model-year lineup because the 350 trims were replaced by three 500 4MATIC versions with updated equipment and model naming.
+- 2026 model year versions were included; the listing date is November 2025, not a fabricated 2026 sale date.
+- No separate 2025 model-year trim listing was identified in the checked sources; no 2025 rows were inferred.
+- AMG EQE 53 4MATIC+ is not included: the reviewed BBAC production sources establish local production of standard EQE SUV but do not establish local production of the AMG derivative. It must not be assumed to be locally made based only on model family.
+- EQE SUV is not mixed with EQE sedan, EQS SUV or imported AMG variants.
+
+### Validation
+
+- Added 13 unique records, each with exactly 22 columns.
+- Canonical catalog after update: 2,426 data rows; EQE SUV — 13 records (2023: 4, 2024: 6, 2026: 3).
+- All rows have exactly 22 columns; no duplicate (brand, model, modification) keys detected.
+- Only the canonical catalog CSV and this audit document were changed. GitHub Pages deployment remains separate.
