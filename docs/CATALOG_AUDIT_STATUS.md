@@ -3431,3 +3431,35 @@ Autohome exact configuration pages:
 - 2025 model year not added: Autohome lists four candidate V 300 trims, but current exact pages show no prices and no confirmed launch date. Do not copy 2024 prices into 2025.
 - 2026 not added: no verified exact trim matrix in this audit.
 - All eight rows have 22 columns; duplicate (brand, model, modification) checks passed before write.
+
+
+## Mercedes-Benz GLC Electric — 2026 China-built model added — 2026-12-29
+
+### Подтверждение производства в Китае
+- Beijing Benz официально сообщила, что 5 июня 2026 года с конвейера сошёл первый локально произведённый полностью электрический GLC на платформе MB.EA: https://bbac.com.cn/EN/NewsEN/CNewsEN/3574.html
+- Китайская версия имеет колёсную базу 3,027 мм; полноприводная двухмоторная модификация развивает до 310 кВт: https://bbac.com.cn/CN/4/41/3573.html
+- Autohome подтверждает запуск электрического GLC на китайском рынке и матрицу комплектаций/цен: https://www.autohome.com.cn/article?id=LQREpDIiiwE%3D
+
+### Добавленные комплектации — 2026
+Добавлены четыре заводские версии Beijing Benz:
+- 2026 300 L Hao Ya — 269,900 CNY; 230 kW, задний электромотор, 550 km CLTC; дата выхода 2026-11.
+- 2026 350 L 4MATIC Huiyin — 299,900 CNY; 310 kW, два электромотора, 680 km CLTC; дата выхода 2026-11.
+- 2026 350 L 4MATIC Liujin — 339,800 CNY; 310 kW, два электромотора, 680 km CLTC; дата выхода 2026-07.
+- 2026 400 L 4MATIC Xingbo — 362,200 CNY; 310 kW, два электромотора, 675 km CLTC; дата выхода 2026-11.
+
+### Источники точных комплектаций
+- Hao Ya: https://www.autohome.com.cn/config/spec/80009.html
+- Huiyin: https://www.autohome.com.cn/config/spec/74577.html
+- Liujin: https://www.autohome.com.cn/spec/78058/
+- Xingbo: https://car.autohome.com.cn/config/spec/77824.html
+- Сводная таблица с ценами, мощностью, типом привода, аккумулятором и запасом хода: https://car.autohome.com.cn/config/spec/80009.html
+- Публикация Autohome от 27.11.2026 о выпуске трёх версий: https://www.autohome.com.cn/news/202611/1318670.html
+- Первоначальный запуск Liujin 08.07.2026: https://www.autohome.com.cn/article?id=LQREpDIiiwE%3D
+
+### Решение и проверка
+- В канонический CSV добавлены четыре строки модели **GLC Electric**. Не смешивать их с бензиновыми и гибридными версиями модели GLC: электрическая версия выделена отдельным model key, как ранее CLA Electric.
+- Для AWD указаны агрегатные значения 310 kW; 163 kW переднего и 300 kW заднего мотора — паспортные максимумы отдельных моторов, не сумма. Для RWD указан задний мотор 230 kW.
+- Оценка power_30min_kw в CSV рассчитана как system_power_kw × 0.45: 103.5 kW для 230 kW и 139.5 kW для 310 kW. LiDAR не подтверждён, оставлено пустое значение.
+- Цены — MSRP, не дилерские цены сделки.
+- Модельное семейство **GLC Electric** отсутствовало в CSV до добавления; существующие строки бензинового GLC не изменялись.
+- 2025 V-Class остаётся исключённым из CSV: четыре страницы Autohome перечисляют названия, но не дают подтверждённых даты запуска и полной матрицы MSRP.
