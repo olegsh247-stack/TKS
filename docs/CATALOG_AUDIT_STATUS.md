@@ -3490,3 +3490,33 @@ Autohome exact configuration pages:
 - Corrected the existing 2026 Electric GLC 350 L 4MATIC Liu Jin row's source_url to its exact Autohome page: https://www.autohome.com.cn/spec/78058/
 - The production evidence remains valid: Beijing Benz confirmed the all-electric GLC rolled off its line on 2026-06-05: https://bbac.com.cn/EN/NewsEN/CNewsEN/3574.html
 - The previous section "Mercedes-Benz GLC Electric — 2026 China-built model added" is superseded by this correction. No separate GLC Electric model key is used.
+
+
+## Mercedes-Benz C-Class L — China production and catalog audit — 2026-12-29
+
+### Производство и охват
+- Autohome identifies the manufacturer as Beijing Benz for C-Class L configurations; official Mercedes-Benz China brochures document the China-market long-wheelbase C-Class L.
+- Reviewed the 17 existing C-Class rows across 2022–2026. The catalog records tax-relevant powertrain/engine variants, not every equipment package (Sport, Night, 4MATIC trim packages with identical engine data are not separately required for the vehicle-identification workflow).
+- 2022–2025 gasoline variants are MHEV with 1.5T M254, 1,496 cm³, 125 kW / 170 PS (C 200 L) or 150 kW / 204 PS (C 260 L). The 48V ISG is documented as 15 kW for the 1.5T M254 generation: https://www.pcauto.com.cn/nation/2881/28819315.html and https://auto.news18a.com/news/storys_156946.html
+- 2023–2025 C 350 e L PHEV rows are consistent with 2.0T/1,999 cm³, 150 kW ICE, 95 kW electric motor, 230 kW system output for earlier versions; the 2025改款 has 250 kW system output and 126 km WLTC range. Sources: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/may/Mercedes-Benz-C-Class-L.pdf#page=23 and https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/may/Mercedes-Benz-C-Class-L.pdf#page=17
+
+### 2026 model year — 2.0T M254 + 48V ISG
+- Autohome's six-version comparison confirms the 2026 range: C 200 L Sport, C 260 L Sport Classic, C 260 L Sport Special, C 260 L Sedan, C 260 L Sport, C 260 L Night Edition Sport. It reports 2.0T, 125 kW for C 200 L and 150 kW for C 260 L, all gasoline + 48V MHEV: https://car.autohome.com.cn/config/spec/75629.html
+- 2026 model-year launch report confirms five versions launched in Nov 2025 and the C 260 L Sport Classic launched in May 2026; the six existing rows match this matrix: https://www.autohome.com.cn/news/202511/1310455.html and https://www.autohome.com.cn/news/202605/1314159.html
+- Exact 15 kW ISG output was not established for the 2026 2.0T variants. Therefore removed the previously populated 15 kW front-motor value, 6.75 kW P30 estimate and 20 PS electric-power conversion from all six 2026 rows. These fields remain unknown rather than inferred from earlier 1.5T versions. Engine outputs, 2.0L displacement and MHEV classification remain.
+- 2026 six-trim comparison source: https://car.autohome.com.cn/config/spec/75629.html
+
+### Corrections to existing stable fields
+- 2024 1.5T C 200 L Sport: corrected sale_date_label from Sep 2024 to Mar 2024. The referenced 2024改款 C200 L configuration was listed in March 2024, not September: https://car.autohome.com.cn/config/spec/67138.html
+- 2024 1.5T C 260 L Sedan: corrected sale_date_label from Sep 2024 to Nov 2023. The corresponding 2024改款 C260 L 35.52万元 version is listed as launched in Nov 2023 in the same Autohome comparison matrix: https://car.autohome.com.cn/config/spec/67138.html
+- 2025 1.5T C 200 L Sport: corrected source URL from the earlier 2025款 page to the exact 2025款改款 C200 L configuration page (the row's Feb 2025 sale date): https://car.autohome.com.cn/config/spec/71962.html
+- 2025 1.5T C 260 L Sedan continues to point to the exact 2025款改款 C260 L page: https://car.autohome.com.cn/config/spec/71972.html
+- Prices were not changed in this audit; price maintenance is handled separately by Price Monitor.
+
+### 2022–2025 completeness and decisions
+- 2022 gasoline variants: C 200 L 1.5T/125 kW and C 260 L 1.5T/150 kW are present.
+- The C 350 e L PHEV first appeared at the 2022-08-26 Chengdu Auto Show, with 2.0T/150 kW ICE, 95 kW motor and 105 km WLTC range. Autohome identifies it as the 2023款 C 350 eL; therefore it is represented by the existing 2023 PHEV row, not added as a duplicate 2022 model-year row: https://www.autohome.com.cn/news/202208/1259370.html
+- 2023: C 200 L, C 260 L and C 350 e L powertrain variants are represented. The 2023 C 350 e L 2023改款/July listing remains a single tax-relevant PHEV entry; the earlier Aug 2022 launch had the same 2.0T/95 kW electric-drive architecture.
+- 2024: C 200 L, C 260 L and C 350 e L variants are represented. No additional powertrain family was found.
+- 2025: C 200 L, C 260 L and C 350 e L variants are represented. The official China brochure lists all 2025 combustion and PHEV versions, with 1.5T/1496 cm³ and 2.0T/1999 cm³ engines, and the PHEV 250 kW system output: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/may/Mercedes-Benz-C-Class-L.pdf#page=23
+- No additional C-Class rows were added. The existing 17-row catalog representation covers the tax-relevant powertrain/engine variants for 2022–2026; equipment-only trim variations are not expanded into redundant technical rows.
