@@ -3463,3 +3463,20 @@ Autohome exact configuration pages:
 - Цены — MSRP, не дилерские цены сделки.
 - Модельное семейство **GLC Electric** отсутствовало в CSV до добавления; существующие строки бензинового GLC не изменялись.
 - 2025 V-Class остаётся исключённым из CSV: четыре страницы Autohome перечисляют названия, но не дают подтверждённых даты запуска и полной матрицы MSRP.
+
+
+## Mercedes-Benz GLE L — Chinese production and 2027 trim matrix reconfirmed — 2026-12-29
+
+- Beijing Benz officially confirmed that the China-specific long-wheelbase GLE rolled off the Shunyi production line on 2026-09-01: https://www.bbac.com.cn/EN/NewsEN/CNewsEN/3591.html
+- The official announcement confirms China-exclusive wheelbase exceeding 3.1 m, 3.0L inline-six with 560 Nm, 17 kW ISG and 48V mild-hybrid system.
+- Autohome's launch report dated 2026-09-16 confirms the five 2027 model-year factory trims and MSRP:
+  - GLE 350 L 4MATIC Hoya — 599,800 CNY
+  - GLE 350 L 4MATIC Huiyin — 633,800 CNY
+  - GLE 450 L 4MATIC Liujin — 716,800 CNY
+  - GLE 450 L 4MATIC 140th Anniversary — 726,800 CNY
+  - GLE 450 L 4MATIC Xingbo — 767,800 CNY
+  Source: https://www.autohome.com.cn/news/202609/1317208.html
+- Autohome's pre-launch technical report confirms GLE 350 L with 2.0T/190 kW and GLE 450 L with 3.0T/280 kW, both with 4MATIC: https://www.autohome.com.cn/news/202609/1316865.html
+- The five existing GLE rows in the canonical CSV match the complete 2027 trim/price matrix. No additional GLE rows were needed.
+- Updated the five rows' source_url to the complete launch matrix, because the previously repeated Autohome spec URL identified only the Huiyin trim and was not an appropriate exact source for all five records.
+- For 48V MHEV, the catalog retains motor power and 30-minute power as unknown; the official 17 kW ISG rating is not treated as an independently documented traction-motor power.
