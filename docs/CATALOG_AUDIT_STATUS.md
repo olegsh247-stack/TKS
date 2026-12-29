@@ -3255,3 +3255,22 @@ The February 2022 prices are the original 2022 model-year MSRPs. The May 2022 fa
 - Canonical catalog after update: 2,426 data rows; EQE SUV — 13 records (2023: 4, 2024: 6, 2026: 3).
 - All rows have exactly 22 columns; no duplicate (brand, model, modification) keys detected.
 - Only the canonical catalog CSV and this audit document were changed. GitHub Pages deployment remains separate.
+
+
+## Mercedes-Benz EQS SUV — исключён из каталога китайского производства — 2026-12-29
+
+Проверена отдельная модель **Mercedes-Benz EQS SUV**. В каноническом CSV записей EQS SUV нет. Новые строки не добавлены: серийное производство модели подтверждено в США (Tuscaloosa, Alabama), а не в Китае.
+
+### Подтверждение производственной площадки
+
+- Mercedes-Benz USA сообщил 25.08.2022 о начале производства EQS SUV в Tuscaloosa и прямо указал, что модель будет производиться исключительно в США: https://media.mbusa.com/news/start-of-production-for-the-new-eqs-suv-at-mercedes-benz-in-alabama
+- Актуальная страница Mercedes-Benz Group о заводе Tuscaloosa подтверждает, что EQS SUV и EQE SUV производятся там: https://group.mercedes-benz.com/careers/about-us/locations/location-detail-page-5244.html
+- Mercedes-Benz Group отдельно описывает китайский производственный портфель BBAC и относит EQS SUV к Tuscaloosa, а не к Beijing Benz: https://media.mercedes-benz.com/en/article/0e677091-71e1-46e0-8b50-5f3d53c649ec
+- Текущая страница BBAC перечисляет модели, выпускаемые на предприятии в Китае; EQS SUV среди них отсутствует: https://www.bbac.com.cn/Mobile/EN/AboutEN/CorEn/default.html
+
+### Решение каталога
+
+- **EQS SUV не добавлять** в китайский каталог: подтверждённая производственная площадка — США.
+- Не смешивать EQS SUV с EQE SUV: у них разные подтверждённые производственные маршруты.
+- Это решение относится к китайскому каталогу и не означает, что модель не продаётся на китайском рынке как импортный автомобиль.
+- Канонический CSV не изменён; обновлён только этот аудит.
