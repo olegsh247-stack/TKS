@@ -3383,3 +3383,51 @@ Autohome configuration comparison pages expose the six-version trim matrix, Fuji
 - 2022 and 2026 model years not added: no reliable confirmation of exact factory passenger configurations.
 - Commercial Vito variants, 龙程众骄VITO and third-party conversions remain excluded.
 - CSV now contains 12 Vito rows (six for 2023 and six for 2024); every row has 22 fields. Duplicate key check passed before writing.
+
+## Mercedes-Benz V-Class — 2022 and 2024 passenger MPV trims added — 2026-12-29
+
+### Производство и идентификация
+- V-Class относится к пассажирской линейке Fujian Benz. Официальный отчёт BAIC Motor подтверждает производство Mercedes-Benz V-Class и New Vito на Fujian Benz: https://www.baicmotor.com/Uploads/file/20250923/20250923144723_32801.pdf#page=9
+- Autohome configuration comparisons identify the manufacturer as Fujian Benz and classify the model as a large MPV.
+- В каталог включены только заводские пассажирские версии V-Class. Не смешивать их с Vito/威霆, сторонними конверсиями и коммерческими фургонами.
+
+### 2022 model year — четыре комплектации
+Официальный анонс Autohome от 2022-12-16 подтверждает модельный год и все четыре MSRP:
+- V 260 Pioneer — 478,800 CNY
+- V 260 Premium — 586,800 CNY
+- V 260 L Long Wheelbase Premium — 616,800 CNY
+- V 260 L Long Wheelbase Luxury — 646,800 CNY
+Source: https://www.autohome.com.cn/news/202212/1272975.html
+
+Autohome exact model pages:
+- V 260 Pioneer: https://www.autohome.com.cn/spec/60994/
+- V 260 Premium: https://www.autohome.com.cn/spec/60995/
+- V 260 L Long Wheelbase Premium: https://www.autohome.com.cn/spec/60996/
+- V 260 L Long Wheelbase Luxury: https://www.autohome.com.cn/spec/60997/
+
+2022 technical data from the China V-Class brochure: M274 turbo gasoline engine, 1,991 cm³, 155 kW / 211 PS, 350 Nm, 9G-TRONIC, rear-wheel drive. The brochure maps all four trims, prices and technical specifications: https://autocatalogarchive.com/wp-content/uploads/2023/06/Mercedes-Clase-V-2022-CN.pdf#page=13
+
+### 2024 model year — четыре комплектации
+Autohome's 2024-08-24 launch report confirms the facelift, four versions and MSRP:
+- V 300 Pioneer — 496,800 CNY
+- V 300 Premium — 609,800 CNY
+- V 300 L Long Wheelbase Premium — 639,800 CNY
+- V 300 L Long Wheelbase Luxury — 669,800 CNY
+Source: https://www.autohome.com.cn/news/202408/1299757.html
+
+Autohome exact configuration pages:
+- V 300 Pioneer: https://www.autohome.com.cn/spec/67805/
+- V 300 Premium: https://www.autohome.com.cn/spec/67806/
+- V 300 L Long Wheelbase Premium: https://www.autohome.com.cn/spec/69449/
+- V 300 L Long Wheelbase Luxury: https://www.autohome.com.cn/spec/67807/
+
+2024 comparison pages confirm Fujian Benz, gasoline + 48V mild hybrid, M254 2.0T, 1,999 cm³, 170 kW / 231 PS, 370 Nm, 9-speed automatic, rear-wheel drive and the four MSRP values:
+- Autohome complete four-trim comparison: https://car.autohome.com.cn/config/series/3823.html
+- Official Mercedes-Benz China brochure (technical and price table, page 30): https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/sep/Mercedes-Benz-V-class.pdf#page=30
+
+### Решение по добавлению
+- Added eight rows to the canonical CSV: four 2022 and four 2024 versions.
+- 2023 model year not added: no distinct 2023 V-Class trim matrix was established; do not clone 2022 rows.
+- 2025 model year not added: Autohome lists four candidate V 300 trims, but current exact pages show no prices and no confirmed launch date. Do not copy 2024 prices into 2025.
+- 2026 not added: no verified exact trim matrix in this audit.
+- All eight rows have 22 columns; duplicate (brand, model, modification) checks passed before write.
