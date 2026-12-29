@@ -3134,3 +3134,48 @@ The 2022 catalog prices are the original launch MSRPs from August 2022. Mercedes
 - The 2022 single-motor EQE 350 and 2025/2026 dual-motor EQE 500 4MATIC are kept as distinct technical variants.
 - No EQE SUV records were mixed into the EQE sedan model.
 - Canonical catalog CSV and this audit document only; no alternate catalog or spreadsheet created. GitHub Pages deployment remains separate.
+
+ 
+## Mercedes-Benz EQC — China-built electric SUV — 2026-12-29
+
+Добавлены шесть модификаций **Mercedes-Benz EQC** китайского производства Beijing Benz за модельный год 2022. Более ранние модельные годы 2020–2021 не включались в каталог согласно принятому ограничению: не добавлять модельные годы ранее 2022.
+
+### Добавленные версии
+
+| Model year | Modification | MSRP (CNY) | Listing |
+|---|---|---:|---|
+| 2022 | EQC 350 4MATIC | 499,800 | Feb 2022 |
+| 2022 | EQC 350 4MATIC Special Edition | 509,800 | Feb 2022 |
+| 2022 | EQC 400 4MATIC | 579,800 | Feb 2022 |
+| 2022 | EQC 350 4MATIC Facelift | 491,900 | May 2022 |
+| 2022 | EQC 350 4MATIC Special Edition Facelift | 501,900 | May 2022 |
+| 2022 | EQC 400 4MATIC Facelift | 571,900 | May 2022 |
+
+### Технические параметры
+
+- Все версии — BEV, Pure electric, SUV, полный привод.
+- EQC 350 4MATIC: системная мощность 210 kW / 286 PS, CLTC range 440 km; TKS 30-minute estimate = 210 × 0.45 = **94.5 kW**.
+- EQC 400 4MATIC: системная мощность 300 kW / 408 PS, CLTC range 443 km; TKS 30-minute estimate = 300 × 0.45 = **135 kW**.
+- Источники сравнения указывают системную мощность, но в проверенном сравнении не дают надёжно раздельные максимальные мощности переднего и заднего электромоторов. Поэтому мощности переднего и заднего моторов оставлены пустыми; системная мощность не распределялась предположительно.
+- LiDAR не подтверждён использованными спецификациями; поле оставлено «—».
+
+### Производство и источники
+
+- Autohome относит EQC к производителю Beijing Benz: https://car.autohome.com.cn/diandongche/series-5232.html
+- Daimler Annual Report 2019 прямо сообщает, что EQC производится для китайского рынка совместным предприятием Beijing Benz Automotive Co. Ltd.: https://irpages2.eqs.com/download/companies/daimlerchrysler/Annual%20Reports/DE0007100000-JA-2019-EQ-E-03.pdf#page=166
+- Autohome, сравнение всех шести версий 2022 года: https://car.autohome.com.cn/config/series/5232-17202.html
+- Autohome, запуск 2021 model-year EQC: https://www.autohome.com.cn/news/202104/1145373.html
+- Autohome, обновлённые версии EQC 2022 года, цены и три комплектации: https://www.autohome.com.cn/news/202205/1247840.html
+- Autohome exact spec for 2022 facelift EQC 350 4MATIC Special Edition: https://car.autohome.com.cn/config/spec/57318.html
+- Mercedes-Benz EQC China brochure / technical comparison confirms battery capacity, CLTC range, system output and launch MSRPs: https://autocatalogarchive.com/wp-content/uploads/2022/04/Mercedes-EQC-2022-CN.pdf#page=20
+
+### Price and naming note
+
+The February 2022 prices are the original 2022 model-year MSRPs. The May 2022 facelift versions have reduced MSRPs. Both listing waves are retained as distinct dated catalog modifications, as Autohome lists both sets under model year 2022.
+
+### Validation
+
+- Added 6 unique EQC records, each with exactly 22 columns.
+- No records for model years 2020–2021 were added.
+- EQC is kept separate from EQA, EQB, EQE and EQE SUV.
+- Canonical catalog CSV and this audit document only; no alternate catalog or spreadsheet created. GitHub Pages deployment remains separate.
