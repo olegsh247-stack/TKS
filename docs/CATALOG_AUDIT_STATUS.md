@@ -3589,3 +3589,58 @@ https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/09
 - Existing prices and technical values were not changed. Four new 2022 rows use the official 2022 brochure MSRP; Price Monitor remains responsible for subsequent price maintenance.
 - All 2022–2025 entries are China-built Beijing Benz long-wheelbase passenger sedans. Imported A-Class hatchbacks and other non-China-market variants are excluded.
 
+## Mercedes-Benz GLA — full model-year and powertrain audit — 2026-12-29
+
+### Production scope
+- GLA SUV is a Beijing Benz (BBAC) locally produced model. BBAC's official 2020 production release confirms the locally produced all-new GLA rolled off the Beijing front-wheel-drive plant: https://www.bbac.com.cn/CN/4/41/2382.html
+- BAIC Motor's current Beijing Benz production portfolio continues to list GLA SUV among locally produced models: https://www.baicmotor.com/carload/bjbenz.html
+- AMG GLA 35 4MATIC is excluded from this China-built GLA family: the current dealer specification identifies it as **Mercedes-AMG (imported)**, not Beijing Benz: https://dealer.m.yiche.com/100043811/price_detail_180246.html
+
+### Model-year matrix added / reconciled
+
+**2022 — five powertrain/drive variants**
+- GLA 180 — 1.3T, 1,332 cm³, 100 kW / 136 PS; gasoline.
+- GLA 200 — 1.3T, 1,332 cm³, 120 kW / 163 PS; gasoline.
+- GLA 200 4MATIC — 1.3T, 1,332 cm³, 120 kW / 163 PS; gasoline.
+- GLA 220 — 2.0T, 1,991 cm³, 140 kW / 190 PS; gasoline.
+- GLA 220 4MATIC — 2.0T, 1,991 cm³, 140 kW / 190 PS; gasoline.
+- Autohome's 2022 series comparison lists all nine historical trim/revision entries and their exact launch months; the five rows above preserve distinct engine/drive combinations without duplicating cosmetic-only refreshes: https://car.autohome.com.cn/config/series/3248-16601.html
+- Exact model pages used: https://car.autohome.com.cn/config/spec/53916.html ; https://car.autohome.com.cn/config/spec/53914.html ; https://car.autohome.com.cn/config/spec/53915.html ; https://car.autohome.com.cn/config/spec/57228.html ; https://car.autohome.com.cn/config/spec/57229.html
+- 2022 GLA 220 / 220 4MATIC launched in May 2022; the launch report confirms 2.0T, 140 kW / 300 Nm and the three-model updated lineup: https://www.baiche.com.cn/article/show/8141
+
+**2023 — four variants**
+- GLA 200 — 1.3T, 1,332 cm³, 120 kW / 163 PS; listed Sep 2022.
+- GLA 200 facelift — same displacement and peak power; listed May 2023.
+- GLA 220 — 2.0T, 1,991 cm³, 140 kW / 190 PS; listed Sep 2022.
+- GLA 220 4MATIC — same engine output; listed Sep 2022.
+- Autohome exact pages: https://car.autohome.com.cn/config/spec/59328.html ; https://car.autohome.com.cn/config/spec/63185.html ; https://car.autohome.com.cn/config/spec/59329.html ; https://car.autohome.com.cn/config/spec/59330.html
+- Mercedes-Benz China Nov 2023 brochure confirms the three GLA 200 / GLA 220 / GLA 220 4MATIC variants, 1,332 / 1,991 cm³, 120 / 140 kW, 163 / 190 PS and corresponding technical specifications: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/nov/Mercedes-Benz-GLA-SUV.pdf#page=15
+
+**2024 — three variants; powertrain correction**
+- GLA 200 remains ICEV: 1.3T, 1,332 cm³, 120 kW / 163 PS.
+- GLA 220 and GLA 220 4MATIC are **MHEV**, not ICEV: 2.0T, 1,991 cm³, 140 kW / 190 PS, gasoline + 48V mild-hybrid system.
+- Autohome's 2024 comparison explicitly labels GLA 200 as gasoline and both GLA 220 variants as gasoline + 48V: https://car.autohome.com.cn/config/spec/65916.html ; exact pages https://car.autohome.com.cn/config/spec/62452.html and https://car.autohome.com.cn/config/spec/62456.html
+- Corrected the two 2024 GLA 220 catalog rows from ICEV / Gasoline to MHEV / Gasoline-electric hybrid.
+
+**2025 — six variants**
+- July 2024 lineup: GLA 200 (1.3T ICEV), GLA 220 and GLA 220 4MATIC (2.0T MHEV).
+- April 2025 facelift: same three powertrain/drive variants; 2.0T GLA 220 versions remain 48V MHEV.
+- Autohome July 2024 launch report: https://www.autohome.com.cn/news/202407/1298818.html
+- Autohome July lineup comparison: https://car.autohome.com.cn/config/spec/69236.html
+- Autohome April 2025 facelift comparison: https://car.autohome.com.cn/config/spec/72407.html ; GLA 200 exact page https://car.autohome.com.cn/config/spec/72405.html
+
+### Technical-field completeness and unresolved values
+- Engine displacement and ICE peak power are populated for every GLA row: 1.3T variants use 1,332 cm³; 2.0T variants use 1,991 cm³. Power values are 100 / 120 / 140 kW and 136 / 163 / 190 PS respectively.
+- Chinese-market 48V GLA 220 specifications confirm the RSG / mild-hybrid system, but the reviewed China-specific source pages do not publish its separate rated electric output. Therefore front/rear motor power, system power and TKS 30-minute estimate remain "—"; no 10 kW figure from a different market was copied into the Chinese rows.
+- No China-built BEV, PHEV or conventional HEV GLA configuration was found in the reviewed 2022–2025 model-year matrix. No GLA LiDAR fitment or electric driving range was confirmed; those inapplicable fields remain "—".
+- No China-market 2026 model-year trim matrix was found in Autohome's current GLA model listing, which currently identifies the 2025 facelift range: https://www.autohome.com.cn/3248/
+- Mercedes-Benz unveiled a globally new GLA generation on 29 July 2026, but the reviewed announcement does not establish a China-market launch or Beijing Benz production specification. It is not added as a Chinese catalog row: https://media.mercedes-benz.com/en/article/af2cf26e-f4c2-4ddc-8255-dc188d011662
+
+### Result and validation
+- GLA now has **18 catalog rows**: 2022 — 5; 2023 — 4; 2024 — 3; 2025 — 6.
+- Nine missing 2022–2023 records were added. Two 2024 powertrain classifications were corrected.
+- Historical MSRP values on the newly added rows are source-listed manufacturer prices; live dealer pricing remains the separate Price Monitor responsibility.
+- Canonical CSV only; no duplicate catalog file or deployment action.
+- After the CSV update: 2,459 data rows, 22 columns, zero malformed rows, zero duplicate (brand, model, modification) keys; GLA count 18.
+
+Status: **GLA model-year matrix reviewed for 2022–2025; China-market 2026 row not established.**
