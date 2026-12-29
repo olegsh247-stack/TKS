@@ -3700,3 +3700,72 @@ Status: **GLA model-year matrix reviewed for 2022–2025; China-market 2026 row 
 - After insertion: 2,474 data rows, 22 columns; full validation performed after the CSV write.
 
 Status: **GLB 2022–2026 model-year matrix reviewed for China-market engine / drivetrain variants. 48V traction output remains explicitly unknown, not guessed.**
+
+## Mercedes-Benz GLC L — model-year and powertrain audit — 2026-12-29
+
+### China production confirmation
+- The long-wheelbase GLC L is a Beijing Benz locally produced model. BBAC confirmed the new-generation GLC L rolled off its production line in December 2022: https://www.bbac.com.cn/EN/NewsEN/CNewsEN/3101.html
+- BBAC confirmed a locally produced GLC L rolled off the line in January 2026: https://www.bbac.com.cn/EN/NewsEN/CNewsEN/3544.html
+- The GLC 350 e L plug-in hybrid is part of Beijing Benz's locally produced hybrid portfolio (BAIC Motor 2025 interim report): https://www.hkexnews.hk/listedco/listconews/sehk/2025/0922/2025092201419.pdf#page=8
+- The all-new electric GLC is explicitly confirmed as locally produced at BBAC, with its first production rollout in June 2026: https://www.bbac.com.cn/Mobile/EN/NewsEN/CNewsEN/3574.html
+- The gasoline GLC L, GLC 350 e L and electric GLC L are distinct powertrain variants of the locally produced China-market long-wheelbase family. Imported AMG variants are not included.
+
+### 2022 — four gasoline configurations
+- GLC 260 L 4MATIC Dynamic and Luxury: 2.0T, 1,991 cm³, 145 kW / 197 PS.
+- GLC 300 L 4MATIC Dynamic Collector Edition and Luxury: 2.0T, 1,991 cm³, 190 kW / 258 PS.
+- The China-market 2022 Autohome configuration pages identify these vehicles as gasoline-only, not 48V mild hybrids: https://car.autohome.com.cn/config/spec/55336.html ; https://car.autohome.com.cn/config/spec/55337.html ; https://car.autohome.com.cn/config/spec/58358.html
+- Mercedes-Benz China Aug 2022 brochure confirms the four-trim matrix, engine displacement, outputs and MSRP: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/08/Mercedes-Benz-GLC-L-SUV.pdf#page=6
+- Normalized the four existing catalog powertrain codes from the noncanonical `ICE` to `ICEV`; no technical values or prices were changed.
+
+### 2023 — sixteen MHEV configurations
+- Eight initial April 2023 configurations and eight September 2023 facelift configurations are represented, covering GLC 260 L 4MATIC and GLC 300 L 4MATIC equipment / seating variants.
+- All use the 2.0T M254 family, 1,999 cm³; GLC 260 L is 150 kW / 204 PS and GLC 300 L is 190 kW / 258 PS.
+- Autohome's exact configuration matrix identifies gasoline + 48V mild-hybrid powertrain and both April / September listing dates: https://car.autohome.com.cn/config/spec/62391.html ; facelift matrix: https://car.autohome.com.cn/config/spec/64883.html
+- Mercedes-Benz China brochure confirms the M254 engine and second-generation ISG: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/apr/Mercedes-Benz-GLC-L-SUV.pdf#page=24
+- A 2023 GLC L technical road test identifies the M254 ISG assist output as 17 kW / 200 Nm: https://auto.sina.com.cn/review/tiyan/2023-07-02/detail-imyzezea9721249.shtml
+- The 17 kW ISG is represented as front-motor output; the TKS estimate is 17 × 0.45 = 7.65 kW. The system-combined output is not published for these MHEV versions and remains blank.
+
+### 2024 — twelve MHEV configurations
+- Eight initial 2024 configurations and four May 2024 facelift configurations are retained.
+- The range remains 2.0T M254, 1,999 cm³; 260 L 150 kW / 204 PS and 300 L 190 kW / 258 PS, gasoline + 48V ISG.
+- Official Mercedes-Benz China Dec 2024 brochure confirms the six-trim gasoline matrix and technical outputs: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/dec/Mercedes-Benz-GLC-L-SUV.pdf#page=32
+- Exact Autohome comparison and trim pages already linked in the catalog were retained; no duplicate trim rows were added.
+
+### 2025 — twelve gasoline MHEV configurations plus one PHEV
+- The gasoline model-year matrix contains six initial versions listed Nov 2024 and six updated versions listed Mar 2025. The March 2025 entries are explicitly marked `Facelift` in the modification name so the two release groups remain distinct.
+- The 2025 gasoline matrix comprises GLC 260 L 4MATIC Dynamic / Luxury and GLC 300 L 4MATIC Dynamic / Luxury in the available 5-seat / 7-seat configurations. The engine families remain 1,999 cm³ M254: 150 kW / 204 PS for 260 L and 190 kW / 258 PS for 300 L.
+- Autohome's comparison page shows the six Nov 2024 and six Mar 2025 versions, their listing dates, prices and 48V powertrain: https://car.autohome.com.cn/config/spec/72170.html ; complementary 2025 configuration matrix: https://car.autohome.com.cn/config/spec/70197.html
+- Mercedes-Benz China June 2025 brochure independently confirms all six gasoline trims, technical outputs, displacement and manufacturer price matrix: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/june/Mercedes-Benz-GLC-L-SUV.pdf#page=25
+- Added ten missing gasoline records; the two existing March 2025 rows were renamed with the `Facelift` suffix. No existing price values were changed.
+- The 2025 GLC 350 e L 4MATIC Collector Edition PHEV is retained as a separate row: 2.0T, 1,999 cm³, ICE 150 kW / 204 PS, front electric motor 115 kW, system output 250 kW, WLTC electric range 115 km. Autohome exact specification: https://car.autohome.com.cn/config/spec/68264.html
+- The PHEV's China production is supported by the BAIC Motor 2025 interim report above. Official Mercedes-Benz China Dec 2024 brochure confirms the PHEV system output, range and MSRP: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/dec/Mercedes-Benz-GLC-L-SUV.pdf#page=32
+
+### 2026 — twelve gasoline MHEV configurations and four BEV configurations
+- The 2026 gasoline matrix contains six Nov 2025 configurations and six April 2026 facelift configurations. The six-trim groups cover the 260 L and 300 L engine / seating combinations; 2.0T M254, 1,999 cm³, 150 kW / 204 PS or 190 kW / 258 PS.
+- Autohome model pages confirm the 48V powertrain and exact listing dates; the Nov 2025 range is represented by https://car.autohome.com.cn/config/spec/75592.html and the April 2026 facelift range by https://car.autohome.com.cn/config/spec/77201.html
+- Four all-electric long-wheelbase GLC variants are retained: single-motor GLC 300 L (230 kW, 550 km CLTC) and dual-motor GLC 350 L / GLC 400 L 4MATIC variants (310 kW system output, 675–680 km CLTC). Autohome comparison/specification: https://car.autohome.com.cn/config/spec/80009.html ; https://car.autohome.com.cn/config/spec/74577.html ; https://car.autohome.com.cn/config/spec/77824.html
+- The electric GLC L is locally produced at BBAC on the MB.EA platform. BBAC confirms the 800V architecture and 310 kW dual-motor version: https://www.bbac.com.cn/Mobile/EN/NewsEN/CNewsEN/3574.html
+- The 300 L single-motor variant uses a 230 kW rear motor. Dual-motor variants list 163 kW front and 300 kW rear motors, with 310 kW aggregate system output; TKS P30 estimate uses the published aggregate system output × 0.45, not the arithmetic sum of axle motor maxima.
+
+### 2027 — four gasoline MHEV configurations
+- Four current versions listed in Nov 2026 are retained: GLC 260 L 4MATIC Hao Ya (150 kW / 204 PS) and three GLC 300 L 4MATIC trims (190 kW / 258 PS).
+- Mercedes-Benz China current brochure confirms the four-trim range, 1,999 cm³ displacement, engine outputs and MSRP: https://asset.prod.cms.mercedes-benz.com.cn/dots-common/API%20Uploads/DOTS_VMD_Brochure_PDF_Desktop_20261109154847_0098880228.pdf#page=3
+- Autohome / PCauto current configuration pages confirm 2026-11 listing and gasoline + 48V system: https://car.autohome.com.cn/config/spec/79804.html ; https://price.pcauto.com.cn/s51394/config.html
+- The M254 / second-generation ISG architecture is confirmed on the current official Mercedes-Benz GLC L product page: https://www.mercedes-benz.com.cn/vehicles/suv/glc-l.html
+
+### Technical-field completeness and scope
+- Every GLC row carries body style SUV and engine displacement / ICE output where applicable.
+- 2022 is gasoline ICEV; 2023–2027 combustion GLC L variants are MHEV; the 2025 350 e L is PHEV; the four 2026 electric GLC L variants are BEV.
+- The 17 kW ISG output is documented for the M254 GLC L and retained for the M254-based 48V rows. The 48V system combined output is not separately published and is left blank.
+- PHEV electric motor power (115 kW), system power (250 kW) and WLTC range (115 km) are source-confirmed. BEV motor / system power and CLTC range are source-confirmed.
+- No LiDAR fitment was confirmed in the reviewed China-market trim sources; LiDAR remains `—`. No electric range is entered for MHEV / ICEV variants.
+- Equipment-only and seat-count differences are retained where the Autohome model-year matrix explicitly lists separate factory modifications; no aftermarket conversions or imported AMG derivatives are included.
+- No separate 2024 model-year PHEV row was added: the GLC 350 e L 4MATIC was officially launched in December 2024 as the 2025 model.
+
+### Result and validation
+- GLC now has **65 catalog rows**: 2022 — 4; 2023 — 16; 2024 — 12; 2025 — 13; 2026 — 16; 2027 — 4.
+- Ten missing 2025 gasoline MHEV trim records were added. Two existing March 2025 records were relabeled as facelift versions. Four 2022 powertrain codes were normalized from `ICE` to `ICEV`.
+- The canonical CSV remains the only catalog file. No duplicate export was created and no website deployment was attempted.
+- After the CSV update: 2,484 data rows, 22 columns, zero malformed rows and zero duplicate (brand, model, modification) keys. GLC count: 65.
+
+Status: **GLC L 2022–2027 China-market model-year and powertrain matrix reviewed; all verified 2025 trim groups now represented.**
