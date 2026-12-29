@@ -3480,3 +3480,13 @@ Autohome exact configuration pages:
 - The five existing GLE rows in the canonical CSV match the complete 2027 trim/price matrix. No additional GLE rows were needed.
 - Updated the five rows' source_url to the complete launch matrix, because the previously repeated Autohome spec URL identified only the Huiyin trim and was not an appropriate exact source for all five records.
 - For 48V MHEV, the catalog retains motor power and 30-minute power as unknown; the official 17 kW ISG rating is not treated as an independently documented traction-motor power.
+
+
+## Correction — GLC Electric records already existed under the GLC model key — 2026-12-29
+
+- During follow-up reconciliation, the canonical CSV was checked across all Mercedes-Benz GLC modifications, not only exact model-name matches.
+- This revealed that the four 2026 battery-electric GLC trims were already present under model key **GLC**, with modification names beginning "2026 Electric GLC". The temporary four-row **GLC Electric** append therefore duplicated those same vehicles under a second model key.
+- Removed the four temporary duplicate rows from the CSV. The original four GLC rows remain authoritative and unchanged in their technical values, prices and sale dates.
+- Corrected the existing 2026 Electric GLC 350 L 4MATIC Liu Jin row's source_url to its exact Autohome page: https://www.autohome.com.cn/spec/78058/
+- The production evidence remains valid: Beijing Benz confirmed the all-electric GLC rolled off its line on 2026-06-05: https://bbac.com.cn/EN/NewsEN/CNewsEN/3574.html
+- The previous section "Mercedes-Benz GLC Electric — 2026 China-built model added" is superseded by this correction. No separate GLC Electric model key is used.
