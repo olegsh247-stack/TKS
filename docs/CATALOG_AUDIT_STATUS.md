@@ -3520,3 +3520,38 @@ Autohome exact configuration pages:
 - 2024: C 200 L, C 260 L and C 350 e L variants are represented. No additional powertrain family was found.
 - 2025: C 200 L, C 260 L and C 350 e L variants are represented. The official China brochure lists all 2025 combustion and PHEV versions, with 1.5T/1496 cm³ and 2.0T/1999 cm³ engines, and the PHEV 250 kW system output: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/may/Mercedes-Benz-C-Class-L.pdf#page=23
 - No additional C-Class rows were added. The existing 17-row catalog representation covers the tax-relevant powertrain/engine variants for 2022–2026; equipment-only trim variations are not expanded into redundant technical rows.
+
+## Mercedes-Benz E-Class L — China production and catalog audit — 2026-12-29
+
+### Производство и охват
+- Beijing Benz подтверждается как производитель E-Class L: Autohome указывает Beijing Benz в сводной таблице серии, а Mercedes-Benz Group включает E-Class L в производственный портфель завода Beijing Benz: https://car.autohome.com.cn/config/series/197.html ; https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+- Проверены все 17 существующих записей E-Class L за 2022–2026 годы. Каталог отражает налогово-значимые варианты двигателя, силовой установки и привода, а не все кузовные исполнения Sedan/Sport Sedan и пакеты оснащения.
+- Новые строки не требуются: основные сочетания ДВС/гибридной установки и привода уже представлены.
+
+### 2022–2023 — предыдущее поколение
+- В каталоге присутствуют E 260 L, E 260 L 4MATIC и E 300 L с двигателем 1,991 cm³; мощности ДВС — 145 kW / 197 PS и 190 kW / 258 PS соответственно.
+- Autohome's 2022 configuration page подтверждает цены, двигатель и варианты привода: https://car.autohome.com.cn/config/spec/55947.html
+- Для 2023 года Autohome's model-year comparison подтверждает три налогово-значимые версии E 260 L, E 260 L 4MATIC и E 300 L: https://car.autohome.com.cn/config/series/197-18114.html
+- Отдельно сохранена PHEV-версия E 350 e L за 2022 год. Autohome подтверждает 2.0T/1,991 cm³, ДВС 155 kW, задний электромотор 90 kW, системную мощность 235 kW и WLTC electric range 101 km; конкретные версии перечислены с датой листинга 2022.06: https://car.autohome.com.cn/config/spec/54368.html
+
+### 2024–2025 — новое поколение M254 и 48V ISG
+- Официальная брошюра Mercedes-Benz China за январь 2024 года подтверждает E 260 L / E 260 L 4MATIC с 150 kW / 204 PS, E 300 L с 190 kW / 258 PS, объём 1,999 cm³, а также E 350 e L PHEV с системной мощностью 230 kW и WLTC electric range 106 km. В ней указаны цены и полная техническая матрица: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/jan/Mercedes-Benz-E-class-l-pc.pdf#page=30
+- Официальная брошюра Mercedes-Benz China за июнь 2025 года подтверждает E 260 L / E 260 L 4MATIC с 150 kW / 204 PS и E 300 L с 190 kW / 258 PS, объём 1,999 cm³, а также пять основных исполнений и их цены: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2025/2025brochure/june/E-ClassL_brochure.pdf#page=30
+- Обе брошюры включают интегрированный стартер-генератор (ISG). Точная мощность ISG в этих таблицах не указана; значения front_motor_power_kw, power_30min_kw и electric_power_ps для этих MHEV-версий поэтому не заполняются и не выводятся из предположений.
+- PHEV E 350 e L за 2024 год подтверждён официальной брошюрой: 230 kW system power, 106 km WLTC. В каталоге остаётся одна запись для этого силового варианта; кузовные пакеты не дублируются.
+
+### 2026 — актуальная линейка и дата листинга
+- Autohome's launch report от 2026-11-03 подтверждает три E 300 L: 晖银版 (423,800 CNY), 鎏金版 (466,800 CNY), 星铂版 (509,800 CNY); двигатель 2.0T, 190 kW / 258 PS, 1,999 cm³: https://www.autohome.com.cn/news/202611/1318122.html
+- Официальная брошюра Mercedes-Benz China за ноябрь 2026 года подтверждает те же три исполнения, технические характеристики и MSRP: https://asset.prod.cms.mercedes-benz.com.cn/dots-common/API%20Uploads/DOTS_VMD_Brochure_PDF_Desktop_20261102171900_d290f823db.pdf#page=3
+- Autohome's current comparison page also lists E 260 L 皓雅版 at 369,800 CNY and E 260 L 4MATIC at 420,800 CNY, both with 2.0T gasoline + 48V mild hybrid; the E 260 L 皓雅版 is listed as 2026.12: https://car.autohome.com.cn/config/spec/79712.html
+- Corrected the existing 2026 E 260 L row's sale_date_label from Nov 2026 to Dec 2026 to match the Autohome listing month. The row remains the same tax-relevant 150 kW / 204 PS MHEV variant; no new trim row was added.
+- The existing 2026 E 260 L 4MATIC row retains its Nov 2025 sale date, corresponding to the initial 2026 model-year listing; the later 2026改款 is not treated as a new tax-relevant powertrain variant.
+- The three E 300 L equipment editions have identical engine and drivetrain data, so the catalog keeps one representative tax-relevant E 300 L record rather than three redundant rows.
+
+### Итог аудита
+- Reviewed 17 E-Class L rows across 2022–2026. No additional tax-relevant engine/powertrain/drive variant was established that requires a new catalog row.
+- One stable-field correction was made: 2026 E 260 L sale_date_label Nov 2026 → Dec 2026.
+- Prices were not changed; price maintenance is handled separately by Price Monitor.
+- The 2022 PHEV technical values and the 2024 PHEV values are supported by Autohome and the official Mercedes-Benz China brochure respectively. For 48V MHEV versions, ISG output remains unknown where not explicitly specified.
+- Catalog scope remains limited to China-built passenger E-Class L; commercial and non-China-market versions are excluded.
+
