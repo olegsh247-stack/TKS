@@ -3179,3 +3179,21 @@ The February 2022 prices are the original 2022 model-year MSRPs. The May 2022 fa
 - No records for model years 2020–2021 were added.
 - EQC is kept separate from EQA, EQB, EQE and EQE SUV.
 - Canonical catalog CSV and this audit document only; no alternate catalog or spreadsheet created. GitHub Pages deployment remains separate.
+
+
+## Mercedes-Benz EQS — исключён из каталога китайского производства — 2026-12-29
+
+Проверена возможность добавления **Mercedes-Benz EQS sedan (лифтбек V297)** в каталог китайских автомобилей. Записей EQS в каноническом CSV на момент проверки нет. Новые строки не добавлены: подтверждений производства EQS sedan в Китае не найдено; напротив, первоисточники указывают на производство в Германии.
+
+### Вывод по производству
+
+- Mercedes-Benz официально сообщил о начале серийного производства EQS в мае 2021 года на Factory 56 завода Sindelfingen, Германия: https://media.mbusa.com/news/first-electric-sedan-from-mercedes-benz-high-tech-production-facility-start-of-production-of-the-eqs-at-factory-56
+- Mercedes-Benz Group в описании китайского производства BBAC перечисляет EQC, EQA, EQB и EQE, но не EQS; EQS SUV отдельно указан для завода Tuscaloosa, США: https://media.mercedes-benz.com/en/article/0e677091-71e1-46e0-8b50-5f3d53c649ec
+- В китайских отзывах EQS прямо обозначен как импортируемый автомобиль: https://cnevpost.com/2023/07/19/mercedes-recalls-32786-imported-s-class-eqs-in-china/ и https://cnevpost.com/2023/08/04/mercedes-recalls-thousands-of-eqs-cars-in-china/
+- Текущая страница производственной площадки Mercedes-Benz в Пекине перечисляет модели BBAC на 2025–2026 годы, включая EQE и EQE SUV, но не EQS: https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+
+### Решение и границы проверки
+
+- **EQS sedan** не добавлять: производство в Китае не подтверждено, имеющиеся данные указывают на импорт из Германии.
+- **EQS SUV** — отдельная модель, не смешивать с EQS sedan; источник Mercedes-Benz относит её производство к Tuscaloosa, США. Для китайского каталога также не подходит.
+- Каталог CSV не изменялся. Это зафиксированная проверка исключения, чтобы не повторять исследование EQS при следующем проходе.
