@@ -3555,3 +3555,37 @@ Autohome exact configuration pages:
 - The 2022 PHEV technical values and the 2024 PHEV values are supported by Autohome and the official Mercedes-Benz China brochure respectively. For 48V MHEV versions, ISG output remains unknown where not explicitly specified.
 - Catalog scope remains limited to China-built passenger E-Class L; commercial and non-China-market versions are excluded.
 
+## Mercedes-Benz A-Class L — scope extension and model-name normalization — 2026-12-29
+
+### Нормализация названия модели
+- В предыдущем добавлении 12 строк были сохранены под model="A-Class", хотя audit section называл семейство A-Class L. Исправлено: все 12 существующих строк переведены на единое имя model="A-Class L"; modification, технические данные, цены, даты и ссылки не изменялись.
+- Основание: официальный каталог Mercedes-Benz China называет автомобиль "长轴距A级轿车" (Long-wheelbase A-Class Sedan), указывает колёсную базу 2,789 mm и кузов длиннобазного седана. Официальная брошюра 2023 года: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/mar/Mercedes-Benz-A-Class-L.pdf#page=9
+- Autohome идентифицирует серию как Beijing Benz A-Class и показывает только длиннобазные седанные версии с суффиксом L в модификациях; база 2,789 mm: https://car.autohome.com.cn/config/series/4764.html
+
+### Добавлены отсутствовавшие версии модельного года 2022
+Официальная брошюра Mercedes-Benz China (сентябрь 2022) перечисляет четыре варианта длиннобазного седана и подтверждает двигатели, мощности и MSRP:
+https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/09/Mercedes-Benz-A-Class-L.pdf#page=7
+
+| Modification | Engine | Power | MSRP (CNY) | First listing |
+|---|---|---:|---:|---|
+| 2022 1.3T A 180 L | 1.3T gasoline | 100 kW / 136 PS | 214,800 | Oct 2021 |
+| 2022 1.3T A 180 L Sport | 1.3T gasoline | 100 kW / 136 PS | 236,800 | Oct 2021 |
+| 2022 1.3T A 200 L Dynamic Sport Sedan | 1.3T gasoline | 120 kW / 163 PS | 253,800 | Oct 2021 |
+| 2022 1.3T A 200 L Fashion Sport Sedan | 1.3T gasoline | 120 kW / 163 PS | 264,800 | Oct 2021 |
+
+- Exact Autohome pages: https://car.autohome.com.cn/config/spec/53922.html ; https://car.autohome.com.cn/config/spec/53923.html ; https://car.autohome.com.cn/config/spec/53924.html ; https://car.autohome.com.cn/config/spec/53925.html
+- Autohome's comparison matrix lists the 2022 A-Class L trim family and listing months; the 2022 model year is represented even though its first listing date is October 2021. The model-year label and actual listing date are deliberately kept separate.
+- All four variants are ICEV, 1,332 cm³ (catalog displacement 1.3 L), front-wheel drive, with no electric motor. 100 kW applies to A 180 L; 120 kW applies to A 200 L.
+- Later 2022 equipment/price refreshes are not expanded as extra tax-relevant rows because they do not establish another engine, powertrain or drive variant.
+
+### Проверка актуальной линейки
+- Autohome's current A-Class series page shows the 2025 model year as the current listing and the 2025 refreshed A 180 L / A 200 L Fashion versions; no 2026 model-year trim was found in the current manufacturer-series listing as of 2026-12-29: https://car.autohome.com.cn/config/series/4764.html
+- 2025 model year has two listing waves represented in the existing catalog: July 2024 and October 2025 refresh. Both retain 1.3T gasoline engines: 100 kW / 136 PS and 120 kW / 163 PS. Exact current comparison: https://car.autohome.com.cn/config/spec/69208.html ; https://car.autohome.com.cn/config/spec/74509.html
+- No additional powertrain or drivetrain family was established for 2023–2025. No unsupported 2026 rows were created.
+
+### Итог и проверка
+- A-Class L now has 16 rows: four for model year 2022 and twelve for 2023–2025.
+- All 16 rows use the normalized model key "A-Class L".
+- Existing prices and technical values were not changed. Four new 2022 rows use the official 2022 brochure MSRP; Price Monitor remains responsible for subsequent price maintenance.
+- All 2022–2025 entries are China-built Beijing Benz long-wheelbase passenger sedans. Imported A-Class hatchbacks and other non-China-market variants are excluded.
+
