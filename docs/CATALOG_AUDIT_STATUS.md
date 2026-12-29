@@ -3644,3 +3644,59 @@ https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/09
 - After the CSV update: 2,459 data rows, 22 columns, zero malformed rows, zero duplicate (brand, model, modification) keys; GLA count 18.
 
 Status: **GLA model-year matrix reviewed for 2022–2025; China-market 2026 row not established.**
+
+## Mercedes-Benz GLB — model-year and powertrain audit — 2026-12-29
+
+### China production confirmation
+- The GLB is listed in the Beijing Benz (BBAC) locally produced model portfolio on Mercedes-Benz Group's official production-network page: https://group.mercedes-benz.com/unternehmen/produktion/produktionsnetzwerk/produktionsnetzwerk-peking.html
+- Autohome classifies the model as 北京奔驰-奔驰GLB: https://car.autohome.com.cn/config/series/5348-18127.html
+- AMG GLB 35 is not part of this China-built standard GLB range and is excluded.
+
+### Coverage added to the canonical catalog
+
+**2022 — five tax-relevant engine / drivetrain configurations**
+- GLB 180: 1.3T, 1,332 cm³, 100 kW / 136 PS, gasoline, FWD. Autohome exact spec: https://car.autohome.com.cn/config/spec/53917.html. Listed Oct 2021 as a 2022 model year; original MSRP 294,800 CNY.
+- GLB 200: 1.3T, 1,332 cm³, 120 kW / 163 PS, gasoline, FWD. Official Mercedes-Benz China March 2022 brochure confirms specifications and 295,900 CNY MSRP: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/03/Mercedes-Benz-GLB-SUV-Brochure-20220315.pdf#page=7
+- GLB 200 4MATIC: 1.3T, 1,332 cm³, 120 kW / 163 PS, gasoline, AWD. Autohome exact spec: https://car.autohome.com.cn/config/spec/54834.html; independent specification listing confirms 331,500 CNY MSRP and Dec 2021 listing: https://www.dongchedi.com/auto/params-carIds-59047
+- GLB 220: 2.0T, 1,991 cm³, 140 kW / 190 PS, gasoline, FWD.
+- GLB 220 4MATIC: same 2.0T output, gasoline, AWD.
+- Official Mercedes-Benz China March 2022 brochure confirms the 200 / 220 / 220 4MATIC trim matrix, engine outputs, displacements, and MSRP (295,900 / 310,900 / 330,900 / 338,000 / 353,300 CNY): https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2022brochure/03/Mercedes-Benz-GLB-SUV-Brochure-20220315.pdf#page=7
+- The 2022 GLB 220 versions are **not** classified as MHEV: the China-market March 2022 brochure and Autohome model pages identify gasoline powertrains without the 48V designation.
+
+**2023 — four model-year / revision records**
+- 2023 GLB 200: 1.3T, 1,332 cm³, 120 kW / 163 PS, gasoline, FWD; listed Sep 2022. Exact Autohome comparison/spec: https://car.autohome.com.cn/config/spec/59331.html
+- 2023 GLB 200 Facelift: same engine displacement and peak output, gasoline, FWD; listed May 2023. Exact Autohome spec: https://car.autohome.com.cn/config/spec/63183.html
+- 2023 GLB 220: 2.0T, 1,991 cm³, 140 kW / 190 PS, gasoline, FWD; listed Sep 2022. Exact Autohome spec: https://car.autohome.com.cn/config/spec/59333.html
+- 2023 GLB 220 4MATIC: same 2.0T output, gasoline, AWD; listed Sep 2022. Exact Autohome spec: https://car.autohome.com.cn/config/spec/59335.html
+- Autohome's full 2023 lineup lists all seven equipment trims and the four relevant model/revision groupings above; MSRP: GLB 200 299,800 CNY, GLB 220 334,800 CNY, GLB 220 Fashion 344,800 CNY, GLB 220 4MATIC 364,800 CNY: https://car.autohome.com.cn/config/series/5348-18127.html
+- The 2023 GLB 220 listings reviewed are gasoline-only; the 48V system is first confirmed for the subsequent 2024 model-year facelift generation.
+
+**2024 — six records covering initial and refreshed 2024 lineup**
+- Initial 2024 range (listed Aug 2023): GLB 200 1.3T ICEV, GLB 220 2.0T MHEV, and GLB 220 4MATIC 2.0T MHEV.
+- Refreshed 2024 range (listed May 2024): the same three engine / drivetrain combinations, distinguished by the facelift designation.
+- Autohome 2024 comparison confirms both the Aug 2023 and May 2024 lists, including fuel type, 48V system, engine displacement, peak power, and prices: https://car.autohome.com.cn/config/spec/68208.html
+- Initial exact specs: GLB 200 https://car.autohome.com.cn/config/spec/62453.html ; GLB 220 https://car.autohome.com.cn/config/spec/62455.html ; GLB 220 4MATIC https://car.autohome.com.cn/config/spec/64443.html
+- Facelift exact/comparison pages: GLB 200 Fashion https://car.autohome.com.cn/config/spec/68207.html ; GLB 220 Dynamic https://car.autohome.com.cn/config/spec/68208.html. The same 68208 comparison matrix contains the refreshed 4MATIC variant.
+- Official Mercedes-Benz China Aug 2023 brochure independently confirms the 2.0T engine, 48V electrical system, 1,991 cm³, 140 kW / 190 PS and five-trim price matrix: https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2023brochure/aug/Mercedes-benz-GLB-SUV.pdf#page=21
+- Both 2024 2.0T GLB 220 variants are classified MHEV; 1.3T GLB 200 remains ICEV.
+
+### Existing 2025–2026 records checked
+- The five 2025 records and four 2026 records were already present and were retained.
+- 2025 Autohome configuration confirms the five-trim lineup, 1.3T ICEV at 120 kW / 163 PS and 2.0T 48V MHEV at 140 kW / 190 PS: https://car.autohome.com.cn/config/spec/68996.html
+- 2026 Autohome comparison confirms the four current trims, including 1.3T GLB 200 ICEV and 2.0T GLB 220 MHEV: https://car.autohome.com.cn/config/spec/75810.html
+
+### TKS technical-field completeness
+- All GLB rows now carry engine displacement, ICE peak power in kW and PS, and the correct ICEV / MHEV classification.
+- China-market engine families found: 1.3T (1,332 cm³; 100 or 120 kW) and 2.0T (1,991 cm³; 140 kW).
+- The Chinese 48V specification confirms mild-hybrid status but does not publish a separate rated electric-machine output in the reviewed primary/trim sources. Front/rear motor power, system power, electric PS and P30 remain "—"; no non-China 48V motor figure is inferred.
+- No BEV/PHEV/HEV GLB version, electric driving range or LiDAR installation was established for the reviewed China-built 2022–2026 lineup. These fields remain "—".
+- Body style is SUV for every row. The catalog does not have a seating-capacity field; trim-only 5/7-seat differences are not expanded into duplicate powertrain rows where they do not change the TKS-relevant technical identity.
+
+### Result and validation
+- GLB now has **24 catalog rows**: 2022 — 5; 2023 — 4; 2024 — 6; 2025 — 5; 2026 — 4.
+- Fifteen missing 2022–2024 records were added. Existing 2025–2026 records were retained.
+- No model year earlier than 2022 was added. Model-year 2022 entries with an earlier first-listing date retain their actual sale/listing date in sale_date_label.
+- Canonical CSV only; no duplicate catalog file and no deployment action.
+- After insertion: 2,474 data rows, 22 columns; full validation performed after the CSV write.
+
+Status: **GLB 2022–2026 model-year matrix reviewed for China-market engine / drivetrain variants. 48V traction output remains explicitly unknown, not guessed.**
