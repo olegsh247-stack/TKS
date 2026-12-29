@@ -3357,6 +3357,22 @@ Autohome configuration comparison pages expose the six-version trim matrix, Fuji
 - 2023: M274 gasoline turbo, 1,991 cm³, 155 kW / 211 PS; rear-wheel drive, 9G-TRONIC. The 2023 brochure provides the trim/price/technical matrix: https://autocatalogarchive.com/wp-content/uploads/2023/06/Mercedes-Vito-2023-CN.pdf#page=18
 - 2024: 2.0T gasoline + 48V mild hybrid, 1,999 cm³, 170 kW / 231 PS, 370 Nm, 9-speed automatic. Catalog classification: MPV, MHEV, Gasoline-electric hybrid.
 
+### Проверка модельного года 2025 — дополнение от 2026-12-29
+- Autohome's 2025 series page enumerates six factory Fujian Benz trims: Elite 7/8/9-seat and Business 7/8/9-seat: https://car.autohome.com.cn/config/series/2084.html
+- Exact Autohome model pages confirm the 2025 model-year labels, Fujian Benz manufacturer, gasoline + 48V mild hybrid, 2.0T, 170 kW, 370 Nm and 9-speed automatic:
+  - Elite 7-seat: https://www.autohome.com.cn/spec/73489
+  - Elite 8-seat: https://www.autohome.com.cn/spec/73490/
+  - Elite 9-seat: https://www.autohome.com.cn/spec/73491
+  - Business 7-seat: https://www.autohome.com.cn/spec/73492/
+  - Business 8-seat: https://www.autohome.com.cn/spec/73493/
+  - Business 9-seat: https://www.autohome.com.cn/spec/73494/
+- Autohome's individual 2025 pages currently show "即将上市" and no MSRP; the individual configuration comparison pages return "no matching configurations". They therefore do not establish a complete 2025 price/configuration matrix.
+- Yiche's authorized Mercedes dealer page confirms the 2025 Business 8-seat version, launch date 2025-02-01, manufacturer Fujian Benz, gasoline + 48V, 170 kW / 370 Nm, 9-speed automatic, and MSRP 386,800 CNY: https://dealer.m.yiche.com/100030352/price_detail_187688.html
+- Mercedes-Benz China's official September 2024 brochure confirms the new-generation Vito's M254 2.0T, 1,999 cm³, 170 kW / 231 PS, 370 Nm, RWD, 9G-TRONIC and MSRP groups (Elite 7/8 seats 336,800 CNY; Elite 9 seats 345,800 CNY; Business 386,800 CNY): https://www.mercedes-benz.com.cn/content/dam/mb-vehicles-data-cn/2024brochure/sep/Mercedes-Benz-Vito.pdf#page=18
+- The official brochure establishes the new-generation price matrix, but does not label the six trims as 2025 model year. A third-party catalog shows the same six 2025 trim names and price bands, but this alone is insufficient to upgrade all six 2025 records to verified: https://www.che-shijie.com/series/11279
+- Decision: **do not add 2025 rows yet**. One trim (Business 8-seat) has a dealer-confirmed 2025 price and release date; the other five still lack a reliable exact 2025 price/date link. Do not copy the 2024 MSRP matrix into 2025 without an official or dealer source confirming those exact 2025 variants.
+- No CSV changes in this audit step. Existing 12 Vito rows (2023 and 2024) remain intact.
+
 ### Остающиеся границы проверки
 - 2025: Autohome lists six passenger trims (Elite and Business, 7/8/9 seats) and confirms Fujian Benz, 2.0T, gasoline + 48V mild hybrid, 170 kW / 231 PS and 370 Nm. However, exact 2025 configuration pages currently show no populated trim comparison and the listing price remains “即将上市” on Autohome. A Yiche dealer page confirms one 2025 Business 8-seat variant and its 386,800 CNY MSRP, but a complete reliable six-trim price/technical matrix has not been established. Therefore, 2025 rows remain **not added** pending a full factory/official-price source.
   - Autohome 2025 series comparison: https://car.autohome.com.cn/config/series/2084.html
