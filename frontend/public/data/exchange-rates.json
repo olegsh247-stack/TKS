@@ -1,7 +1,7 @@
 {
   "source": "https://www.cbr.ru/scripts/XML_daily.asp",
   "rateDate": "31.12.2026",
-  "fetchedAt": "2026-12-31T21:39:51Z",
+  "fetchedAt": "2027-01-01T21:54:21Z",
   "rates": {
     "USD": "83.0028",
     "EUR": "88.4976",
